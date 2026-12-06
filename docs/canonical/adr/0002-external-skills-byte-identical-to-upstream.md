@@ -16,7 +16,7 @@ Ngày quyết định: 30/11/2026, maintainer chọn trong phiên thảo luận 
 
 Skill lấy từ repo bên ngoài (các entry trong `skills-lock.json`) được giữ đúng từng byte như nguồn tại `commit` đã pin. Không định dạng, sửa chữ hay căn bảng các file này trong repo. `computedHash` là hash (lock version 2) của chính nội dung nguồn đó, nên cài lại bằng skills CLI từ `commit` đã pin cho ra cùng hash.
 
-`.prettierignore` liệt kê từng thư mục skill bên ngoài (không loại cả `.agents/skills/`), vì skill do repo tự viết vẫn phải qua Prettier. Mirror trong `.claude/skills/` và `.github/skills/` của skill bên ngoài là symlink tới `.agents/skills/`.
+`.prettierignore` liệt kê từng thư mục skill bên ngoài (không loại cả `.agents/skills/`), vì skill do repo tự viết vẫn phải qua Prettier. Mirror trong `.claude/skills/` và `.github/skills/` của skill bên ngoài là symlink tới `.agents/skills/`. (Ghi chú 2026-12-07: 10 skill do workspace cài (`shared/skills.txt`) là bản chép, không phải symlink: `scripts/sync.sh` của workspace cài bằng `--copy` vì repo commit thư mục thật, và symlink thay thư mục đã track làm hỏng backup `git stash` của lint-staged.)
 
 ## Các phương án đã cân nhắc
 
@@ -32,5 +32,5 @@ Skill lấy từ repo bên ngoài (các entry trong `skills-lock.json`) được
 ## Trạng thái triển khai
 
 - Đã theo ADR: 13 skill bên ngoài có tên trong `.prettierignore` (ba vị trí).
-- Khác ADR: 10 skill do workspace cài vào mọi repo (`shared/skills.txt` của workspace, `installMode: copy` trong `skills-lock.json`). `scripts/sync.sh` của workspace cài bằng `--copy`, nên mirror trong `.claude/skills/` và `.github/skills/` là bản chép, không phải symlink. Các skill này cũng chưa có trong `.prettierignore`; `format:check` vẫn qua vì nội dung nguồn đã đúng định dạng Prettier.
-- Ticket theo dõi: chưa có.
+- Khác ADR: 10 skill do workspace cài vào mọi repo (`shared/skills.txt` của workspace, `installMode: copy` trong `skills-lock.json`) chưa có trong `.prettierignore`; `format:check` vẫn qua vì nội dung nguồn đã đúng định dạng Prettier. Mirror của chúng là bản chép (ghi chú ở mục Quyết định).
+- Ticket theo dõi: workspace#09 (PR LuongCongThanh/fashion-store#73) cho `scripts/sync.sh` thêm các thư mục này vào `.prettierignore`; Sync PR kế tiếp đưa vào repo này. Khi Sync PR đó merge, đổi `implementation` sang `done`.
