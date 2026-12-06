@@ -1,30 +1,30 @@
-# Contributing
+# Đóng góp
 
-This repo is maintained by a solo developer, currently not open to outside contributors. This doc exists so both the maintainer and any agent working in this repo follow the same GitHub conventions instead of improvising per session.
+Repo do một developer duy trì, hiện chưa nhận đóng góp từ bên ngoài. Tài liệu này để maintainer và mọi agent làm việc trong repo theo cùng quy ước GitHub, không tự đặt quy ước mỗi phiên.
 
 ## Git flow
 
-This repository follows **one Git flow shared with the Backend and the CMS**: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branches, commits, AI attribution, the PR template, merging, releases, hooks and branch protection are all there. The hooks, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, the PR template, `pr-title.yml` and `pr-body.yml` are copied from the workspace: change them there and run `scripts/sync.sh`, never here.
+Repo theo **một Git flow chung với Backend và CMS**: [docs/agents/git-flow.md](docs/agents/git-flow.md) (workspace ADR 0005). Branch, commit, AI attribution, PR template, merge, release, hook và branch protection đều ở đó. Hook, `commitlint.config.mjs`, `scripts/git-policy.mjs`, `scripts/check-pr-body.sh`, PR template, `pr-title.yml` và `pr-body.yml` được chép từ workspace (danh sách đầy đủ ở mục "Synced from the fashion-store workspace" của `.prettierignore`). Sửa chúng ở workspace rồi chạy `scripts/sync.sh`, không sửa ở đây.
 
-Storefront specifics:
+Riêng Storefront:
 
-- Hooks: `pre-commit` runs `pnpm run git-policy:test` and `pnpm exec lint-staged` (Prettier on staged files); `pre-push` runs `pnpm run typecheck`; tests run in CI.
-- The task runner (`pnpm agent-run`) names branches from the task `kind`: `ui` and `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
+- Hook: `pre-commit` chạy `pnpm run git-policy:test` và `pnpm exec lint-staged` (Prettier trên file đã stage); `pre-push` chạy `pnpm run typecheck`, bỏ qua khi branch chỉ đổi docs hoặc CI; test chạy trong CI.
+- Task runner (`pnpm agent-run`) đặt tên branch theo `kind` của task: `ui` và `logic` → `feature/<NN>-<slug>`, `refactor` → `chore/<NN>-<slug>`, `docs` → `docs/<NN>-<slug>`.
 
 ## CI
 
-`.github/workflows/ci.yml` runs Lint & format, OpenAPI contract regeneration, Typecheck, Unit tests, Production build and the commit message policy on every PR and on push to `main`/`dev`. Builds use public placeholder URLs defined in the workflow; no production credentials are required. OpenAPI regeneration needs access to the pinned contract source. `pr-title.yml` checks the PR title; `pr-body.yml` checks the template sections and AI attribution.
+`.github/workflows/ci.yml` chạy trên mọi PR và khi push vào `main`/`dev`, gồm các job: Commit message policy, Documentation, Lint & format, OpenAPI contract, Typecheck, Unit tests, Tooling tests (Windows), Unit coverage, Production build, Production browser (Chromium). Build dùng URL placeholder công khai khai báo trong workflow; không cần credential production. Job OpenAPI contract cần truy cập nguồn contract đã pin. `pr-title.yml` kiểm tiêu đề PR; `pr-body.yml` kiểm các mục của template và AI attribution.
 
-## Development workflow
+## Quy trình làm việc
 
-1. Read the task spec and current diff; continue unfinished work before starting another task. Interactive maintenance explicitly requested by the maintainer may proceed in the current checkout. Task runner eligibility still follows the task lifecycle.
-2. Locate the owning module in [the structure guide](docs/canonical/architecture/README.md). Keep Next.js entry points in `app`, domain code in `modules`, reusable UI in `shared`, and test support in `testing`.
-3. Write or update the plan for task work. Make one coherent change; update imports, related docs and tests together when moving files.
-4. Run focused checks first, then `pnpm lint`, `pnpm format:check`, `pnpm docs:check`, `pnpm typecheck`, `pnpm test` and `pnpm build` for source/config changes. Run affected E2E tests when browser behavior changes. For documentation-only work, run `pnpm docs:check`.
-5. Review the diff and record checks and limitations. For a `ready-for-agent` task any agent commits, pushes, opens a PR to `dev`, and squash-merges it once required checks pass and the user has reviewed it and asked for the merge; other work does so only when requested. Never merge into `main` outside a release PR.
+1. Đọc spec của task và diff hiện tại; làm tiếp việc đang dở trước khi nhận task khác. Việc bảo trì tương tác mà maintainer yêu cầu rõ được làm ngay trong checkout hiện tại. Task runner vẫn chỉ nhận task theo vòng đời task.
+2. Tìm owner của code trong [hướng dẫn cấu trúc](docs/canonical/architecture/README.md). Giữ entry point Next.js trong `src/app`, code chỉ một route dùng trong `_lib/` của route đó, domain nhiều route dùng trong `_lib/` của route sở hữu ([ADR 0003](docs/canonical/adr/0003-route-local-screen-code.md)), UI dùng lại trong `src/shared` và hạ tầng test trong `src/testing`.
+3. Với task, viết hoặc cập nhật plan. Mỗi thay đổi làm một việc trọn vẹn; khi chuyển file, sửa import, tài liệu liên quan và test trong cùng thay đổi.
+4. Chạy kiểm tra hẹp trước, rồi `pnpm lint`, `pnpm format:check`, `pnpm docs:check`, `pnpm typecheck`, `pnpm test` và `pnpm build` khi đổi source hoặc config. Chạy E2E bị ảnh hưởng khi hành vi trên browser thay đổi. Thay đổi chỉ có tài liệu: chạy `pnpm docs:check`.
+5. Review diff, ghi lại kiểm tra đã chạy và giới hạn. Với task `ready-for-agent`, mọi agent tự commit, push, mở PR vào `dev`, và squash-merge khi check bắt buộc đã qua và người dùng đã xem PR và bảo merge; việc khác chỉ làm khi được yêu cầu. Không merge vào `main` ngoài release PR.
 
-Delete obsolete instructions once their replacement is linked from the documentation index. Preserve accepted decisions and useful task evidence; mark historical context explicitly. Do not remove fixtures, generated contracts or public assets solely because an import scan finds no reference.
+Xóa hướng dẫn lỗi thời khi chỗ thay thế đã có link từ chỉ mục tài liệu. Giữ quyết định đã chấp nhận và bằng chứng task còn dùng được; ghi rõ phần nào là bối cảnh lịch sử. Không xóa fixture, contract sinh tự động hay public asset chỉ vì quét import không thấy chỗ dùng.
 
-## Tasks
+## Task
 
-Tasks are local Markdown files (`docs/supporting/plan/tasks/todo/<NN>-<name>/spec.md`), not GitHub Issues. State is the `status` frontmatter field; see `docs/supporting/plan/README.md` and `docs/agents/issue-tracker.md`.
+Task là file Markdown cục bộ (`docs/supporting/plan/tasks/todo/<NN>-<name>/spec.md`), không dùng GitHub Issues. Trạng thái nằm ở trường `status` trong frontmatter; xem `docs/supporting/plan/README.md` và `docs/agents/issue-tracker.md`.

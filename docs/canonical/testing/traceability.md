@@ -2,7 +2,7 @@
 
 **Trạng thái:** thiết kế đã duyệt (2026-11-28). Luật gốc nằm trong Backend (`be-demo/docs/business/`: `03-user-stories.md`, `04-business-rules.md`, `05-order-lifecycle.md`). Tầng: **U** unit, **C** component, **I** integration, **E** E2E giao diện (dữ liệu giả), **P** E2E production, **J** E2E full-stack ở repo workspace.
 
-Mức theo nhóm luật của workspace (P0 `ORD`, `VCH`, `PRC`, `PAY`, xác thực, lộ dữ liệu; P1 `CRT`, `CAT` gồm SEO, `SHP`; P2 tìm kiếm, giao diện, hiệu năng). **Phụ thuộc**: `Nối API thật` (flow đang chạy qua MSW), `Backend task NN` (Backend chưa có tính năng), `—` nếu không cần. **Test**: chỉ trạng thái test; `Not assessed` = chưa audit, `PASS` = có test và bằng chứng chạy. Kịch bản handbook không áp dụng: `docs/testing/handbook-mapping.md` của repo workspace.
+Mức theo nhóm luật của workspace (P0 `ORD`, `VCH`, `PRC`, `PAY`, xác thực, lộ dữ liệu; P1 `CRT`, `CAT` gồm SEO, `SHP`; P2 tìm kiếm, giao diện, hiệu năng). **Phụ thuộc**: `Nối API thật` (flow đang chạy qua MSW), `Backend task NN` (Backend chưa có tính năng), `—` nếu không cần. **Test**: chỉ trạng thái test; `Not assessed` = chưa audit, `Missing` = đã kiểm, chưa có test, `PASS` = có test và bằng chứng chạy. Kịch bản handbook không áp dụng: `docs/testing/handbook-mapping.md` của repo workspace.
 
 | Mã         | Luật / US                    | Kịch bản                                                                                                                                                                     | Tầng    | Mức | Phụ thuộc       | Test         |
 | ---------- | ---------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | --- | --------------- | ------------ |
@@ -41,6 +41,9 @@ Mức theo nhóm luật của workspace (P0 `ORD`, `VCH`, `PRC`, `PAY`, xác th�
 | SF-PERF-01 | Hiệu năng                    | LCP, INP, CLS của trang chủ, danh mục, PDP trên build production theo dõi qua Lighthouse; chưa chặn PR cho tới khi có ngưỡng                                                 | P       | P2  | —               | Not assessed |
 | SF-3D-01   | ADR 0006                     | Scene 3D trang chủ: không có WebGL2 hoặc GPU mất context thì về trang DOM tới hết lượt truy cập, nút vẫn dẫn tới mua hàng                                                    | U, P    | P2  | —               | Not assessed |
 | SF-3D-02   | ADR 0008                     | File `.glb`/`.ktx2` cùng domain vào cache riêng `3d-assets` (cache first); lần xem thứ hai không tải lại qua mạng; file khác vẫn theo `defaultCache`; không precache file 3D | U, P    | P2  | —               | PASS         |
+| SF-3D-03   | ADR 0009                     | Người mua bật reduced motion: Lenis không khởi tạo, trang chủ giữ cuộn gốc                                                                                                   | C       | P2  | —               | Missing      |
+| SF-3D-04   | ADR 0009                     | PDP và checkout cuộn gốc: không có Lenis, không có ScrollTrigger                                                                                                             | E       | P2  | —               | Missing      |
+| SF-3D-05   | ADR 0009                     | Rời trang chủ sang route khác: mọi tween và ScrollTrigger được dọn, Lenis bị hủy, lag smoothing của GSAP về mặc định                                                         | C, E    | P2  | —               | Missing      |
 
 ## N/A
 

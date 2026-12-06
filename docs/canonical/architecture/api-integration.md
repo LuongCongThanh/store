@@ -40,7 +40,7 @@ Khi bump: xác minh release → cập nhật pin → gen:api → typecheck/focus
 
 Refresh theo Backend: `POST /api/v1/auth/login` trả `accessToken`; refresh token chỉ ở cookie `refresh_token` (`HttpOnly; Secure; SameSite=Strict; Path=/api/v1/auth`). Gặp 401 ngoài `/api/v1/auth/*`, client gọi `POST /api/v1/auth/refresh` không body với `credentials: 'same-origin'` (browser tự gửi cookie), rồi thử lại request một lần. Nhiều 401 cùng lúc chỉ tạo một refresh. Refresh trả 401 thì xoá session và gọi `onSessionExpired`; refresh 429, 5xx hay lỗi mạng thì giữ session và ném lỗi đó. Vì cookie có `Path=/api/v1/auth`, request trang (SSR) không mang refresh token: server không có session của người dùng trừ khi được truyền vào.
 
-`src/shared/api/legacy/http.ts` (transport axios, gồm cả auth runtime) còn phục vụ auth, cart, checkout, orders cho tới khi các flow đó cutover (task 50–53).
+`src/shared/api/legacy/http.ts` (transport axios, gồm cả auth runtime) còn phục vụ auth (gồm `AuthRuntimeProvider`), account (profile, address), cart, wishlist, checkout, orders cho tới khi các flow đó cutover (task 50–53).
 
 ### Map lỗi
 
