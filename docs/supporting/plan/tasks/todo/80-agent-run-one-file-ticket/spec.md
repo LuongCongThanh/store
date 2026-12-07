@@ -1,7 +1,7 @@
 ---
 status: review
 blocked-by: []
-pr: 246
+pr: #246
 kind: refactor
 approved:
   files: []
