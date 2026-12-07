@@ -134,6 +134,23 @@ describe('checkDocs task graph', () => {
 
     expect(await checkDocs(root, { format: false })).toEqual(['docs/supporting/plan/README.md: no link to ticket tasks/done/08-moved/']);
   });
+
+  it('checks one-file Tickets like folders: status, kind, blockers, index link, and one identity per number', async () => {
+    write('docs/supporting/plan/tasks/done/07-file.md', '---\nstatus: done\nkind: docs\n---\n\n# Xong\n\n## Yêu cầu\n');
+    write('docs/supporting/plan/tasks/todo/08-file.md', '---\nstatus: todo\nkind: docs\nblocked-by: [07-file]\n---\n');
+    write('docs/supporting/plan/README.md', '[07](tasks/done/07-file.md) [08](tasks/todo/08-file.md)\n');
+    expect(await checkDocs(root, { format: false })).toEqual([]);
+
+    write('docs/supporting/plan/tasks/todo/09-file.md', '---\nstatus: done\nkind: weird\nblocked-by: [99-missing]\n---\n');
+    write('docs/supporting/plan/tasks/done/08-file/spec.md', '---\nstatus: done\nkind: docs\n---\n');
+    const text = (await checkDocs(root, { format: false })).join('\n');
+
+    expect(text).toContain('tasks/todo/09-file.md: status done belongs in tasks/done/');
+    expect(text).toContain('tasks/todo/09-file.md: invalid kind weird');
+    expect(text).toContain('tasks/todo/09-file.md: unknown blocker 99-missing');
+    expect(text).toContain('no link to ticket tasks/todo/09-file.md');
+    expect(text).toContain('duplicate task identity 08-file');
+  });
 });
 
 describe('checkDocs live consumers', () => {

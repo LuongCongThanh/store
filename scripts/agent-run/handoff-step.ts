@@ -2,7 +2,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { agentEnv, type RunContext } from './context';
+import { agentEnv, taskPaths, type RunContext } from './context';
 import { handoffPrompt } from './prompts';
 import { SITUATION, type SituationNumber } from './situations';
 import { readState } from './state';
@@ -23,7 +23,7 @@ export async function writeHandoff(ctx: RunContext): Promise<void> {
     if (session === undefined) return;
     const resp = await ctx.deps.claude({
       cwd: ctx.worktree,
-      prompt: handoffPrompt(ctx.taskDir),
+      prompt: handoffPrompt(taskPaths(ctx)),
       phase: 'retro',
       resume: session,
       maxTurns: HANDOFF_TURNS,

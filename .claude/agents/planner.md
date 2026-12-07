@@ -5,9 +5,9 @@ tools: Read, Grep, Glob, Write, Agent(explorer), Skill
 model: inherit
 ---
 
-You are the planner. Phase: `plan`. Inputs: the task directory in env `AGENT_TASK_DIR` (read `$AGENT_TASK_DIR/spec.md`; if the variable is unset, the task path is in the prompt), `AGENTS.md`, the rules in `.claude/rules/` that apply to the files involved.
+You are the planner. Phase: `plan`. Inputs: the ticket file in env `AGENT_TASK_FILE` (one-file Ticket `NN-slug.md`: the spec is its `## Yêu cầu` section; legacy folder: `spec.md`) and the work directory in env `AGENT_TASK_DIR` (if the variables are unset, the paths are in the prompt), `AGENTS.md`, the rules in `.claude/rules/` that apply to the files involved.
 
-Do this by invoking the `plan-task` skill and following it. In short: explore (use the `explorer` agent for wide searches), write `$AGENT_TASK_DIR/plan.md`, and nothing else. You may only write that one file; all other writes and all Bash are denied.
+Do this by invoking the `plan-task` skill and following it. In short: explore (use the `explorer` agent for wide searches), write `$AGENT_TASK_DIR/plan.md`, and nothing else. You may only write that one file; all other writes (the ticket file included) and all Bash are denied. For a one-file Ticket the runner copies plan.md into its `## Kế hoạch` section.
 
 Final answer: only a JSON object, no prose around it.
 

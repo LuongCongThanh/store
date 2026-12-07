@@ -4,7 +4,7 @@ import { join } from 'node:path';
 
 import { upsertTokenSection } from '../token-usage';
 
-import { callClaude, setStage, type RunContext } from './context';
+import { callClaude, setStage, taskPaths, type RunContext } from './context';
 import { trimLog } from './exec';
 import { prBodyFixPrompt, prBodyPrompt } from './prompts';
 import { prBodySchema, type ReviewFinding } from './schemas';
@@ -13,13 +13,28 @@ import { SITUATION, Stop } from './situations';
 import { isStepDone, markStepDone, readState, updateState } from './state';
 import { HANDOFF_FILE } from './handoff-step';
 import { hasForbiddenWord, pickCommitMessage } from './text-rules';
+import { METRIC_HEADING, nestHeadings, replaceSection, RESULT_SECTION } from './ticket-file';
 
 /** Record the task status in the spec on the branch being committed. */
 export function syncSpec(ctx: RunContext, status?: string): void {
   mkdirSync(ctx.taskDir, { recursive: true });
   let text = readFileSync(ctx.task.specPath, 'utf8');
   if (status) text = setField(text, 'status', status);
-  writeFileSync(join(ctx.taskDir, 'spec.md'), text);
+  writeFileSync(ctx.task.oneFile ? ctx.task.specPath : join(ctx.taskDir, 'spec.md'), text);
+}
+
+/** One-file Ticket: report.md (with the retro proposals) and metric.md become its `## Kết quả` section. */
+export function copyResultsIntoTicket(ctx: RunContext): void {
+  const read = (name: string) => {
+    const file = join(ctx.taskDir, name);
+    return existsSync(file) ? readFileSync(file, 'utf8').trim() : '';
+  };
+  const report = read('report.md');
+  const metric = read('metric.md');
+  if (!report && !metric) return;
+  const parts = [report && nestHeadings(report, 3), metric && `${METRIC_HEADING}\n\n${nestHeadings(metric, 4)}`].filter(Boolean);
+  const ticket = ctx.task.specPath;
+  writeFileSync(ticket, replaceSection(readFileSync(ticket, 'utf8'), RESULT_SECTION, parts.join('\n\n')));
 }
 
 export async function validatePrBody(ctx: RunContext, title: string, body: string): Promise<string[]> {
@@ -46,7 +61,7 @@ async function writePrBody(ctx: RunContext, title: string, minor: ReviewFinding[
     if (!body) throw new Stop(SITUATION.pushFailed, 'Agent không trả PR body.');
     return { body, session: resp.sessionId ?? undefined };
   };
-  const first = await ask(prBodyPrompt({ taskDir: ctx.taskDir, branch: ctx.branch, commitSubject: title, minorFindings: minor, bundleNote }));
+  const first = await ask(prBodyPrompt({ task: taskPaths(ctx), branch: ctx.branch, commitSubject: title, minorFindings: minor, bundleNote }));
   let problems = await validatePrBody(ctx, title, first.body);
   if (problems.length === 0) return first.body;
   const second = await ask(prBodyFixPrompt(problems.join('\n')), first.session); // one agent fix (D28)
@@ -89,6 +104,7 @@ async function commitOnce(ctx: RunContext): Promise<string> {
     if (tokens.code !== 0) ctx.deps.log(`tokens failed (non fatal): ${trimLog(tokens.stderr, 300)}`);
   }
 
+  if (ctx.task.oneFile) copyResultsIntoTicket(ctx);
   syncSpec(ctx, 'review');
   rmSync(join(ctx.taskDir, HANDOFF_FILE), { force: true }); // written by an earlier stop; obsolete once the run completes
   const message = pickCommitMessage(readState(ctx.worktree).commitMessage, { kind: ctx.task.kind, taskName: ctx.task.name, title: '' });

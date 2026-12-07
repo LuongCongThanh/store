@@ -2,7 +2,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { callClaude, setStage, type RunContext } from './context';
+import { callClaude, setStage, taskPaths, type RunContext } from './context';
 import { REPORT_HEADING, retroNeedPrompt, retroPrompt } from './prompts';
 import { retroNeedResult } from './results';
 import { retroNeedSchema } from './schemas';
@@ -19,7 +19,7 @@ export async function retroStep(ctx: RunContext, turns: number): Promise<void> {
       `Không có session implementer nào được ghi lại cho task ${ctx.task.name}, nên không chạy được retro (D26). Kiểm tra ${ctx.worktree}/.agent-run/state.json, rồi chạy retro tay hoặc bỏ qua.`,
     );
   }
-  const resp = await callClaude(ctx, { phase: 'retro', resume: session, prompt: retroPrompt(ctx.taskDir, ctx.task.kind), budget: turns });
+  const resp = await callClaude(ctx, { phase: 'retro', resume: session, prompt: retroPrompt(taskPaths(ctx), ctx.task.kind), budget: turns });
   if (resp.kind === 'max_turns') {
     // One extra resume (not counted) asks how many more turns are needed.
     const ask = await callClaude(ctx, { phase: 'retro', resume: session, prompt: retroNeedPrompt(), schema: retroNeedSchema, budget: 3 });

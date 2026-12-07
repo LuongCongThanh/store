@@ -28,7 +28,7 @@ Parser chỉ đọc một tập con của frontmatter, không phải YAML đầy
 
 Body của task delivery gồm `# Spec NN: <tiêu đề>`, dòng `Branch:`, rồi các mục Problem Statement, Solution và Acceptance criteria. Task mới tạo trong `todo/` và thêm vào chỉ mục. Khi chỉ sửa nội dung, giữ nguyên `status`.
 
-Trước khi tiếp tục một task: đọc spec, rồi `plan.md`, `report.md`, `handoff.md` nếu có, và diff hiện tại. Đọc `GLOSSARY.md` ở gốc repo và tài liệu owner theo chủ đề; dùng đúng thuật ngữ, báo xung đột thay vì tự đổi nghĩa domain.
+Trước khi tiếp tục một task: đọc spec, rồi `plan.md`, `report.md`, `handoff.md` nếu có, và diff hiện tại. Với Ticket một file (`NN-slug.md`, ADR 0008 của workspace), plan và report là mục `## Kế hoạch` và `## Kết quả` của file; `metric.md` thành mục con `### Số đo`; `handoff.md` nằm ở `.agent-run/<task>/` ([runner](runner.md#guard-contract)). Đọc `GLOSSARY.md` ở gốc repo và tài liệu owner theo chủ đề; dùng đúng thuật ngữ, báo xung đột thay vì tự đổi nghĩa domain.
 
 | Artifact     | Khi nào                                             |
 | ------------ | --------------------------------------------------- |

@@ -2,7 +2,7 @@
  * PreToolUse hook: enforces .claude/agent-guard.json (D8/D17/D40).
  * IO only; the decision lives in lib/guard.ts. Contract: docs/agents/runner.md, "Guard contract".
  *
- * Env: AGENT_RUN=1, AGENT_PHASE (plan|implement|retro|review), AGENT_TASK_DIR, AGENT_APPROVED
+ * Env: AGENT_RUN=1, AGENT_PHASE (plan|implement|retro|review), AGENT_TASK_DIR, AGENT_TASK_FILE, AGENT_APPROVED
  *      ({"paths":[...],"commands":[...]}), CLAUDE_PROJECT_DIR.
  * Block = exit 2 + reason on stderr (shown to the agent). Under AGENT_RUN=1 every internal
  * error also blocks (fail closed); outside AGENT_RUN it never wedges a human session.
@@ -62,6 +62,7 @@ function main(): number {
       agentRun,
       phase: process.env.AGENT_PHASE || undefined,
       taskDir: process.env.AGENT_TASK_DIR || undefined,
+      taskFile: process.env.AGENT_TASK_FILE || undefined,
       approved: parseApproved(process.env.AGENT_APPROVED),
       projectRoot: root,
       stopFileExists: agentRun && existsSync(join(mainRoot, config.stopFile)),

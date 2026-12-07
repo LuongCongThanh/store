@@ -18,7 +18,7 @@ export type StopDecision = { allow: true } | { allow: false; reason: string };
 
 export interface StopContext {
   root: string;
-  env: { AGENT_RUN?: string; AGENT_PHASE?: string; AGENT_TASK_DIR?: string };
+  env: { AGENT_RUN?: string; AGENT_PHASE?: string; AGENT_TASK_DIR?: string; AGENT_TASK_FILE?: string };
   runner: Runner;
 }
 
@@ -69,8 +69,9 @@ export function testRuleProblems(changes: FileChange[], spec: SpecInfo): string[
 }
 
 /** The test rule evaluated on the current branch diff; used by verify-gates after the implementer finished. */
-export async function checkTestPresence(ctx: { root: string; taskDir: string; runner: Runner }): Promise<string[]> {
-  return testRuleProblems(await changedFiles(ctx.root, ctx.runner), readSpecInfo(ctx.taskDir));
+/** `ticket`: the ticket file, or a legacy task folder holding spec.md. */
+export async function checkTestPresence(ctx: { root: string; ticket: string; runner: Runner }): Promise<string[]> {
+  return testRuleProblems(await changedFiles(ctx.root, ctx.runner), readSpecInfo(ctx.ticket));
 }
 
 export async function evaluateStop(ctx: StopContext): Promise<StopDecision> {
@@ -78,7 +79,8 @@ export async function evaluateStop(ctx: StopContext): Promise<StopDecision> {
   if (env.AGENT_RUN !== '1' || env.AGENT_PHASE !== 'implement') return { allow: true };
   if (Number(readState(root).fixAttempts ?? 0) >= MAX_FIX_ATTEMPTS) return { allow: true };
 
-  const spec = env.AGENT_TASK_DIR ? readSpecInfo(env.AGENT_TASK_DIR) : { kind: null, allowTestChanges: false };
+  const ticket = env.AGENT_TASK_FILE || env.AGENT_TASK_DIR;
+  const spec = ticket ? readSpecInfo(ticket) : { kind: null, allowTestChanges: false };
   const changes = await changedFiles(root, runner);
   const problems: string[] = [];
 

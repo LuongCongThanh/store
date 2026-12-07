@@ -7,7 +7,7 @@ import { writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { z } from 'zod';
 
-import { callClaude, setStage, type RunContext } from './context';
+import { callClaude, setStage, taskPaths, type RunContext } from './context';
 import { trimLog } from './exec';
 import { fixPrompt, implementerPrompt, reviewerPrompt, uiCheckPrompt } from './prompts';
 import { implementerResult, isBlocking, reviewerResult } from './results';
@@ -54,7 +54,7 @@ async function runImplementer(ctx: RunContext, prompt: string, resume?: string):
 
 export async function implementStep(ctx: RunContext, resumed: boolean): Promise<void> {
   setStage(ctx, 'implementing');
-  await runImplementer(ctx, implementerPrompt(ctx.taskDir, resumed));
+  await runImplementer(ctx, implementerPrompt(taskPaths(ctx), resumed));
   markStepDone(ctx.worktree, 'implement');
 }
 
@@ -105,7 +105,7 @@ export async function verifyAndFix(ctx: RunContext): Promise<string> {
     setStage(ctx, 'verifying');
     const args = ['exec', 'tsx', 'scripts/verify-gates.ts', '--worktree', ctx.worktree, '--with-build'];
     if (ctx.task.kind) args.push('--kind', ctx.task.kind);
-    args.push('--task-dir', ctx.taskDir); // D38 test rule is re-checked here, as a gate (red -> fix loop -> situation 7)
+    args.push('--task-file', ctx.task.specPath); // D38 test rule is re-checked here, as a gate (red -> fix loop -> situation 7)
     const r = await ctx.deps.runner('pnpm', args, { cwd: ctx.worktree, timeoutMs: 40 * 60_000 });
     const report = parseGateReport(r.stdout);
     if (r.code === 0) {
@@ -144,7 +144,7 @@ export async function uiCheck(ctx: RunContext): Promise<ReviewFinding[]> {
   try {
     const resp = await callClaude(ctx, {
       phase: 'review',
-      prompt: uiCheckPrompt(ctx.taskDir, origin, artifact),
+      prompt: uiCheckPrompt(taskPaths(ctx), origin, artifact),
       schema: uiSchema,
       budget: 'task',
       extraTools: ['mcp__playwright'],
@@ -174,7 +174,7 @@ export async function reviewStep(ctx: RunContext, uiFindings: ReviewFinding[]): 
   const resp = await callClaude(ctx, {
     phase: 'review',
     agent: 'reviewer',
-    prompt: reviewerPrompt(ctx.taskDir),
+    prompt: reviewerPrompt(taskPaths(ctx)),
     schema: reviewerSchema,
     budget: 'task',
   });

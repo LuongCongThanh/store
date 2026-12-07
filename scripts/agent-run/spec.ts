@@ -1,5 +1,5 @@
 /** Minimal reader for the `spec.md` frontmatter (docs/supporting/plan/README.md). Only flat `key: value` lines. */
-import { readFileSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const TASK_KINDS = ['ui', 'logic', 'refactor', 'docs'] as const;
@@ -24,12 +24,14 @@ export interface SpecInfo {
   allowTestChanges: boolean;
 }
 
-export function readSpecInfo(taskDir: string): SpecInfo {
+/** `ticket` is the ticket file (`NN-slug.md`, AGENT_TASK_FILE) or a legacy task folder holding `spec.md`. */
+export function readSpecInfo(ticket: string): SpecInfo {
   try {
-    const fm = parseFrontmatter(readFileSync(join(taskDir, 'spec.md'), 'utf8'));
+    const file = statSync(ticket).isDirectory() ? join(ticket, 'spec.md') : ticket;
+    const fm = parseFrontmatter(readFileSync(file, 'utf8'));
     const kind = isTaskKind(fm.kind) ? fm.kind : null;
     return { kind, allowTestChanges: fm['allow-test-changes'] === 'true' };
   } catch {
-    return { kind: null, allowTestChanges: false }; // no readable spec.md: unknown kind, no test rule
+    return { kind: null, allowTestChanges: false }; // no readable ticket: unknown kind, no test rule
   }
 }

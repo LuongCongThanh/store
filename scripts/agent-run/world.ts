@@ -1,7 +1,7 @@
 /** Test world for the whole flow: temp repo + fake runner/claude/notify. No process is ever spawned. */
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 import type { ClaudeRequest, ClaudeResponse } from './claude';
 import type { Config, Deps } from './deps';
@@ -31,6 +31,8 @@ export const reply = (structured: unknown, o: Partial<ClaudeResponse> = {}): Cla
 });
 
 export const TASK_SPEC = (fm: string) => `---\nstatus: ready-for-agent\nkind: logic\n${fm}\n---\n\n# Spec 01: demo\n`;
+export const ONE_FILE_TICKET = (fm: string) =>
+  `---\nstatus: ready-for-agent\nkind: logic\n${fm}\n---\n\n# Làm demo\n\nCross-repo blocked by: —\n\n## Yêu cầu\n\n- [ ] Demo chạy.\n`;
 export const PR_URL = 'https://github.com/o/r/pull/42';
 
 export interface World {
@@ -55,9 +57,12 @@ export function makeWorld(opts: { tasks?: Record<string, string>; handlers?: Han
   const repo = mkdtempSync(join(tmpdir(), 'run-repo-'));
   const worktrees = repo;
   const tasks = opts.tasks ?? { '01-demo': TASK_SPEC('') };
+  // A name ending in `.md` is a one-file Ticket (workspace ADR 0008); any other name is a legacy folder with spec.md.
   for (const [name, text] of Object.entries(tasks)) {
-    mkdirSync(join(repo, 'docs/supporting/plan/tasks/todo', name), { recursive: true });
-    writeFileSync(join(repo, 'docs/supporting/plan/tasks/todo', name, 'spec.md'), text);
+    const todo = join(repo, 'docs/supporting/plan/tasks/todo');
+    const file = name.endsWith('.md') ? join(todo, name) : join(todo, name, 'spec.md');
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
   }
   mkdirSync(join(repo, '.agent-run'), { recursive: true });
   writeFileSync(join(repo, '.agent-run/AGENT-INBOX.md'), '| Thời gian | Task | Tình huống | Việc cần làm |\n| --- | --- | --- | --- |\n');

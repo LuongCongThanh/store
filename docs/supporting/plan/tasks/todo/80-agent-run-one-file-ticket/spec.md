@@ -1,5 +1,5 @@
 ---
-status: todo
+status: review
 blocked-by: []
 pr:
 kind: refactor
@@ -12,7 +12,7 @@ allow-test-changes: true
 
 # `agent-run` đọc và ghi Ticket một file
 
-Cross-repo blocked by: workspace#12
+Cross-repo blocked by: —
 
 Work Item `P0-DOC-CONS-SF-RUN` trong Phase 0 của workspace (`docs/business-implementation/phases/phase-0.md`). Nguồn: ADR 0008 của workspace (`docs/adr/0008-document-types-and-one-file-tickets.md`): mỗi Ticket là một file `tasks/<trạng thái>/NN-slug.md` với các mục `## Yêu cầu`, `## Kế hoạch`, `## Kết quả`.
 
@@ -48,11 +48,11 @@ Agent vẫn viết từng phần vào file làm việc riêng, ngoài `docs/`; r
 
 ## Acceptance criteria
 
-- [ ] Một run giả (`world.ts`) trên Ticket một file đi hết plan → implement → review → finish: file Ticket có `## Kế hoạch` và `## Kết quả`, phần `## Yêu cầu` và frontmatter (trừ trường runner đặt) giống hệt trước khi chạy.
-- [ ] Run dừng ở plan rồi chạy lại không gọi planner lần hai.
-- [ ] Guard: planner chỉ ghi được `.agent-run/<task>/plan.md`; implementer thêm `report.md`; không agent nào ghi được file Ticket.
-- [ ] Ticket kiểu thư mục cũ vẫn chạy được tới khi Storefront chuyển xong.
-- [ ] `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm docs:check` qua.
+- [x] Một run giả (`world.ts`) trên Ticket một file đi hết plan → implement → review → finish: file Ticket có `## Kế hoạch` và `## Kết quả`, phần `## Yêu cầu` và frontmatter (trừ trường runner đặt) giống hệt trước khi chạy.
+- [x] Run dừng ở plan rồi chạy lại không gọi planner lần hai.
+- [x] Guard: planner chỉ ghi được `.agent-run/<task>/plan.md`; implementer thêm `report.md`; không agent nào ghi được file Ticket.
+- [x] Ticket kiểu thư mục cũ vẫn chạy được tới khi Storefront chuyển xong.
+- [x] `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm docs:check` qua.
 
 ## Out of scope
 

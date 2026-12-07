@@ -1,6 +1,5 @@
 /** The flow: one task from selection to PR, or to a reported stop (D18). Every situation of D21 ends here or in a step. */
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { mkdirSync, readFileSync } from 'node:fs';
 
 import { checkStopFile, type RunContext } from './context';
 import type { Config, Deps } from './deps';
@@ -16,7 +15,7 @@ import { parseApproved } from './spec-file';
 import { isStepDone, markStepDone, readState, updateState, type StepName } from './state';
 import { acquireRunLock } from './run-lock';
 import { wantsHandoff, writeHandoff } from './handoff-step';
-import { branchFor, readTasks, recordTaskPr, selectTask, TASKS_DIR } from './tasks';
+import { branchFor, readTasks, recordTaskPr, selectTask, taskDirIn } from './tasks';
 import { trimLog } from './exec';
 import { prepareCheckout } from './checkout';
 import type { ReviewFinding } from './schemas';
@@ -98,7 +97,8 @@ async function runTask(deps: Deps, cfg: Config, track: Track): Promise<string> {
   if (previousProvider && previousProvider !== provider)
     throw new Stop(SITUATION.workspaceBusy, `Task ${task.name} đang dùng ${previousProvider}. Chạy lại với --provider ${previousProvider}.`);
   track.worktree = prep.worktree;
-  const ctx: RunContext = { deps, cfg, task, branch, worktree: prep.worktree, taskDir: join(prep.worktree, TASKS_DIR, task.name), approved };
+  const ctx: RunContext = { deps, cfg, task, branch, worktree: prep.worktree, taskDir: taskDirIn(prep.worktree, task), approved };
+  mkdirSync(ctx.taskDir, { recursive: true });
   track.ctx = ctx;
   setTaskStatus(cfg.repoRoot, task.name, 'in-progress');
   if (provider === 'codex') {
