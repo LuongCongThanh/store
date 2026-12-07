@@ -2,7 +2,7 @@
  * verify-gates (D19, D35): runs lint, typecheck, test, format:check (+ build on request) in a worktree and,
  * for `kind: ui`, the First Load JS gate. Prints one JSON report for scripts/agent-run (step 7).
  *
- *   pnpm verify-gates [--worktree <dir>] [--task-dir <dir> | --kind <ui|logic|refactor|docs>]
+ *   pnpm verify-gates [--worktree <dir>] [--task-file <ticket file> | --task-dir <legacy task dir> | --kind <ui|logic|refactor|docs>]
  *                     [--baseline-dir <dir>] [--repo-root <dir>] [--with-build] [--max-log-chars <n>]
  *
  * Exit codes: 0 all green, 1 gate_failed (an agent may fix it), 2 bundle_regression (D35, situation 14:
@@ -282,9 +282,9 @@ function parseArgs(argv: string[]): Map<string, string> {
 async function main(): Promise<number> {
   const args = parseArgs(process.argv.slice(2));
   const worktree = resolve(args.get('worktree') ?? process.cwd());
-  const taskDir = args.get('task-dir');
+  const ticket = args.get('task-file') ?? args.get('task-dir');
   const kindArg = args.get('kind');
-  let kind: TaskKind | null = taskDir ? readSpecInfo(taskDir).kind : null;
+  let kind: TaskKind | null = ticket ? readSpecInfo(ticket).kind : null;
   if (kindArg) {
     if (!isTaskKind(kindArg)) {
       process.stderr.write(`verify-gates: unknown --kind ${kindArg}\n`);
@@ -302,7 +302,7 @@ async function main(): Promise<number> {
     withBuild: args.has('with-build'),
     maxLogChars: args.has('max-log-chars') ? Number(args.get('max-log-chars')) : undefined,
     baseline: fileBaseline({ worktree, repoRoot, baselineDir, runner: realRunner }),
-    testPresence: taskDir ? () => checkTestPresence({ root: worktree, taskDir: resolve(taskDir), runner: realRunner }) : undefined,
+    testPresence: ticket ? () => checkTestPresence({ root: worktree, ticket: resolve(ticket), runner: realRunner }) : undefined,
   });
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
   return exitCodeFor(report);

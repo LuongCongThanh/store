@@ -53,6 +53,8 @@ export interface GuardContext {
   phase?: string | undefined;
   /** AGENT_TASK_DIR, relative to projectRoot or absolute */
   taskDir?: string | undefined;
+  /** AGENT_TASK_FILE: the ticket file. Never writable by an agent; the runner writes its status and sections. */
+  taskFile?: string | undefined;
   approved: Approved;
   /** Root of the (work)tree the agent runs in */
   projectRoot: string;
@@ -69,7 +71,8 @@ export const hookInputSchema = z.object({
 
 export type HookInput = z.infer<typeof hookInputSchema>;
 
-export type DenyKind = 'secret' | 'stop-file' | 'emergency-stop' | 'deny-path' | 'ask-path' | 'outside-root' | 'phase' | 'command' | 'bad-input';
+export type DenyKind =
+  'secret' | 'stop-file' | 'emergency-stop' | 'task-file' | 'deny-path' | 'ask-path' | 'outside-root' | 'phase' | 'command' | 'bad-input';
 
 export type Decision = { allow: true } | { allow: false; kind: DenyKind; reason: string; target: string };
 
@@ -169,6 +172,14 @@ function alwaysOn(input: HookInput, config: GuardConfig, root: string): Decision
 function decideWrite(rel: string | null, raw: string, ctx: GuardContext): Decision {
   const config = ctx.config;
   if (rel === null) return deny('outside-root', raw, `Writing outside the worktree (${raw}) is not allowed.`);
+  const taskFile = ctx.taskFile ? toRelative(ctx.projectRoot, ctx.projectRoot, ctx.taskFile) : null;
+  if (taskFile && posix.normalize(taskFile) === rel) {
+    return deny(
+      'task-file',
+      rel,
+      `${rel} is the ticket file; agent-run writes it. Put your output in the task directory (plan.md, report.md). ${NEEDS_APPROVAL}`,
+    );
+  }
   const phase = ctx.phase ?? 'implement';
   const phaseConfig = config.phases[phase] ?? {};
   const taskDir = normalizeTaskDir(ctx);

@@ -48,14 +48,17 @@ Phát hiện `blocker` hoặc `major` của reviewer vào vòng sửa; `minor` g
 
 Cấu hình thực thi là `.claude/agent-guard.json`; logic quyết định ở `.claude/hooks/lib/guard.ts`, phần đọc/ghi của hook ở `.claude/hooks/agent-guard.ts`. Không chép deny list vào tài liệu vì config thay đổi độc lập.
 
-| Biến môi trường  | Nghĩa                                                                         |
-| ---------------- | ----------------------------------------------------------------------------- |
-| `AGENT_RUN=1`    | Bật giới hạn của automation                                                   |
-| `AGENT_PHASE`    | `plan`, `implement`, `review` hoặc `retro`; quyết định file và lệnh được phép |
-| `AGENT_TASK_DIR` | Thư mục task, thay cho placeholder `taskDir`                                  |
-| `AGENT_APPROVED` | JSON quyền file và lệnh lấy từ `approved` của spec, đọc khi khởi động         |
+| Biến môi trường   | Nghĩa                                                                         |
+| ----------------- | ----------------------------------------------------------------------------- |
+| `AGENT_RUN=1`     | Bật giới hạn của automation                                                   |
+| `AGENT_PHASE`     | `plan`, `implement`, `review` hoặc `retro`; quyết định file và lệnh được phép |
+| `AGENT_TASK_DIR`  | Thư mục làm việc của task, thay cho placeholder `taskDir` (xem dưới)          |
+| `AGENT_TASK_FILE` | File Ticket; không agent nào được ghi                                         |
+| `AGENT_APPROVED`  | JSON quyền file và lệnh lấy từ `approved` của spec, đọc khi khởi động         |
 
 - File secret và stop file được bảo vệ ở mọi phiên. `approved` không mở được hai loại này.
+- Khi `AGENT_RUN` bật, file Ticket (`AGENT_TASK_FILE`) bị chặn ghi ở mọi phase, kể cả khi `approved` có đường dẫn trùng. Chỉ runner ghi nó: trạng thái, câu hỏi, và các mục ghép từ thư mục làm việc.
+- Ticket một file (`NN-slug.md`, ADR 0008 của workspace): thư mục làm việc là `.agent-run/<task>/` (gitignore). Agent ghi `plan.md`, `report.md` ở đó; runner chép `plan.md` vào mục `## Kế hoạch` ngay sau bước plan, và lúc commit chép `report.md` (gồm đề xuất retro) cùng `metric.md` (thành `### Số đo`) vào mục `## Kết quả`. Phần còn lại của file giữ nguyên. Resume coi bước plan đã xong khi mục `## Kế hoạch` có nội dung, nên Ticket mới để trống mục này. `handoff.md` chỉ ở thư mục làm việc. Ticket kiểu thư mục cũ vẫn dùng chính thư mục đó tới khi Storefront chuyển xong.
 - Config hiện tại: `allowAllCommands: true`, `denyPaths`, `askPaths` và `denyCommandPatterns` rỗng. Vì vậy agent-run được sửa mọi file và chạy mọi lệnh trong checkout; chỉ còn giới hạn ranh giới đường dẫn và luật theo phase. Engine vẫn hỗ trợ các giới hạn kia; test của engine dùng `.claude/hooks/lib/guard.fixture.json`.
 - Theo phase: planner chỉ ghi plan của mình và không dùng Bash; reviewer chỉ đọc; implement và retro được ghi report.
 - Hook fail-closed khi `AGENT_RUN` bật; lỗi nội bộ ở phiên tương tác theo policy khác trong engine. Lệnh đọc, bộ lọc output, đường dẫn tĩnh và giới hạn ghép lệnh shell nằm trong config và engine; regex không phải sandbox đầy đủ. Đọc config trước khi xin quyền cho file hay lệnh bị chặn.

@@ -110,6 +110,7 @@ function main(): number {
         agentRun: true,
         phase: process.env.AGENT_PHASE,
         taskDir: process.env.AGENT_TASK_DIR,
+        taskFile: process.env.AGENT_TASK_FILE || undefined,
         approved: parseApproved(process.env.AGENT_APPROVED),
         projectRoot: root,
         stopFileExists: existsSync(stop),

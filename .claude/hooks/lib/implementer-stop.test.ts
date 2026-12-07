@@ -173,7 +173,7 @@ describe('evaluateStop checks', () => {
 });
 
 describe('checkTestPresence (the D38 test rule, reusable outside the Stop hook)', () => {
-  const check = async (f: Fake) => checkTestPresence({ root, taskDir, runner: fake(f).runner });
+  const check = async (f: Fake) => checkTestPresence({ root, ticket: taskDir, runner: fake(f).runner });
   it('logic without a new/modified test -> one problem; with one -> none', async () => {
     spec('logic');
     expect(await check({ nameStatus: 'M\tsrc/a.ts\n' })).toHaveLength(1);

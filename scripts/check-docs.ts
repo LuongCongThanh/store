@@ -7,6 +7,7 @@ import * as prettier from 'prettier';
 import { parseBlockedBy } from './agent-run/spec-file';
 import { isTaskKind, parseFrontmatter } from './agent-run/spec';
 import { TASK_DIRECTORIES } from './agent-run/tasks';
+import { ticketEntry } from './agent-run/ticket-file';
 
 const TASK_STATUSES = new Set(['todo', 'ready-for-agent', 'in-progress', 'needs-info', 'blocked', 'ready-for-human', 'review', 'done']);
 const REMOVED_DOCS = [
@@ -197,25 +198,25 @@ function checkTasks(root: string): string[] {
     const base = join(root, directory);
     if (!existsSync(base)) continue;
     const group = directory.split('/').at(-1) ?? directory;
-    for (const entry of readdirSync(base, { withFileTypes: true })) {
-      if (!entry.isDirectory()) continue;
-      const spec = join(base, entry.name, 'spec.md');
-      if (!existsSync(spec)) continue;
+    for (const entry of readdirSync(base)) {
+      const ticket = ticketEntry(base, entry);
+      if (!ticket) continue;
+      const spec = ticket.file;
       const text = readFileSync(spec, 'utf8');
       const fm = parseFrontmatter(text);
       if (!TASK_STATUSES.has(fm.status ?? '')) problems.push(`${display(root, spec)}: invalid status ${fm.status ?? '(missing)'}`);
       const folderProblem = statusFolderProblem(group, fm.status);
       if (folderProblem) problems.push(`${display(root, spec)}: ${folderProblem}`);
-      const folder = `tasks/${group}/${entry.name}/`;
+      const folder = ticket.oneFile ? `tasks/${group}/${entry}` : `tasks/${group}/${entry}/`;
       if (index !== null && !index.includes(folder)) problems.push(`${PLAN_INDEX}: no link to ticket ${folder}`);
       if (!isTaskKind(fm.kind)) problems.push(`${display(root, spec)}: invalid kind ${fm.kind ?? '(missing)'}`);
-      const expected = /^(\d+)/.exec(entry.name)?.[1];
+      const expected = /^(\d+)/.exec(ticket.name)?.[1];
       const headingIdentity = /^# Spec\s+(\d+)\b/m.exec(text)?.[1];
       if (expected && headingIdentity && headingIdentity !== expected) {
         problems.push(`${display(root, spec)}: task heading identity ${headingIdentity} does not match ${expected}`);
       }
-      if (records.has(entry.name)) problems.push(`${display(root, spec)}: duplicate task identity ${entry.name}`);
-      records.set(entry.name, { blockers: parseBlockedBy(text), text, spec: display(root, spec) });
+      if (records.has(ticket.name)) problems.push(`${display(root, spec)}: duplicate task identity ${ticket.name}`);
+      records.set(ticket.name, { blockers: parseBlockedBy(text), text, spec: display(root, spec) });
     }
   }
   for (const record of records.values()) {

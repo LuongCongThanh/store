@@ -4,18 +4,22 @@ import { join } from 'node:path';
 
 import { parseBlockedBy } from './spec-file';
 import { isTaskKind, parseFrontmatter, type TaskKind } from './spec';
+import { ticketEntry } from './ticket-file';
 
 export const TASKS_DIR = 'docs/supporting/plan/tasks/todo';
 export const TASK_DIRECTORIES = [TASKS_DIR, 'docs/supporting/plan/tasks/done', 'docs/supporting/plan/tasks/wontfix'] as const;
 
 export interface Task {
-  /** Directory name, e.g. `03-product-card` */
+  /** Ticket name without `.md`, e.g. `03-product-card` */
   name: string;
   number: string;
   status: string;
   blockedBy: string[];
   kind: TaskKind | null;
+  /** The file holding the frontmatter: `NN-slug.md` (one-file Ticket) or `NN-slug/spec.md` (legacy folder) */
   specPath: string;
+  /** One-file Ticket (workspace ADR 0008): plan and report are merged into its sections by the runner */
+  oneFile?: boolean;
   wayfinder?: boolean;
   archived?: boolean;
 }
@@ -42,9 +46,10 @@ export function readTasks(repoRoot: string): Task[] {
   for (const directory of TASK_DIRECTORIES) {
     const base = join(repoRoot, directory);
     if (!existsSync(base)) continue;
-    for (const name of readdirSync(base).sort()) {
-      const specPath = join(base, name, 'spec.md');
-      if (!existsSync(specPath)) continue;
+    for (const entry of readdirSync(base).sort()) {
+      const ticket = ticketEntry(base, entry);
+      if (!ticket) continue;
+      const { name, file: specPath, oneFile } = ticket;
       const text = readFileSync(specPath, 'utf8');
       const fm = parseFrontmatter(text);
       tasks.push({
@@ -54,6 +59,7 @@ export function readTasks(repoRoot: string): Task[] {
         blockedBy: parseBlockedBy(text),
         kind: isTaskKind(fm.kind) ? fm.kind : null,
         specPath,
+        oneFile,
         wayfinder: isWayfinder(text),
         archived: directory !== TASKS_DIR,
       });
@@ -82,6 +88,19 @@ export function selectTask(tasks: Task[], only?: string): Selection {
     return { task: t, skipped };
   }
   return { task: null, skipped };
+}
+
+/** The ticket file of `task` inside a checkout (the branch copy written at checkout). */
+export function ticketPathIn(worktree: string, task: Task): string {
+  return task.oneFile ? join(worktree, TASKS_DIR, `${task.name}.md`) : join(worktree, TASKS_DIR, task.name, 'spec.md');
+}
+
+/**
+ * Where agents write plan.md, report.md and metric.md (AGENT_TASK_DIR). A one-file Ticket keeps them in the
+ * gitignored `.agent-run/<task>/`, and the runner copies them into the ticket file; a legacy Ticket uses its folder.
+ */
+export function taskDirIn(worktree: string, task: Task): string {
+  return task.oneFile ? join(worktree, '.agent-run', task.name) : join(worktree, TASKS_DIR, task.name);
 }
 
 export const slugOf = (name: string): string => name.replace(/^\d+-/, '');

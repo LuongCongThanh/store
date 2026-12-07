@@ -6,7 +6,7 @@ import type { Config, Deps } from './deps';
 import { trimLog } from './exec';
 import { SITUATION, Stop } from './situations';
 import { hasState, readState, updateState, writeState } from './state';
-import { TASKS_DIR, type Task } from './tasks';
+import { ticketPathIn, type Task } from './tasks';
 
 export interface PreparedCheckout {
   worktree: string;
@@ -88,7 +88,7 @@ export async function prepareCheckout(
     task: task.name,
     startedAt: new Date().toISOString(),
   });
-  const specFile = join(worktree, TASKS_DIR, task.name, 'spec.md');
+  const specFile = ticketPathIn(worktree, task);
   mkdirSync(dirname(specFile), { recursive: true });
   writeFileSync(specFile, spec);
   await installDeps(runner, worktree);

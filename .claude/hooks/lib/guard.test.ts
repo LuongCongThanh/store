@@ -24,6 +24,9 @@ const ctx = (over: Partial<GuardContext> = {}): GuardContext => ({
   ...over,
 });
 const human = ctx({ agentRun: false, phase: undefined, taskDir: undefined });
+const RUN = '.agent-run/03-card';
+const TICKET = 'docs/supporting/plan/tasks/todo/03-card.md';
+const oneFile = (over: Partial<GuardContext> = {}): GuardContext => ctx({ taskDir: RUN, taskFile: `${ROOT}/${TICKET}`, ...over });
 
 const tool = (tool_name: string, tool_input: Record<string, unknown>): HookInput => ({ tool_name, tool_input, cwd: ROOT });
 const file = (name: string, p: string) => tool(name, { file_path: p });
@@ -142,6 +145,20 @@ const rows: Row[] = [
   ['planner absolute task dir', file('Write', `${ROOT}/${TASK}/plan.md`), ctx({ phase: 'plan', taskDir: `${ROOT}/${TASK}/` }), 'allow'],
   ['implementer writes report.md', file('Write', `${ROOT}/${TASK}/report.md`), ctx({ phase: 'implement' }), 'allow'],
   ['retro appends report.md', file('Edit', `${ROOT}/${TASK}/report.md`), ctx({ phase: 'retro' }), 'allow'],
+  // --- one-file Ticket (workspace ADR 0008): work dir in .agent-run/, the ticket file is runner-only ---
+  ['planner writes plan.md in the work dir', file('Write', `${ROOT}/${RUN}/plan.md`), oneFile({ phase: 'plan' }), 'allow'],
+  ['planner cannot write the ticket file', file('Write', `${ROOT}/${TICKET}`), oneFile({ phase: 'plan' }), 'task-file'],
+  ['implementer writes report.md in the work dir', file('Write', `${ROOT}/${RUN}/report.md`), oneFile(), 'allow'],
+  ['implementer cannot edit the ticket file', file('Edit', `${ROOT}/${TICKET}`), oneFile(), 'task-file'],
+  ['implementer cannot redirect into the ticket file', bash(`echo x >> ${TICKET}`), oneFile(), 'task-file'],
+  [
+    'approval does not open the ticket file',
+    file('Edit', `${ROOT}/${TICKET}`),
+    oneFile({ approved: { paths: ['docs/**'], commands: [] } }),
+    'task-file',
+  ],
+  ['retro cannot edit the ticket file', file('Edit', `${ROOT}/${TICKET}`), oneFile({ phase: 'retro' }), 'task-file'],
+  ['a human may edit the ticket file', file('Edit', `${ROOT}/${TICKET}`), oneFile({ agentRun: false }), 'allow'],
   ['unset phase defaults to implement', file('Edit', `${ROOT}/src/a.ts`), ctx({ phase: undefined }), 'allow'],
   ['unknown phase fails closed', file('Edit', `${ROOT}/src/a.ts`), ctx({ phase: 'weird' }), 'phase'],
   ['reviewer cannot write', file('Write', `${ROOT}/src/a.ts`), ctx({ phase: 'review' }), 'phase'],

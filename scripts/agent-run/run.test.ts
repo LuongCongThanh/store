@@ -8,7 +8,7 @@ import { RUN_LOCK } from './run-lock';
 import { runAgent } from './run';
 import { isStepDone, readState, recordBlock, updateState } from './state';
 import { on } from './testkit';
-import { makeWorld, PR_URL, reply, TASK_SPEC, type World } from './world';
+import { makeWorld, ONE_FILE_TICKET, PR_URL, reply, TASK_SPEC, type World } from './world';
 import { canSymlink } from '../testing/can-symlink';
 
 const spec = (w: World, task = '01-demo') => readFileSync(join(w.repo, 'docs/supporting/plan/tasks/todo', task, 'spec.md'), 'utf8');
@@ -734,12 +734,12 @@ describe('retro details (D26, D30)', () => {
 });
 
 describe('test-presence rule re-checked by the script (D38/D19)', () => {
-  it('verify-gates after the implementer gets --task-dir (the pre-start run does not)', async () => {
+  it('verify-gates after the implementer gets --task-file (the pre-start run does not)', async () => {
     const w = makeWorld();
     await runAgent(w.deps, w.cfg);
     const gateCalls = w.runner.calls.filter((c) => c.includes('verify-gates'));
-    expect(gateCalls[0]).not.toContain('--task-dir');
-    expect(gateCalls[1]).toContain(`--task-dir ${join(w.wt('01-demo'), 'docs/supporting/plan/tasks/todo/01-demo')}`);
+    expect(gateCalls[0]).not.toContain('--task-file');
+    expect(gateCalls[1]).toContain(`--task-file ${join(w.wt('01-demo'), 'docs/supporting/plan/tasks/todo/01-demo/spec.md')}`);
   });
 });
 
@@ -784,5 +784,101 @@ describe('resume from the right point (completed steps)', () => {
     expect(await runAgent(w.deps, w.cfg)).toMatchObject({ situation: 5 });
     expect(isStepDone(w.wt('01-demo'), 'implement')).toBe(false);
     expect(isStepDone(w.wt('01-demo'), 'plan')).toBe(true);
+  });
+});
+
+describe('one-file Ticket (workspace ADR 0008)', () => {
+  const TICKET = 'docs/supporting/plan/tasks/todo/01-demo.md';
+  const ticket = (w: World) => readFileSync(join(w.repo, TICKET), 'utf8');
+  const oneFileWorld = (text = ONE_FILE_TICKET('')) => {
+    const w = makeWorld({
+      tasks: { '01-demo.md': text },
+      handlers: [
+        on('pnpm tokens all', (args) => {
+          writeFileSync(args[args.indexOf('--out') + 1] ?? '', '# Token\n\n| a | b |\n| --- | --- |\n| 1 | 2 |\n');
+        }),
+      ],
+    });
+    w.script.implementer = (req) => {
+      writeFileSync(join(req.env.AGENT_TASK_DIR as string, 'report.md'), '# Báo cáo\n\n## Đã làm\n\nXong.\n');
+    };
+    return w;
+  };
+  const reready = (w: World) => writeFileSync(join(w.repo, TICKET), ticket(w).replace(/^status: .*$/m, 'status: ready-for-agent'));
+
+  it('runs to a PR and merges plan, report and metric into the ticket, leaving the rest byte for byte', async () => {
+    const w = oneFileWorld();
+
+    expect(await runAgent(w.deps, w.cfg)).toEqual({ kind: 'pr', task: '01-demo', url: PR_URL });
+
+    expect(roles(w)).toEqual(['planner', 'implementer', 'reviewer', 'retro', 'pr-body']);
+    const text = ticket(w);
+    expect(text.startsWith(ONE_FILE_TICKET('').replace('status: ready-for-agent', 'status: review'))).toBe(true);
+    expect(text).toContain('\n## Kế hoạch\n\n### Plan\n\n## Kết quả\n\n### Báo cáo\n\n#### Đã làm\n\nXong.\n\n### Số đo\n\n#### Token\n');
+    expect(existsSync(join(w.repo, 'docs/supporting/plan/tasks/todo/01-demo'))).toBe(false);
+    expect(w.runner.calls.some((c) => c.startsWith('git switch --no-overwrite-ignore -c feature/01-demo'))).toBe(true);
+  });
+
+  it('gives agents a work dir in .agent-run and the ticket file as AGENT_TASK_FILE', async () => {
+    const w = oneFileWorld();
+
+    await runAgent(w.deps, w.cfg);
+
+    const workDir = join(w.repo, '.agent-run/01-demo');
+    for (const { req } of w.claudeCalls.filter((c) => c.role !== 'pr-body')) {
+      expect(req.env).toMatchObject({ AGENT_TASK_DIR: workDir, AGENT_TASK_FILE: join(w.repo, TICKET) });
+    }
+    expect(w.claudeCalls[0]?.req.prompt).toContain(`Write ${workDir}/plan.md`);
+    expect(w.runner.calls.filter((c) => c.includes('verify-gates'))[1]).toContain(`--task-file ${join(w.repo, TICKET)}`);
+  });
+
+  it('a run that stopped right after the planner wrote plan.md does not call the planner again', async () => {
+    const w = oneFileWorld();
+    w.script.planner = (req, n) => {
+      if (n > 1) return undefined;
+      writeFileSync(join(req.env.AGENT_TASK_DIR as string, 'plan.md'), '# Plan\n');
+      return reply(undefined, { kind: 'crash', detail: 'usage limit reached' });
+    };
+    expect(await runAgent(w.deps, w.cfg)).toMatchObject({ situation: 11 });
+    reready(w);
+
+    expect((await runAgent(w.deps, w.cfg)).kind).toBe('pr');
+
+    expect(roles(w).filter((r) => r === 'planner')).toHaveLength(1);
+    expect(ticket(w)).toContain('\n## Kế hoạch\n\n### Plan\n');
+  });
+
+  it('a fresh run clears an old work dir left in .agent-run, so the planner runs and no old text reaches the ticket', async () => {
+    const w = oneFileWorld();
+    const workDir = join(w.repo, '.agent-run/01-demo');
+    mkdirSync(workDir, { recursive: true });
+    writeFileSync(join(workDir, 'plan.md'), '# Plan cũ\n');
+    writeFileSync(join(workDir, 'report.md'), '# Báo cáo cũ\n');
+    w.script.implementer = () => undefined; // writes no report: an old report.md must not stand in for it
+
+    await runAgent(w.deps, w.cfg);
+
+    expect(roles(w)).toContain('planner');
+    expect(ticket(w)).not.toContain('cũ');
+    expect(existsSync(join(workDir, 'report.md'))).toBe(false);
+  });
+
+  it('skips the planner when the ticket already has a plan', async () => {
+    const w = oneFileWorld(`${ONE_FILE_TICKET('')}\n## Kế hoạch\n\nNgười viết.\n`);
+
+    expect((await runAgent(w.deps, w.cfg)).kind).toBe('pr');
+
+    expect(roles(w)).not.toContain('planner');
+    expect(ticket(w)).toContain('\n## Kế hoạch\n\nNgười viết.\n\n## Kết quả\n');
+  });
+
+  it('writes the planner questions into the ticket file', async () => {
+    const w = oneFileWorld();
+    w.script.planner = () => reply({ result: 'need_info', reason: 'unclear', questions: ['Giá có VAT không?'] });
+
+    expect(await runAgent(w.deps, w.cfg)).toMatchObject({ situation: 5 });
+
+    expect(ticket(w)).toContain('status: needs-info');
+    expect(ticket(w)).toContain('- Giá có VAT không?');
   });
 });

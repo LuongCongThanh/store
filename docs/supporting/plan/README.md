@@ -41,6 +41,7 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 77  | [Scene vải phía sau phần đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md)                                     | `todo`     | —                                                                                                                                                                   |
 | 78  | [Đo dung lượng KTX2 và chốt ngân sách texture](tasks/todo/78-ktx2-size-budget/spec.md)                                        | `todo`     | [74](tasks/done/74-vest-asset-brief/spec.md), KTX-Software                                                                                                          |
 | 79  | [Chuẩn hoá ADR và sửa tài liệu chính thống lệch với code](tasks/todo/79-docs-normalization/spec.md)                           | `todo`     | —                                                                                                                                                                   |
+| 80  | [`agent-run` đọc và ghi Ticket một file](tasks/todo/80-agent-run-one-file-ticket/spec.md)                                     | `review`   |
 
 ## done: đã hoàn tất
 
