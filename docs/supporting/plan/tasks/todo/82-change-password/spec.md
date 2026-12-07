@@ -14,7 +14,9 @@ allow-test-changes: false
 
 Branch: `feature/82-change-password`
 
-Cross-repo blocked by: be-demo Ticket 100 (`100-me-for-every-account`) và Contract Version chứa nó.
+Cross-repo blocked by: be-demo#100
+
+Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
 
 Work Item: `P2-IDN-SF-82` trong Phase 2 (workspace `docs/supporting/business-implementation/phases/phase-2.md`).
 

@@ -14,9 +14,11 @@ allow-test-changes: false
 
 Branch: `feature/50-auth-session-real-api`
 
-Cross-repo blocked by: be-demo Ticket 98 (`98-google-login-links-pending-account`), 99 (`99-client-surface-header`), 100 (`100-me-for-every-account`) và Contract Version chứa cả ba.
+Cross-repo blocked by: be-demo#98, be-demo#99, be-demo#100
 
-Work Item: `P2-IDN-SF` trong Phase 2 (workspace `docs/business-implementation/phases/phase-2.md`).
+Các Ticket be-demo ở dòng trên phải nằm trong cùng một Contract Version đã phát hành.
+
+Work Item: `P2-IDN-SF` trong Phase 2 (workspace `docs/supporting/business-implementation/phases/phase-2.md`).
 
 ## Problem Statement
 

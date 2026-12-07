@@ -14,7 +14,9 @@ allow-test-changes: false
 
 Branch: `feature/81-register-activation-link`
 
-Cross-repo blocked by: be-demo Ticket 96 (`96-link-activation-and-set-password`) và Contract Version chứa nó.
+Cross-repo blocked by: be-demo#96
+
+Mỗi Ticket be-demo ở dòng trên phải nằm trong một Contract Version đã phát hành.
 
 Work Item: `P2-IDN-SF-81` trong Phase 2 (workspace `docs/supporting/business-implementation/phases/phase-2.md`).
 
