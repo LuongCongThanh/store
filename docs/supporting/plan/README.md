@@ -2,7 +2,7 @@
 
 > **Tài liệu bổ trợ**: chỉ tham khảo, không phải luật. Luật ở [tài liệu chính thống](../../README.md).
 
-Thư mục `docs/supporting/plan/` giữ hồ sơ ticket theo tình trạng và bản đồ Initiative. Trạng thái và dependency lấy từ frontmatter `spec.md`; README này chỉ điều hướng. `pnpm docs:check` báo lỗi khi một ticket không có link ở đây hoặc khi `status` không khớp thư mục (`done/` chỉ chứa `done`, `todo/` không chứa `done`).
+Thư mục `docs/supporting/plan/` giữ hồ sơ ticket theo tình trạng và bản đồ Initiative. Trạng thái và dependency lấy từ frontmatter của `spec.md` (Ticket kiểu thư mục) hoặc của file `NN-slug.md` (Ticket một file, ADR 0008 của workspace); README này chỉ điều hướng. `pnpm docs:check` báo lỗi khi một ticket không có link ở đây hoặc khi `status` không khớp thư mục (`done/` chỉ chứa `done`, `todo/` không chứa `done`).
 
 ## Cấu trúc thư mục
 
@@ -25,7 +25,7 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | --- | ----------------------------------------------------------------------------------------------------------------------------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                                    | `todo`     | —                                                                                                                                                                   |
 | 49  | [Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md)                                     | `todo`     | —                                                                                                                                                                   |
-| 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                                                   | `todo`     | [54](tasks/done/54-api-client-foundation/spec.md), [55](tasks/done/55-mock-boundary-real-backend-e2e/spec.md)                                                       |
+| 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                                                   | `todo`     | [54](tasks/done/54-api-client-foundation/spec.md), [55](tasks/done/55-mock-boundary-real-backend-e2e/spec.md), be-demo task 98, 99, 100                             |
 | 51  | [Giỏ hàng server và Add to Cart](tasks/todo/51-server-cart/spec.md)                                                           | `todo`     | [50](tasks/todo/50-auth-session-real-api/spec.md)                                                                                                                   |
 | 52  | [Tính thử và đặt đơn COD qua API thật](tasks/todo/52-cod-checkout-real-api/spec.md)                                           | `todo`     | [51](tasks/todo/51-server-cart/spec.md)                                                                                                                             |
 | 53  | [Lịch sử đơn và tra cứu đơn Khách vãng lai](tasks/todo/53-order-history-guest-lookup/spec.md)                                 | `todo`     | [52](tasks/todo/52-cod-checkout-real-api/spec.md), be-demo task 30                                                                                                  |
@@ -42,6 +42,8 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 78  | [Đo dung lượng KTX2 và chốt ngân sách texture](tasks/todo/78-ktx2-size-budget/spec.md)                                        | `todo`     | [74](tasks/done/74-vest-asset-brief/spec.md), KTX-Software                                                                                                          |
 | 79  | [Chuẩn hoá ADR và sửa tài liệu chính thống lệch với code](tasks/todo/79-docs-normalization/spec.md)                           | `todo`     | —                                                                                                                                                                   |
 | 80  | [`agent-run` đọc và ghi Ticket một file](tasks/todo/80-agent-run-one-file-ticket/spec.md)                                     | `review`   |
+| 81  | [Đăng ký bằng Link kích hoạt và một trang đặt mật khẩu](tasks/todo/81-register-activation-link.md)                            | `todo`     | [50](tasks/todo/50-auth-session-real-api/spec.md), be-demo task 96                                                                                                  |
+| 82  | [Đổi mật khẩu trong trang tài khoản](tasks/todo/82-change-password.md)                                                        | `todo`     | [50](tasks/todo/50-auth-session-real-api/spec.md), be-demo task 100                                                                                                 |
 
 ## done: đã hoàn tất
 
@@ -128,11 +130,11 @@ Hiện chưa có ticket. Chỉ chuyển ticket vào đây khi đã ghi rõ quy�
 
 ## Thứ tự thực hiện
 
-Cập nhật ngày 2026-12-06; chỉ liệt kê việc chưa xong. Thứ tự giữa các repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Agent chạy song song tối đa năm worktree.
+Cập nhật ngày 2026-12-07; chỉ liệt kê việc chưa xong. Thứ tự giữa các repo, các đợt (wave) và điểm chờ repo khác nằm ở mục "Execution plan" của `docs/business-implementation/roadmap.md` trong workspace. Agent chạy song song tối đa năm worktree.
 
 1. **Phase 0 (Foundation), phần còn lại, làm song song:** [58 Test abort của backend client](tasks/todo/58-flaky-backend-client-abort-test/spec.md), [60 Module kết quả danh sách catalog](tasks/todo/60-catalog-listing-results/spec.md), [61 Thông báo mutation theo i18n](tasks/todo/61-mutation-toast-i18n/spec.md), [62 JSON-LD tìm kiếm](tasks/todo/62-json-ld-search-target/spec.md), [63 Test git bỏ biến `GIT_*` của hook](tasks/todo/63-git-tests-ignore-hook-env/spec.md). Theo quyết định ngày 2026-12-01 của workspace, Phase 0 xong trước khi bắt đầu ticket Feature.
 2. **Phase 1:** [49 Nghiệm thu catalog SSR trên API thật](tasks/todo/49-catalog-real-api-acceptance/spec.md).
-3. **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) (chờ be-demo task 66 phát hành contract) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) → [53 Lịch sử đơn](tasks/todo/53-order-history-guest-lookup/spec.md) (chờ be-demo task 30).
+3. **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) (chờ be-demo task 98, 99, 100) → [81 Đăng ký bằng Link kích hoạt](tasks/todo/81-register-activation-link.md) (chờ be-demo task 96) và [82 Đổi mật khẩu](tasks/todo/82-change-password.md) (chờ be-demo task 100), song song → [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) (chờ be-demo task 66 phát hành contract) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) → [53 Lịch sử đơn](tasks/todo/53-order-history-guest-lookup/spec.md) (chờ be-demo task 30).
 4. **Phase 4:** [06 Vòng đời trả hàng](tasks/todo/06-order-return-lifecycle/spec.md); ticket mới viết trước khi Phase bắt đầu.
 5. **3D atelier:** model vest → [75 Trình thiết kế 3D đợt 1](tasks/todo/75-pdp-3d-designer-fabric/spec.md) và [71 Người mẫu 3D trang chủ](tasks/todo/71-home-3d-model-figure/spec.md); [77 Scene vải đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md) và [78 Ngân sách KTX2](tasks/todo/78-ktx2-size-budget/spec.md) làm độc lập; [70 Form tư vấn may đo](tasks/todo/70-tailoring-consultation-form/spec.md) chờ endpoint be-demo. Chi tiết ở [bản đồ 3D atelier](initiatives/atelier-home-3d/map.md).
 6. **Không xếp phase:** [57 Nâng dependency major](tasks/todo/57-major-dependency-upgrades/spec.md).
