@@ -848,6 +848,21 @@ describe('one-file Ticket (workspace ADR 0008)', () => {
     expect(ticket(w)).toContain('\n## Kế hoạch\n\n### Plan\n');
   });
 
+  it('a fresh run clears an old work dir left in .agent-run, so the planner runs and no old text reaches the ticket', async () => {
+    const w = oneFileWorld();
+    const workDir = join(w.repo, '.agent-run/01-demo');
+    mkdirSync(workDir, { recursive: true });
+    writeFileSync(join(workDir, 'plan.md'), '# Plan cũ\n');
+    writeFileSync(join(workDir, 'report.md'), '# Báo cáo cũ\n');
+    w.script.implementer = () => undefined; // writes no report: an old report.md must not stand in for it
+
+    await runAgent(w.deps, w.cfg);
+
+    expect(roles(w)).toContain('planner');
+    expect(ticket(w)).not.toContain('cũ');
+    expect(existsSync(join(workDir, 'report.md'))).toBe(false);
+  });
+
   it('skips the planner when the ticket already has a plan', async () => {
     const w = oneFileWorld(`${ONE_FILE_TICKET('')}\n## Kế hoạch\n\nNgười viết.\n`);
 

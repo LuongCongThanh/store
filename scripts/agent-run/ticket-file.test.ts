@@ -35,6 +35,31 @@ describe('replaceSection', () => {
   });
 });
 
+describe('nested code fences (CommonMark: a fence closes only on the same character, as long or longer, with no info string)', () => {
+  it('a ```` block holding a ```ts line and a `## Kế hoạch` example does not hide or replace the real sections', () => {
+    const ticket = '# T\n\n## Yêu cầu\n\nVí dụ:\n\n````md\n```ts\n## Kế hoạch\n\nVí dụ.\n````\n\n## Kế hoạch\n\n## Kết quả\n\nR.\n';
+
+    expect(sectionBody(ticket, PLAN_SECTION)).toBe(''); // the real plan is empty: the planner must run
+    expect(sectionBody(ticket, RESULT_SECTION)).toBe('R.');
+    expect(sectionBody(ticket, '## Yêu cầu')).toContain('## Kế hoạch\n\nVí dụ.\n````');
+    expect(replaceSection(ticket, PLAN_SECTION, 'P.')).toBe(ticket.replace('## Kế hoạch\n\n## Kết quả', '## Kế hoạch\n\nP.\n\n## Kết quả'));
+  });
+
+  it('a ~~~ block wrapping ``` does not close on the ``` line, so `## Kết quả` is filled once', () => {
+    const ticket = '# T\n\n## Yêu cầu\n\n~~~md\n```\n## Kết quả\n~~~\n\n## Kết quả\n';
+
+    const out = replaceSection(ticket, RESULT_SECTION, 'Đã làm.');
+    expect(out).toBe(`${ticket}\nĐã làm.\n`);
+    expect(out.match(/^## Kết quả$/gm)).toHaveLength(2); // the example and the real one, no duplicate added
+    expect(replaceSection(ticket, PLAN_SECTION, 'P.')).toBe(ticket.replace(/## Kết quả\n$/, '## Kế hoạch\n\nP.\n\n## Kết quả\n'));
+  });
+
+  it('a closing line with an info string or a shorter fence does not close the block', () => {
+    const ticket = '## Yêu cầu\n\n````\n```\n```` md\n## Kế hoạch\n````\n\n## Kế hoạch\n\nThật.\n';
+    expect(sectionBody(ticket, PLAN_SECTION)).toBe('Thật.');
+  });
+});
+
 describe('nestHeadings', () => {
   it('moves the highest heading to the given level, leaving code fences alone', () => {
     expect(nestHeadings('# Plan\n\n## Bước\n\n```\n# không phải\n```', 3)).toBe('### Plan\n\n#### Bước\n\n```\n# không phải\n```');

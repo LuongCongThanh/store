@@ -1,5 +1,5 @@
 /** The flow: one task from selection to PR, or to a reported stop (D18). Every situation of D21 ends here or in a step. */
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync } from 'node:fs';
 
 import { checkStopFile, type RunContext } from './context';
 import type { Config, Deps } from './deps';
@@ -98,6 +98,8 @@ async function runTask(deps: Deps, cfg: Config, track: Track): Promise<string> {
     throw new Stop(SITUATION.workspaceBusy, `Task ${task.name} đang dùng ${previousProvider}. Chạy lại với --provider ${previousProvider}.`);
   track.worktree = prep.worktree;
   const ctx: RunContext = { deps, cfg, task, branch, worktree: prep.worktree, taskDir: taskDirIn(prep.worktree, task), approved };
+  // `.agent-run/<task>/` is gitignored and survives branch switches: a fresh run must not reuse an old plan or report.
+  if (prep.fresh && task.oneFile) rmSync(ctx.taskDir, { recursive: true, force: true });
   mkdirSync(ctx.taskDir, { recursive: true });
   track.ctx = ctx;
   setTaskStatus(cfg.repoRoot, task.name, 'in-progress');

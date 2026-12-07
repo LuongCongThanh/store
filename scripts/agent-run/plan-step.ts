@@ -23,14 +23,17 @@ function copyPlanIntoTicket(ctx: RunContext, planFile: string): void {
   writeFileSync(ticket, replaceSection(readFileSync(ticket, 'utf8'), PLAN_SECTION, nestHeadings(readFileSync(planFile, 'utf8'), 3)));
 }
 
-/** Resumed run (D43): the plan already exists, in plan.md (legacy folder) or in the ticket's `## Kế hoạch`. */
+/**
+ * The plan already exists (D43): plan.md for a legacy folder; for a one-file Ticket, a non-empty `## Kế hoạch`.
+ * plan.md in the work dir only counts on a resume (a fresh run clears the work dir, see run.ts): it is a
+ * run that died between writing plan.md and copying it into the ticket.
+ */
 function hasPlan(ctx: RunContext, planFile: string): boolean {
   if (!ctx.task.oneFile) return existsSync(planFile);
-  if (existsSync(planFile)) {
-    copyPlanIntoTicket(ctx, planFile); // a run that died between writing plan.md and copying it
-    return true;
-  }
-  return Boolean(sectionBody(readFileSync(ctx.task.specPath, 'utf8'), PLAN_SECTION));
+  if (sectionBody(readFileSync(ctx.task.specPath, 'utf8'), PLAN_SECTION)) return true;
+  if (!existsSync(planFile)) return false;
+  copyPlanIntoTicket(ctx, planFile);
+  return true;
 }
 
 export async function planStep(ctx: RunContext): Promise<void> {

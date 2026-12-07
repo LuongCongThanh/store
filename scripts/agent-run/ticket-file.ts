@@ -30,17 +30,29 @@ export function ticketEntry(base: string, entry: string): TicketEntry | null {
   return null;
 }
 
-const FENCE = /^ {0,3}(```|~~~)/;
+/** A fence line (CommonMark 4.5): up to 3 spaces, then 3+ backticks or 3+ tildes, then the rest (info string). */
+const FENCE = /^ {0,3}(`{3,}|~{3,})(.*)$/;
 
-/** Heading level of each line (0 = not a heading); lines inside code fences never count. */
+/**
+ * Heading level of each line (0 = not a heading); lines inside code fences never count.
+ * A fence closes only on a line of the same character, at least as long as the opener, with nothing
+ * after it, so a ```` block may show ``` lines and `## ` headings as examples.
+ */
 function headingLevels(lines: string[]): number[] {
-  let fenced = false;
+  let open: { char: string; length: number } | null = null;
   return lines.map((line) => {
-    if (FENCE.test(line)) {
-      fenced = !fenced;
+    const fence = FENCE.exec(line);
+    const marker = fence?.[1] ?? '';
+    const rest = fence?.[2] ?? '';
+    if (open) {
+      if (fence && marker[0] === open.char && marker.length >= open.length && !rest.trim()) open = null;
       return 0;
     }
-    if (fenced) return 0;
+    // A backtick fence's info string may not contain a backtick (that line is inline code).
+    if (fence && !(marker[0] === '`' && rest.includes('`'))) {
+      open = { char: marker[0] ?? '', length: marker.length };
+      return 0;
+    }
     return /^(#{1,6})\s/.exec(line)?.[1]?.length ?? 0;
   });
 }
