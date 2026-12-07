@@ -26,9 +26,10 @@ Danh sách đầy đủ kèm mô tả ngắn từng file: [`.claude/rules/README
 
 1. Domain behavior và contract đang được test.
 2. Config được enforce: TypeScript, ESLint, Prettier, package exports và CI.
-3. Path-scoped rule trong `.claude/rules/`.
-4. `AGENTS.md`, `CONTRIBUTING.md` và tài liệu kiến trúc hiện có.
-5. Pattern chiếm ưu thế trong code gần nhất cùng boundary.
+3. ADR trong [`docs/canonical/adr/`](../adr/). Phần ghi ở `## Trạng thái triển khai` là chưa có, không phải hành vi hiện tại.
+4. Path-scoped rule trong `.claude/rules/`.
+5. `AGENTS.md`, `CONTRIBUTING.md` và tài liệu kiến trúc hiện có.
+6. Pattern chiếm ưu thế trong code gần nhất cùng boundary.
 
 Nếu hai nguồn cùng mức mâu thuẫn, agent phải báo rõ thay vì tự chọn một thay đổi ảnh hưởng public API hoặc business behavior.
 

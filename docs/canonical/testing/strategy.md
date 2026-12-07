@@ -53,10 +53,10 @@ Ngưỡng Lighthouse và axe đặt sau lần đo đầu tiên; trước đó ch
 
 ## CI
 
-| Giai đoạn         | Chạy                                                                                                                                                                 |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| PR                | `docs:check`, `lint` (gồm boundaries), `format:check`, contract diff, `typecheck`, `test`, `test:coverage` (sàn 50%), `build`, `check:no-msw`, `test:e2e:production` |
-| Nightly (dự kiến) | E2E full-stack ở repo workspace; Firefox, WebKit; axe; Lighthouse                                                                                                    |
+| Giai đoạn             | Chạy                                                                                                                                                                                                                                |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| PR, push `dev`/`main` | commitlint, `docs:check`, `lint` (gồm boundaries), `lint:tooling`, `format:check`, contract diff, `typecheck`, `test`, `test:tooling` (Linux và Windows), `test:coverage` (sàn 50%), `build`, `check:no-msw`, `test:e2e:production` |
+| Nightly (dự kiến)     | E2E full-stack ở repo workspace; Firefox, WebKit; axe; Lighthouse                                                                                                                                                                   |
 
 ## Thứ tự làm
 

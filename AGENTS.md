@@ -4,16 +4,17 @@
 
 - `src/app` giữ entry point và code riêng route trong `_lib/`; client, generated contract và Endpoint list ở `src/shared/api/`; schema dùng chung ở `src/shared/api/schemas/`, schema route-owned/form ở `_lib/schemas/`; request functions và mapper ở `_lib/api/` của route sở hữu; MSW ở `src/testing/msw/`. Xem [ADR 0004](docs/canonical/adr/0004-backend-code-shared-or-module.md) và [ADR 0005](docs/canonical/adr/0005-one-endpoint-list-request-functions-in-routes.md).
 - Repo này là một app Next.js độc lập ở root (App Router; phục vụ khách hàng; hỗ trợ `vi` và `en`); không còn Turborepo/pnpm workspace.
-- Ngoại lệ: các route `account`, `cart`, `categories`, `checkout`, `home`, `orders`, `products`, `search` và `wishlist` không có screen module riêng. Code màn hình chỉ dùng trong một route nằm trong private `_lib/` của route đó, chia theo category (`api/`, `components/`, `hooks/`, `queries/`, `schemas/`); chỉ thêm thư mục feature khi category có từ 2 feature trở lên. Route con dùng chung `_lib` của route gốc. Route cần đăng nhập (`account`, `checkout`, `orders`) nằm trong route group `(shop)/(protected)/` với một layout `AuthGuard`. Các trang `(auth)` (`login`, `register`, `forgot-password`, `reset-password`) dùng chung một `(auth)/_lib/`; session (`guard/`), store và service cũng nằm trong `(auth)/_lib/`, và `(auth)/_lib/guard/` là phần duy nhất của `(auth)/_lib` mà group khác, layout và provider được import. Domain mà nhiều route shop dùng chung nằm trong `_lib` của route sở hữu: catalog và order keys/service ở `products/_lib/`, cart ở `cart/_lib/`, wishlist ở `wishlist/_lib/`; route khác và `(shop)/_lib` import thẳng. Quyết định và ranh giới chi tiết ở [ADR 0003](docs/canonical/adr/0003-route-local-screen-code.md).
+- Ngoại lệ: các route `account`, `cart`, `categories`, `checkout`, `home`, `orders`, `products`, `search` và `wishlist` không có screen module riêng. Code màn hình chỉ dùng trong một route nằm trong private `_lib/` của route đó, chia theo category (`api/`, `components/`, `hooks/`, `queries/`, `schemas/`); chỉ thêm thư mục feature khi category có từ 2 feature trở lên. Route con dùng chung `_lib` của route gốc. Route cần đăng nhập (`account`, `checkout`, `orders`) nằm trong route group `(shop)/(protected)/` với một layout `AuthGuard`. Các trang `(auth)` (`login`, `register`, `forgot-password`, `reset-password`) dùng chung một `(auth)/_lib/`; session (`guard/`), store và service cũng nằm trong `(auth)/_lib/`, và `(auth)/_lib/guard/` là phần duy nhất của `(auth)/_lib` mà group khác, layout và provider được import. Domain mà nhiều route shop dùng chung nằm trong `_lib` của route sở hữu: catalog và order keys/service ở `products/_lib/`, cart ở `cart/_lib/`, wishlist ở `wishlist/_lib/`; route khác và shop chrome trong `src/shared` (header, navigation; ngoại lệ ở ADR 0003) import thẳng. Quyết định và ranh giới chi tiết ở [ADR 0003](docs/canonical/adr/0003-route-local-screen-code.md).
 - Đặt file `*.test.ts(x)` cạnh mã hoặc điểm vào được kiểm thử. Vitest setup nằm ở `src/testing/setup.ts`; helper render dùng chung ở `src/testing/render.tsx`.
 - Catalog đọc API thật từ `be-demo`. MSW hỗ trợ các luồng storefront đang chờ API tương ứng.
 - Không import source backend; mọi lời gọi Backend đi qua client trong `src/shared/api/` (`browser-client.ts`, `server-backend-client.ts`; transport axios cũ ở `src/shared/api/legacy/http.ts`; `ApiError` ở `src/shared/api/errors/api-error.ts`).
 
 ## Nguồn sự thật
 
-- `README.md`: phạm vi sản phẩm, kiến trúc, môi trường và quy ước repository.
+- `README.md`: phạm vi sản phẩm, chạy local và lệnh kiểm tra.
 - `CONTRIBUTING.md`: branch, commit, pull request, hook và CI.
 - `DESIGN.md`: hợp đồng visual và các commerce interaction checks.
+- `docs/canonical/adr/`: quyết định kiến trúc; phần ở `## Trạng thái triển khai` chưa phải hành vi hiện tại.
 - `docs/canonical/architecture/README.md`: cấu trúc hiện tại; `docs/canonical/architecture/api-integration.md`: transport/cutover; `docs/supporting/plan/README.md`: ticket và thứ tự thực hiện.
 
 - Không dựa vào đường dẫn tài liệu trước khi xác nhận nó tồn tại trong checkout hiện tại.
@@ -72,7 +73,8 @@ pnpm build
 - Khi làm task `ready-for-agent`, mọi agent được tự tạo branch, commit, push và mở PR vào `dev`, không cần hỏi lại. Squash-merge chỉ sau khi CI xanh **và** người dùng đã xem PR và bảo merge (`docs/agents/git-flow.md` mục 7). Không merge vào `main`. Ngoài task, chỉ làm các thao tác git này khi người dùng yêu cầu.
 - `agent-run` thực hiện từng task theo thứ tự trong checkout hiện tại, không tạo worktree. Agent tương tác được chạy song song các task có mọi `blocked-by` đã `done`, mỗi task một Git worktree trên branch riêng từ `dev`; rebase lên `dev` mới nhất trước khi merge và xóa worktree sau khi xong. Xử lý task đang dở trước khi chuyển sang task khác.
 - `agent-run` vẫn để script tự làm branch, commit, push và mở PR; script không merge.
-- Mọi agent được sửa `AGENTS.md`, `CLAUDE.md`, `.claude/rules/process/git-workflow.md`, `docs/agents/issue-tracker.md` khi task yêu cầu. Chỉ stop file `.agent-stop` và file secret vẫn được bảo vệ.
+- Mọi agent được sửa `AGENTS.md`, `CLAUDE.md`, `.claude/rules/`, `docs/agents/issue-tracker.md` khi task yêu cầu. Guard (`.claude/agent-guard.json`) luôn chặn stop file `.agent-stop` và file secret (`.env`, `.env.*`); phase plan và review giữ giới hạn vai trò riêng.
+- Không sửa file sync từ workspace (có comment "Synced from the fashion-store workspace", danh sách trong `.prettierignore`). Sửa ở workspace; sau khi merge, người dùng chạy `scripts/sync.sh --pr`.
 
 - Đọc `GLOSSARY.md` nếu có theo chủ đề và tài liệu owner hiện tại trước khi đặt tên domain; báo xung đột thay vì tự đổi nghĩa. Glossary API thuộc `be-demo`; thuật ngữ kỹ thuật CMS thuộc repo `cms`. Không bắt buộc các sibling repo có mặt trong checkout frontend.
 
