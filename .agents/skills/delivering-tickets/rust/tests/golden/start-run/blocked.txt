@@ -1,0 +1,49 @@
+$ dt start-run --key PROJ-1
+exit 0
+--- stdout
+DT <prefix>
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE blocked (lite) | next: write the plan
+BLOCKED AC1
+STATE OK
+BRANCH OK main
+SESSION recorded (1 sessions)
+READ <skill>/reference/resume.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "blocked",
+  "mode": "lite",
+  "branch": "main",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [
+    {
+      "ac": "AC1",
+      "summary": "s",
+      "since": "2026-01-01",
+      "request": "r",
+      "recheck": "c",
+      "decision": "wait",
+      "resumePhase": "code"
+    }
+  ],
+  "commits": [],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

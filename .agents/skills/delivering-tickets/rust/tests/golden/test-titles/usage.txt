@@ -1,0 +1,5 @@
+$ dt test-titles
+exit 2
+--- stdout
+--- stderr
+Usage: test-titles --base <ref>

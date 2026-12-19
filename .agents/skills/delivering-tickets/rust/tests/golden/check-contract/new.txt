@@ -1,0 +1,6 @@
+$ dt check-contract --key PROJ-1 --pattern ^/orders
+exit 1
+--- stdout
+CONTRACT NEW scoped 9d6daefca9aa (2 paths · 2 schemas)
+not saved yet: run again with --accept once the user agrees this is the contract the ticket builds on
+--- stderr

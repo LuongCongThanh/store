@@ -1,0 +1,5 @@
+$ dt api get x
+exit 2
+--- stdout
+--- stderr
+capability real-api is off

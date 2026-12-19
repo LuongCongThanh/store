@@ -1,0 +1,5 @@
+$ dt slice-gate --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Usage: slice-gate --key <KEY> --label <slice|final|verify|review-rN> [--files a,b] [--specs a,b] [--trace | --trace-no-real]

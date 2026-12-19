@@ -1,0 +1,43 @@
+$ dt transition-state --key PROJ-1 --to g1 --next Tiếp tục --reason approved
+exit 0
+--- stdout
+TRANSITION OK plan -> g1: approved
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "g1",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "Tiếp tục",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ],
+  "lastTransition": {
+    "from": "plan",
+    "to": "g1",
+    "at": "<time>",
+    "reason": "approved"
+  },
+  "transitions": [
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "<time>"
+    }
+  ]
+}

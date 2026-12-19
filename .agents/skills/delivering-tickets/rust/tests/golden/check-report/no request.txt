@@ -1,0 +1,6 @@
+$ dt check-report --key PROJ-1
+exit 1
+--- stdout
+FAIL report: AC02: blocker needs its request in section 3
+REPORT RED
+--- stderr

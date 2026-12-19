@@ -1,0 +1,5 @@
+$ dt check-boundaries
+exit 1
+--- stdout
+BOUNDARIES RED: no capabilities.boundaries.rules; add rules or set capabilities.boundaries.check to the project tool
+--- stderr

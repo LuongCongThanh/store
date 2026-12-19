@@ -14,6 +14,9 @@ yarn.lock
 
 # Externally sourced skills (the names in skills-lock.json) and their mirrors: keep identical to upstream.
 # Repo-authored skills in the same folders stay formatted.
+.agents/skills/delivering-tickets/
+.claude/skills/delivering-tickets/
+.github/skills/delivering-tickets/
 .agents/skills/animation-vocabulary/
 .agents/skills/apple-design/
 .agents/skills/emil-design-eng/

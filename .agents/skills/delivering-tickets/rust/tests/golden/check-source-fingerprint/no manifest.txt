@@ -1,0 +1,5 @@
+$ dt check-source-fingerprint --key PROJ-1 --check
+exit 1
+--- stdout
+FINGERPRINT FAIL: no source-fingerprints.json; run --update after saving sources
+--- stderr

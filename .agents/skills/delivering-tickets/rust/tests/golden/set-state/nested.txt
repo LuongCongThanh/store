@@ -1,0 +1,45 @@
+$ dt set-state --key PROJ-1 --set slices.S1.status=done --push notes.history=["ok"]
+exit 0
+--- stdout
+SET OK set slices.S1.status, push notes.history
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "status": "done"
+    }
+  ],
+  "blocked": [
+    {
+      "ac": "AC2",
+      "summary": "s",
+      "since": "2026-01-01",
+      "request": "r",
+      "recheck": "c",
+      "decision": "wait",
+      "resumePhase": "code"
+    }
+  ],
+  "commits": [],
+  "sources": {},
+  "notes": {
+    "history": [
+      [
+        "ok"
+      ]
+    ]
+  }
+}

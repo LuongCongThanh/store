@@ -1,0 +1,5 @@
+$ dt save-snapshot --key PROJ-1 --name bad name --from tmp/spec.md
+exit 2
+--- stdout
+--- stderr
+--name must be a word (spec, design, api-doc, …)

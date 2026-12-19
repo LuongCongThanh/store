@@ -38,6 +38,14 @@
       "source": "mattpocock/skills",
       "sourceType": "github"
     },
+    "delivering-tickets": {
+      "commit": "23d63010af3affe0ab03b665f5e8a8e764274dc2",
+      "computedHash": "af19e82ac451c95888f54335f65d3301a55fbe56f5d4f8df2dfae5b9518ba147",
+      "ref": "v0.5.0",
+      "skillPath": "SKILL.md",
+      "source": "LuongCongThanh/delivery-ticket",
+      "sourceType": "github"
+    },
     "diagnosing-bugs": {
       "commit": "3e16bfae7f8810fc16e49adce5e7fe0773c79762",
       "computedHash": "87c78ae966e591f9ceb177789cc5cc9de69277cd26679ffd36ca5300f430d513",

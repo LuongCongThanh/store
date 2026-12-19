@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to test-real --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: test-real needs the real-api capability
+TRANSITION RED
+--- stderr

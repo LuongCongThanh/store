@@ -1,0 +1,5 @@
+$ dt onboard
+exit 2
+--- stdout
+--- stderr
+Usage: onboard --scan | --write-blocks [--create] | --verify

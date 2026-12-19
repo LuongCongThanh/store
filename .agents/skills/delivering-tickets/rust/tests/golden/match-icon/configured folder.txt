@@ -1,0 +1,7 @@
+$ dt match-icon design.svg
+exit 0
+--- stdout
+design moveto points: 2
+b.svg: 1/2 match, 0 extra
+half.svg: 1/2 match, 2 extra
+--- stderr

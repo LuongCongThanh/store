@@ -1,0 +1,17 @@
+$ dt test-titles --base HEAD
+exit 0
+--- stdout
+## e2e/cart.js
+test('flow', () => {})
+
+## pkg/cart_test.go
+func TestTotal(t *testing.T) {
+
+## src/Đơn hàng.test.js
+describe('cart', () => {
+it('applies 10%', () => {
+it.each([1, 2])('rounds %d', () => {
+
+## tests/test_cart.py
+def test_total():
+--- stderr

@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --restore-gate g1=2026-01-02
+exit 1
+--- stdout
+SET RED: --restore-gate needs --evidence "<where the approval is recorded>"
+--- stderr

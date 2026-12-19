@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to ship --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: g2 -> ship requires gates.g2
+TRANSITION RED
+--- stderr

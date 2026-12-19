@@ -1,0 +1,5 @@
+$ dt check-contract --key PROJ-1 --pattern ^/nothing
+exit 1
+--- stdout
+CONTRACT RED: no path matches ^/nothing in api.json
+--- stderr

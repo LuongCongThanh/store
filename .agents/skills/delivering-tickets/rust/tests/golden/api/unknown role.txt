@@ -1,0 +1,5 @@
+$ dt api get orders --role viewer
+exit 2
+--- stdout
+--- stderr
+unknown role viewer; roles: admin

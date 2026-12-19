@@ -1,0 +1,11 @@
+$ dt check-schedule --key PROJ-1
+exit 1
+--- stdout
+FAIL schedule: A: a write needs retries = 0
+FAIL schedule: B: cannot depend on itself
+FAIL schedule: B: missing dependency Z
+FAIL schedule: dependency cycle: D, E
+FAIL schedule: r: consumed by several tests: A, B
+FAIL schedule: r: C must run before A consumes it (add a dependsOn path)
+SCHEDULE RED
+--- stderr

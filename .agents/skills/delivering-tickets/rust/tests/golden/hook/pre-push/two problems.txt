@@ -1,0 +1,7 @@
+$ dt hook pre-push origin https://example.com/x.git
+exit 1
+--- stdout
+--- stderr
+✖ pre-push rejected:
+  - push to protected branch main: open a pull request instead
+  - new branch "my_branch" must match /^(feat|fix|refactor|chore|hotfix|docs|test|ci)/[A-Za-z0-9._-]+$/; rename with git branch -m <new-name>

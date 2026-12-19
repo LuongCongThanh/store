@@ -1,0 +1,49 @@
+$ dt transition-state --key PROJ-1 --to verify --next Tiếp tục --reason approved
+exit 0
+--- stdout
+TRANSITION OK code -> verify: approved
+READ <skill>/phases/4-verify.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "verify",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "Tiếp tục",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "status": "done"
+    }
+  ],
+  "blocked": [],
+  "commits": [],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ],
+  "lastTransition": {
+    "from": "code",
+    "to": "verify",
+    "at": "<time>",
+    "reason": "approved"
+  },
+  "transitions": [
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "<time>"
+    }
+  ]
+}

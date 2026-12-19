@@ -1,0 +1,5 @@
+$ dt check-source-fingerprint --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Usage: check-source-fingerprint --key <KEY> (--update | --check)

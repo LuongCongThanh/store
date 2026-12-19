@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to code --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: transition plan -> code is not allowed
+TRANSITION RED
+--- stderr

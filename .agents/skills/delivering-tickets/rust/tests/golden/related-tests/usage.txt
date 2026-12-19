@@ -1,0 +1,5 @@
+$ dt related-tests
+exit 2
+--- stdout
+--- stderr
+Usage: related-tests [--run] [--exclude <pattern>] <file> ...

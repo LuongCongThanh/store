@@ -1,0 +1,5 @@
+$ dt onboard --write-blocks
+exit 2
+--- stdout
+--- stderr
+no delivery.config.json: write the config first

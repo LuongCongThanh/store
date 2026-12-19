@@ -1,0 +1,5 @@
+$ dt start-run --key PROJ-1 --agent vim
+exit 2
+--- stdout
+--- stderr
+--agent must be one of claude | codex | copilot

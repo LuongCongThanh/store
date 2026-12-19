@@ -1,0 +1,5 @@
+$ dt api req POST orders {"total":10.17} --key PROJ-1 --approved delete everything
+exit 3
+--- stdout
+REFUSED POST orders: "delete everything" is not in state.approvedMutations of PROJ-1
+--- stderr

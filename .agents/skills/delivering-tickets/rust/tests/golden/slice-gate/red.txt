@@ -1,0 +1,29 @@
+$ dt slice-gate --key PROJ-1 --label it-red --files src/discount.js
+exit 1
+--- stdout
+RED   tests (<seconds> s)
+      $ echo fine&& echo Error: boom&& echo Expected 1&& exit 1
+      Error: boom
+      Expected 1
+      log: <tmp>/delivering-tickets/proj-1/it-red/tests.log
+GREEN scope — ok
+summary: .delivery/proj-1/logs/gate/it-red/summary.md
+GATE RED
+--- stderr
+--- wrote .delivery/proj-1/logs/gate/it-red/summary.md
+# Gate it-red
+
+| Step | Status | Time | Log / note |
+| --- | --- | --- | --- |
+| tests | RED | <seconds> s | `<tmp>/delivering-tickets/proj-1/it-red/tests.log` |
+| scope | GREEN | 0 s | ok |
+
+### tests
+
+```text
+$ echo fine&& echo Error: boom&& echo Expected 1&& exit 1
+Error: boom
+Expected 1
+```
+
+GATE RED

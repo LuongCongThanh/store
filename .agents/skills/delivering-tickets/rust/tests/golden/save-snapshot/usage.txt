@@ -1,0 +1,5 @@
+$ dt save-snapshot --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Usage: save-snapshot --key <KEY> --name <name> --from <file> [--kind k] [--version v] [--url u] [--check]

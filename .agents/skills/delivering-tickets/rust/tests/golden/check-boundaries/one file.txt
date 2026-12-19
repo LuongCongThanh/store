@@ -1,0 +1,5 @@
+$ dt check-boundaries src/features/cart/ok.ts src/gone.ts
+exit 0
+--- stdout
+BOUNDARIES OK (1 files · 2 rules)
+--- stderr

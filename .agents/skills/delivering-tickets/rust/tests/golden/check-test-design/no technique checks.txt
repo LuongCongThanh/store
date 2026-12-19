@@ -1,0 +1,6 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: AC01: techniqueChecks object is required for declared techniques
+TEST DESIGN RED
+--- stderr

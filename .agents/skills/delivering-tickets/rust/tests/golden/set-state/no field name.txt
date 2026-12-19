@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --set =1
+exit 1
+--- stdout
+SET RED: bad --set =1: expected <field.path>=<value>
+--- stderr

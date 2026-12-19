@@ -1,0 +1,8 @@
+$ dt check-scope --key PROJ-1
+exit 1
+--- stdout
+SHARED shared/x.js
+FAIL scope: unplanned file src/unplanned.js: add it to its AC's plan row, or revert it
+FAIL scope: shared file shared/x.js is not in the plan (needs G1)
+SCOPE RED (planned 1 · requested 0 · plumbing 0 · shared 1 · skipped 0)
+--- stderr

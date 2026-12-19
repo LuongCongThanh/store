@@ -1,0 +1,90 @@
+$ dt check-contract --key PROJ-1 --accept
+exit 0
+--- stdout
+CONTRACT CHANGED 9d6daefca9aa -> 71e8bfa0f12d (1 fields)
+  schemas.Item.properties.qty.type: "integer" -> "string"
+ACCEPTED 71e8bfa0f12d: snapshot .delivery/proj-1/sources/api-contract.json; run check-source-fingerprint --key PROJ-1 --update
+--- stderr
+--- wrote .delivery/proj-1/sources/api-contract.json
+{
+  "paths": {
+    "/orders": {
+      "get": {
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Order"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "x"
+          }
+        }
+      }
+    },
+    "/orders/{id}": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id"
+          }
+        ]
+      }
+    }
+  },
+  "schemas": {
+    "Item": {
+      "properties": {
+        "qty": {
+          "maximum": 1.5,
+          "minimum": 1,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "Order": {
+      "properties": {
+        "items": {
+          "items": {
+            "$ref": "#/components/schemas/Item"
+          },
+          "type": "array"
+        }
+      },
+      "type": "object"
+    }
+  }
+}
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {
+    "apiContract": {
+      "source": "api.json",
+      "pattern": "^/orders",
+      "scopedSha256": "71e8bfa0f12d",
+      "version": "71e8bfa0f12d",
+      "snapshot": ".delivery/proj-1/sources/api-contract.json",
+      "fetchedAt": "<time>"
+    }
+  }
+}

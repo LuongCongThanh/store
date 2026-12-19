@@ -1,0 +1,4 @@
+$ dt hook pre-push origin https://example.com/x.git
+exit 0
+--- stdout
+--- stderr

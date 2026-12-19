@@ -1,0 +1,5 @@
+$ dt check-state
+exit 2
+--- stdout
+--- stderr
+Usage: check-state --key <KEY> [--expect-phase <phase>]

@@ -1,0 +1,17 @@
+$ dt api get orders
+exit 0
+--- stdout
+HTTP 200 GET /api/orders
+{
+  "data": [
+    {
+      "id": 1,
+      "total": 5,
+      "owner": {
+        "name": "A"
+      },
+      [redacted]
+    }
+  ]
+}
+--- stderr

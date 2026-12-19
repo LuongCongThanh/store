@@ -1,0 +1,6 @@
+$ dt hook pre-push origin https://example.com/x.git
+exit 1
+--- stdout
+--- stderr
+✖ pre-push rejected:
+  - force push to feat/PROJ-1-x (the remote has commits this push would drop)

@@ -1,0 +1,6 @@
+$ dt sample-px mockup.png 1,1,4,4
+exit 0
+--- stdout
+mockup.png: 6x6
+1,1,4,4: ink #949494 · bg #ffffff
+--- stderr

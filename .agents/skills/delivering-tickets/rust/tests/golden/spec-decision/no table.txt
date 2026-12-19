@@ -1,0 +1,5 @@
+$ dt spec-decision --key PROJ-1 --q Q1 --decision x --source y
+exit 1
+--- stdout
+DECISION RED: section 5 has no table
+--- stderr

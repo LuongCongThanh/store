@@ -1,0 +1,9 @@
+$ dt check-boundaries
+exit 1
+--- stdout
+FAIL boundaries: src/features/cart/b.ts:1: feature isolation: must not import @features/user/u
+FAIL boundaries: src/features/cart/components/List.test.tsx:3: feature isolation: must not import @features/user/b
+FAIL boundaries: src/features/cart/components/List.tsx:3: feature isolation: must not import @features/user/b
+FAIL boundaries: src/features/cart/components/List.tsx:4: rules[1]: must not import ../api/c.service
+BOUNDARIES RED
+--- stderr

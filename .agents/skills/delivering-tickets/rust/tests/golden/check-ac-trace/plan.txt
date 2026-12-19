@@ -1,0 +1,7 @@
+$ dt check-ac-trace --key PROJ-1
+exit 1
+--- stdout
+FAIL trace: AC01: test file x.test.js does not exist
+FAIL trace: AC02: test file x.test.js does not exist
+AC TRACE RED (spec 1395 chars · plan 243 chars)
+--- stderr

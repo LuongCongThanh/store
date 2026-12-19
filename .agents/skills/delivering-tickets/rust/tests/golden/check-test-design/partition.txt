@@ -1,0 +1,5 @@
+$ dt check-test-design --key PROJ-1
+exit 0
+--- stdout
+TEST DESIGN OK (2 AC)
+--- stderr

@@ -1,0 +1,40 @@
+$ dt start-run --key PROJ-1
+exit 1
+--- stdout
+DT <prefix>
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE plan (weird) | next: write the plan
+STATE RED
+BRANCH RED: on main, state.branch is feat/PROJ-1-demo
+SESSION recorded (1 sessions)
+READ <skill>/reference/resume.md
+READ <skill>/phases/2-plan.md
+FAIL state: mode must be lite | full
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "weird",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

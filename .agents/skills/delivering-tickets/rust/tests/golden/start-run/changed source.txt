@@ -1,0 +1,49 @@
+$ dt start-run --key PROJ-1
+exit 1
+--- stdout
+DT <prefix>
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE plan (lite) | next: write the plan
+STATE OK
+BRANCH OK main
+SESSION recorded (1 sessions)
+FINGERPRINT FAIL
+SOURCES ticket · spec null
+READ <skill>/reference/resume.md
+READ <skill>/phases/2-plan.md
+FAIL fingerprint: added .delivery/proj-1/sources/mockups/b.png
+FAIL fingerprint: changed .delivery/proj-1/sources/spec.md
+FAIL fingerprint: removed .delivery/proj-1/sources/mockups/màn hình/a.png
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "main",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {
+    "ticket": {
+      "snapshot": ".delivery/proj-1/sources/spec.md"
+    },
+    "spec": null
+  },
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

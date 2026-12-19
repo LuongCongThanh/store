@@ -1,0 +1,5 @@
+$ dt check-source-fingerprint --key PROJ-1 --update
+exit 1
+--- stdout
+FAIL fingerprint: declared snapshot missing .delivery/proj-1/sources/spec.md
+--- stderr

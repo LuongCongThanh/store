@@ -1,0 +1,5 @@
+$ dt scoped-typecheck src/a.ts
+exit 0
+--- stdout
+TYPECHECK OK (0 in changed files · 0 pre-existing elsewhere)
+--- stderr

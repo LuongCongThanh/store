@@ -1,0 +1,7 @@
+$ dt start-run --key PROJ-1
+exit 0
+--- stdout
+DT <prefix>
+NO CONFIG delivery.config.json: onboard this project first
+READ <skill>/reference/onboarding.md
+--- stderr

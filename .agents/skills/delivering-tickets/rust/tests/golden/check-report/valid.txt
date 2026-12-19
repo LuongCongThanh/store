@@ -1,0 +1,5 @@
+$ dt check-report --key PROJ-1
+exit 0
+--- stdout
+REPORT OK (542 chars)
+--- stderr

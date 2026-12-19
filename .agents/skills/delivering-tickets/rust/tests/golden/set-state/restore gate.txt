@@ -1,0 +1,26 @@
+$ dt set-state --key PROJ-1 --restore-gate g1=2026-01-02 --evidence spec Q4
+exit 0
+--- stdout
+SET OK restore gates.g1
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": "2026-01-02",
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {},
+  "notes": {
+    "g1Restored": "2026-01-02: spec Q4"
+  }
+}

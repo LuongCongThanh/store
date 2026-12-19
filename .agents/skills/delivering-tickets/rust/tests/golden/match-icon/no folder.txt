@@ -1,0 +1,5 @@
+$ dt match-icon design.svg
+exit 2
+--- stdout
+--- stderr
+icon folder not found: (set --dir or capabilities.design-assets.iconDir)

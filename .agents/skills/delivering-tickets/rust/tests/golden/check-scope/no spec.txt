@@ -1,0 +1,5 @@
+$ dt check-scope --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Missing docs/tickets/PROJ-1/PROJ-1-spec.md

@@ -1,0 +1,5 @@
+$ dt related-tests --run README.md
+exit 0
+--- stdout
+RELATED TESTS 0
+--- stderr

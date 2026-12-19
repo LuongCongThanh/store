@@ -1,0 +1,6 @@
+$ dt check-ship --key PROJ-1 --branch-only
+exit 1
+--- stdout
+FAIL branch: branch my-branch does not match ^(feat|fix|refactor|chore|hotfix|docs|test|ci)/[A-Za-z0-9._-]+$: rename to feat/PROJ-1-demo-ticket
+SHIP RED
+--- stderr

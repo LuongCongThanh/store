@@ -1,0 +1,5 @@
+$ dt start-run
+exit 2
+--- stdout
+--- stderr
+Usage: start-run --key <KEY> [--agent claude|codex|copilot]

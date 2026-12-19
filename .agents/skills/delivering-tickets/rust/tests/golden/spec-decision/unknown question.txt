@@ -1,0 +1,5 @@
+$ dt spec-decision --key PROJ-1 --q Q9 --decision x --source y
+exit 1
+--- stdout
+DECISION RED: no row Q9 in section 5
+--- stderr

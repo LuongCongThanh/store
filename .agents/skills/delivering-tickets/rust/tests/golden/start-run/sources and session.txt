@@ -1,0 +1,51 @@
+$ dt start-run --key PROJ-1
+exit 0
+--- stdout
+DT <prefix>
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE plan (lite) | next: write the plan
+STATE OK
+BRANCH OK main
+SESSION recorded (1 sessions)
+SOURCES ticket 3 · spec 123456789012 · doc 2026-01-02 · note manual
+READ <skill>/phases/2-plan.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "main",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {
+    "ticket": {
+      "version": 3
+    },
+    "spec": {
+      "sha256": "12345678901234567890"
+    },
+    "doc": {
+      "updated": "2026-01-02"
+    },
+    "note": "manual"
+  },
+  "schemaVersion": 1,
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

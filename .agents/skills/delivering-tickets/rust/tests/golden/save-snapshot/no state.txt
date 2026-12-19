@@ -1,0 +1,5 @@
+$ dt save-snapshot --key PROJ-9 --name spec --from tmp/spec.md
+exit 2
+--- stdout
+--- stderr
+Missing state for PROJ-9

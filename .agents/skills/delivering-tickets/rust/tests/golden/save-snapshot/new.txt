@@ -1,0 +1,40 @@
+$ dt save-snapshot --key PROJ-1 --name spec --kind confluence --from tmp/spec.md --version 7 --url https://wiki/x
+exit 0
+--- stdout
+SNAPSHOT NEW spec
+SAVED .delivery/proj-1/sources/spec.md (version 7); run check-source-fingerprint --key PROJ-1 --update
+--- stderr
+--- wrote .delivery/proj-1/sources/spec.md
+# Spec
+
+AC1: total
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {
+    "ticket": {
+      "version": 1
+    },
+    "spec": {
+      "kind": "confluence",
+      "url": "https://wiki/x",
+      "version": "7",
+      "snapshot": ".delivery/proj-1/sources/spec.md",
+      "sha256": "9120eeb754edc8bfb21acec4dd85f1bf437d947eb43ea85c67ea4ea514145b05",
+      "fetchedAt": "<time>"
+    }
+  }
+}

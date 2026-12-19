@@ -1,0 +1,5 @@
+$ dt check-ship --key PROJ-1
+exit 0
+--- stdout
+SHIP OK
+--- stderr

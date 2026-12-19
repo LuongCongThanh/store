@@ -1,0 +1,6 @@
+$ dt check-ship --key PROJ-1 --branch-only
+exit 1
+--- stdout
+FAIL branch: no branch checked out
+SHIP RED
+--- stderr

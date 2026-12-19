@@ -1,0 +1,5 @@
+$ dt api req POST orders not json --key PROJ-1 --approved create order for demo
+exit 2
+--- stdout
+--- stderr
+body must be JSON

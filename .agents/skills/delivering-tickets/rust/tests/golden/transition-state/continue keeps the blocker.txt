@@ -1,0 +1,54 @@
+$ dt transition-state --key PROJ-1 --to code --next Tiếp tục --reason approved
+exit 0
+--- stdout
+TRANSITION OK blocked -> code: approved
+READ <skill>/phases/3-code.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "code",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "Tiếp tục",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [
+    {
+      "ac": "AC1",
+      "summary": "s",
+      "since": "2026-01-01",
+      "request": "r",
+      "recheck": "c",
+      "decision": "continue",
+      "resumePhase": "code"
+    }
+  ],
+  "commits": [],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ],
+  "lastTransition": {
+    "from": "blocked",
+    "to": "code",
+    "at": "<time>",
+    "reason": "approved"
+  },
+  "transitions": [
+    {
+      "from": "blocked",
+      "to": "code",
+      "at": "<time>"
+    }
+  ]
+}

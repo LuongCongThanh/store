@@ -1,0 +1,24 @@
+$ dt slice-gate --key PROJ-1 --label it-scope --files README.md
+exit 1
+--- stdout
+SKIP  tests — no test selected for these files
+RED   scope — 1 problem(s)
+      unplanned file src/stray.js: add it to its AC's plan row, or revert it
+summary: .delivery/proj-1/logs/gate/it-scope/summary.md
+GATE RED
+--- stderr
+--- wrote .delivery/proj-1/logs/gate/it-scope/summary.md
+# Gate it-scope
+
+| Step | Status | Time | Log / note |
+| --- | --- | --- | --- |
+| tests | SKIP | — s | no test selected for these files |
+| scope | RED | 0 s | 1 problem(s) |
+
+### scope
+
+```text
+unplanned file src/stray.js: add it to its AC's plan row, or revert it
+```
+
+GATE RED

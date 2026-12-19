@@ -1,0 +1,50 @@
+$ dt transition-state --key PROJ-1 --to done --next Tiếp tục --reason approved
+exit 0
+--- stdout
+TRANSITION OK ship -> done: approved
+READ <skill>/phases/7-done.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "done",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "Tiếp tục",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [
+    {
+      "sha": "abcd123"
+    }
+  ],
+  "sources": {},
+  "delta": null,
+  "respecFrom": null,
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "<time>",
+    "reason": "approved"
+  },
+  "transitions": [
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "<time>"
+    }
+  ]
+}

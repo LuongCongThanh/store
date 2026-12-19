@@ -1,0 +1,5 @@
+$ dt collect-evidence --key PROJ-1 --results results.json b.json
+exit 2
+--- stdout
+--- stderr
+Unknown argument: b.json

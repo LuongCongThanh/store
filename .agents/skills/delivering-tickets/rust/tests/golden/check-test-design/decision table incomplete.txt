@@ -1,0 +1,6 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: AC01: decision-table requires >=2 conditions and >=2 complete { when, outcome } rules
+TEST DESIGN RED
+--- stderr

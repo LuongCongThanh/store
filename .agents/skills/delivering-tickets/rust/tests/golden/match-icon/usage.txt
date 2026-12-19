@@ -1,0 +1,5 @@
+$ dt match-icon
+exit 2
+--- stdout
+--- stderr
+Usage: match-icon <design.svg> [--dir <folder>] [--top 5]

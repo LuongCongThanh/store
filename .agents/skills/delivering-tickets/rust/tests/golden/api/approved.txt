@@ -1,0 +1,11 @@
+$ dt api req post orders {"total":10.17} --key PROJ-1 --approved create order for demo
+exit 0
+--- stdout
+HTTP 201 POST /api/orders
+{
+  "id": "ORD-9"
+}
+WRITE LOGGED create order for demo: record the created / changed record in state.devRecords (set-state --push)
+--- stderr
+--- wrote .delivery/proj-1/logs/real-api-writes.jsonl
+{"at":"<time>","method":"POST","path":"/api/orders","status":201,"label":"create order for demo","role":null}

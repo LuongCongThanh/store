@@ -1,0 +1,9 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: AC01: layers must not contain duplicates
+FAIL test design: AC01: layer visual needs capability visual, which is off
+FAIL test design: AC01: plan unit test has no matching manifest layer
+FAIL test design: AC01: manifest layer for visual has no test in the plan
+TEST DESIGN RED
+--- stderr

@@ -1,0 +1,7 @@
+$ dt transition-state --key PROJ-1 --to done --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: respec -> done requires respecFrom done
+FAIL transition: respec -> done requires an empty delta
+TRANSITION RED
+--- stderr

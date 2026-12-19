@@ -1,0 +1,147 @@
+# Changelog
+
+All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
+
+## 0.5.0 (2026-12-19)
+
+- Run an optional project script when a `gate.verification` rule matches.
+
+## 0.4.0 (2026-12-18)
+
+- Preview required verification by path. Missing required checks fail the gate. Full verification records outcomes, exit codes and elapsed time. Tickets with slices require current verification before review, G2 and ship.
+- Restrict workers by role, delegate selectively and require assertion-level evidence during Spec review.
+- Audit project skill locations, test manager conflicts and lockfiles during onboarding.
+- Report observed delivery metrics and feed repeated failures into cross-agent regression cases.
+
+## 0.3.0 (2026-12-18)
+
+- Choose question, delegation, continuation and command tools from the active session. Record how the two review axes ran.
+- `start-run` rejects unknown hosts and flags cross-agent handoffs. Existing ticket state remains readable.
+- `companion --name` resolves matching instructions on demand using the new content lock. Inventory moved from `start-run` to `companion`.
+- Reopen G2 work through code, verification and review. Reject approvals on unrelated transitions.
+- Add cross-agent scenarios and integration tests for handoff, companion resolution and G2.
+
+## 0.2.3 (2026-12-17)
+
+### Fixed
+
+- **`onboard --verify`** reported `commands.testExclude` and `commands.e2eExclude` as commands that are not on PATH (`FAIL command testExclude: -t not on PATH`). They are options the slice check adds to `commands.testFiles` and `commands.e2eSpecs`: they now show as `OK option …`, or `FAIL option …` when the command they belong to is not set.
+
+## 0.2.2 (2026-12-17)
+
+### Fixed
+
+- **G2 after rework:** an earlier G2 approval no longer lets reworked code ship; entering `g2`, or leaving `respec` for work on the code, clears it.
+- **`slice-gate` after a commit:** without `--files` it also tests the files of the commits in `state.commits`; it used to select nothing and print `GATE GREEN`.
+- **`slice-gate --label verify` / `review-rN`:** a changed spec that was not passed with `--specs` turns the check red when the plan lists one of its test ids in the E2E or Visual column. A spec with only real-API ids is left to test-real; a spec the plan does not name shows as a `SKIP e2e` row.
+- **Accepted red unit tests** are left out of the gate through the new `commands.testExclude`. `{pattern}` is a regular expression of the ids (Jest, Vitest), `{patternGo}` the same with `_` for spaces (Go subtest names), `{patternOr}` joins them with ` or ` for `pytest -k "not ({patternOr})"`. `{exclude}` in `commands.testFiles` or `commands.e2eSpecs` places the option, for a command such as `… {exclude} {files} | tee log`; without it the option goes at the end. An id that cannot go into the option safely is refused, only when an option takes it.
+- **Token check:** GitLab (`glpat-`), Slack (`xoxb-<digits>-…`) and more GitHub token shapes are caught.
+- A `wip-commit` blocker passes `check-ac-trace`, as a `continue` one does.
+- The `commit-msg` hook accepts the key of any ticket under `paths.state`, so markdown tickets can be committed. Projects get it with `install-hooks --upgrade --write` (ADR 0008).
+- A respec that changes no AC after the ticket commit can go on to `done`.
+- `check-ac-trace` finds a new, untracked test that the plan names by file name only.
+- `check-ac-trace` also checks a test id that ends a sentence (`TC-A-001.`); it used to skip it silently.
+- A bug line fixed on the base branch has its own owner value, so it needs no test.
+
+### Added
+
+- `onboard --scan` proposes `commands.testExclude` for the detected runner (Jest, Vitest, pytest, Go) while it is missing; `start-run` does so when the ticket has an accepted red unit test.
+- `start-run` prints `HOOKS of this project run dt <version>` with the upgrade command when the project's hooks pin an older `dt`; the pin still moves only with `install-hooks --upgrade --write`.
+- CI installs pytest and runs a real pytest exclusion on the three systems.
+- Config `paths.overlay`: a file of the project's own rules, such as a project skill that runs this one. `start-run` prints `READ <file>` in every phase, so the rules apply even when the agent starts this skill directly; a missing file is `CONFIG INVALID`.
+- `start-run` prints `DOCS <entry>: <path>` for the config `docs` entries the phase reads (`reference/rules.md` → *Project files the flow reads*); a folder lists its markdown files, sub-folders included, and a missing path says so. Sub-agent prompts carry these lines.
+- Config `git.pushRejected` (`merge`, default, or `rebase`): how phase 7 takes in the remote branch after a rejected push.
+
+## 0.2.1 (2026-12-16)
+
+### Fixed: lessons from be-demo retro 5
+
+- **`check-ac-trace`** reads a backticked name in the unit column as a test file only when it matches `testFilePattern`; `Promise.all` or a function name no longer turns the trace red.
+- **`collect-evidence`** maps an AC to a verify-gate step: an `evidence-map.json` key `step:<step name>` (e.g. `step:script:conventions`) is PASS when that step is GREEN in the verify summary, so an AC proved by a command needs no hand-written JSON.
+- **`start-run`** warns about uncommitted files of other tickets under the ticket, state and evidence folders: they follow every branch switch.
+- **Phase 1:** a ticket delivered again on a new branch, after its earlier code merged, takes the new branch point as `sinceRef`.
+- **`reference/blocker.md`:** an AC that only a release can prove, with `real-api` off, is a runnable check plus a `continue` blocker, and each open AC needs its own `state.blocked` item.
+
+## 0.2.0 (2026-12-16)
+
+### Added: `dt update`
+
+- `dt update` moves the installed skill, `dt` and the companions to the latest release, and prints the changelog in between. `--check` only reports (exit 1 when there is a new version), `--project [--dir <root>]` updates the copy of one project, and `/delivering-tickets --update` lets the agent run it.
+- The install scripts take the latest release instead of `main` (ADR 0010); `DT_REF` still names a branch or tag, also to go back to an older version. Copies cloned from `main` move to the release when you rerun the install command.
+- An update stops with nothing changed when the skill folder has uncommitted changes, unpushed commits or a development branch, or when the new `dt` cannot be downloaded and verified.
+- Project hooks keep their pinned version; the update prints the upgrade command when it is older.
+
+## 0.1.1 (2026-12-16)
+
+### Changed: Rust only, no Node.js
+
+- Every command, hook, capability and installer is now part of one executable, `dt`. All `.mjs` files and `package.json` are gone; the skill needs Git and `curl` only. There is no compatibility period (ADR 0007).
+- **Projects set up earlier:** replace `node {skill}/…/<name>.mjs` in `delivery.config.json` by `{dt} <name>` (`start-run` and `onboard --verify` list each one), and run `install-hooks --upgrade --write` to move from the copied Node.js hooks to `dt`. Ticket state and other config fields stay as they are.
+- Project hooks run a pinned `dt` through `dt.sh` and `dt.lock`, offline after `sh .delivery/hooks/dt.sh setup` (ADR 0008). `install-hooks --upgrade` moves the pin.
+- Companions are installed by Git; a collection managed by `npx skills` stays with npx, and `install --npx` chooses it for a fresh install (ADR 0009).
+- `install.sh` and `install.ps1` download `dt` for this machine and verify its checksum, or build it with cargo when there is no release.
+- CI runs the Rust checks on three systems; a `v*` tag builds and publishes the six release binaries.
+
+### Changed: lessons from an API project
+
+- **`slice-gate --specs`** runs `commands.e2eSpecs` whenever it is set; capability `e2e` governs browser evidence only. A project that set the command with the capability off now runs those specs. Without the command the gate prints `SKIP e2e`.
+- **`slice-gate`** is red when a test file in `--files` was never in the project, or cannot run because `commands.testFiles` is missing. A test the ticket deleted is not a problem.
+- **`collect-evidence`** reads Vitest and Jest JSON next to Playwright JSON, and a test id may be followed by a space or `(`. A test file that fails to load, or in `beforeAll`, turns its tests to FAIL instead of leaving the PASS of an earlier run.
+- **`check-ship`, `start-run`, `check-ac-trace`:** a slug key such as `107-shared-store` is also found by the id it starts with (`git.keyPattern`): `(#107)`, `(107)`, `[107]`, `107:`.
+- **`start-run`** prints `READ <file>` for each project gotchas file in code, verify and review.
+- **`check-scope`** expects changes to the ticket's own markdown file.
+- **`docLimits`** count characters instead of bytes, so accented text has the same room.
+- Phase 6 closes the ticket in its own PR when config `docs.ticketFlow` names how; commit bodies wrap at 100 characters. Onboarding looks for that rule.
+- The final check and the review rounds also run the ticket's E2E specs (`--specs`), and the plan has a layer for API specs.
+
+### Changed: shorter instructions
+
+- `SKILL.md`: the phase table keeps phase and output; `dt` prints the file to read, and the phase file names its companion skills. The language rule lives in `reference/rules.md` only.
+- `reference/capabilities.md`: one table (phases, command, when off). Detection lives in each `CAPABILITY.md`; the source-skill column is in `docs/DESIGN.md`.
+- `phases/1-spec.md`: the default answers have their own section. The list of user-owned state fields lives in `reference/sub-agent.md`.
+
+### Fixed
+
+- **Shipping with `one-commit`:** `check-ship`, `start-run` and `check-ac-trace` follow a ticket commit through an amend or rebase by its author date (`state.commits[].date`, now the full `%aI` date), so phase 7 no longer ends in `SHIP RED`; `start-run` prints `COMMIT MOVED`. The pushed commit now holds `phase: done`. Entries with only a day behave as before.
+- **`save-snapshot`:** a changed text goes to `<name>-<version>.md` and the old snapshot stays, so respec can compare them. Without `--version`, a changed text gets its hash as version instead of keeping the old number.
+- Work added at G2 goes back through `review`; a blocker is stored after the user decides, not before.
+- One rule each, where files disagreed: the source check (every content change → respec), a red test outside the ticket (prove, then ask), the `google-docs` kind (was also `gdocs`), and document paths (the config's `paths` win).
+- File names with accents or other non-ASCII characters are read correctly by the scope, trace, staged and test-title checks and by the `pre-commit` hook.
+- `collect-evidence --results a.json b.json` is an error; the second file used to be ignored. Repeat the flag per file.
+
+### Added
+
+- `config/defaults.json`: the config defaults.
+- `README.md`: global install, update and uninstall for Claude Code, Codex and Copilot.
+- `install.sh` (macOS, Linux, Git Bash) and `install.ps1` (Windows): one-command install, global or `--project` / `-Project`; rerunning updates the clone.
+- `scripts/install.mjs --project [--dir <root>]`: links under the project and installs missing companions there (no `-g`); notes skill folders that are not git-ignored.
+- `GLOSSARY.md`: the flow's fixed terms.
+- ADRs 0001–0006: core flow plus capabilities, one source folder for three agents, guards as git hooks, agent-neutral text with adapters, committed ticket state, lessons split between project and skill.
+- `docs/DESIGN.md`: the agreed design and build order.
+- `SKILL.md`; phases `1-spec`, `1-bug`, `respec`, `2-plan`, `3-code`, `4-verify`, `5-review`, `6-ship`, `7-done`.
+- `reference/`: rules, state, resume, source-check, sub-agent, blocker, test-design, companion-skills, retro, capabilities, onboarding, onboarding-checklist, agent adapters for Claude Code, Codex and Copilot.
+- `templates/`: spec, plan, report, commit-msg, gap, external-request, retro, onboarding, agent-block.
+- `scripts/` (Node ≥ 18, no dependencies): `start-run`, `state-machine`, `transition-state`, `set-state`, `check-state`, `spec-decision`, `slice-gate`, `check-scope`, `check-ac-trace`, `test-rule-engine`, `check-test-design`, `test-design-trace`, `tc-ids`, `ac-types`, `ac-coverage`, `test-titles`, `check-report`, `report-quality`, `check-ship`, `check-staged`, `source-fingerprint`, `check-source-fingerprint`, `collect-evidence`, `evidence-prune`; shared helpers in `scripts/lib/` (config, git, markdown, state I/O, agent detection, companion-skill check, test fixtures).
+- `capabilities/`: `CAPABILITY.md` for all 12 capabilities, `real-api/PHASE.md` (phase test-real), and generic scripts: `check-i18n-keys`, `check-boundaries`, `scoped-typecheck`, `related-tests`, `api` + `check-schedule` (real-api), `check-contract`, `save-snapshot` (doc-source), `sample-px` + `match-icon` with a dependency-free PNG decoder (design-assets); Playwright `evidence.helpers.ts` template (e2e).
+- `scripts/lib/imports.mjs` (import specifiers for JS / TS / Python), `ticketBase()` in `scripts/lib/git.mjs`; `slice-gate.mjs` fills `{skill}` in config commands.
+- `config/delivery.config.schema.json` and `scripts/lib/schema.mjs` (dependency-free validator); `start-run` prints `CONFIG INVALID` lines. New config fields: `git.keyPattern`, `git.exemptSubjectPattern`, `guards.attributionPatterns`, `guards.gitHooks`, `paths.hooks`, `paths.onboarding`, `devUrl`.
+- `hook-templates/` (+ `HOOKS.md`): self-contained git hooks `commit-msg`, `pre-commit`, `pre-push` reading `delivery.config.json`; Claude Code hooks `track-edits`, `verify-on-stop`.
+- `scripts/install-hooks.mjs`: plan by default, `--write`, `--merge`; wires husky or plain git hooks, prints snippets for lefthook / pre-commit, adds Claude Code hooks to `.claude/settings.json`; never overwrites a project-owned copy.
+- `scripts/install.mjs`: `--check`, plan, `--apply`, `--companions`; links the skill for Claude Code, installs / updates the companion collection with `npx skills`, reports plugin duplicates and collection skills not yet reviewed.
+- `scripts/onboard.mjs`: `--scan` (checklist, package scripts, capability signals, git conventions, hooks, `.gitignore`, instruction blocks), `--write-blocks [--create]`, `--verify`.
+- `reference/companion-skills.md`: `setup-matt-pocock-skills` (onboarding), `retro` (retro gate; read, since it is user-invoked only; approved 2026-12-14) and a *Reviewed, not used* list.
+- Script tests: `npm test` (`node --test`, scripts and capabilities), 149 tests.
+
+### Changed
+
+- Companion skills are installed with `npx skills` for every agent; agent adapters invoke them by their bare name. Codex gets no agent hooks.
+- `templates/agent-block.md` uses `{placeholders}` filled by `onboard.mjs --write-blocks`.
+
+### Fixed
+
+- Shipping checks match whole ticket keys and retain Git filenames with spaces, Unicode and renames.
+- State writers reject concurrent changes. Ordinary resume requires resolving outstanding wait blockers.
+- Startup lists shared rules once. Lite delegation follows the phase table. CLI tests isolate agent detection from the host session.
+
+- `check-report.mjs`: the header's `Results` row was never found (blank column titles), and a section 7 code block holding only its language tag passed.
+- `api.mjs` (real-api): a role's own token source now wins over the default `auth.tokenEnv`.

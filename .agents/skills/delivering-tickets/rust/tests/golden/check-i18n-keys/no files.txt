@@ -1,0 +1,5 @@
+$ dt check-i18n-keys
+exit 1
+--- stdout
+I18N RED: no locale files (capabilities.i18n.files or localePaths)
+--- stderr

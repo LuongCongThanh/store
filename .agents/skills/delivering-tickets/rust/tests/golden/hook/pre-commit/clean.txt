@@ -1,0 +1,4 @@
+$ dt hook pre-commit
+exit 0
+--- stdout
+--- stderr

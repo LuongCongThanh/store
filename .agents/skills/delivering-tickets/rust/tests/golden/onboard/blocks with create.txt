@@ -1,0 +1,25 @@
+$ dt onboard --write-blocks --create
+exit 0
+--- stdout
+SAME CLAUDE.md
+CREATED AGENTS.md
+CREATED .github/copilot-instructions.md
+--- stderr
+--- wrote .github/copilot-instructions.md
+<!-- delivering-tickets:start -->
+## Ticket delivery
+
+- To deliver or resume a ticket, use the `delivering-tickets` skill: "Use the /delivering-tickets skill for <KEY>".
+- Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `docs/work/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/delivery/gotchas/`.
+- Never edit `state.json` by hand: phase changes go through the skill's `transition-state` command, other fields through `set-state`.
+- The skill's adapter for this agent: `reference/agents/copilot.md` inside the skill folder.
+<!-- delivering-tickets:end -->
+--- wrote AGENTS.md
+<!-- delivering-tickets:start -->
+## Ticket delivery
+
+- To deliver or resume a ticket, use the `delivering-tickets` skill: `$delivering-tickets <KEY>`.
+- Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `docs/work/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/delivery/gotchas/`.
+- Never edit `state.json` by hand: phase changes go through the skill's `transition-state` command, other fields through `set-state`.
+- The skill's adapter for this agent: `reference/agents/codex.md` inside the skill folder.
+<!-- delivering-tickets:end -->

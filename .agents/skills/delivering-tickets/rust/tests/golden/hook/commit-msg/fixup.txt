@@ -1,0 +1,4 @@
+$ dt hook commit-msg msg
+exit 0
+--- stdout
+--- stderr

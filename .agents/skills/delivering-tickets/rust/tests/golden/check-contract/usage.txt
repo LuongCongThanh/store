@@ -1,0 +1,5 @@
+$ dt check-contract
+exit 2
+--- stdout
+--- stderr
+Usage: check-contract --key <KEY> [--source <file|url>] [--pattern <regex>] [--accept]

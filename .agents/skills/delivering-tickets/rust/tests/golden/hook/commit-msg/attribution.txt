@@ -1,0 +1,6 @@
+$ dt hook commit-msg msg
+exit 1
+--- stdout
+--- stderr
+✖ commit-msg rejected:
+  - the message mentions an AI tool or attribution (matched /generated with/): remove it

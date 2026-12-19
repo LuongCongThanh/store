@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --restore-gate g1=today --evidence x
+exit 1
+--- stdout
+SET RED: --restore-gate: date must be YYYY-MM-DD, got today
+--- stderr

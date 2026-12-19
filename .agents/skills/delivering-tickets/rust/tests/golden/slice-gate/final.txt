@@ -1,0 +1,35 @@
+$ dt slice-gate --key PROJ-1 --label final --trace-no-real
+exit 1
+--- stdout
+GREEN lint (<seconds> s)
+GREEN typecheck (<seconds> s)
+SKIP  tests — no test selected for these files
+GREEN cap:i18n (<seconds> s)
+GREEN script:audit all (<seconds> s)
+GREEN scope — ok
+RED   ac-trace (<seconds> s)
+      FAIL trace: AC01: needs an E2E test
+      log: <tmp>/delivering-tickets/proj-1/final/ac-trace.log
+summary: .delivery/proj-1/logs/gate/final/summary.md
+GATE RED
+--- stderr
+--- wrote .delivery/proj-1/logs/gate/final/summary.md
+# Gate final
+
+| Step | Status | Time | Log / note |
+| --- | --- | --- | --- |
+| lint | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/final/lint.log` |
+| typecheck | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/final/typecheck.log` |
+| tests | SKIP | — s | no test selected for these files |
+| cap:i18n | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/final/cap_i18n.log` |
+| script:audit all | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/final/script_audit_all.log` |
+| scope | GREEN | 0 s | ok |
+| ac-trace | RED | <seconds> s | `<tmp>/delivering-tickets/proj-1/final/ac-trace.log` |
+
+### ac-trace
+
+```text
+FAIL trace: AC01: needs an E2E test
+```
+
+GATE RED

@@ -1,0 +1,186 @@
+$ dt check-contract --key PROJ-1 --pattern ^/a --accept
+exit 0
+--- stdout
+CONTRACT NEW scoped 6da13d4942a4 (1 paths · 1 schemas)
+ACCEPTED 6da13d4942a4: snapshot .delivery/proj-1/sources/api-contract.json; run check-source-fingerprint --key PROJ-1 --update
+--- stderr
+--- wrote .delivery/proj-1/sources/api-contract.json
+{
+  "paths": {
+    "/a": {
+      "get": {
+        "schema": {
+          "$ref": "#/definitions/A"
+        }
+      }
+    }
+  },
+  "schemas": {
+    "A": {
+      "properties": {
+        "f0": {
+          "type": "string"
+        },
+        "f1": {
+          "type": "string"
+        },
+        "f10": {
+          "type": "string"
+        },
+        "f11": {
+          "type": "string"
+        },
+        "f12": {
+          "type": "string"
+        },
+        "f13": {
+          "type": "string"
+        },
+        "f14": {
+          "type": "string"
+        },
+        "f15": {
+          "type": "string"
+        },
+        "f16": {
+          "type": "string"
+        },
+        "f17": {
+          "type": "string"
+        },
+        "f18": {
+          "type": "string"
+        },
+        "f19": {
+          "type": "string"
+        },
+        "f2": {
+          "type": "string"
+        },
+        "f20": {
+          "type": "string"
+        },
+        "f21": {
+          "type": "string"
+        },
+        "f22": {
+          "type": "string"
+        },
+        "f23": {
+          "type": "string"
+        },
+        "f24": {
+          "type": "string"
+        },
+        "f25": {
+          "type": "string"
+        },
+        "f26": {
+          "type": "string"
+        },
+        "f27": {
+          "type": "string"
+        },
+        "f28": {
+          "type": "string"
+        },
+        "f29": {
+          "type": "string"
+        },
+        "f3": {
+          "type": "string"
+        },
+        "f30": {
+          "type": "string"
+        },
+        "f31": {
+          "type": "string"
+        },
+        "f32": {
+          "type": "string"
+        },
+        "f33": {
+          "type": "string"
+        },
+        "f34": {
+          "type": "string"
+        },
+        "f35": {
+          "type": "string"
+        },
+        "f36": {
+          "type": "string"
+        },
+        "f37": {
+          "type": "string"
+        },
+        "f38": {
+          "type": "string"
+        },
+        "f39": {
+          "type": "string"
+        },
+        "f4": {
+          "type": "string"
+        },
+        "f40": {
+          "type": "string"
+        },
+        "f41": {
+          "type": "string"
+        },
+        "f42": {
+          "type": "string"
+        },
+        "f43": {
+          "type": "string"
+        },
+        "f44": {
+          "type": "string"
+        },
+        "f5": {
+          "type": "string"
+        },
+        "f6": {
+          "type": "string"
+        },
+        "f7": {
+          "type": "string"
+        },
+        "f8": {
+          "type": "string"
+        },
+        "f9": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {
+    "apiContract": {
+      "source": "api.json",
+      "pattern": "^/a",
+      "scopedSha256": "6da13d4942a4",
+      "version": "6da13d4942a4",
+      "snapshot": ".delivery/proj-1/sources/api-contract.json",
+      "fetchedAt": "<time>"
+    }
+  }
+}

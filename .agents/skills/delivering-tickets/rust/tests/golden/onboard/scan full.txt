@@ -1,0 +1,324 @@
+$ dt onboard --scan
+exit 0
+--- stdout
+{
+  "skillVersion": "<version>",
+  "configExists": true,
+  "audit": {
+    "findings": [],
+    "projectSkills": []
+  },
+  "agentsOnMachine": <agents>,
+  "checklist": [
+    {
+      "area": "instructions",
+      "item": "Claude Code instructions",
+      "found": [
+        "CLAUDE.md",
+        ".claude/rules/a.md"
+      ]
+    },
+    {
+      "area": "instructions",
+      "item": "Codex / generic instructions",
+      "found": [
+        "AGENTS.md"
+      ]
+    },
+    {
+      "area": "instructions",
+      "item": "Copilot instructions",
+      "found": []
+    },
+    {
+      "area": "instructions",
+      "item": "Agent settings and hooks",
+      "found": [
+        ".claude/settings.json",
+        ".codex/hooks.json"
+      ]
+    },
+    {
+      "area": "instructions",
+      "item": "Installed project skills",
+      "found": []
+    },
+    {
+      "area": "domain",
+      "item": "Glossary",
+      "found": []
+    },
+    {
+      "area": "domain",
+      "item": "ADRs",
+      "found": [
+        "docs/adr/"
+      ]
+    },
+    {
+      "area": "standards",
+      "item": "Coding standards",
+      "found": [
+        "docs/11-NAMING_CONVENTIONS.md"
+      ]
+    },
+    {
+      "area": "standards",
+      "item": "Naming / structure",
+      "found": [
+        "docs/11-NAMING_CONVENTIONS.md"
+      ]
+    },
+    {
+      "area": "standards",
+      "item": "Test docs",
+      "found": [
+        "docs/testing/",
+        "docs/test-plan.md"
+      ]
+    },
+    {
+      "area": "standards",
+      "item": "E2E conventions",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Test runner",
+      "found": [
+        "jest.config.js"
+      ]
+    },
+    {
+      "area": "standards",
+      "item": "E2E runner",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Lint / format",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Typecheck",
+      "found": [
+        "tsconfig.json"
+      ]
+    },
+    {
+      "area": "commands",
+      "item": "Project scripts",
+      "found": [
+        "package.json"
+      ]
+    },
+    {
+      "area": "commands",
+      "item": "CI",
+      "found": []
+    },
+    {
+      "area": "git",
+      "item": "Hook manager",
+      "found": [
+        ".husky/"
+      ]
+    },
+    {
+      "area": "git",
+      "item": "Commit rules",
+      "found": []
+    },
+    {
+      "area": "git",
+      "item": "PR template",
+      "found": []
+    },
+    {
+      "area": "sources",
+      "item": "MCP servers",
+      "found": [
+        ".mcp.json"
+      ]
+    },
+    {
+      "area": "sources",
+      "item": "API contract",
+      "found": [
+        "openapi.yaml"
+      ]
+    },
+    {
+      "area": "sources",
+      "item": "Env files (names only)",
+      "found": [
+        ".env.local"
+      ]
+    },
+    {
+      "area": "folders",
+      "item": "Ticket docs",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Evidence",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Retro",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Gotchas",
+      "found": []
+    }
+  ],
+  "packageManager": {
+    "name": "yarn",
+    "run": "yarn",
+    "lockfile": "yarn.lock"
+  },
+  "commandGuesses": {
+    "lint": "yarn lint",
+    "typecheck": "yarn typecheck",
+    "test": "yarn test",
+    "e2e": "yarn test:e2e",
+    "dev": "yarn dev"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "jest",
+    "test:e2e": "playwright test",
+    "dev": "next dev",
+    "db:reset": "x",
+    "seed": "x",
+    "deploy": "x"
+  },
+  "referenceOnly": [
+    "db:reset",
+    "seed",
+    "deploy"
+  ],
+  "capabilities": {
+    "i18n": [
+      "dependency next-intl"
+    ],
+    "scoped-typecheck": [
+      "dependency typescript",
+      "tsconfig.json"
+    ],
+    "related-tests": [
+      "dependency jest",
+      "jest.config.js"
+    ],
+    "api-contract": [
+      "openapi.yaml"
+    ],
+    "e2e": [
+      "dependency @playwright/test"
+    ],
+    "real-api": [
+      ".env.local: NEXT_PUBLIC_API_BASE_URL"
+    ],
+    "doc-source": [
+      "mcp server atlassian"
+    ]
+  },
+  "testExclude": {
+    "runner": "jest",
+    "option": "-t \"^(?!.*({pattern}))\""
+  },
+  "git": {
+    "defaultBranch": "main",
+    "keyPatternGuess": "(?:SHOP|OPS)-\\d+",
+    "recentSubjects": [
+      "OPS-3: c",
+      "SHOP-2: b",
+      "SHOP-1: a",
+      "init"
+    ],
+    "branches": [
+      "main"
+    ]
+  },
+  "hooks": {
+    "manager": {
+      "name": "husky",
+      "dir": ".husky"
+    },
+    "gitHooks": [
+      ".husky/pre-commit"
+    ],
+    "claudeHooks": [
+      "Stop: own-stop",
+      "PostToolUse(Edit): fmt"
+    ],
+    "codexHooks": true
+  },
+  "ignoredDeliveryPaths": [
+    "/.delivery/",
+    "proof/**"
+  ],
+  "instructionBlocks": {
+    "claude": "no block",
+    "codex": "block present",
+    "copilot": "file missing"
+  }
+}
+--- stderr
+SCAN delivering-tickets <version>; config exists (re-onboarding: show differences only)
+AGENTS on this machine: <agents>
+FOUND [instructions] Claude Code instructions: CLAUDE.md, .claude/rules/a.md
+FOUND [instructions] Codex / generic instructions: AGENTS.md
+NONE  [instructions] Copilot instructions
+FOUND [instructions] Agent settings and hooks: .claude/settings.json, .codex/hooks.json
+NONE  [instructions] Installed project skills
+NONE  [domain] Glossary
+FOUND [domain] ADRs: docs/adr/
+FOUND [standards] Coding standards: docs/11-NAMING_CONVENTIONS.md
+FOUND [standards] Naming / structure: docs/11-NAMING_CONVENTIONS.md
+FOUND [standards] Test docs: docs/testing/, docs/test-plan.md
+NONE  [standards] E2E conventions
+FOUND [standards] Test runner: jest.config.js
+NONE  [standards] E2E runner
+NONE  [standards] Lint / format
+FOUND [standards] Typecheck: tsconfig.json
+FOUND [commands] Project scripts: package.json
+NONE  [commands] CI
+FOUND [git] Hook manager: .husky/
+NONE  [git] Commit rules
+NONE  [git] PR template
+FOUND [sources] MCP servers: .mcp.json
+FOUND [sources] API contract: openapi.yaml
+FOUND [sources] Env files (names only): .env.local
+NONE  [folders] Ticket docs
+NONE  [folders] Evidence
+NONE  [folders] Retro
+NONE  [folders] Gotchas
+PACKAGE MANAGER yarn (yarn)
+COMMAND lint: yarn lint (guess, confirm)
+COMMAND typecheck: yarn typecheck (guess, confirm)
+COMMAND test: yarn test (guess, confirm)
+COMMAND e2e: yarn test:e2e (guess, confirm)
+COMMAND dev: yarn dev (guess, confirm)
+COMMAND testExclude: -t "^(?!.*({pattern}))" (jest, guess, confirm)
+REFERENCE ONLY (never run without permission): db:reset, seed, deploy
+CAPABILITY i18n: dependency next-intl
+CAPABILITY scoped-typecheck: dependency typescript; tsconfig.json
+CAPABILITY related-tests: dependency jest; jest.config.js
+CAPABILITY api-contract: openapi.yaml
+CAPABILITY e2e: dependency @playwright/test
+CAPABILITY real-api: .env.local: NEXT_PUBLIC_API_BASE_URL
+CAPABILITY doc-source: mcp server atlassian
+GIT default main; key (?:SHOP|OPS)-\d+
+HOOK MANAGER husky; git hooks: .husky/pre-commit; claude hooks: 2
+GITIGNORE hides /.delivery/ (ADR 0005 commits it): propose removing
+GITIGNORE hides proof/** (ADR 0005 commits it): propose removing
+BLOCK claude CLAUDE.md: no block
+BLOCK codex AGENTS.md: block present
+BLOCK copilot .github/copilot-instructions.md: file missing
