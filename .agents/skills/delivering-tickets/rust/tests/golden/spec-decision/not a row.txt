@@ -1,0 +1,5 @@
+$ dt spec-decision --key PROJ-1 --add not a row
+exit 1
+--- stdout
+DECISION RED: --add needs a full table row: "| Q9 | … |"
+--- stderr

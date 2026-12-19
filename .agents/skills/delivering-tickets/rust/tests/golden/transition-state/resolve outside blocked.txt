@@ -1,0 +1,7 @@
+$ dt transition-state --key PROJ-1 --to blocked --resolve-blocker AC9 --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: --resolve-blocker is valid only from blocked
+FAIL transition: no blocker found for AC9
+TRANSITION RED
+--- stderr

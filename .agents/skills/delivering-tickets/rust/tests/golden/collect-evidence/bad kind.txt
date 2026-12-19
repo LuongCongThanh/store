@@ -1,0 +1,5 @@
+$ dt collect-evidence --key PROJ-1 --kind mocked
+exit 2
+--- stdout
+--- stderr
+--kind must be e2e or real

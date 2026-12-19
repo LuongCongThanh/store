@@ -1,0 +1,26 @@
+$ dt slice-gate --key PROJ-1 --label it-slice --files src/discount.js,docs/tickets/PROJ-1/PROJ-1-spec.md,missing.js --specs e2e/a.spec.ts
+exit 0
+--- stdout
+GREEN lint (<seconds> s)
+GREEN tests (<seconds> s)
+GREEN e2e (<seconds> s)
+GREEN cap:i18n (<seconds> s)
+GREEN script:format (<seconds> s)
+GREEN scope — ok
+summary: .delivery/proj-1/logs/gate/it-slice/summary.md
+GATE GREEN
+--- stderr
+--- wrote .delivery/proj-1/logs/gate/it-slice/summary.md
+# Gate it-slice
+
+| Step | Status | Time | Log / note |
+| --- | --- | --- | --- |
+| lint | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/it-slice/lint.log` |
+| tests | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/it-slice/tests.log` |
+| e2e | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/it-slice/e2e.log` |
+| cap:i18n | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/it-slice/cap_i18n.log` |
+| script:format | GREEN | <seconds> s | `<tmp>/delivering-tickets/proj-1/it-slice/script_format.log` |
+| scope | GREEN | 0 s | ok |
+
+
+GATE GREEN

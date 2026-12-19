@@ -1,0 +1,6 @@
+$ dt check-report --key PROJ-1
+exit 1
+--- stdout
+FAIL report: AC01: result must be ✅ / ❌ / ⏸
+REPORT RED
+--- stderr

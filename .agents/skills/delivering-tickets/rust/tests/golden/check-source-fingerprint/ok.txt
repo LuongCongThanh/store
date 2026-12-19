@@ -1,0 +1,5 @@
+$ dt check-source-fingerprint --key PROJ-1 --check
+exit 0
+--- stdout
+FINGERPRINT OK (2 files)
+--- stderr

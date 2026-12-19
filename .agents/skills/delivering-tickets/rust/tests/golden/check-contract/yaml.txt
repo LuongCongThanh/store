@@ -1,0 +1,5 @@
+$ dt check-contract --key PROJ-1 --source api.yaml
+exit 2
+--- stdout
+--- stderr
+CONTRACT RED: api.yaml: only JSON contracts are read; convert YAML first (the project's tool)

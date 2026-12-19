@@ -1,0 +1,8 @@
+$ dt related-tests src/lib/money.ts
+exit 0
+--- stdout
+RELATED TESTS 3
+  src/cart/total.test.ts: imports a changed file
+  src/other/x.test.ts: imports a changed file
+  src/other/y.test.ts: imports a changed file
+--- stderr

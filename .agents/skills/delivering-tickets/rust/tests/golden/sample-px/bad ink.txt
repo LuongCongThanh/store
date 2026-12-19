@@ -1,0 +1,5 @@
+$ dt sample-px mockup.png 1,1,1,1 --ink red
+exit 2
+--- stdout
+--- stderr
+--ink must be #rrggbb

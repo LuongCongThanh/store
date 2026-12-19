@@ -1,0 +1,12 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: acs[0].id must match AC<digits>
+FAIL test design: X: traits must not be empty
+FAIL test design: X: layers must not be empty
+FAIL test design: X: cases must name at least one observable outcome
+FAIL test design: AC01: missing from test-design.json
+FAIL test design: AC02: missing from test-design.json
+FAIL test design: X: test-design entry is not a deliverable spec AC
+TEST DESIGN RED
+--- stderr

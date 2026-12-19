@@ -1,0 +1,13 @@
+$ dt api get /orders?page=1 --fields id,owner.name,none
+exit 0
+--- stdout
+HTTP 200 GET /api/orders?page=1
+{
+  "data": [
+    {
+      "id": 1,
+      "owner.name": "A"
+    }
+  ]
+}
+--- stderr

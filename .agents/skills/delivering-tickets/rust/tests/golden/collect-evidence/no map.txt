@@ -1,0 +1,5 @@
+$ dt collect-evidence --key PROJ-1
+exit 1
+--- stdout
+MISSING .delivery/proj-1/evidence-map.json: write the test → AC map (phase 2)
+--- stderr

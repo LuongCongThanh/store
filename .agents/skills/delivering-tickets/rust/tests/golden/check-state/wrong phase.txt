@@ -1,0 +1,6 @@
+$ dt check-state --key PROJ-1 --expect-phase verify
+exit 1
+--- stdout
+FAIL state: phase is plan, expected verify
+STATE RED
+--- stderr

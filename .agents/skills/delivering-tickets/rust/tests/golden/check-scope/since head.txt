@@ -1,0 +1,5 @@
+$ dt check-scope --key PROJ-1
+exit 0
+--- stdout
+SCOPE OK (planned 0 · requested 0 · plumbing 0 · shared 0 · skipped 0)
+--- stderr

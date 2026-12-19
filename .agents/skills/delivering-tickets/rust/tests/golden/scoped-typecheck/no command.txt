@@ -1,0 +1,5 @@
+$ dt scoped-typecheck src/a.ts
+exit 1
+--- stdout
+TYPECHECK RED: no command (commands.typecheck)
+--- stderr

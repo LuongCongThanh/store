@@ -1,0 +1,9 @@
+$ dt match-icon design.svg --dir icons
+exit 0
+--- stdout
+design moveto points: 2
+rotate.svg: 2/2 match, 0 extra
+a.svg: 1/2 match, 0 extra
+sub/b.svg: 1/2 match, 0 extra
+sub/half.svg: 1/2 match, 2 extra
+--- stderr

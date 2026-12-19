@@ -1,0 +1,5 @@
+$ dt api req DELETE orders/1
+exit 2
+--- stdout
+--- stderr
+REFUSED DELETE: a write needs --key <KEY> --approved "<label approved at G1>"

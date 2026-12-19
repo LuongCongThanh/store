@@ -1,0 +1,84 @@
+{
+  "$schema": ".agents/skills/delivering-tickets/config/delivery.config.schema.json",
+  "schemaVersion": 1,
+  "language": "vi",
+  "agents": ["claude", "codex", "copilot"],
+  "git": {
+    "baseBranch": "dev",
+    "protectedBranches": ["main", "dev", "master"],
+    "branchPattern": "^(feature|fix|chore|docs)/[a-z0-9]+(-[a-z0-9]+)*$",
+    "keyPattern": "[0-9]+-[a-z0-9]+(-[a-z0-9]+)*",
+    "commitFormat": "<type>: <description>",
+    "flow": "pr",
+    "pushRejected": "rebase"
+  },
+  "commands": {
+    "install": "corepack pnpm install --frozen-lockfile",
+    "lint": "pnpm lint",
+    "lintFiles": "pnpm exec eslint {files}",
+    "format": "pnpm format:check",
+    "typecheck": "pnpm typecheck",
+    "test": "pnpm test",
+    "testFiles": "pnpm exec vitest run {files}",
+    "e2eSpecs": "pnpm exec playwright test {specs} --project=chromium",
+    "dev": "pnpm dev"
+  },
+  "e2ePaths": ["e2e/"],
+  "sharedPaths": ["src/shared/", "src/providers/"],
+  "capabilities": {
+    "boundaries": { "enabled": true, "check": "pnpm lint:boundaries" },
+    "related-tests": { "enabled": true, "tool": "pnpm exec vitest related --run {files}" },
+    "e2e": {
+      "enabled": true,
+      "tool": "playwright",
+      "evidenceCommand": "pnpm exec playwright test {specs} --project=chromium --reporter=list,json",
+      "jsonOutputEnv": "PLAYWRIGHT_JSON_OUTPUT_NAME"
+    },
+    "real-api": { "enabled": false },
+    "scoped-typecheck": { "enabled": false },
+    "i18n": { "enabled": false },
+    "api-contract": { "enabled": false },
+    "visual": { "enabled": false },
+    "a11y": { "enabled": false },
+    "design-assets": { "enabled": false },
+    "evidence-media": { "enabled": false }
+  },
+  "projectScripts": [
+    { "name": "docs", "command": "pnpm docs:check", "phase": "verify", "required": true },
+    { "name": "build", "command": "pnpm build", "phase": "verify", "required": false },
+    { "name": "tooling-lint", "command": "pnpm lint:tooling", "phase": "verify", "required": false },
+    { "name": "tooling-tests", "command": "pnpm test:tooling", "phase": "verify", "required": false }
+  ],
+  "gate": {
+    "verification": [
+      { "pattern": "^src/", "check": "tests" },
+      { "pattern": "^(src/|next\\.config\\.|package\\.json$|pnpm-lock\\.yaml$|tsconfig)", "check": "script:build" },
+      { "pattern": "^(scripts/|\\.claude/|\\.agents/|\\.codex/)", "check": "script:tooling-lint" },
+      { "pattern": "^(scripts/|\\.claude/|\\.agents/|\\.codex/)", "check": "script:tooling-tests" }
+    ]
+  },
+  "paths": {
+    "state": ".delivery",
+    "tickets": ".delivery/tickets",
+    "evidence": "evidence",
+    "gotchas": "docs/supporting/delivery/gotchas",
+    "retro": "docs/supporting/delivery/retro",
+    "retroQueue": ".delivery/retro-queue.md",
+    "adr": "docs/canonical/adr",
+    "onboarding": "docs/supporting/delivery/onboarding.md",
+    "overlay": ".agents/skills/storefront-delivery-ticket/SKILL.md"
+  },
+  "glossaryPath": "GLOSSARY.md",
+  "docs": {
+    "instructions": ["AGENTS.md", "CLAUDE.md", ".github/copilot-instructions.md"],
+    "standards": ["CONTRIBUTING.md", "docs/canonical/conventions/code-conventions.md"],
+    "testing": ["docs/canonical/testing/strategy.md", "docs/canonical/testing/traceability.md"],
+    "domain": "docs/README.md",
+    "prTemplate": ".github/pull_request_template.md",
+    "tracker": "docs/agents/issue-tracker.md"
+  },
+  "guards": {
+    "gitHooks": [],
+    "generatedPaths": [".next/", "out/", "coverage/", "playwright-report/", "test-results/", "blob-report/"]
+  }
+}

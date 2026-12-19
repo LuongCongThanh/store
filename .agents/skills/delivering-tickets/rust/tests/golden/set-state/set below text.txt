@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --set next.deep=x
+exit 1
+--- stdout
+SET RED: next.deep: next is not an object or array
+--- stderr

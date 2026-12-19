@@ -1,0 +1,5 @@
+$ dt save-snapshot --key PROJ-1 --name spec --from tmp/spec.md --check
+exit 0
+--- stdout
+SNAPSHOT SAME spec (7)
+--- stderr

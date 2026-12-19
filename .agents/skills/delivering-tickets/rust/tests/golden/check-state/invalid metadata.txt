@@ -1,0 +1,13 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: key is missing
+FAIL state: phase must be one of spec | plan | g1 | code | test-real | verify | review | g2 | ship | done | respec | blocked
+FAIL state: type must be story | bug
+FAIL state: branch is required from plan onward
+FAIL state: next is required from plan onward
+FAIL state: mode must be lite | full
+FAIL state: pushMode must be one-commit | each
+FAIL state: gates.g1 must be a date
+STATE RED
+--- stderr

@@ -1,0 +1,5 @@
+$ dt check-i18n-keys
+exit 1
+--- stdout
+I18N RED: only JSON locale files are supported here (lang/en.po); set capabilities.i18n.check to the project's tool
+--- stderr

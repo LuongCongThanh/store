@@ -1,0 +1,9 @@
+$ dt check-i18n-keys
+exit 1
+--- stdout
+FAIL i18n: cart.count: empty in lang/en.json
+FAIL i18n: cart.empty: empty in lang/en.json
+FAIL i18n: cart.tags: empty in lang/en.json
+FAIL i18n: cart.total: missing in lang/fr.json
+I18N RED
+--- stderr

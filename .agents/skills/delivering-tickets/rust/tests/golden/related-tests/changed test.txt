@@ -1,0 +1,6 @@
+$ dt related-tests src/other/z.test.ts
+exit 0
+--- stdout
+RELATED TESTS 1
+  src/other/z.test.ts: changed test
+--- stderr

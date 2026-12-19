@@ -1,0 +1,6 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: phase test-real needs the real-api capability
+STATE RED
+--- stderr

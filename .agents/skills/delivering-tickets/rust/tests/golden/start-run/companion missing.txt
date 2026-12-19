@@ -1,0 +1,5 @@
+$ dt companion --agent claude
+exit 1
+--- stdout
+COMPANION MISSING tdd
+--- stderr

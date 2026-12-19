@@ -1,0 +1,5 @@
+$ dt check-state --key PROJ-1 --expect-phase plan
+exit 0
+--- stdout
+STATE OK (plan)
+--- stderr

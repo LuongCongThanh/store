@@ -1,0 +1,7 @@
+$ dt check-boundaries
+exit 1
+--- stdout
+FAIL rule: bad: needs "from" and a non-empty "forbid" list
+FAIL rule: rules[1]: needs "from" and a non-empty "forbid" list
+BOUNDARIES RED
+--- stderr

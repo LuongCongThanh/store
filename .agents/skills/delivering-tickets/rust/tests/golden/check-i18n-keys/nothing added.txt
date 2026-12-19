@@ -1,0 +1,5 @@
+$ dt check-i18n-keys
+exit 0
+--- stdout
+I18N OK (0 keys added since fe81458ee4f6ab0fa5868d006140b5ccc0d504a7 · 2 locale files)
+--- stderr

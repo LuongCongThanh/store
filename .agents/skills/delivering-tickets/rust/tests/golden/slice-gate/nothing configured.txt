@@ -1,0 +1,18 @@
+$ dt slice-gate --key PROJ-1 --label it-none --files src/discount.js
+exit 1
+--- stdout
+NOT_RUN tests — commands.testFiles is not configured
+GREEN scope — ok
+summary: .delivery/proj-1/logs/gate/it-none/summary.md
+GATE RED
+--- stderr
+--- wrote .delivery/proj-1/logs/gate/it-none/summary.md
+# Gate it-none
+
+| Step | Status | Time | Log / note |
+| --- | --- | --- | --- |
+| tests | NOT_RUN | — s | commands.testFiles is not configured |
+| scope | GREEN | 0 s | ok |
+
+
+GATE RED

@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to code --resolve-blocker AC1 --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: other blockers remain; target must stay blocked
+TRANSITION RED
+--- stderr

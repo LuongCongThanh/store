@@ -1,0 +1,20 @@
+$ dt onboard --write-blocks
+exit 0
+--- stdout
+UPDATED CLAUDE.md
+MISSING AGENTS.md: not created (rerun with --create after the user approves)
+MISSING .github/copilot-instructions.md: not created (rerun with --create after the user approves)
+--- stderr
+--- wrote CLAUDE.md
+# Project
+
+own rules
+
+<!-- delivering-tickets:start -->
+## Ticket delivery
+
+- To deliver or resume a ticket, use the `delivering-tickets` skill: `/delivering-tickets <KEY>`.
+- Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `docs/work/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/delivery/gotchas/`.
+- Never edit `state.json` by hand: phase changes go through the skill's `transition-state` command, other fields through `set-state`.
+- The skill's adapter for this agent: `reference/agents/claude.md` inside the skill folder.
+<!-- delivering-tickets:end -->

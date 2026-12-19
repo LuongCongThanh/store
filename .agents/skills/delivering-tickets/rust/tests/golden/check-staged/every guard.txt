@@ -1,0 +1,16 @@
+$ dt check-staged --key PROJ-1
+exit 1
+--- stdout
+FAIL staged: .delivery/proj-1/logs/x.md is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: token-shaped text in .delivery/proj-1/logs/x.md
+FAIL staged: .delivery/proj-1/state.json is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: secret file staged: .env
+FAIL staged: secret file staged: certs/key.pem
+FAIL staged: secret file staged: config/.auth/user.json
+FAIL staged: evidence/PROJ-1/v.webm is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: generated output staged: out/file.tmp
+FAIL staged: src/a.js is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: src/Đơn hàng.test.js is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: focused or skipped test in src/Đơn hàng.test.js
+STAGED RED
+--- stderr

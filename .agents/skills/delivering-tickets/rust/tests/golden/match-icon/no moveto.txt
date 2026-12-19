@@ -1,0 +1,5 @@
+$ dt match-icon empty.svg --dir icons
+exit 2
+--- stdout
+--- stderr
+the design SVG has no absolute moveto (M x y) in any path

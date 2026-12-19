@@ -1,0 +1,9 @@
+$ dt transition-state --key PROJ-1 --to ship --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: respec -> ship requires respecFrom ship
+FAIL transition: respec -> ship requires no ticket commit yet
+FAIL transition: respec -> ship requires an empty delta
+FAIL transition: respec -> ship requires gates.g2
+TRANSITION RED
+--- stderr

@@ -1,0 +1,87 @@
+{
+  "language": "vi",
+  "agents": [],
+  "git": {
+    "baseBranch": "main",
+    "protectedBranches": [
+      "main",
+      "master"
+    ],
+    "branchPattern": "^(feat|fix|refactor|chore|hotfix|docs|test|ci)/[A-Za-z0-9._-]+$",
+    "keyPattern": "[A-Z][A-Z0-9]+-\\d+",
+    "commitFormat": "<KEY>: <description>",
+    "exemptSubjectPattern": "^(Merge |Revert |fixup! |squash! |amend! )",
+    "commitLanguage": "en",
+    "flow": "push",
+    "pushRejected": "merge",
+    "environments": {}
+  },
+  "commands": {},
+  "testFilePattern": "(\\.|_)(test|spec)\\.[cm]?[jt]sx?$|(^|/)test_[^/]+\\.py$|_test\\.(py|go)$",
+  "e2ePaths": [
+    "e2e/"
+  ],
+  "sharedPaths": [],
+  "localePaths": [],
+  "capabilities": {},
+  "projectScripts": [],
+  "paths": {
+    "state": ".delivery",
+    "tickets": "docs/tickets",
+    "evidence": "evidence",
+    "gotchas": "docs/delivery/gotchas",
+    "retro": "docs/delivery/retro",
+    "retroQueue": ".delivery/retro-queue.md",
+    "adr": "docs/adr",
+    "hooks": ".delivery/hooks",
+    "onboarding": "docs/delivery/onboarding.md",
+    "overlay": ""
+  },
+  "glossaryPath": "GLOSSARY.md",
+  "docs": {},
+  "evidence": {
+    "media": false,
+    "maxFileMB": 5
+  },
+  "retro": {
+    "every": 7
+  },
+  "docLimits": {
+    "spec": 8192,
+    "plan": 8192,
+    "report": 10240
+  },
+  "gate": {
+    "timeoutMs": 900000,
+    "typecheckOnSlice": false
+  },
+  "guards": {
+    "forbiddenTestPatterns": [
+      "\\b(it|test|describe)\\.(only|skip)\\(",
+      "\\bx(it|describe)\\("
+    ],
+    "secretPaths": [
+      ".env",
+      ".env.*",
+      "**/.auth/**",
+      "**/*.pem",
+      "**/*.key"
+    ],
+    "generatedPaths": [],
+    "attributionPatterns": [
+      "\\bclaude\\b",
+      "\\banthropic\\b",
+      "generated with",
+      "co-authored-by:.*\\b(copilot|cursor|openai|chatgpt|gemini|codex|claude)\\b",
+      "🤖"
+    ],
+    "gitHooks": [
+      "commit-msg",
+      "pre-commit",
+      "pre-push"
+    ]
+  },
+  "companions": {
+    "roots": {}
+  }
+}

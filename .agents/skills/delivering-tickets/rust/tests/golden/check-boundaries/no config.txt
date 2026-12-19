@@ -1,0 +1,5 @@
+$ dt check-boundaries
+exit 2
+--- stdout
+--- stderr
+No delivery.config.json in this folder

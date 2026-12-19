@@ -1,0 +1,5 @@
+$ dt check-schedule
+exit 2
+--- stdout
+--- stderr
+Usage: check-schedule --key <KEY>

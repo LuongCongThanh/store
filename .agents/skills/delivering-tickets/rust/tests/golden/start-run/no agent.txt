@@ -1,0 +1,6 @@
+$ dt start-run --key PROJ-1
+exit 1
+--- stdout
+DT <prefix>
+AGENT unknown: pass --agent claude|codex|copilot or set DT_AGENT
+--- stderr

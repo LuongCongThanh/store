@@ -1,0 +1,21 @@
+[package]
+name = "dt"
+version = "0.5.0"
+edition = "2021"
+publish = false
+repository = "https://github.com/LuongCongThanh/delivery-ticket"
+
+[dependencies]
+regex = "1"
+serde_json = { version = "1", features = ["preserve_order", "arbitrary_precision"] }
+chrono = { version = "0.4", default-features = false, features = ["now", "std"] }
+sha2 = "0.10"
+regress = "0.10"
+tempfile = "3"
+unicode-normalization = "0.1"
+url = "2"
+miniz_oxide = "0.8"
+wait-timeout = "0.2"
+
+[target.'cfg(windows)'.dependencies]
+junction = "1"

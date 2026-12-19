@@ -1,0 +1,5 @@
+$ dt check-schedule --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+real-api-schedule.json must be an array or { "tests": [...] }

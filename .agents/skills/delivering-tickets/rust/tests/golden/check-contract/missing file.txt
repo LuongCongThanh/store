@@ -1,0 +1,5 @@
+$ dt check-contract --key PROJ-1 --source missing.json
+exit 2
+--- stdout
+--- stderr
+CONTRACT RED: no contract file missing.json

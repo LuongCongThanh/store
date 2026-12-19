@@ -1,0 +1,6 @@
+$ dt check-ship --key PROJ-1
+exit 0
+--- stdout
+WARN tree: uncommitted files: abc.txt, mới tên.txt, thư mục/
+SHIP OK
+--- stderr

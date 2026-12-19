@@ -1,0 +1,6 @@
+$ dt hook pre-push origin https://example.com/x.git
+exit 1
+--- stdout
+--- stderr
+✖ pre-push rejected:
+  - push to protected branch main: open a pull request instead

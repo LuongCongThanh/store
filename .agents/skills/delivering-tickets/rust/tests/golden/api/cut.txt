@@ -1,0 +1,8 @@
+$ dt api get orders --max 10
+exit 0
+--- stdout
+HTTP 200 GET /api/orders
+{
+  "data"
+… (117 more chars; --fields or --max)
+--- stderr

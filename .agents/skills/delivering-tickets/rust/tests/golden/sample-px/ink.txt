@@ -1,0 +1,7 @@
+$ dt sample-px mockup.png 1,1,4,4 0,0,2,2 --ink #292929
+exit 0
+--- stdout
+mockup.png: 6x6
+1,1,4,4: ink #949494 · bg #ffffff · opacity of #292929 ≈ 0.5
+0,0,2,2: ink #ffffff · bg #ffffff · opacity of #292929 ≈ 0
+--- stderr

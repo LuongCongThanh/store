@@ -1,0 +1,8 @@
+$ dt check-source-fingerprint --key PROJ-1 --check
+exit 1
+--- stdout
+FAIL fingerprint: added .delivery/proj-1/sources/mockups/b.png
+FAIL fingerprint: changed .delivery/proj-1/sources/spec.md
+FAIL fingerprint: removed .delivery/proj-1/sources/mockups/màn hình/a.png
+FINGERPRINT FAIL
+--- stderr

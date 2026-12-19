@@ -1,0 +1,8 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: duplicate slice id S1
+FAIL state: S1: status must be todo | code | done
+FAIL state: S1: dependsOn unknown slice missing
+STATE RED
+--- stderr

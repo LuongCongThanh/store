@@ -1,0 +1,6 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: commits[0].sha must be a git sha
+STATE RED
+--- stderr

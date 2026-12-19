@@ -1,0 +1,7 @@
+$ dt check-ac-trace --key PROJ-1
+exit 1
+--- stdout
+FAIL trace: AC01: TC-A-02 not found in the ticket's E2E files
+FAIL trace: AC02: test file src/cart.test.js does not exist
+AC TRACE RED (spec 1405 chars)
+--- stderr

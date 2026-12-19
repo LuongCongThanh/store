@@ -1,0 +1,7 @@
+$ dt transition-state --key PROJ-1 --to review --resolve-blocker AC1 --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: blocked -> review requires a blocker with resumePhase review
+FAIL transition: AC1 resumes code, not review
+TRANSITION RED
+--- stderr

@@ -1,0 +1,6 @@
+$ dt api get text
+exit 0
+--- stdout
+HTTP 200 GET /api/text
+plain text
+--- stderr

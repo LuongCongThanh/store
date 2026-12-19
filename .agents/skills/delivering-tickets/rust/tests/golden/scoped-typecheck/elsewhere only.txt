@@ -1,0 +1,5 @@
+$ dt scoped-typecheck src/z.ts
+exit 0
+--- stdout
+TYPECHECK OK (0 in changed files · 3 pre-existing elsewhere · 1 unparsed)
+--- stderr

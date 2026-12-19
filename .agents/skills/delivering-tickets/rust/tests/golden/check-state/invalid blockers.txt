@@ -1,0 +1,12 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: blocked[0]: blocker needs ac
+FAIL state: blocked[0]: blocker needs summary
+FAIL state: blocked[0]: blocker needs since
+FAIL state: blocked[0]: blocker needs request
+FAIL state: blocked[0]: blocker needs recheck
+FAIL state: blocked[0]: decision must be wait | continue | wip-commit
+FAIL state: blocked[0]: resumePhase done is not resumable
+STATE RED
+--- stderr

@@ -1,0 +1,5 @@
+$ dt check-contract --key PROJ-2
+exit 2
+--- stdout
+--- stderr
+Missing state for PROJ-2

@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --restore-gate g3=2026-02-03 --evidence x
+exit 1
+--- stdout
+SET RED: --restore-gate: gate must be g1 or g2, got g3
+--- stderr

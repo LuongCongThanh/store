@@ -1,0 +1,46 @@
+$ dt start-run --key PROJ-1
+exit 1
+--- stdout
+DT <prefix>
+CONFIG INVALID git.flow: must be one of push, pr
+CONFIG INVALID retro.every: must be ≥ 1
+CONFIG INVALID agents[1]: must be one of claude, codex, copilot
+CONFIG INVALID capabilities.i18n: missing enabled
+CONFIG INVALID capabilities.e2e.enabled: expected boolean, got string
+CONFIG INVALID projectScripts[0]: missing command
+CONFIG INVALID docs.standards: expected string or array, got integer
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE plan (lite) | next: write the plan
+STATE OK
+BRANCH OK main
+SESSION recorded (1 sessions)
+READ <skill>/reference/resume.md
+READ <skill>/phases/2-plan.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "main",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

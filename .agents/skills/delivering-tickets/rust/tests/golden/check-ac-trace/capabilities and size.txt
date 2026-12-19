@@ -1,0 +1,8 @@
+$ dt check-ac-trace --key PROJ-1
+exit 1
+--- stdout
+FAIL trace: docs/tickets/PROJ-1/PROJ-1-spec.md is 1395 chars, over the spec cap of 12 chars
+FAIL trace: AC01: needs an E2E test
+FAIL trace: AC02: needs a real-API test
+AC TRACE RED (spec 1395 chars)
+--- stderr

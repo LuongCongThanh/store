@@ -1,0 +1,5 @@
+$ dt match-icon design.svg --dir none
+exit 2
+--- stdout
+--- stderr
+icon folder not found: none

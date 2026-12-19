@@ -1,0 +1,5 @@
+$ dt api get x
+exit 2
+--- stdout
+--- stderr
+no API base URL (capabilities.real-api.apiBaseUrl or env <apiBaseUrlEnv>)

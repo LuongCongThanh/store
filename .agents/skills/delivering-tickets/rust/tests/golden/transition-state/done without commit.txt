@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to done --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: ship -> done requires a ticket commit
+TRANSITION RED
+--- stderr

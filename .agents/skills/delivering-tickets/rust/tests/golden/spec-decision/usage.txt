@@ -1,0 +1,5 @@
+$ dt spec-decision --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Usage: spec-decision --key <KEY> (--q <Qn> --decision <text> --source <text> | --add "<row>")

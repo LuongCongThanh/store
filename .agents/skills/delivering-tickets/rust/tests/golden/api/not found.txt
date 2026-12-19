@@ -1,0 +1,8 @@
+$ dt api get missing
+exit 1
+--- stdout
+HTTP 404 GET /api/missing
+{
+  "message": "not found"
+}
+--- stderr

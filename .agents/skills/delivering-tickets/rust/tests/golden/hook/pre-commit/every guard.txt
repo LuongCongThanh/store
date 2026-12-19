@@ -1,0 +1,12 @@
+$ dt hook pre-commit
+exit 1
+--- stdout
+--- stderr
+✖ pre-commit rejected:
+  - secret file staged: .env.local
+  - secret file staged: certs/key.pem
+  - secret file staged: config/.auth/state.json
+  - secret file staged: deep/dir/.env
+  - generated output staged: dist/app.js
+  - focused or skipped test in src/a.test.js
+  - focused or skipped test in src/Đơn hàng.test.js

@@ -1,0 +1,11 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: AC1: blocker needs summary
+FAIL state: AC1: blocker needs since
+FAIL state: AC1: blocker needs request
+FAIL state: AC1: blocker needs recheck
+FAIL state: AC1: decision must be wait | continue | wip-commit
+FAIL state: AC1: resumePhase ship is not resumable
+STATE RED
+--- stderr

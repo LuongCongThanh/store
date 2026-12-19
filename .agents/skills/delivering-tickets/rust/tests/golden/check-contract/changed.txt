@@ -1,0 +1,6 @@
+$ dt check-contract --key PROJ-1
+exit 1
+--- stdout
+CONTRACT CHANGED 9d6daefca9aa -> 71e8bfa0f12d (1 fields)
+  schemas.Item.properties.qty.type: "integer" -> "string"
+--- stderr

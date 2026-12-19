@@ -1,0 +1,6 @@
+$ dt set-state --key PROJ-1 --set mode=x
+exit 1
+--- stdout
+FAIL state: mode must be lite | full
+SET RED: refused, the write would break the state contract
+--- stderr

@@ -1,0 +1,33 @@
+$ dt check-staged --key PROJ-1 --fix
+exit 1
+--- stdout
+UNSTAGED 1 generated file(s)
+FAIL staged: .delivery/proj-1/logs/x.md is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: token-shaped text in .delivery/proj-1/logs/x.md
+FAIL staged: .delivery/proj-1/state.json is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: secret file staged: .env
+FAIL staged: secret file staged: certs/key.pem
+FAIL staged: secret file staged: config/.auth/user.json
+FAIL staged: evidence/PROJ-1/v.webm is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: src/a.js is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: src/Đơn hàng.test.js is 0.0 MB (> 0.00001 MB) and not approved at G2
+FAIL staged: focused or skipped test in src/Đơn hàng.test.js
+STAGED RED
+--- stderr
+--- wrote (index)
+100644 7d39df5e3032543c2ad23302457b957a8ff659ce 0	.delivery/proj-1/logs/x.md
+100644 932dc48c4ef51d45f1e60235f6af8ccd986e9896 0	.delivery/proj-1/state.json
+100644 23db7055c5bc60ae58e4bb1c07c1605f852a4b3a 0	.env
+100644 c1b0730e0133447badcfd47fd144e254807b06e1 0	certs/key.pem
+100644 9e26dfeeb6e641a33dae4961196235bdb965b21b 0	config/.auth/user.json
+100644 909379507982bdca4eb3e72ada1c2a44610814ff 0	delivery.config.json
+100644 5af5c9f19d0790bf9230cbce01e5e9a4d87f6ca0 0	docs/tickets/PROJ-1/PROJ-1-spec.md
+100644 454f6b314bf7424cada3eeabf6b7d8d52850db6a 0	evidence/PROJ-1/ok.webm
+100644 454f6b314bf7424cada3eeabf6b7d8d52850db6a 0	evidence/PROJ-1/v.webm
+100644 9a960762ccd6d012de6e05bf39355a06f2bc60c4 0	src/a.js
+100644 3410062ba67c5ed59b854387a8bc0ec012479368 0	src/cart.test.js
+100644 2e65efe2a145dda7ee51d1741299f848e5bf752e 0	src/discount.js
+100644 63d8dbd40c23542e740659a7168a0ce3138ea748 0	src/discount.test.js
+100644 1713c6f976a7e6e8164bd824874fc56703dd95ed 0	src/env.ts
+100644 9a960762ccd6d012de6e05bf39355a06f2bc60c4 0	src/Đơn hàng.test.js
+(no newline)

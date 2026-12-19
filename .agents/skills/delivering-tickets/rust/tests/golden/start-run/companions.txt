@@ -1,0 +1,5 @@
+$ dt companion
+exit 0
+--- stdout
+COMPANIONS OK (12)
+--- stderr

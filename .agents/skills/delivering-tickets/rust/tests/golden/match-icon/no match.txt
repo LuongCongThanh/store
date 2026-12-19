@@ -1,0 +1,6 @@
+$ dt match-icon alone.svg --dir icons
+exit 0
+--- stdout
+design moveto points: 1
+NO MATCH: add the design icon to the project as its own SVG component
+--- stderr

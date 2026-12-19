@@ -1,0 +1,5 @@
+$ dt sample-px mockup.png
+exit 2
+--- stdout
+--- stderr
+Usage: sample-px <png> <x,y,w,h> [...] [--ink #rrggbb]

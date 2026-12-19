@@ -1,0 +1,56 @@
+$ dt start-run --key PROJ-1
+exit 0
+--- stdout
+DT <prefix>
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE code (lite) slice S1 | next: write the plan
+SLICE OPEN S1 (started <n> min ago): check for a sub-agent still working on it before starting another
+SLICE OPEN S2 (start time unknown): check for a sub-agent still working on it before starting another
+STATE OK
+BRANCH OK main
+SESSION recorded (1 sessions)
+READ <skill>/reference/resume.md
+READ <skill>/phases/3-code.md
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "code",
+  "mode": "lite",
+  "branch": "main",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "status": "code",
+      "startedAt": "2026-01-01T00:00:00Z"
+    },
+    {
+      "id": "S2",
+      "status": "code"
+    },
+    {
+      "id": "S3",
+      "status": "done"
+    }
+  ],
+  "blocked": [],
+  "commits": [],
+  "sources": {},
+  "currentSlice": "S1",
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

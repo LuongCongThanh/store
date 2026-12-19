@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to g2 --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: transition g1 -> g2 is not allowed
+TRANSITION RED
+--- stderr

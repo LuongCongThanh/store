@@ -1,0 +1,5 @@
+$ dt check-state --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Missing <project>/.delivery/proj-1/state.json

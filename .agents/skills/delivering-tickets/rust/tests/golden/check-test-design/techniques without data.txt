@@ -1,0 +1,9 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: AC01: boundary-value requires [{ variable, points: [...] }]
+FAIL test design: AC01: equivalence-partition requires non-empty valid and invalid arrays
+FAIL test design: AC01: decision-table requires >=2 conditions and >=2 complete { when, outcome } rules
+FAIL test design: AC01: state-transition requires valid { from, event, to, outcome } and invalid { from, event, outcome } rows
+TEST DESIGN RED
+--- stderr

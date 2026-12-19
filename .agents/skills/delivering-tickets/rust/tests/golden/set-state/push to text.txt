@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --push next=x
+exit 1
+--- stdout
+SET RED: next is not an array
+--- stderr

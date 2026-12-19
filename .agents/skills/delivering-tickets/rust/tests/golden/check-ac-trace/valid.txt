@@ -1,0 +1,5 @@
+$ dt check-ac-trace --key PROJ-1
+exit 0
+--- stdout
+AC TRACE OK (spec 1395 chars)
+--- stderr

@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1
+exit 2
+--- stdout
+--- stderr
+Usage: set-state --key <KEY> (--set <field.path>=<value> | --push <field.path>=<value>)... [--restore-gate g1|g2=<YYYY-MM-DD> --evidence "<source>"]

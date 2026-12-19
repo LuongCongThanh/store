@@ -1,0 +1,8 @@
+$ dt check-ship --key PROJ-1
+exit 1
+--- stdout
+FAIL commits: not on HEAD (rebased or squashed?): deadbeef
+FAIL commits: commits on the branch that are not this ticket's: bae092f PROJ-1-extra; f73de59 PROJ-10: different; 6abdd68 retro note
+WARN tree: uncommitted files: .delivery/proj-1/state.json
+SHIP RED
+--- stderr

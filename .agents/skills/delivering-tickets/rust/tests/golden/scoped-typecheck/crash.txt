@@ -1,0 +1,6 @@
+$ dt scoped-typecheck src/a.ts --command echo cannot read tsconfig&& exit 2
+exit 1
+--- stdout
+FAIL typecheck: cannot read tsconfig
+TYPECHECK RED (0 in changed files · 0 pre-existing elsewhere)
+--- stderr

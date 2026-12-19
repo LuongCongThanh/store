@@ -1,0 +1,6 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: AC01: boundary-value requires [{ variable, points: [...] }]
+TEST DESIGN RED
+--- stderr

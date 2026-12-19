@@ -1,0 +1,10 @@
+$ dt check-test-design --key PROJ-1
+exit 1
+--- stdout
+FAIL test design: AC01: user-flow requires layer mocked-e2e
+FAIL test design: AC01: unknown trait nope
+FAIL test design: AC01: unknown layer warp
+FAIL test design: AC01: unknown technique magic
+FAIL test design: AC01: techniqueChecks object is required for declared techniques
+TEST DESIGN RED
+--- stderr

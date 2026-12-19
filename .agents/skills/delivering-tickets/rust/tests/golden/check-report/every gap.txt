@@ -1,0 +1,15 @@
+$ dt check-report --key PROJ-1
+exit 1
+--- stdout
+FAIL report: section 6 is missing
+FAIL report: report is 526 chars, over the cap of 100 chars
+FAIL report: line 6: template placeholder <n>
+FAIL report: line 6: template placeholder <n>
+FAIL report: line 14: template placeholder <yyyy-mm-dd>
+FAIL report: section "Empty" is empty
+FAIL report: header "Results" needs final test counts (n/n)
+FAIL report: AC01: a passing AC needs its evidence path
+FAIL report: AC02: marked blocked but state.blocked has no item for it
+FAIL report: section 7 needs the re-run commands in a code block
+REPORT RED
+--- stderr

@@ -1,0 +1,6 @@
+$ dt check-state --key PROJ-1
+exit 1
+--- stdout
+FAIL state: currentSlice "S9" is not a slice
+STATE RED
+--- stderr

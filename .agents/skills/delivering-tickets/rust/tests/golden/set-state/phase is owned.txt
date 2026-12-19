@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --set phase=done
+exit 1
+--- stdout
+SET RED: phase is written by transition-state --to
+--- stderr

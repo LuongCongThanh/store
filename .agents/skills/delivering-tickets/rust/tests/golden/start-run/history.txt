@@ -1,0 +1,46 @@
+$ dt start-run --key PROJ-1
+exit 1
+--- stdout
+DT <prefix>
+AGENT codex
+READ <skill>/reference/agents/codex.md
+READ <skill>/reference/rules.md
+PHASE plan (lite) | next: write the plan
+STATE OK
+BRANCH OK feat/PROJ-1-demo
+SESSION recorded (1 sessions)
+READ <skill>/reference/resume.md
+READ <skill>/phases/2-plan.md
+COMMITS STALE deadbeefdeadbeef not on HEAD (history rewritten); PROJ-1 commits on HEAD: 44dc2af PROJ-1: add a
+STATE MISMATCH phase plan but PROJ-1 commits are on origin/feat/PROJ-1-demo: 44dc2af
+--- stderr
+--- wrote .delivery/proj-1/state.json
+{
+  "key": "PROJ-1",
+  "title": "Demo ticket",
+  "type": "story",
+  "phase": "plan",
+  "mode": "lite",
+  "branch": "feat/PROJ-1-demo",
+  "next": "write the plan",
+  "gates": {
+    "g1": null,
+    "g2": null
+  },
+  "slices": [],
+  "blocked": [],
+  "commits": [
+    {
+      "sha": "deadbeefdeadbeef",
+      "date": "2026-01-01"
+    }
+  ],
+  "sources": {},
+  "sessions": [
+    {
+      "id": "s-1",
+      "agent": "codex",
+      "since": "<time>"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+$ dt check-schedule --key PROJ-2
+exit 2
+--- stdout
+--- stderr
+Missing .delivery/proj-2/real-api-schedule.json (plan step: test data)

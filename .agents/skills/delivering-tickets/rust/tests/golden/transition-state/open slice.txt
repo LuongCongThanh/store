@@ -1,0 +1,6 @@
+$ dt transition-state --key PROJ-1 --to verify --next Tiếp tục --reason approved
+exit 1
+--- stdout
+FAIL transition: code -> verify requires every slice to be done
+TRANSITION RED
+--- stderr

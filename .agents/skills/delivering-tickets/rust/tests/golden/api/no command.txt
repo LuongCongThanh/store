@@ -1,0 +1,5 @@
+$ dt api list
+exit 2
+--- stdout
+--- stderr
+Usage: api get <path> | req <METHOD> <path> [json] --key <KEY> --approved "<label>" [--role r] [--fields a,b] [--max n]

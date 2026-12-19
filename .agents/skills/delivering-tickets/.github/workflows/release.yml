@@ -1,0 +1,68 @@
+name: Release
+on:
+  push:
+    tags: ["v*"]
+  # A change to this file builds and tests all six binaries, and publishes nothing.
+  pull_request:
+    paths: [.github/workflows/release.yml]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # musl: one Linux binary for every distribution.
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-musl, asset: dt-linux-x64 }
+          - { os: ubuntu-24.04-arm, target: aarch64-unknown-linux-musl, asset: dt-linux-arm64 }
+          - { os: macos-15-intel, target: x86_64-apple-darwin, asset: dt-macos-x64 }
+          - { os: macos-latest, target: aarch64-apple-darwin, asset: dt-macos-arm64 }
+          # crt-static: no Visual C++ runtime needed on the user's machine.
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, asset: dt-windows-x64.exe, exe: .exe, rustflags: -C target-feature=+crt-static }
+          - { os: windows-11-arm, target: aarch64-pc-windows-msvc, asset: dt-windows-arm64.exe, exe: .exe, rustflags: -C target-feature=+crt-static }
+    runs-on: ${{ matrix.os }}
+    env:
+      RUSTFLAGS: ${{ matrix.rustflags }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag is the version in SKILL.md
+        if: github.ref_type == 'tag'
+        shell: bash
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(sed -n 's/^version: *//p' SKILL.md | head -n 1)"
+      - run: rustup toolchain install stable --profile minimal
+      - run: rustup default stable
+      - run: rustup target add ${{ matrix.target }}
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y musl-tools
+      # Not in bash: on Windows it puts Git's own curl and a git without sh first on PATH, which the tests do not expect.
+      - run: cargo test --locked --release --manifest-path rust/Cargo.toml --target ${{ matrix.target }}
+      - run: cargo build --locked --release --manifest-path rust/Cargo.toml --target ${{ matrix.target }}
+      - shell: bash
+        run: mkdir dist && cp "rust/target/${{ matrix.target }}/release/dt${{ matrix.exe }}" "dist/${{ matrix.asset }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.asset }}
+          path: dist/
+          if-no-files-found: error
+  publish:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Six binaries and their checksums
+        working-directory: dist
+        run: |
+          test "$(ls dt-* | wc -l)" -eq 6
+          sha256sum dt-* > SHA256SUMS
+          cat SHA256SUMS
+      - run: gh release create "$GITHUB_REF_NAME" dist/* --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
+        env:
+          GH_TOKEN: ${{ github.token }}

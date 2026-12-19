@@ -1,0 +1,215 @@
+$ dt onboard --scan
+exit 0
+--- stdout
+{
+  "skillVersion": "<version>",
+  "configExists": false,
+  "audit": {
+    "findings": [],
+    "projectSkills": []
+  },
+  "agentsOnMachine": <agents>,
+  "checklist": [
+    {
+      "area": "instructions",
+      "item": "Claude Code instructions",
+      "found": []
+    },
+    {
+      "area": "instructions",
+      "item": "Codex / generic instructions",
+      "found": []
+    },
+    {
+      "area": "instructions",
+      "item": "Copilot instructions",
+      "found": []
+    },
+    {
+      "area": "instructions",
+      "item": "Agent settings and hooks",
+      "found": []
+    },
+    {
+      "area": "instructions",
+      "item": "Installed project skills",
+      "found": []
+    },
+    {
+      "area": "domain",
+      "item": "Glossary",
+      "found": []
+    },
+    {
+      "area": "domain",
+      "item": "ADRs",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Coding standards",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Naming / structure",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Test docs",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "E2E conventions",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Test runner",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "E2E runner",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Lint / format",
+      "found": []
+    },
+    {
+      "area": "standards",
+      "item": "Typecheck",
+      "found": []
+    },
+    {
+      "area": "commands",
+      "item": "Project scripts",
+      "found": []
+    },
+    {
+      "area": "commands",
+      "item": "CI",
+      "found": []
+    },
+    {
+      "area": "git",
+      "item": "Hook manager",
+      "found": []
+    },
+    {
+      "area": "git",
+      "item": "Commit rules",
+      "found": []
+    },
+    {
+      "area": "git",
+      "item": "PR template",
+      "found": []
+    },
+    {
+      "area": "sources",
+      "item": "MCP servers",
+      "found": []
+    },
+    {
+      "area": "sources",
+      "item": "API contract",
+      "found": []
+    },
+    {
+      "area": "sources",
+      "item": "Env files (names only)",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Ticket docs",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Evidence",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Retro",
+      "found": []
+    },
+    {
+      "area": "folders",
+      "item": "Gotchas",
+      "found": []
+    }
+  ],
+  "packageManager": null,
+  "commandGuesses": {},
+  "scripts": {},
+  "referenceOnly": [],
+  "capabilities": {},
+  "testExclude": null,
+  "git": {
+    "defaultBranch": "main",
+    "keyPatternGuess": null,
+    "recentSubjects": [
+      "init"
+    ],
+    "branches": [
+      "main"
+    ]
+  },
+  "hooks": {
+    "manager": {
+      "name": "git",
+      "dir": ".git/hooks"
+    },
+    "gitHooks": [],
+    "claudeHooks": [],
+    "codexHooks": false
+  },
+  "ignoredDeliveryPaths": [],
+  "instructionBlocks": {
+    "claude": "file missing",
+    "codex": "file missing",
+    "copilot": "file missing"
+  }
+}
+--- stderr
+SCAN delivering-tickets <version>; config missing
+AGENTS on this machine: <agents>
+NONE  [instructions] Claude Code instructions
+NONE  [instructions] Codex / generic instructions
+NONE  [instructions] Copilot instructions
+NONE  [instructions] Agent settings and hooks
+NONE  [instructions] Installed project skills
+NONE  [domain] Glossary
+NONE  [domain] ADRs
+NONE  [standards] Coding standards
+NONE  [standards] Naming / structure
+NONE  [standards] Test docs
+NONE  [standards] E2E conventions
+NONE  [standards] Test runner
+NONE  [standards] E2E runner
+NONE  [standards] Lint / format
+NONE  [standards] Typecheck
+NONE  [commands] Project scripts
+NONE  [commands] CI
+NONE  [git] Hook manager
+NONE  [git] Commit rules
+NONE  [git] PR template
+NONE  [sources] MCP servers
+NONE  [sources] API contract
+NONE  [sources] Env files (names only)
+NONE  [folders] Ticket docs
+NONE  [folders] Evidence
+NONE  [folders] Retro
+NONE  [folders] Gotchas
+GIT default main; key no key in recent subjects
+HOOK MANAGER git; git hooks: none; claude hooks: 0
+BLOCK claude CLAUDE.md: file missing
+BLOCK codex AGENTS.md: file missing
+BLOCK copilot .github/copilot-instructions.md: file missing

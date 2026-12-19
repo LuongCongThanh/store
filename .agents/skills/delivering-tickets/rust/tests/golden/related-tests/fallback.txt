@@ -1,0 +1,7 @@
+$ dt related-tests ./src/cart/total.ts
+exit 0
+--- stdout
+RELATED TESTS 2 (with fallback)
+  src/cart/extra.test.ts: fallback: unresolved import nearby
+  src/cart/total.test.ts: imports a changed file
+--- stderr

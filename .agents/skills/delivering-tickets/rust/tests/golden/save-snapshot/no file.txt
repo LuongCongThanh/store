@@ -1,0 +1,5 @@
+$ dt save-snapshot --key PROJ-1 --name spec --from tmp/none.md
+exit 2
+--- stdout
+--- stderr
+--from: no file tmp/none.md

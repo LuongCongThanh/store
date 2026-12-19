@@ -1,0 +1,5 @@
+$ dt set-state --key PROJ-1 --set blocked.AC3.summary=changed
+exit 1
+--- stdout
+SET RED: no array item with id or ac AC3
+--- stderr

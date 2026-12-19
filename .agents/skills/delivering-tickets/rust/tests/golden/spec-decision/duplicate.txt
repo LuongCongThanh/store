@@ -1,0 +1,5 @@
+$ dt spec-decision --key PROJ-1 --add | Q1 | AC01 | New |
+exit 1
+--- stdout
+DECISION RED: row Q1 already exists
+--- stderr

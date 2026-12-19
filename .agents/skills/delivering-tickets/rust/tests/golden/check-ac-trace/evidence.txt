@@ -1,0 +1,7 @@
+$ dt check-ac-trace --key PROJ-1
+exit 1
+--- stdout
+FAIL trace: AC02: no PASS evidence and no accepted blocker
+FAIL trace: AC09: evidence for an AC the spec does not deliver
+AC TRACE RED (spec 1395 chars)
+--- stderr
