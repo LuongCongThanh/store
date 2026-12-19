@@ -8,7 +8,7 @@
     "protectedBranches": ["main", "dev", "master"],
     "branchPattern": "^(feature|fix|chore|docs)/[a-z0-9]+(-[a-z0-9]+)*$",
     "keyPattern": "[0-9]+-[a-z0-9]+(-[a-z0-9]+)*",
-    "commitFormat": "<type>: <description>",
+    "commitFormat": "<type>: <KEY> <description>",
     "flow": "pr",
     "pushRejected": "rebase"
   },

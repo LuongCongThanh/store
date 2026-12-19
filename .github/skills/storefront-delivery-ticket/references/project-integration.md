@@ -36,11 +36,18 @@ Read `.claude/rules/process/git-workflow.md` and `docs/agents/git-flow.md` befor
 | --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Ask for an integration branch     | Use the ticket branch from `dev` under repository branch rules; inspect an existing branch before resuming.                                      |
 | Clean or accept a dirty checkout  | Preserve unrelated files, inspect overlaps and isolate eligible work per repo policy. Record pre-existing paths; never auto-stash or reset them. |
-| Default commit and push-only flow | Conventional Commits, explicit-path staging, hooks enabled, PR into `dev` with the current template and verified review result.                  |
-| Close in the delivery PR          | Set `review` and `pr` after PR creation. After merge, follow the tracker's separate docs closure PR.                                             |
-| `done` after push                 | CLI delivery state only. Verify remote PR state before setting the canonical ticket `done`.                                                      |
+| Default commit and push-only flow | Use the configured Conventional Commit format for every ticket commit, including retro. Stage explicit paths and keep hooks enabled.             |
+| Close in the delivery PR          | Open a PR into `dev` with the current template and verified review result. Close the ticket in a separate docs PR after merge.                   |
 | Amend final report/retro          | Amend only with session authorization; otherwise use an authorized corrective commit. Preserve other authors' commits.                           |
 | Update source in place            | ADR 0002: update through skills CLI, inspect changes, refresh pin/lock/mirrors and verify the overlay against the new version.                   |
+
+Keep the full ticket slug in each subject (e.g. `fix: 42-cart-total preserve the rounded subtotal`). If a rebase or amend changes a SHA, `dt check-ship` uses the slug and author date to identify the commit. After rewriting history, run `dt check-ship` before adding a separate retro commit. If two candidates share the same slug and author timestamp, verify their diffs and reconcile the recorded SHA through `dt set-state` only when the match is unique. Otherwise report the ambiguity and stop before pushing.
+
+CLI phase `done` starts phase 7. In the default `one-commit` mode the commit can still be local. On entry or resume, check the saved action, local HEAD, remote branch tip and existing PR (including merged PRs) before acting.
+
+1. If the PR already merged, verify the merge and follow the tracker's closure procedure. If it closed without merging, report that decision before reopening.
+2. Otherwise finish pending phase 7 steps, including retro and ship checks. Push missing commits, then verify the remote tip matches local HEAD. If remote status is unavailable or diverges, resolve that before reporting success.
+3. Reuse the existing PR or open one if missing. Confirm its head, base and open state before setting `review` and `pr`. Update the tracker index in the same change, push the metadata update and verify the final PR head. Keep `review` until merge.
 
 Eligible task work has Git permissions from `AGENTS.md`; outside a task, Git writes require a user request. Merge needs green CI and the user's instruction after reviewing that PR. PR creation or G2 approval does not authorize merge. The runner does not merge.
 
