@@ -6,8 +6,8 @@ import { Fragment } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-import { CategoryClient } from '@/app/[locale]/(shop)/categories/_lib/components/CategoryClient';
 import type { CategoryEntry } from '@/app/[locale]/(shop)/products/_lib/api/catalog.api';
+import { CatalogListingResults } from '@/app/[locale]/(shop)/products/_lib/components/listing/CatalogListingResults';
 import { FilterSidebar } from '@/app/[locale]/(shop)/products/_lib/components/listing/FilterSidebar';
 import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
 import { getCategoryTrail } from '@/app/[locale]/(shop)/products/_lib/utils/categoryTree';
@@ -81,7 +81,7 @@ function CategoryPageContent({ slug, categories }: { readonly slug: string; read
 
         {/* Content */}
         <div className="flex-1">
-          <CategoryClient categorySlug={slug} />
+          <CatalogListingResults categorySlug={slug} />
         </div>
       </div>
     </>

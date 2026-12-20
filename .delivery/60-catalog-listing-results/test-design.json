@@ -1,0 +1,50 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Skeleton ban đầu, nút thử lại sau lỗi, lưới cũ mờ khi chuyển trang", "Đi từ cây danh mục tới danh sách"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Loading, lỗi, rỗng và xoá lọc dùng bản dịch tiếng Anh", "Kiểm tra thủ công trang tiếng Anh với truy vấn rỗng"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Cả hai route dùng cùng quy tắc xoá lọc, kiểm tra xoá CategoryClient bằng diff", "Tải danh sách qua trang sản phẩm và danh mục"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Retry tải lại, rỗng theo URL, xoá query, chuyển trang và header đúng tổng", "Chuyển trang và quay lại đúng URL"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Không query hoặc chỉ category trả false, page, sort và giá trả true", "Giữ sort và page sau reload"]
+  },
+  {
+    "id": "AC06",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Chạy cả bộ test, lint và boundaries, typecheck, format:check, docs:check, build, E2E catalog", "Chạy hồi quy catalog Chromium"]
+  }
+]
