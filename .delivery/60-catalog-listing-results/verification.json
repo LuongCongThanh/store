@@ -1,0 +1,87 @@
+{
+  "fingerprint": "c14e5222d18610381824eddab45ef323ed6b27b82da85a878770428f940ba3b5",
+  "checks": [
+    {
+      "name": "lint",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 5821,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 4347,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "tests",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 4413,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "e2e",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 12439,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "cap:boundaries",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 1725,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:docs",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 2508,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "scope",
+      "status": "PASS",
+      "required": true,
+      "exitCode": null,
+      "durationMs": 17,
+      "reason": "ok",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "ac-trace",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 29,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:build",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 20322,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    }
+  ],
+  "summaryHash": "bcb4a1a7e95ce4a132db443e720dcbd2f67d1d39bb243512e2c14a84ef84516a"
+}

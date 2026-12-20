@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "counts page sort and price as filters",
+  "title": "counts page sort and price as filters",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-20T02:25:21.369Z"
+}

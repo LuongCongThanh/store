@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "ignores empty and category-only queries",
+  "title": "ignores empty and category-only queries",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-20T02:25:21.369Z"
+}

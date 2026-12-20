@@ -97,3 +97,16 @@ This version has breaking changes — APIs, conventions, and file structure may 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+Khối dưới do `dt onboard --write-blocks` sinh, nên giữ nguyên văn bản gốc. Trong repo này, giao ticket qua `storefront-delivery-ticket`; `delivering-tickets` nạp overlay đó qua `paths.overlay` trong `delivery.config.json`. Khối dành cho Codex; Claude Code và Copilot dùng khối trong `CLAUDE.md` và `.github/copilot-instructions.md`.
+
+<!-- delivering-tickets:start -->
+
+## Ticket delivery
+
+- To deliver or resume a ticket, use the `delivering-tickets` skill: `$delivering-tickets <KEY>`.
+- Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `.delivery/tickets/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/supporting/delivery/gotchas/`.
+- Never edit `state.json` by hand: phase changes go through the skill's `transition-state` command, other fields through `set-state`.
+- The skill's adapter for this agent: `reference/agents/codex.md` inside the skill folder.
+
+<!-- delivering-tickets:end -->
