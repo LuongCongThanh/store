@@ -50,7 +50,9 @@ it('shows a skeleton then reports the total', async () => {
   server.use(http.get(products, () => listing(1)));
   const { container } = renderWithProviders(<CatalogListingResults header={(total) => <h1>Results {total}</h1>} />);
   expect(screen.getByRole('heading')).toHaveTextContent(/^Results$/);
-  expect(container.querySelector('[aria-hidden="true"]')).toBeInTheDocument();
+  // The skeleton replaces the spinner fallback (role="status"), whose icon is also aria-hidden.
+  expect(screen.queryByRole('status')).toBeNull();
+  expect(container.querySelector('div[aria-hidden="true"]')).toBeInTheDocument();
   expect(await screen.findByRole('heading', { name: 'Results 13' })).toBeVisible();
 });
 

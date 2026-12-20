@@ -25,5 +25,5 @@ export default function ProductsClient(): React.JSX.Element {
       </header>
     );
   }
-  return <CatalogListingResults header={renderHeader} />;
+  return <CatalogListingResults categorySlug={category} header={renderHeader} />;
 }

@@ -19,6 +19,7 @@ Không sửa test cũ. Thêm CatalogListingResults.test.tsx và catalogUrlState.
 
 - pnpm exec vitest run catalogUrlState.filters.test.ts CatalogListingResults.test.tsx qua 7/7. Hai ca hàm lọc và năm ca component với hook thật, MSW.
 - pnpm test qua 702/702. pnpm lint kiểm tra 877 cạnh, pnpm typecheck, pnpm docs:check và pnpm build qua.
+- Sau review PR: ca skeleton kiểm không có spinner `role="status"`, vì icon của spinner cũng `aria-hidden`. Bỏ skeleton thì ca này fail. `ProductsClient` đọc `?category=` một lần và truyền `categorySlug`. pnpm test qua 702/702, pnpm lint và pnpm typecheck qua, prettier --check qua trên mọi file của PR.
 - pnpm exec playwright test e2e/catalog.spec.ts --project=chromium qua 3/3. Dùng cổng 3160 thay 3000 đang bận, fixture 4010. Build với NEXT_PUBLIC_SITE_URL=http://127.0.0.1:3101 API_ORIGIN=http://127.0.0.1:4011 NEXT_PUBLIC_API_MOCKING=false.
 - Không còn CategoryClient hay phép tính bộ lọc lặp trong route. Xem kết quả từng ca tại evidence/60-catalog-listing-results/INDEX.md. Công cụ ghi nhãn e2e cho cả JSON từ Vitest, bảy ca trong bảng là unit và component.
 
