@@ -5,3 +5,14 @@ Follow the storefront repository contract in [`AGENTS.md`](../AGENTS.md). [`CLAU
 Use the owner documentation linked by `AGENTS.md`: `docs/agents/runner.md` and `docs/agents/issue-tracker.md` for task flow, `docs/canonical/conventions/code-conventions.md` for code conventions, `docs/agents/ui-workflow.md` and `DESIGN.md` for UI work, and `docs/canonical/architecture/api-integration.md` for API integration. Check that a path exists before relying on it.
 
 Project skills exposed to Copilot are under `.github/skills/`; their canonical sources are in `.agents/skills/`. Follow the synchronization policy in `AGENTS.md` when editing a skill. Use the existing pnpm scripts and Vitest 4.x setup; do not call backend APIs outside `src/shared/api` or treat frontend guards as server authorization.
+
+<!-- delivering-tickets:start -->
+
+## Ticket delivery
+
+- To deliver or resume a ticket, use the `delivering-tickets` skill: "Use the /delivering-tickets skill for <KEY>".
+- Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `.delivery/tickets/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/supporting/delivery/gotchas/`.
+- Never edit `state.json` by hand: phase changes go through the skill's `transition-state` command, other fields through `set-state`.
+- The skill's adapter for this agent: `reference/agents/copilot.md` inside the skill folder.
+
+<!-- delivering-tickets:end -->
