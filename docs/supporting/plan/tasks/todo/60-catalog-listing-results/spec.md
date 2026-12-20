@@ -49,3 +49,7 @@ Hai bản đã lệch. `ProductsClient` dùng `QueryState`, skeleton, hiệu ứ
 ## Ghi chú/rủi ro
 
 - `?page=` vẫn tính là "đang lọc" như cả hai bản hiện tại; giữ nguyên hành vi này.
+
+## Comments
+
+- 2026-12-20: Ticket được nhận khi còn `todo`. Người dùng duyệt muộn và giữ `review`; không có lượt `ready-for-agent` riêng.
