@@ -1,7 +1,7 @@
 ---
-status: todo
+status: review
 blocked-by: []
-pr:
+pr: 252
 kind: docs
 approved:
   files: []
@@ -41,3 +41,7 @@ Chạy Storefront ở build production với Backend thật (`openapi-v0.7.0` tr
 
 - `pnpm build` rồi chạy production server trỏ Backend local; Playwright production config cho các route trên.
 - Không sửa test cũ; test mới chỉ thêm assertion cho hành vi trên.
+
+## Comments
+
+- 2026-12-20: Ticket được nhận khi còn `todo`. Người dùng duyệt muộn và giữ `review`; không có lượt `ready-for-agent` riêng.

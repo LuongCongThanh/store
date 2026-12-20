@@ -1,0 +1,13 @@
+{
+  "ac": "AC02",
+  "test": "TC-CAT-002",
+  "title": "TC-CAT-002",
+  "kind": "manual",
+  "result": "PASS",
+  "error": "",
+  "seconds": null,
+  "files": [],
+  "collectedAt": "2026-12-20T02:25:50.156Z",
+  "note": "Kiểm tay bằng curl và Chromium ngày 20/12/2026, không phải Playwright. Không có ảnh chụp hay log; quan sát ghi ở bảng AC của report.",
+  "source": "docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md"
+}

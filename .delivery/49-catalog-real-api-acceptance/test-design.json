@@ -1,0 +1,71 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Chỉ active thuộc nhánh công khai xuất hiện, slug ẩn trả 404 hoặc vắng mặt"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Đúng thứ tự 5 sản phẩm mới nhất và phân biệt nội dung tĩnh"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Cha gồm con và cháu, lọc size/màu, sort, tìm không dấu và trang khớp URL sau reload"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Chọn biến thể đổi ảnh, giá khuyến mãi đang hiệu lực, breadcrumb đúng và liên quan cùng danh mục"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Bản Anh hiển thị đúng, thiếu bản dịch dùng Việt"]
+  },
+  {
+    "id": "AC06",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Đo độ trễ từng route sau đổi giá, ẩn nhánh, lưu trữ, ghi ticket nếu quá hạn"]
+  },
+  {
+    "id": "AC07",
+    "traits": ["backend-dependent"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniqueChecks": {},
+    "techniques": [],
+    "cases": ["Nút thêm giỏ vẫn disabled khi chọn đủ size và màu"]
+  },
+  {
+    "id": "AC08",
+    "traits": ["validation"],
+    "layers": ["unit"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["Liên kết hợp lệ"],
+        "invalid": ["Liên kết hỏng"]
+      }
+    },
+    "techniques": ["equivalence-partition"],
+    "cases": ["Ghi lệnh, môi trường, phiên bản, kết quả và mục chưa kiểm, kiểm tra liên kết"]
+  }
+]
