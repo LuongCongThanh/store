@@ -10,9 +10,17 @@ retro-turns:
 allow-test-changes: false
 ---
 
-# Tên danh mục theo ngôn ngữ storefront
+# Spec 83: Tên danh mục theo ngôn ngữ storefront
 
-Phát hiện trong [nghiệm thu 49](../49-catalog-real-api-acceptance/report.md). Trang tiếng Anh hiện tên Việt dù API trả nameEn. Mapper toCategory chỉ giữ name. Breadcrumb và trạng thái không tìm thấy danh mục cũng đang ghi cứng tiếng Việt.
+Branch: `fix/83-category-english-names`
+
+## Problem Statement
+
+Phát hiện trong [nghiệm thu 49](../49-catalog-real-api-acceptance/report.md) (AC05). API danh mục trả cả `name` và `nameEn`, nhưng mapper `toCategory` chỉ giữ `name`. Vì vậy `/en/categories/ao-thu-49` hiện "Áo thử 49" thay cho "Trial Shirts 49". Breadcrumb và trạng thái không tìm thấy danh mục cũng ghi cứng tiếng Việt.
+
+## Solution
+
+Mapper giữ cả hai tên. Chỗ hiển thị chọn tên theo locale và dùng tên Việt khi thiếu bản dịch. Chuỗi cố định của breadcrumb và trạng thái không tìm thấy chuyển sang next-intl.
 
 ## Acceptance criteria
 
