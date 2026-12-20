@@ -7,7 +7,7 @@ import { parseCatalogFilters, parseCatalogOptionFilters, withCatalogPage } from 
 
 /**
  * PLP/Category listing: parses filters out of the URL, fetches the page, and exposes `onPageChange` as
- * the one place pagination writes back to the URL. `CategoryClient` (fixed `categorySlug`) and
+ * the one place pagination writes back to the URL. `CategoryPageClient` (fixed `categorySlug`) and
  * `ProductsClient` (`categorySlug` read from `?category=`) both render the same data through this.
  */
 export function useCatalogListing(categorySlugOverride?: string) {

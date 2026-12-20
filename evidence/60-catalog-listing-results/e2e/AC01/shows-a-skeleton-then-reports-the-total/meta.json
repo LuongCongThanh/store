@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "shows a skeleton then reports the total",
+  "title": "shows a skeleton then reports the total",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-20T02:25:21.369Z"
+}

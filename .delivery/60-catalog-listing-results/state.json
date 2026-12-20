@@ -1,0 +1,147 @@
+{
+  "key": "60-catalog-listing-results",
+  "phase": "done",
+  "type": "story",
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/60-catalog-listing-results/spec.md",
+      "version": "22573fa16dd8",
+      "snapshot": ".delivery/60-catalog-listing-results/sources/ticket.md",
+      "sha256": "22573fa16dd832accaa4847ffc434a1bc3110480175e95bfad06002fe1b5e657",
+      "fetchedAt": "2026-12-19T10:57:02.183Z"
+    }
+  },
+  "gates": {
+    "g1": "2026-12-19",
+    "g2": "2026-12-20"
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC05"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-19",
+      "handoff": {
+        "exports": [
+          "hasActiveFilters"
+        ],
+        "decisions": [
+          "category alone excluded"
+        ],
+        "forNext": [
+          "S2 listing"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC06"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-19",
+      "handoff": {
+        "exports": [
+          "CatalogListingResults"
+        ],
+        "decisions": [
+          "header accepts undefined during loading"
+        ],
+        "forNext": [
+          "verify"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "commits": [
+    {
+      "sha": "bb95ac0d8aedaf155f3ace5e8c18c6426ea560c6",
+      "date": "2026-12-20T09:27:22+07:00"
+    }
+  ],
+  "notes": {},
+  "acceptedPreexisting": [],
+  "sessions": [
+    {
+      "id": "01a28dea-026f-7850-9e57-e95e053f7813",
+      "agent": "codex",
+      "since": "2026-12-19T10:57:15.573Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-19T10:57:15.573Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-19T10:57:58.553Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-19T10:58:29.667Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-19T11:05:20.799Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-20T02:22:13.276Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-20T02:26:37.438Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-20T02:27:11.852Z"
+    },
+    {
+      "from": "ship",
+      "to": "done",
+      "at": "2026-12-20T02:27:37.914Z"
+    }
+  ],
+  "next": "delivered",
+  "title": "Kết quả danh sách catalog",
+  "mode": "full",
+  "branch": "fix/60-catalog-listing-results",
+  "url": "docs/supporting/plan/tasks/todo/60-catalog-listing-results/spec.md",
+  "lastTransition": {
+    "from": "ship",
+    "to": "done",
+    "at": "2026-12-20T02:27:37.914Z",
+    "reason": "Đã commit sau G2"
+  },
+  "currentSlice": "S2",
+  "pushMode": "one-commit",
+  "deliveryMetrics": {
+    "workers": 3,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 0,
+    "fixRounds": 0,
+    "firstPass": true
+  },
+  "delta": null,
+  "respecFrom": null
+}

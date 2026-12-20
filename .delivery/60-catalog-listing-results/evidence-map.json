@@ -1,0 +1,13 @@
+{
+  "ignores empty and category-only queries": "AC05",
+  "counts page sort and price as filters": "AC05",
+  "shows a skeleton then reports the total": "AC01",
+  "retries a failed listing in English": "AC02",
+  "hides clear filters without a filter": "AC04",
+  "clears filters on the category path": "AC04",
+  "keeps the grid visible while paging": "AC01",
+  "step:lint": "AC06",
+  "step:typecheck": "AC06",
+  "step:tests": "AC06",
+  "step:cap:boundaries": "AC03"
+}

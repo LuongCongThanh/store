@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "keeps the grid visible while paging",
+  "title": "keeps the grid visible while paging",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-20T02:25:21.369Z"
+}

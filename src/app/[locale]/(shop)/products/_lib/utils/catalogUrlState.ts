@@ -135,3 +135,8 @@ export function toSearchParams(record: Readonly<Record<string, string | readonly
   }
   return params;
 }
+
+/** A category alone defines the listing. Pagination, sorting and other filters can be cleared. */
+export function hasActiveFilters(params: Pick<URLSearchParams, 'keys'>): boolean {
+  return Array.from(params.keys()).some((key) => key !== 'category');
+}
