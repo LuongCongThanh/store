@@ -1,8 +1,8 @@
 ---
-status: in-progress
+status: review
 blocked-by:
   - 59-shop-route-structure
-pr:
+pr: 251
 kind: ui
 approved:
   files: []
