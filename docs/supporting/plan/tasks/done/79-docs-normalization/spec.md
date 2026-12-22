@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: []
 pr: 245
 kind: docs

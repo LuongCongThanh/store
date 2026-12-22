@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: []
 pr: #246
 kind: refactor

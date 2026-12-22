@@ -16,7 +16,7 @@ Branch: `fix/83-category-english-names`
 
 ## Problem Statement
 
-Phát hiện trong [nghiệm thu 49](../49-catalog-real-api-acceptance/report.md) (AC05). API danh mục trả cả `name` và `nameEn`, nhưng mapper `toCategory` chỉ giữ `name`. Vì vậy `/en/categories/ao-thu-49` hiện "Áo thử 49" thay cho "Trial Shirts 49". Breadcrumb và trạng thái không tìm thấy danh mục cũng ghi cứng tiếng Việt.
+Phát hiện trong [nghiệm thu 49](../../done/49-catalog-real-api-acceptance/report.md) (AC05). API danh mục trả cả `name` và `nameEn`, nhưng mapper `toCategory` chỉ giữ `name`. Vì vậy `/en/categories/ao-thu-49` hiện "Áo thử 49" thay cho "Trial Shirts 49". Breadcrumb và trạng thái không tìm thấy danh mục cũng ghi cứng tiếng Việt.
 
 ## Solution
 

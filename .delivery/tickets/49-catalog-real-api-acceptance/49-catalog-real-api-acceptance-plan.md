@@ -6,26 +6,26 @@ Spec: [49-catalog-real-api-acceptance-spec.md](49-catalog-real-api-acceptance-sp
 
 | Slice | AC                                             | Main files                                                                 | Unit / component tests     | E2E                               | Depends on |
 | ----- | ---------------------------------------------- | -------------------------------------------------------------------------- | -------------------------- | --------------------------------- | ---------- |
-| S1    | AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Vitest catalog và tài liệu | Playwright production và kiểm tay | —          |
+| S1    | AC01, AC02, AC03, AC04, AC05, AC06, AC07, AC08 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Vitest catalog và tài liệu | Playwright production và kiểm tay | —          |
 
 ## 1. Changes per AC
 
 | AC   | Files (new / changed)                                                      | Change                                                                                          | Strings / locale keys | Loading / error / empty |
 | ---- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | --------------------- | ----------------------- |
-| AC01 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Chỉ active thuộc nhánh công khai xuất hiện, slug ẩn trả 404 hoặc vắng mặt                       | —                     | Ghi lỗi thực tế         |
-| AC02 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Đúng thứ tự 5 sản phẩm mới nhất và phân biệt nội dung tĩnh                                      | —                     | Ghi lỗi thực tế         |
-| AC03 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Cha gồm con và cháu, lọc size/màu, sort, tìm không dấu và trang khớp URL sau reload             | —                     | Ghi lỗi thực tế         |
-| AC04 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Chọn biến thể đổi ảnh, giá khuyến mãi đang hiệu lực, breadcrumb đúng và liên quan cùng danh mục | —                     | Ghi lỗi thực tế         |
-| AC05 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Bản Anh hiển thị đúng, thiếu bản dịch dùng Việt                                                 | —                     | Ghi lỗi thực tế         |
-| AC06 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Đo độ trễ từng route sau đổi giá, ẩn nhánh, lưu trữ, ghi ticket nếu quá hạn                     | —                     | Ghi lỗi thực tế         |
-| AC07 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Nút thêm giỏ vẫn disabled khi chọn đủ size và màu                                               | —                     | Ghi lỗi thực tế         |
-| AC08 | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` | Ghi lệnh, môi trường, phiên bản, kết quả và mục chưa kiểm, kiểm tra liên kết                    | —                     | Ghi lỗi thực tế         |
+| AC01 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Chỉ active thuộc nhánh công khai xuất hiện, slug ẩn trả 404 hoặc vắng mặt                       | —                     | Ghi lỗi thực tế         |
+| AC02 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Đúng thứ tự 5 sản phẩm mới nhất và phân biệt nội dung tĩnh                                      | —                     | Ghi lỗi thực tế         |
+| AC03 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Cha gồm con và cháu, lọc size/màu, sort, tìm không dấu và trang khớp URL sau reload             | —                     | Ghi lỗi thực tế         |
+| AC04 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Chọn biến thể đổi ảnh, giá khuyến mãi đang hiệu lực, breadcrumb đúng và liên quan cùng danh mục | —                     | Ghi lỗi thực tế         |
+| AC05 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Bản Anh hiển thị đúng, thiếu bản dịch dùng Việt                                                 | —                     | Ghi lỗi thực tế         |
+| AC06 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Đo độ trễ từng route sau đổi giá, ẩn nhánh, lưu trữ, ghi ticket nếu quá hạn                     | —                     | Ghi lỗi thực tế         |
+| AC07 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Nút thêm giỏ vẫn disabled khi chọn đủ size và màu                                               | —                     | Ghi lỗi thực tế         |
+| AC08 | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` | Ghi lệnh, môi trường, phiên bản, kết quả và mục chưa kiểm, kiểm tra liên kết                    | —                     | Ghi lỗi thực tế         |
 
 Phạm vi bổ sung của AC08 cho tracker và cấu hình đã duyệt
 
-- `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md`
-- `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/plan.md`
-- `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/metric.md`
+- `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/spec.md`
+- `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/plan.md`
+- `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/metric.md`
 - `docs/supporting/plan/README.md`
 - `docs/supporting/plan/tasks/todo/83-category-english-names/spec.md`
 - `AGENTS.md`

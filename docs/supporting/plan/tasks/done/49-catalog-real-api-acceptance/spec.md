@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: []
 pr: 252
 kind: docs
@@ -34,7 +34,7 @@ Chạy Storefront ở build production với Backend thật (`openapi-v0.7.0` tr
 - [ ] PDP theo slug: ảnh theo màu (BR-CAT-05), Biến thể, Giá áp dụng = Giá khuyến mãi khi đang hiệu lực (BR-PRC-03), breadcrumb và Sản phẩm liên quan.
 - [ ] Locale vi/en: tên Category dùng bản dịch Anh, thiếu thì fallback Việt (BR-CAT-10).
 - [ ] Ghi thời gian một thay đổi từ CMS (đổi giá, ẩn Category, `archived`) hiện ra trên từng route; nếu vượt kỳ vọng thì mở Ticket về cache.
-- [ ] Add to Cart vẫn tắt (thuộc [51](../51-server-cart/spec.md)).
+- [ ] Add to Cart vẫn tắt (thuộc [51](../../todo/51-server-cart/spec.md)).
 - [ ] `report.md` có lệnh, môi trường, Contract Version và kết quả từng mục; mục chưa kiểm được ghi rõ, không ghi pass.
 
 ## Kiểm tra

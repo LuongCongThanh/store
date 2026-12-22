@@ -1,6 +1,6 @@
 # 49-catalog-real-api-acceptance: evidence index
 
-collect-evidence sinh bảng này. AC02 và AC07 là kiểm tay bằng curl và Chromium, không phải Playwright, nên không có file; quan sát nằm trong [bảng AC của report](../../docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md#acceptance-criteria-chạy-tay). AC01, 03, 04 và 06 chỉ đạt một phần, AC05 lỗi; các AC đó không có dòng ở đây.
+collect-evidence sinh bảng này. AC02 và AC07 là kiểm tay bằng curl và Chromium, không phải Playwright, nên không có file; quan sát nằm trong [bảng AC của report](../../docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md#acceptance-criteria-chạy-tay). AC01, 03, 04 và 06 chỉ đạt một phần, AC05 lỗi; các AC đó không có dòng ở đây.
 
 | AC   | Test             | Kind | Result | First error | Files | Folder                 |
 | ---- | ---------------- | ---- | ------ | ----------- | ----- | ---------------------- |
