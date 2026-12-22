@@ -1,6 +1,6 @@
 # Project integration
 
-Read before onboarding or delivering a ticket. Repository instructions govern project behavior; upstream supplies delivery mechanics. This reference records adaptations between them.
+Read before onboarding, updating or delivering a ticket. Repository instructions govern project behavior; upstream supplies delivery mechanics. This reference records the adaptations between them.
 
 ## Tracker and artifacts
 
@@ -15,6 +15,7 @@ The upstream CLI requires numbered template sections and `<KEY>-spec.md`, `<KEY>
 | Repository report and metric                       | Tracker format and measured results. Link detailed evidence instead of copying logs.                                                                                                 |
 | CLI spec/plan/report in `.delivery/tickets/<KEY>/` | Derived check inputs using upstream templates. Include canonical source path and AC mapping. Preserve AC wording; owner classification, TC IDs and test tables add execution detail. |
 | CLI state, snapshots, test design and verification | `.delivery/<key>/`, managed by upstream commands. Commit sanitized artifacts; they do not own tracker status.                                                                        |
+| Publication record                                 | Git metadata outside the working tree, managed by `dt publication`. The tracker `status` and `pr` fields remain the repository's record.                                             |
 | Test/browser evidence                              | `evidence/<KEY>/` under configured size limits; credentials and generated runner reports stay outside committed evidence.                                                            |
 | Runner state and one-file working artifacts        | `.agent-run/`, managed by the existing runner in its ignored location.                                                                                                               |
 
@@ -24,34 +25,37 @@ After an agreed requirement change, update the canonical source, refresh its sna
 
 Apply `plan-task` to produce the repository plan, then populate upstream slice/test tables and test design from its seams and file list. Both representations map every AC, including command-based verification for docs changes.
 
-Interactive delivery inherits G1, GΔ and G2. Reuse explicit approval already given in this session when it covers the same proposal; record its actual source. Never fabricate gate answers. Eligible-task Git authorization already covers branch, commit, push and PR; distinguish it from unresolved product or plan decisions.
+Interactive delivery inherits G1, GΔ and G2. Reuse explicit approval already given in this session when it covers the same proposal; record its actual source. Never fabricate gate answers. Eligible-task Git authorization covers branch, commit, push and PR; keep it apart from unresolved product or plan decisions.
+
+**Delivery target.** An eligible ticket defaults to `pr`; record the basis in spec section 5 as the `AGENTS.md` eligible-task Git authorization. A user request for an earlier endpoint (`review`, `commit`, `push`) wins and is saved with `set-state` before the next write. `pr` ends at the merge decision: CI ready, PR link reported, then wait.
 
 Under `AGENT_RUN`, the runner owns transitions, ticket writes, gates, retries, retro and Git. Read `AGENT_PHASE` and the actual guard configuration; perform only the assigned role. Keep one orchestrator and use its handoff procedure if blocked.
 
-## Git and completion
+## Git and publish
 
-Read `.claude/rules/process/git-workflow.md` and `docs/agents/git-flow.md` before Git writes.
+Read `.claude/rules/process/git-workflow.md` and `docs/agents/git-flow.md` before Git writes. Upstream phases 6–7 and `reference/pr-ci.md` run as written, with these adaptations:
 
-| Upstream behavior                 | Storefront adaptation                                                                                                                            |
-| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ask for an integration branch     | Use the ticket branch from `dev` under repository branch rules; inspect an existing branch before resuming.                                      |
-| Clean or accept a dirty checkout  | Preserve unrelated files, inspect overlaps and isolate eligible work per repo policy. Record pre-existing paths; never auto-stash or reset them. |
-| Default commit and push-only flow | Use the configured Conventional Commit format for every ticket commit, including retro. Stage explicit paths and keep hooks enabled.             |
-| Close in the delivery PR          | Open a PR into `dev` with the current template and verified review result. Close the ticket in a separate docs PR after merge.                   |
-| Amend final report/retro          | Amend only with session authorization; otherwise use an authorized corrective commit. Preserve other authors' commits.                           |
-| Update source in place            | ADR 0002: update through skills CLI, inspect changes, refresh pin/lock/mirrors and verify the overlay against the new version.                   |
+| Upstream behavior                         | Storefront adaptation                                                                                                                                                                  |
+| ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Integration branch                        | The ticket branch from `dev` named per `git.branchPattern`; inspect an existing branch before resuming.                                                                                |
+| Phase 1 dirty tree: commit, stash or keep | Recommend keep (paths into `state.acceptedPreexisting`) or a separate worktree. Other work stays uncommitted and unstashed unless the user asks for exactly that.                      |
+| Ticket commits, including the retro fold  | `git.commitFormat` with the full ticket slug; explicit paths; Husky hooks stay enabled. No AI tool name or attribution in commits, PR title, body or comments.                         |
+| Create the PR from the project template   | Into `dev`, ready for review, every required section of `.github/pull_request_template.md` filled, body passed with `--body-file`; name the ticket folder.                             |
+| `docs.ticketFlow` step after the PR opens | Unset, because closure happens after merge. Instead, in one follow-up ticket commit: `status: review` and `pr: <number>` in the ticket, the matching index row. Push it, then monitor. |
+| Merge decision                            | Ask once when ready. Merge needs green CI and the user's instruction after reviewing that PR; squash into `dev`, never `main`. PR creation or G2 approval grants no merge.             |
+| After merge                               | Close per [the tracker](../../../../docs/agents/issue-tracker.md#đóng-ticket-sau-khi-merge): a separate small docs PR sets `done`, moves the folder and updates the index.             |
 
-Keep the full ticket slug in each subject (e.g. `fix: 42-cart-total preserve the rounded subtotal`). If a rebase or amend changes a SHA, `dt check-ship` uses the slug and author date to identify the commit. After rewriting history, run `dt check-ship` before adding a separate retro commit. If two candidates share the same slug and author timestamp, verify their diffs and reconcile the recorded SHA through `dt set-state` only when the match is unique. Otherwise report the ambiguity and stop before pushing.
+The runner never merges. `.prettierignore` identifies workspace-synced files: hook and shared-rule changes belong at their owning source and follow the existing sync workflow.
 
-CLI phase `done` starts phase 7. In the default `one-commit` mode the commit can still be local. On entry or resume, check the saved action, local HEAD, remote branch tip and existing PR (including merged PRs) before acting.
+## Update
 
-1. If the PR already merged, verify the merge and follow the tracker's closure procedure. If it closed without merging, report that decision before reopening.
-2. Otherwise finish pending phase 7 steps, including retro and ship checks. Push missing commits, then verify the remote tip matches local HEAD. If remote status is unavailable or diverges, resolve that before reporting success.
-3. Reuse the existing PR or open one if missing. Confirm its head, base and open state before setting `review` and `pr`. Update the tracker index in the same change, push the metadata update and verify the final PR head. Keep `review` until merge.
+`--update`, or a newer upstream release to adopt. ADR 0002 keeps `.agents/skills/delivering-tickets` byte-identical to the pinned upstream source; upstream ADR 0010 pins releases, never `main`.
 
-Eligible task work has Git permissions from `AGENTS.md`; outside a task, Git writes require a user request. Merge needs green CI and the user's instruction after reviewing that PR. PR creation or G2 approval does not authorize merge. The runner does not merge.
-
-Apply repository attribution policy to commits, PRs and review comments. `.prettierignore` identifies workspace-synced files; hook/shared-rule changes belong at their owning source and follow the existing sync workflow.
+1. Choose a release tag of `LuongCongThanh/delivery-ticket` newer than `ref` for `delivering-tickets` in `skills-lock.json`. No tag for the wanted version → stop and ask the user to release one.
+2. Work on a branch from `dev`. Replace the folder with exactly the tag's tree: install through the skills CLI, or extract `git archive <tag>` from an upstream clone. Mirrors in `.claude/skills/` and `.github/skills/` are symlinks and follow automatically. The folder keeps its `.prettierignore` entries and is never formatted.
+3. Set `commit` (the tag's commit), `ref` and `computedHash` in `skills-lock.json`. Compute the hash with the lock v2 algorithm described in [task 31's report](../../../../docs/supporting/plan/tasks/done/31-skills-lock-integrity/report.md#cách-tính-hash-lock-version-2); confirm the algorithm first by reproducing the old hash on the old folder.
+4. Read the upstream `CHANGELOG.md` entries between the two versions and the changed phase/reference files. Update this overlay where it duplicates or contradicts them, and the version line in `docs/supporting/delivery/onboarding.md`.
+5. Run `dt onboard --verify` with the new `dt` and `DT_SKILL_ROOT` at the updated folder, then `pnpm format:check`, `pnpm docs:check`, `pnpm lint:tooling` and `pnpm test:tooling`. Report results; commit and PR only when the user asks.
 
 ## Onboarding
 

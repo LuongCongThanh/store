@@ -15,10 +15,22 @@ pub(crate) const PHASES: &[&str] = &[
     "review",
     "g2",
     "ship",
+    "publish",
     "done",
     "respec",
     "blocked",
 ];
+/// Old tickets predate deliveryTarget. Restore narrower saved instructions before writes.
+pub(crate) fn delivery_target(s: &Value) -> Result<&str, String> {
+    match s.get("deliveryTarget") {
+        None => Ok("pr"),
+        Some(v) => match word(v) {
+            target @ ("review" | "commit" | "push" | "pr") => Ok(target),
+            _ => Err("deliveryTarget must be review | commit | push | pr".into()),
+        },
+    }
+}
+
 const RESUME: &[&str] = &["spec", "plan", "code", "test-real", "verify", "review"];
 
 // Keep the JS check-state diagnostic order, including simultaneous failures.
@@ -99,6 +111,9 @@ pub fn problems(state: &Value, expected: &str, real_api: bool) -> Vec<String> {
     }
     if present(&state["type"]) && !matches!(text(&state["type"]), "story" | "bug") {
         out.push("type must be story | bug".into());
+    }
+    if let Err(error) = delivery_target(state) {
+        out.push(error);
     }
     let blocked_at_spec = phase == "blocked" && blocked.iter().all(|b| b["resumePhase"] == "spec");
     if phase != "spec" && !blocked_at_spec {

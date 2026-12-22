@@ -2,9 +2,23 @@
 
 All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
 
+## 0.6.0 (2026-12-21)
+
+- Record review, commit, push and PR endpoints independently of push timing. Restore the limit before resuming a ticket.
+- Track publication observations outside the working tree, check provider revisions and CI evidence, and reopen slices for repair. Preserve legacy done recovery.
+- Route zero-slice bugs through short G2, distinguish AC blockers from pending decisions and validate all delta work lists.
+- Check required CLI options in agent instructions and extend cross-host acceptance scenarios.
+
 ## 0.5.0 (2026-12-19)
 
 - Run an optional project script when a `gate.verification` rule matches.
+- Phase 1 recommends commit or stash over keeping other work in the tree: whole-tree checks still read a kept file.
+- G1 asks every choice the plan already shows, instead of leaving it for G2.
+- Two slices run at once only when neither selects the other's tests.
+- Review rounds write their notes within the plan and report size caps.
+- A process started for a check is stopped by its PID and its port confirmed free.
+- Real-API tests that change and restore a record save original non-sensitive values first, restore in `finally`, and reconcile pending restores on the next test-real run.
+- E2E red only on timeouts under machine load is rerun with one worker before code changes.
 
 ## 0.4.0 (2026-12-18)
 

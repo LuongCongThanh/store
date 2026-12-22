@@ -1,6 +1,6 @@
 # delivering-tickets
 
-Dùng Claude Code, Codex hoặc GitHub Copilot để xử lý một ticket Jira, GitHub issue hoặc file Markdown từ lúc đọc yêu cầu đến khi push. Công cụ `dt` lưu tiến độ trong project để bạn có thể tiếp tục ở phiên khác.
+Dùng Claude Code, Codex hoặc GitHub Copilot để xử lý một ticket Jira, GitHub issue hoặc file Markdown từ lúc đọc yêu cầu đến khi tạo PR và CI xanh. Sau đó agent hỏi bạn trước khi merge. Công cụ `dt` lưu tiến độ trong project để bạn có thể tiếp tục ở phiên khác.
 
 ## Bắt đầu
 
@@ -12,15 +12,22 @@ Nếu chưa cài skill, xem [cách cài nhanh](#cài-nhanh-bằng-một-lệnh).
 | Claude Code | `/delivering-tickets https://github.com/org/repo/issues/45` |
 | GitHub Copilot | `Use the /delivering-tickets skill for docs/tickets/login.md` |
 
-Bạn cũng có thể nói “làm ticket PROJ-260” hoặc “làm tiếp #45”. Lần đầu, agent quét project và trình cấu hình để bạn duyệt trước khi ghi. Thêm `--onboard` để rà lại cấu hình. [Hướng dẫn onboarding](reference/onboarding.md) mô tả từng bước.
+Bạn cũng có thể nói “làm ticket PROJ-260” hoặc “làm tiếp #45”. Lần đầu, agent quét project, tự cấu hình phần thông thường và gom các thay đổi cần quyền riêng để hỏi một lần. Thêm `--onboard` để rà lại cấu hình. [Hướng dẫn onboarding](reference/onboarding.md) mô tả từng bước.
 
-| Khi agent dừng | Bạn cần quyết định gì? |
+Agent tự xử lý các lựa chọn kỹ thuật đã rõ và tiếp tục qua các bước [kiểm tra quyết định](SKILL.md#gates). Bạn có thể yêu cầu dừng tại một bước cụ thể.
+
+| Bước | Khi nào cần bạn trả lời? |
 | --- | --- |
-| G1 | Duyệt phạm vi, kế hoạch, cách kiểm thử và cách push. |
-| GΔ | Nếu nguồn thay đổi sau G1, xác nhận yêu cầu mới và công việc bị ảnh hưởng. Trước đó, G1 bao gồm cả thay đổi này. |
-| G2 | Xem bằng chứng, kết quả review, thay đổi còn mở và nội dung commit. Đồng ý cho phép commit và push theo phương án đã duyệt. |
+| G1 | Yêu cầu còn mơ hồ hoặc có thay đổi quan trọng như làm mất tương thích hay ghi dữ liệu lên môi trường chung ngoài quyền đã cấp. |
+| GΔ | Nguồn mới làm thay đổi phạm vi hoặc hành vi mà bạn chưa xác nhận. |
+| G2 | Còn rủi ro chưa giải quyết, thiếu quyền truy cập hoặc có thay đổi ngoài phạm vi. |
+| Merge | PR đã sẵn sàng và CI xanh trên phiên bản mới nhất. Agent chờ bạn đồng ý trước khi merge. |
 
-Nếu bạn yêu cầu sửa thêm tại G2, agent quay lại code, kiểm thử và review rồi xin duyệt lại. Khi đổi agent, chờ phiên trước lưu tiến độ và dừng ghi. Mở cùng thư mục, giữ đúng nhánh và dùng lại mã ticket. Phiên mới khôi phục các quyết định đã lưu và hỏi tiếp những điểm còn mở.
+Bạn có thể giới hạn công việc bằng “chỉ review”, “chỉ commit ở local” hoặc “chỉ push, không tạo PR”. Skill lưu giới hạn trong `deliveryTarget` để phiên sau tiếp tục đúng phạm vi. `pushMode` chỉ quyết định thời điểm push. Với ticket cũ, agent đọc lại các quyết định đã lưu trước khi thực hiện thao tác ghi. Merge luôn cần bạn đồng ý cho đúng PR và revision.
+
+Chỉ cần nói “làm PROJ-260”. Agent tự commit, push nhánh ticket, tạo hoặc cập nhật PR và [theo dõi CI](reference/pr-ci.md). Nếu CI lỗi do ticket, agent sửa, kiểm thử, review và push lại. Mặc định này áp dụng cả với cấu hình cũ `git.flow: "push"` trừ khi bạn hoặc quy định dự án giới hạn phạm vi. Khi đổi agent, chờ phiên trước lưu tiến độ và dừng ghi. Mở cùng thư mục, giữ đúng nhánh và dùng lại mã ticket. Phiên mới khôi phục các quyết định đã lưu và hỏi tiếp những điểm còn mở.
+
+Khi theo dõi PR, `publish` là bước cuối trong `state.json`. Agent lưu trạng thái CI và lựa chọn giữ PR mở trong thư mục Git cục bộ để tránh tạo commit mới. Các phiên dùng chung bản clone sẽ nhớ lựa chọn đó. Khi đổi máy hoặc clone khác, agent cần đối chiếu lại với PR và lịch sử quyết định. Lệnh `dt publication --key PROJ-260` chỉ đọc bản ghi gần nhất. Agent dùng kết nối GitHub hoặc Azure DevOps để kiểm tra trạng thái trực tiếp.
 
 ## Kiểm tra một ticket
 

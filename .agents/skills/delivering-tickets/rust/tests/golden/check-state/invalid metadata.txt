@@ -2,7 +2,7 @@ $ dt check-state --key PROJ-1
 exit 1
 --- stdout
 FAIL state: key is missing
-FAIL state: phase must be one of spec | plan | g1 | code | test-real | verify | review | g2 | ship | done | respec | blocked
+FAIL state: phase must be one of spec | plan | g1 | code | test-real | verify | review | g2 | ship | publish | done | respec | blocked
 FAIL state: type must be story | bug
 FAIL state: branch is required from plan onward
 FAIL state: next is required from plan onward

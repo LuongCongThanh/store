@@ -7,6 +7,7 @@ spec -> verify: transition spec -> verify is not allowed
 spec -> review: transition spec -> review is not allowed
 spec -> g2: transition spec -> g2 is not allowed
 spec -> ship: transition spec -> ship is not allowed
+spec -> publish: transition spec -> publish is not allowed
 spec -> done: transition spec -> done is not allowed
 spec -> respec: ok
 spec -> blocked: ok
@@ -19,6 +20,7 @@ plan -> verify: transition plan -> verify is not allowed
 plan -> review: transition plan -> review is not allowed
 plan -> g2: transition plan -> g2 is not allowed
 plan -> ship: transition plan -> ship is not allowed
+plan -> publish: transition plan -> publish is not allowed
 plan -> done: transition plan -> done is not allowed
 plan -> respec: ok
 plan -> blocked: ok
@@ -31,6 +33,7 @@ g1 -> verify: transition g1 -> verify is not allowed
 g1 -> review: transition g1 -> review is not allowed
 g1 -> g2: transition g1 -> g2 is not allowed
 g1 -> ship: transition g1 -> ship is not allowed
+g1 -> publish: transition g1 -> publish is not allowed
 g1 -> done: transition g1 -> done is not allowed
 g1 -> respec: ok
 g1 -> blocked: ok
@@ -43,6 +46,7 @@ code -> verify: ok
 code -> review: transition code -> review is not allowed
 code -> g2: transition code -> g2 is not allowed
 code -> ship: transition code -> ship is not allowed
+code -> publish: transition code -> publish is not allowed
 code -> done: transition code -> done is not allowed
 code -> respec: ok
 code -> blocked: ok
@@ -55,6 +59,7 @@ test-real -> verify: ok
 test-real -> review: transition test-real -> review is not allowed
 test-real -> g2: transition test-real -> g2 is not allowed
 test-real -> ship: transition test-real -> ship is not allowed
+test-real -> publish: transition test-real -> publish is not allowed
 test-real -> done: transition test-real -> done is not allowed
 test-real -> respec: ok
 test-real -> blocked: ok
@@ -67,6 +72,7 @@ verify -> verify: transition verify -> verify is not allowed
 verify -> review: ok
 verify -> g2: transition verify -> g2 is not allowed
 verify -> ship: transition verify -> ship is not allowed
+verify -> publish: transition verify -> publish is not allowed
 verify -> done: transition verify -> done is not allowed
 verify -> respec: ok
 verify -> blocked: ok
@@ -79,6 +85,7 @@ review -> verify: transition review -> verify is not allowed
 review -> review: transition review -> review is not allowed
 review -> g2: ok
 review -> ship: transition review -> ship is not allowed
+review -> publish: transition review -> publish is not allowed
 review -> done: transition review -> done is not allowed
 review -> respec: ok
 review -> blocked: ok
@@ -91,6 +98,7 @@ g2 -> verify: transition g2 -> verify is not allowed
 g2 -> review: transition g2 -> review is not allowed
 g2 -> g2: transition g2 -> g2 is not allowed
 g2 -> ship: g2 -> ship requires gates.g2
+g2 -> publish: transition g2 -> publish is not allowed
 g2 -> done: transition g2 -> done is not allowed
 g2 -> respec: ok
 g2 -> blocked: transition g2 -> blocked is not allowed
@@ -103,9 +111,23 @@ ship -> verify: transition ship -> verify is not allowed
 ship -> review: transition ship -> review is not allowed
 ship -> g2: transition ship -> g2 is not allowed
 ship -> ship: transition ship -> ship is not allowed
+ship -> publish: ship -> publish requires a ticket commit
 ship -> done: ship -> done requires a ticket commit
 ship -> respec: ok
 ship -> blocked: transition ship -> blocked is not allowed
+publish -> spec: transition publish -> spec is not allowed
+publish -> plan: transition publish -> plan is not allowed
+publish -> g1: transition publish -> g1 is not allowed
+publish -> code: transition publish -> code is not allowed
+publish -> test-real: transition publish -> test-real is not allowed; test-real needs the real-api capability
+publish -> verify: transition publish -> verify is not allowed
+publish -> review: transition publish -> review is not allowed
+publish -> g2: transition publish -> g2 is not allowed
+publish -> ship: transition publish -> ship is not allowed
+publish -> publish: transition publish -> publish is not allowed
+publish -> done: transition publish -> done is not allowed
+publish -> respec: ok
+publish -> blocked: transition publish -> blocked is not allowed
 done -> spec: transition done -> spec is not allowed
 done -> plan: transition done -> plan is not allowed
 done -> g1: transition done -> g1 is not allowed
@@ -115,6 +137,7 @@ done -> verify: transition done -> verify is not allowed
 done -> review: transition done -> review is not allowed
 done -> g2: transition done -> g2 is not allowed
 done -> ship: transition done -> ship is not allowed
+done -> publish: transition done -> publish is not allowed
 done -> done: transition done -> done is not allowed
 done -> respec: ok
 done -> blocked: transition done -> blocked is not allowed
@@ -127,6 +150,7 @@ respec -> verify: ok
 respec -> review: ok
 respec -> g2: transition respec -> g2 is not allowed
 respec -> ship: respec -> ship requires respecFrom ship; respec -> ship requires gates.g2
+respec -> publish: respec -> publish requires respecFrom publish
 respec -> done: respec -> done requires respecFrom done
 respec -> respec: transition respec -> respec is not allowed
 respec -> blocked: ok
@@ -139,6 +163,7 @@ blocked -> verify: blocked -> verify requires a blocker with resumePhase verify
 blocked -> review: blocked -> review requires a blocker with resumePhase review
 blocked -> g2: transition blocked -> g2 is not allowed; blocked -> g2 requires a blocker with resumePhase g2
 blocked -> ship: transition blocked -> ship is not allowed; blocked -> ship requires a blocker with resumePhase ship
+blocked -> publish: transition blocked -> publish is not allowed; blocked -> publish requires a blocker with resumePhase publish
 blocked -> done: transition blocked -> done is not allowed; blocked -> done requires a blocker with resumePhase done
 blocked -> respec: ok
 blocked -> blocked: ok

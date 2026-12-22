@@ -302,11 +302,14 @@ pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
             "HANDOFF {previous} -> {agent}: restore decisions and pending work from disk"
         ));
     }
-    let marked = agent::mark(
-        &mut ticket.data,
-        &agent,
-        &now.to_rfc3339_opts(SecondsFormat::Millis, true),
-    )?;
+    // Monitoring must never dirty the commit that CI is testing.
+    let publishing = matches!(state::word(&ticket.data["phase"]), "publish" | "done");
+    let marked = !publishing
+        && agent::mark(
+            &mut ticket.data,
+            &agent,
+            &now.to_rfc3339_opts(SecondsFormat::Millis, true),
+        )?;
     let s = &ticket.data;
     // Planned E2E tests have a TC id and are left out by commands.e2eExclude; others need testExclude.
     let unit_accepted = items(&s["acceptedRedTests"])
@@ -388,7 +391,24 @@ pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
         .into(),
     );
     out.push(branch);
-    out.push(if agent::session(&agent).is_some() {
+    if s.get("deliveryTarget").is_some() {
+        if let Ok(target) = state::delivery_target(s) {
+            out.push(format!("DELIVERY TARGET {target}"));
+        }
+    }
+    if publishing && matches!(state::delivery_target(s).ok(), Some("push" | "pr")) {
+        let cached =
+            crate::publication::load(key)?.map_or_else(|| "unknown".into(), |v| v.to_string());
+        out.push(format!(
+            "PUBLICATION cached {cached} — refresh provider before any write"
+        ));
+        if state::delivery_target(s)? == "pr" {
+            out.push(read("reference/pr-ci.md"));
+        }
+    }
+    out.push(if publishing {
+        "SESSION read-only during publication".into()
+    } else if agent::session(&agent).is_some() {
         format!(
             "SESSION recorded ({} sessions)",
             items(&s["sessions"]).len()
@@ -417,11 +437,16 @@ pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
         || agent::session(&agent).is_none()
         || red
         || open
-        || matches!(phase, "respec" | "blocked" | "g1" | "g2" | "done")
+        || matches!(
+            phase,
+            "respec" | "blocked" | "g1" | "g2" | "publish" | "done"
+        )
     {
         out.push(read("reference/resume.md"))
     }
-    if let Some(file) = phase_file(phase, s["type"] == "bug").filter(|_| phase != "done") {
+    if let Some(file) = phase_file(phase, s["type"] == "bug")
+        .filter(|_| phase != "done" || s.get("deliveryTarget").is_some())
+    {
         out.push(read(file))
     }
     out.extend(phase_docs(&cfg, phase));

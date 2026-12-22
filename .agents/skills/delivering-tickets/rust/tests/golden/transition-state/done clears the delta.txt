@@ -2,7 +2,7 @@ $ dt transition-state --key PROJ-1 --to done --next Tiếp tục --reason approv
 exit 0
 --- stdout
 TRANSITION OK ship -> done: approved
-READ <skill>/phases/7-done.md
+READ <skill>/phases/7-publish.md
 --- stderr
 --- wrote .delivery/proj-1/state.json
 {

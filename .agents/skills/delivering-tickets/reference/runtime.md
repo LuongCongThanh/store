@@ -2,7 +2,7 @@
 
 At startup and after a tool becomes unavailable, use the tools exposed and permitted in this session. The adapter lists candidates for the host. Apply these rules to phase and companion instructions alike.
 
-- **Questions** — use an interactive question tool when available. Otherwise send numbered questions with a recommendation for each and pause. An unanswered, cancelled or preselected option stays open. Record partial answers before asking again. Only the main session asks or records gate approval.
+- **Questions** — first apply SKILL.md → *Gates*. For remaining decisions use an interactive question tool when available. Otherwise send numbered questions with a recommendation for each and wait on dependent actions. An unanswered, cancelled or preselected option stays open. Record partial answers before asking again. Only the main session asks or records gate decisions.
 - **Delegation** — apply the delegation criteria in `SKILL.md` and check tool restrictions before dispatch. If only one is available, run independent tasks sequentially. If none are available, perform the same work in the main session, persist the same artifacts and print the clear point. Follow phase 5 for review isolation.
 - **Continuation** — message the same worker when reachable. Otherwise verify ownership of open slices per `reference/resume.md` and resume from files. Check written artifacts before retrying an interrupted action.
 - **Long commands** — use background execution when available and wait for the exit status. Otherwise run synchronously. Keep only sanitized summaries and failing blocks in ticket logs. A pending command stays pending.

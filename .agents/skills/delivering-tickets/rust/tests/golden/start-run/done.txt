@@ -8,31 +8,8 @@ READ <skill>/reference/rules.md
 PHASE done (lite) | next: write the plan
 STATE OK
 BRANCH OK main
-SESSION recorded (1 sessions)
+PUBLICATION cached unknown — refresh provider before any write
+READ <skill>/reference/pr-ci.md
+SESSION read-only during publication
 READ <skill>/reference/resume.md
 --- stderr
---- wrote .delivery/proj-1/state.json
-{
-  "key": "PROJ-1",
-  "title": "Demo ticket",
-  "type": "story",
-  "phase": "done",
-  "mode": "lite",
-  "branch": "main",
-  "next": "write the plan",
-  "gates": {
-    "g1": null,
-    "g2": null
-  },
-  "slices": [],
-  "blocked": [],
-  "commits": [],
-  "sources": {},
-  "sessions": [
-    {
-      "id": "s-1",
-      "agent": "codex",
-      "since": "<time>"
-    }
-  ]
-}

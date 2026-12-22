@@ -2,4 +2,4 @@ $ dt transition-state --key PROJ-1
 exit 2
 --- stdout
 --- stderr
-Usage: transition-state --key <KEY> --to <phase> --next <action> --reason <reason> [--gate g1|g2] [--resolve-blocker <AC>]
+Usage: transition-state --key <KEY> --to <phase> --next <action> --reason <reason> [--gate g1|g2] [--resolve-blocker <AC>] [--repair <slice>]...

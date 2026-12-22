@@ -34,6 +34,7 @@ On when the project has Playwright or Cypress set up and the user approves. Off 
 - **Stable waits.** Wait for the element or the response the AC is about; never a fixed sleep, never "network idle" on an app that streams.
 - **No focused or skipped tests** are committed (`guards.forbiddenTestPatterns`, git hook).
 - **Happy case ends on the AC's screen:** run side branches (cancel, reset, error) first, so the last state is what the AC describes.
+- **Timeouts under load are not code defects yet.** Red only on timeouts while other heavy work runs on the machine → check the load, then rerun the red spec with one worker before changing code.
 - Project helpers and gotchas found at onboarding (`docs/delivery/onboarding.md`) come first; a new pitfall goes to `docs/delivery/gotchas/`.
 
 ## Evidence marks (Playwright)
@@ -48,7 +49,7 @@ With `evidence.media: false` neither produces files worth keeping; the JSON resu
 ## Steps it adds
 
 - **Plan:** each AC that changes a flow or a screen gets TC ids (`TC-<SHORT>-NNN`) and its spec file in the test table; `evidence-map.json` maps each happy-case TC to its AC.
-- **Code:** a slice that holds a TC writes and runs that spec (`<dt> slice-gate --specs`).
+- **Code:** a slice that holds a TC writes and runs that spec (`<dt> slice-gate --key <KEY> --label <slice> --specs <paths>`).
 - **Verify:** one recording run with `evidenceCommand`, output to `.delivery/<key>/logs/e2e.json` (set `jsonOutputEnv` to that path), then `<dt> collect-evidence --key <KEY> --results .delivery/<key>/logs/e2e.json`.
 - **Review:** `<dt> test-titles --base <ref>` lists the titles the ticket added; a title that does not state the outcome is renamed.
 

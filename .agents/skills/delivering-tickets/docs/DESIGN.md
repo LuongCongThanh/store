@@ -40,8 +40,8 @@ A plugin copy of the collection next to the npx copies (`mattpocock-skills@…` 
 ## Core flow
 
 ```text
-1 spec (bug: 1-bug) → 2 plan → ⛔G1 → 3 code (slices, TDD) → [test-real*] → 4 verify → 5 review (2 axes) → ⛔G2 → 6 ship → 7 done
-any phase ──(ticket source changed)──→ respec ──⛔GΔ──→ reopened slices / phases
+1 spec (bug: 1-bug) → 2 plan → G1 → 3 code (slices, TDD) → [test-real*] → 4 verify → 5 review (2 axes) → G2 → 6 ship → 7 publish (push, PR, CI, merge decision)
+any phase ──(ticket source changed)──→ respec ──GΔ──→ reopened slices / phases
 spec through review or respec ──(user chooses wait)──→ blocked
 ```
 
@@ -74,7 +74,7 @@ On only when onboarding detects what they need and the user approves. A disabled
 ## Onboarding (first run, or `--onboard`)
 
 - Scan by `reference/onboarding-checklist.md`: agent instruction files (`CLAUDE.md`, `AGENTS.md`, `.github/copilot-instructions.md`, `.claude/rules/`), glossary / ADRs (`GLOSSARY.md`, `CONTEXT.md`, `docs/adr/`), test docs (e.g. `docs/testing/`, `CONTRIBUTING.md`), project commands (`package.json` scripts, `scripts/`, `Makefile`, `pyproject.toml`, CI tasks), test / lint / e2e config, git conventions (husky, lefthook, commitlint, PR template), agent hooks, an existing retro folder, and every capability's detection signals.
-- Classify each item as *exists, use* / *exists, needs adapting* / *missing, will create*. Create or edit only after the user approves the table.
+- Classify each item as *exists, use* / *exists, needs adapting* / *missing, will create*. Use [onboarding](../reference/onboarding.md) to resolve the table.
 - **Project scripts:** a project script that fits a flow step is used for that step (written to `projectScripts` in the config); otherwise the skill's own script is used. Destructive or environment-touching scripts (`seed`, `deploy`, `db:reset`) are never run without per-run permission.
 - Result in `docs/delivery/onboarding.md` (committed), including the skill version used.
 - Glossary: `GLOSSARY.md` (as `domain-modeling` expects); `glossaryPath` in the config when the project already has another file (e.g. `CONTEXT.md`).

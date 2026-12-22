@@ -45,7 +45,7 @@ fn apply(state: &mut Value, op: &str, raw: &str) -> Result<String, String> {
     let owner = match first {
         "phase" => Some("transition-state --to"),
         "gates" => Some("transition-state --gate (or --restore-gate here)"),
-        "lastTransition" | "transitions" => Some("transition-state"),
+        "shipStart" | "shipBase" | "lastTransition" | "transitions" => Some("transition-state"),
         "sessions" => Some("start-run"),
         _ => None,
     };
@@ -143,7 +143,7 @@ pub fn phase_file(phase: &str, bug: bool) -> Option<&'static str> {
         "verify" => "phases/4-verify.md",
         "review" | "g2" => "phases/5-review.md",
         "ship" => "phases/6-ship.md",
-        "done" => "phases/7-done.md",
+        "publish" | "done" => "phases/7-publish.md",
         "respec" => "phases/respec.md",
         _ => return None,
     })
@@ -159,8 +159,8 @@ fn allowed(from: &str, to: &str) -> bool {
         "verify" => &["code", "review", "blocked", "respec"],
         "review" => &["code", "g2", "blocked", "respec"],
         "g2" => &["code", "ship", "respec"],
-        "ship" => &["code", "done", "respec"],
-        "done" => &["respec"],
+        "ship" => &["code", "publish", "done", "respec"],
+        "publish" | "done" => &["respec"],
         "respec" => &[
             "plan",
             "g1",
@@ -170,6 +170,7 @@ fn allowed(from: &str, to: &str) -> bool {
             "review",
             "blocked",
             "ship",
+            "publish",
             "done",
         ],
         "blocked" => &[
@@ -186,7 +187,7 @@ fn allowed(from: &str, to: &str) -> bool {
     };
     targets.contains(&to)
 }
-fn guards(s: &Value, to: &str, real_api: bool, resolve: &str) -> Vec<String> {
+fn guards(s: &Value, to: &str, real_api: bool, resolve: &str, repair: bool) -> Vec<String> {
     let from = text(&s["phase"]);
     let mut p = vec![];
     if !PHASES.contains(&from) {
@@ -208,8 +209,17 @@ fn guards(s: &Value, to: &str, real_api: bool, resolve: &str) -> Vec<String> {
         && commits
             .iter()
             .any(|c| text(&c["note"]).to_ascii_lowercase().contains("wip"));
+    if to == "ship" && state::delivery_target(s).is_ok_and(|target| target == "review") {
+        p.push("deliveryTarget review stops at G2".into());
+    }
+    if let Err(error) = state::delivery_target(s) {
+        p.push(error);
+    }
     let bug = from == "g1" && to == "g2" && s["type"] == "bug" && slices.is_empty();
-    if !allowed(from, to) && !wip && !bug {
+    if from == "g1" && to == "code" && s["type"] == "bug" && slices.is_empty() {
+        p.push("bug without slices requires short G2".into());
+    }
+    if !allowed(from, to) && !wip && !bug && !repair {
         p.push(format!("transition {from} -> {to} is not allowed"))
     }
     if to == "test-real" && !real_api {
@@ -230,18 +240,32 @@ fn guards(s: &Value, to: &str, real_api: bool, resolve: &str) -> Vec<String> {
     {
         p.push(format!("code -> {to} requires every slice to be done"))
     }
-    if from == "ship" && to == "done" && commits.is_empty() {
-        p.push("ship -> done requires a ticket commit".into())
+    let fresh = commits.len() as u64 > s["shipStart"].as_u64().unwrap_or(0);
+    if from == "ship" && matches!(to, "publish" | "done") {
+        if !fresh {
+            p.push(format!("ship -> {to} requires a ticket commit"))
+        }
+        if to == "done" && s["shipStart"].is_number() {
+            p.push("use publish before checking PR and CI".into())
+        }
     }
-    if from == "respec" && matches!(to, "done" | "ship") {
-        let delivered = to == "done" && s["respecFrom"] == "ship" && !commits.is_empty();
+    if from == "respec" && matches!(to, "publish" | "done" | "ship") {
+        let delivered = matches!(to, "publish" | "done") && s["respecFrom"] == "ship" && fresh;
         if s["respecFrom"] != to && !delivered {
             p.push(format!("respec -> {to} requires respecFrom {to}"))
         }
-        if to == "ship" && !commits.is_empty() {
+        if to == "ship" && fresh {
             p.push("respec -> ship requires no ticket commit yet".into())
         }
-        if !items(&s["delta"]["acs"]).is_empty() {
+        let delta = &s["delta"];
+        if !delta.is_null()
+            && (!delta.is_object()
+                || ["acs", "files", "tests", "tcs"].iter().any(|&field| {
+                    delta
+                        .get(field)
+                        .is_some_and(|v| v.as_array().is_none_or(|rows| !rows.is_empty()))
+                }))
+        {
             p.push(format!("respec -> {to} requires an empty delta"))
         }
         if to == "ship" && !present(&s["gates"]["g2"]) {
@@ -287,11 +311,28 @@ pub fn transition(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
     let s = &mut t.data;
     let at = now();
     let to = a.get("to");
-    // why: an approval covers the code the user saw. Whatever leads back to G2 makes the earlier one void.
+    let repair = a.has("repair");
+    if repair {
+        if !matches!(text(&s["phase"]), "ship" | "publish" | "done") || to != "code" {
+            return Err("--repair requires ship, publish or legacy done -> code".into());
+        }
+        for id in a.all("repair") {
+            let slice = s["slices"]
+                .as_array_mut()
+                .and_then(|v| v.iter_mut().find(|x| x["id"] == id.as_str()))
+                .ok_or_else(|| format!("unknown repair slice {id}"))?;
+            slice["status"] = json!("todo");
+        }
+        s["currentSlice"] = json!(a.all("repair").next().unwrap());
+        s["delta"] = Value::Null;
+        s["respecFrom"] = Value::Null;
+    }
+    // Any return to implementation invalidates the previous review.
     if present(&s["gates"]["g2"])
-        && (to == "g2"
+        && (repair
+            || to == "g2"
             || matches!(text(&s["phase"]), "g2" | "ship") && to == "code"
-            || s["phase"] == "respec" && !matches!(to, "ship" | "done"))
+            || s["phase"] == "respec" && !matches!(to, "ship" | "publish" | "done"))
     {
         s["gates"]["g2"] = Value::Null
     }
@@ -308,11 +349,23 @@ pub fn transition(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
         s["gates"][gate] = json!(&at[..10]);
     }
     let resolve = a.get("resolve-blocker");
-    let problems = guards(s, to, real_api, resolve);
+    let problems = guards(s, to, real_api, resolve, repair);
     if !problems.is_empty() {
         return Ok(red("transition", problems, "TRANSITION RED"));
     }
     let from = text(&s["phase"]).to_owned();
+    if to == "publish" && (from == "ship" || from == "respec" && s["respecFrom"] == "ship") {
+        let commits = items(&s["commits"]);
+        let head = crate::scope::git(&["rev-parse", "--verify", "HEAD"])?;
+        let head = head.trim();
+        if commits.last().is_none_or(|c| c["sha"] != head)
+            || commits.iter().rev().skip(1).any(|c| c["sha"] == head)
+            || s["shipBase"] == head
+            || crate::scope::git(&["branch", "--show-current"])?.trim() != text(&s["branch"])
+        {
+            return Err("publish requires the new ticket commit at HEAD on state.branch".into());
+        }
+    }
     let reason = a.get("reason");
     let bug = s["type"] == "bug";
     let mut msg = format!("TRANSITION OK {from} -> {to}: {reason}");
@@ -332,7 +385,19 @@ pub fn transition(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
             .unwrap()
             .retain(|b| b["ac"] != resolve)
     }
-    if from == "ship" && to == "done" {
+    if repair {
+        let errors = state::problems(s, "code", real_api);
+        if !errors.is_empty() {
+            return Ok(red("state", errors, "TRANSITION RED"));
+        }
+    }
+    if from == "g2" && to == "ship" {
+        s["shipStart"] = json!(items(&s["commits"]).len());
+        s["shipBase"] = json!(crate::scope::git(&["rev-parse", "--verify", "HEAD"])
+            .ok()
+            .map(|x| x.trim().to_owned()));
+    }
+    if from == "ship" && matches!(to, "publish" | "done") {
         s["delta"] = Value::Null;
         s["respecFrom"] = Value::Null
     }

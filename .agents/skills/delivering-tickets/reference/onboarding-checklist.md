@@ -52,7 +52,7 @@ What `<dt> onboard --scan` looks for. Each row: where to look, what decides *use
 | Commit format | commitlint config, an existing commit-msg hook, the last 30 commit subjects | `git.commitFormat` |
 | Branch naming | a branch rule in hooks or docs, existing branch names | `git.branchPattern` |
 | Base and protected branches | default branch, branch rules in hooks / docs | `git.baseBranch`, `git.protectedBranches`, `git.environments` |
-| PR flow | `.github/PULL_REQUEST_TEMPLATE.md`, a PR-only rule | `git.flow` (`push` / `pr`), `docs.prTemplate` |
+| PR flow | `.github/PULL_REQUEST_TEMPLATE.md`, a PR-only rule | `git.flow` (choose `pr` for ticket delivery), `docs.prTemplate` |
 | Closing a ticket | a rule in the project's docs or ticket files on what marks a ticket done (a status field, a move to another folder) | `docs.ticketFlow`: the file that states it; none found → leave it out |
 
 ## Tickets and sources

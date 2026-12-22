@@ -39,7 +39,7 @@ A thin, independently green piece of the ticket's implementation covering one or
 _Avoid_: chunk, subtask, part
 
 **Gate**:
-A point where the flow stops for the user's decision: **G1** approves the plan, **GΔ** approves a respec delta, **G2** approves shipping.
+A decision on the plan (G1), source changes (GΔ) or shipping (G2). See [gate criteria](SKILL.md#gates).
 _Avoid_: checkpoint, approval step
 
 **Check**:
