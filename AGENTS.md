@@ -85,7 +85,9 @@ pnpm build
 - Giao hoặc tiếp tục ticket trong phiên tương tác: dùng `storefront-delivery-ticket`, kế thừa `delivering-tickets` với tracker và rule của repo. `--onboard` cấu hình lần đầu; `agent-run` giữ orchestration hiện có.
 - `api-security-review` không cho phép gọi service, chạy scanner/active test hoặc dùng credentials. UI guard chỉ phục vụ UX; không coi đó là authorization phía server.
 - `.agents/skills/` là nguồn chuẩn của project skills. Những skill được expose cho Claude Code và Copilot có bản mirror chọn lọc trong `.claude/skills/` và `.github/skills/`.
-- Sửa skill tại `.agents/skills/`, cập nhật các mirror đã chọn trong cùng thay đổi và so sánh toàn bộ file (kể cả references) trước khi hoàn tất. Không sửa riêng một bản mirror.
+- Skill bên thứ ba đã có bản global (như `code-review`, `tdd`, `grill-with-docs`, `api-security-review`, `prototype`, `hallmark`) không nằm trong repo: cài global theo [danh sách skill global](docs/agents/global-skills.md) ([ADR 0010](docs/canonical/adr/0010-third-party-skills-installed-globally.md)). Agent không thấy một skill có tên ở đó thì cài theo file đó và nhờ người dùng khởi động lại phiên; trong lúc chờ, làm theo workflow tương ứng của repo và không ghi là đã gọi skill.
+- Sửa skill tại `.agents/skills/`, cập nhật các mirror đã chọn trong cùng thay đổi và so sánh toàn bộ file (kể cả references, `diff -r`) trước khi hoàn tất. Không sửa riêng một bản mirror.
+- Mirror của skill do repo tự viết là thư mục chép thật, không phải symlink: checkout Windows không bật symlink ghi symlink thành file text, và agent không nạp được skill. Mirror của skill bên ngoài theo [ADR 0002](docs/canonical/adr/0002-external-skills-byte-identical-to-upstream.md).
 - Giữ nguyên cấu hình, quyền, hooks và workflow theo định dạng riêng của từng nền tảng. Không sao chép settings cục bộ, quyền hoặc đường dẫn tuyệt đối giữa repo/máy.
 
 <!-- BEGIN:nextjs-agent-rules -->
@@ -98,15 +100,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-Khối dưới do `dt onboard --write-blocks` sinh, nên giữ nguyên văn bản gốc. Trong repo này, giao ticket qua `storefront-delivery-ticket`; `delivering-tickets` nạp overlay đó qua `paths.overlay` trong `delivery.config.json`. Khối dành cho Codex; Claude Code và Copilot dùng khối trong `CLAUDE.md` và `.github/copilot-instructions.md`.
+Khối dưới dành cho Codex; Claude Code và Copilot có khối cùng nội dung trong `CLAUDE.md` và `.github/copilot-instructions.md`, chỉ khác cách gọi skill và adapter. `dt onboard --verify` chỉ kiểm marker của khối. Chạy lại `dt onboard --write-blocks` sẽ thay nội dung bằng template của skill gốc (gọi `delivering-tickets`): sau đó đặt lại tên `storefront-delivery-ticket` trong cả ba file.
 
 <!-- delivering-tickets:start -->
 
 ## Ticket delivery
 
-- To deliver or resume a ticket, use the `delivering-tickets` skill: `$delivering-tickets <KEY>`.
+- To deliver or resume a ticket, use the project skill `storefront-delivery-ticket` (`.agents/skills/storefront-delivery-ticket/`): `$storefront-delivery-ticket <KEY>`. It runs the vendored `delivering-tickets` skill (`.agents/skills/delivering-tickets/`, pinned in `skills-lock.json`) with the storefront's rules on top.
 - Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `.delivery/tickets/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/supporting/delivery/gotchas/`.
-- Never edit `state.json` by hand: phase changes go through the skill's `transition-state` command, other fields through `set-state`.
-- The skill's adapter for this agent: `reference/agents/codex.md` inside the skill folder.
+- Never edit `state.json` by hand: phase changes go through `dt transition-state`, other fields through `dt set-state`; `dt start-run` prints the `dt` path to use.
+- The base skill's adapter for this agent: `reference/agents/codex.md` inside `.agents/skills/delivering-tickets/`.
 
 <!-- delivering-tickets:end -->

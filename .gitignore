@@ -42,7 +42,6 @@ graphify-out/
 !.claude/skills/storefront-delivery-ticket
 !.claude/skills/feature
 !.claude/skills/vitest
-!.claude/skills/api-security-review
 .agent/
 
 # debug

@@ -33,7 +33,7 @@ Under `AGENT_RUN`, the runner owns transitions, ticket writes, gates, retries, r
 
 ## Git and publish
 
-Read `.claude/rules/process/git-workflow.md` and `docs/agents/git-flow.md` before Git writes. Upstream phases 6–7 and `reference/pr-ci.md` run as written, with these adaptations:
+Read `.claude/rules/process/git-workflow.md` and `docs/agents/git-flow.md` before Git writes. The base's ship and publish phases and `reference/pr-ci.md` run as written, with these adaptations:
 
 | Upstream behavior                         | Storefront adaptation                                                                                                                                                                  |
 | ----------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -52,9 +52,9 @@ The runner never merges. `.prettierignore` identifies workspace-synced files: ho
 `--update`, or a newer upstream release to adopt. ADR 0002 keeps `.agents/skills/delivering-tickets` byte-identical to the pinned upstream source; upstream ADR 0010 pins releases, never `main`.
 
 1. Choose a release tag of `LuongCongThanh/delivery-ticket` newer than `ref` for `delivering-tickets` in `skills-lock.json`. No tag for the wanted version → stop and ask the user to release one.
-2. Work on a branch from `dev`. Replace the folder with exactly the tag's tree: install through the skills CLI, or extract `git archive <tag>` from an upstream clone. Mirrors in `.claude/skills/` and `.github/skills/` are symlinks and follow automatically. The folder keeps its `.prettierignore` entries and is never formatted.
+2. Work on a branch from `dev`. Replace the folder with exactly the tag's tree: install through the skills CLI, or extract `git archive <tag>` from an upstream clone. Its mirrors in `.claude/skills/` and `.github/skills/` are symlinks and follow automatically; this overlay reads the base by its `.agents/skills/` path, so it works where a checkout cannot create symlinks. The folder keeps its `.prettierignore` entries and is never formatted.
 3. Set `commit` (the tag's commit), `ref` and `computedHash` in `skills-lock.json`. Compute the hash with the lock v2 algorithm described in [task 31's report](../../../../docs/supporting/plan/tasks/done/31-skills-lock-integrity/report.md#cách-tính-hash-lock-version-2); confirm the algorithm first by reproducing the old hash on the old folder.
-4. Read the upstream `CHANGELOG.md` entries between the two versions and the changed phase/reference files. Update this overlay where it duplicates or contradicts them, and the version line in `docs/supporting/delivery/onboarding.md`.
+4. Read the upstream `CHANGELOG.md` entries between the two versions and the changed phase/reference files. Update this overlay where it duplicates or contradicts them (bump its `version` and add a `CHANGELOG.md` entry), and the version line in `docs/supporting/delivery/onboarding.md`.
 5. Run `dt onboard --verify` with the new `dt` and `DT_SKILL_ROOT` at the updated folder, then `pnpm format:check`, `pnpm docs:check`, `pnpm lint:tooling` and `pnpm test:tooling`. Report results; commit and PR only when the user asks.
 
 ## Onboarding
