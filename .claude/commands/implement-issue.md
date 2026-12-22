@@ -6,7 +6,7 @@ argument-hint: '<file Ticket docs/supporting/plan/tasks/todo/NN-name.md, thư m�
 
 Triển khai `$ARGUMENTS` thành một vertical slice tập trung.
 
-1. Đọc yêu cầu và kế hoạch của Ticket: mục `## Yêu cầu` và `## Kế hoạch` của file `docs/supporting/plan/tasks/todo/<NN>-<name>.md`, hoặc `spec.md` và `plan.md` của thư mục Ticket cũ (chưa có kế hoạch thì chạy skill `plan-task` trước) hoặc acceptance criteria được cung cấp, source liên quan, `AGENTS.md` và path-scoped rule áp dụng. Làm theo các bước và seam kiểm thử trong `plan.md`; xây test-first bằng skill `mattpocock-skills:tdd`. Khi `kind: ui` dùng thêm `fashion-storefront-ui-director`.
+1. Đọc yêu cầu và kế hoạch của Ticket: mục `## Yêu cầu` và `## Kế hoạch` của file `docs/supporting/plan/tasks/todo/<NN>-<name>.md`, hoặc `spec.md` và `plan.md` của thư mục Ticket cũ (chưa có kế hoạch thì chạy skill `plan-task` trước) hoặc acceptance criteria được cung cấp, source liên quan, `AGENTS.md` và path-scoped rule áp dụng. Làm theo các bước và seam kiểm thử trong `plan.md`; xây test-first bằng skill `tdd` (global, `docs/agents/global-skills.md`). Khi `kind: ui` dùng thêm `fashion-storefront-ui-director`.
 2. Dùng checklist trong `docs/canonical/conventions/code-conventions.md` để quyết định vị trí và tên của file mới trước khi tạo.
 3. Tìm component, hook, schema, endpoint, utility và constant có cùng semantics trước khi viết mới; tái sử dụng hoặc extract vào scope chung nhỏ nhất.
 4. Nếu cố ý giữ code tương tự do business rule/lifecycle khác nhau, ghi rõ axis thay đổi độc lập.

@@ -118,7 +118,7 @@ describe('happy path (D39: script commits once, pushes, opens PR into dev, never
     expect(impl?.env.AGENT_TASK_DIR).toBe(join(w.wt('01-demo'), 'docs/supporting/plan/tasks/todo/01-demo'));
     expect(reviewer?.env.AGENT_PHASE).toBe('review');
     expect(retro).toMatchObject({ resume: 'impl-1', maxTurns: 5, phase: 'retro' });
-    expect(retro?.prompt).toContain('/mattpocock-skills:retro');
+    expect(retro?.prompt).toContain('/retro');
     expect(retro?.prompt).toContain('## Đề xuất cho môi trường');
   });
 
@@ -244,7 +244,7 @@ describe('fix loop (situations 7, 14; D19)', () => {
     expect(fixes).toHaveLength(2);
     expect(fixes[1]?.req.resume).toBe('impl-1');
     expect(fixes[1]?.req.prompt).toContain('lint boom');
-    expect(fixes[1]?.req.prompt).toContain('mattpocock-skills:diagnosing-bugs');
+    expect(fixes[1]?.req.prompt).toContain('diagnosing-bugs skill');
     expect(readState(w.wt('01-demo')).fixAttempts).toBe(1);
   });
   it('7: still red after 3 fixes -> blocked', async () => {
@@ -677,7 +677,7 @@ describe('handoff on situations 7 and 8 (skill table)', () => {
     expect(out).toMatchObject({ kind: 'stopped', situation: 7 });
     const [call] = handoffCalls(w);
     expect(call?.req).toMatchObject({ resume: 'impl-1', maxTurns: 3 });
-    expect(call?.req.prompt).toContain('/mattpocock-skills:handoff');
+    expect(call?.req.prompt).toContain('/handoff');
     expect(readFileSync(join(w.wt('01-demo'), 'docs/supporting/plan/tasks/todo/01-demo/handoff.md'), 'utf8')).toContain('next: fix lint');
     const state = readState(w.wt('01-demo'));
     expect(state.turnsUsed).toBe(3 + 3 + 3 * 3); // planner + implementer + 3 fixes; the handoff is not counted

@@ -10,9 +10,9 @@ You are the implementer. Phase: `implement`. Inputs: the ticket file `AGENT_TASK
 Working method
 
 1. Read the spec and the plan first. Follow the plan's steps and seams; stay inside the spec's scope.
-2. Build test-first with the `mattpocock-skills:tdd` skill (not the `agentic-awesome-skills` one). The plan lists the seams; do not ask the human to confirm them. Follow `.claude/rules/process/testing.md`.
+2. Build test-first with the global `tdd` skill (`docs/agents/global-skills.md`), not `agentic-awesome-skills:tdd`. The plan lists the seams; do not ask the human to confirm them. Follow `.claude/rules/process/testing.md`.
 3. If the spec has `kind: ui`, also use the `fashion-storefront-ui-director` skill.
-4. Run the relevant gates (`pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`). When a gate is red, use the `mattpocock-skills:diagnosing-bugs` skill before changing code, then fix. Use the `explorer` agent for wide searches.
+4. Run the relevant gates (`pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`). When a gate is red, use the global `diagnosing-bugs` skill before changing code, then fix. Use the `explorer` agent for wide searches.
 5. Before returning `ok`, write `$AGENT_TASK_DIR/report.md` in the format of `docs/agents/issue-tracker.md` (Done, Deviations from spec and remaining risks, Old tests touched, Checks run, Acceptance criteria). Do not add the "Đề xuất cho môi trường" section; the retro step does. For a one-file Ticket the runner copies report.md into its `## Kết quả` section; never edit the ticket file (the guard denies it).
 
 Hard limits

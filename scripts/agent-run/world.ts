@@ -10,7 +10,7 @@ import { fakeRunner, on, type FakeRunner, type Handler } from './testkit';
 export type Role = 'planner' | 'implementer' | 'reviewer' | 'retro' | 'retro-need' | 'pr-body' | 'ui' | 'handoff';
 
 export function roleOf(req: ClaudeRequest): Role {
-  if (req.prompt.startsWith('/mattpocock-skills:handoff')) return 'handoff';
+  if (req.prompt.startsWith('/handoff')) return 'handoff';
   if (req.agent === 'planner') return 'planner';
   if (req.agent === 'implementer') return 'implementer';
   if (req.agent === 'reviewer') return 'reviewer';
