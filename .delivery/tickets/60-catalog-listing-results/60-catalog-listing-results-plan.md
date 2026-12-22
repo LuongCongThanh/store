@@ -1,6 +1,6 @@
 # 60-catalog-listing-results
 
-Kế hoạch gốc `docs/supporting/plan/tasks/todo/60-catalog-listing-results/plan.md`.
+Kế hoạch gốc `docs/supporting/plan/tasks/done/60-catalog-listing-results/plan.md`.
 
 ## 0. Slices
 
@@ -11,7 +11,7 @@ Kế hoạch gốc `docs/supporting/plan/tasks/todo/60-catalog-listing-results/p
 
 ## 1. Changes per AC
 
-Số đo AC06 trong `docs/supporting/plan/tasks/todo/60-catalog-listing-results/metric.md`.
+Số đo AC06 trong `docs/supporting/plan/tasks/done/60-catalog-listing-results/metric.md`.
 
 | AC   | Files (new / changed)                                                                                                                                                                                                                                                                                                                                                                                               | Change                                       | Strings / locale keys | Loading / error / empty          |
 | ---- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------- | --------------------- | -------------------------------- |
@@ -20,7 +20,7 @@ Số đo AC06 trong `docs/supporting/plan/tasks/todo/60-catalog-listing-results/
 | AC03 | `src/app/[locale]/(shop)/categories/_lib/components/CategoryClient.tsx`, `src/app/[locale]/(shop)/products/_lib/hooks/useCatalogListing.ts`, `src/app/[locale]/(shop)/products/_lib/utils/catalogUrlState.ts`                                                                                                                                                                                                       | Xoá CategoryClient và bỏ logic lọc trùng     | —                     | —                                |
 | AC04 | `src/app/[locale]/(shop)/products/_lib/components/listing/CatalogListingResults.test.tsx`                                                                                                                                                                                                                                                                                                                           | Test hook thật với MSW                       | —                     | —                                |
 | AC05 | `src/app/[locale]/(shop)/products/_lib/utils/catalogUrlState.filters.test.ts`                                                                                                                                                                                                                                                                                                                                       | Tách hàm và kiểm tra URL                     | —                     | —                                |
-| AC06 | `delivery.config.json`, `.prettierignore`, `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `docs/supporting/delivery/onboarding.md`, `docs/supporting/plan/README.md`, `docs/supporting/plan/tasks/todo/60-catalog-listing-results/spec.md`, `docs/supporting/plan/tasks/todo/60-catalog-listing-results/plan.md`, `docs/supporting/plan/tasks/todo/60-catalog-listing-results/report.md`, `metric.md` | Ghi bằng chứng kiểm tra và cấu hình đã duyệt | —                     | —                                |
+| AC06 | `delivery.config.json`, `.prettierignore`, `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `docs/supporting/delivery/onboarding.md`, `docs/supporting/plan/README.md`, `docs/supporting/plan/tasks/done/60-catalog-listing-results/spec.md`, `docs/supporting/plan/tasks/done/60-catalog-listing-results/plan.md`, `docs/supporting/plan/tasks/done/60-catalog-listing-results/report.md`, `metric.md` | Ghi bằng chứng kiểm tra và cấu hình đã duyệt | —                     | —                                |
 
 ## 2. Tests per AC
 

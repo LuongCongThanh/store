@@ -1,7 +1,7 @@
 # Report 60
 
 - **PR** [#251](https://github.com/LuongCongThanh/store/pull/251)
-- **Ngày merge** Chưa merge.
+- **Ngày merge** 2026-12-20
 
 ## Đã làm
 

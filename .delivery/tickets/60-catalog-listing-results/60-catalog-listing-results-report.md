@@ -2,7 +2,7 @@
 
 |         |                                                                        |
 | ------- | ---------------------------------------------------------------------- |
-| Ticket  | `docs/supporting/plan/tasks/todo/60-catalog-listing-results/report.md` |
+| Ticket  | `docs/supporting/plan/tasks/done/60-catalog-listing-results/report.md` |
 | Code    | `fix/60-catalog-listing-results`                                       |
 | Date    | 2026-12-20                                                             |
 | Mode    | full                                                                   |
@@ -23,7 +23,7 @@ Hai trang dùng chung kết quả và truy vấn. Giữ tiêu đề lúc tải. 
 | AC05 | Query category không là bộ lọc | catalogUrlState.filters.test.ts L6–12                | Fixture HTTP và MSW | ✅     | INDEX.md |
 | AC06 | Kiểm tra cấp repo              | pnpm lint, typecheck, test, format:check và boundary | Fixture HTTP và MSW | ✅     | INDEX.md |
 
-Evidence index: `evidence/60-catalog-listing-results/INDEX.md`. Look first: `docs/supporting/plan/tasks/todo/60-catalog-listing-results/report.md`.
+Evidence index: `evidence/60-catalog-listing-results/INDEX.md`. Look first: `docs/supporting/plan/tasks/done/60-catalog-listing-results/report.md`.
 
 ### Verification
 

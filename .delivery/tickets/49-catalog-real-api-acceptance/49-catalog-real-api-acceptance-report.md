@@ -2,7 +2,7 @@
 
 |         |                                                                            |
 | ------- | -------------------------------------------------------------------------- |
-| Ticket  | `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md` |
+| Ticket  | `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md` |
 | Code    | `docs/49-catalog-real-api-acceptance`                                      |
 | Date    | 2026-12-20                                                                 |
 | Mode    | full                                                                       |
@@ -25,7 +25,7 @@ Smoke test đã qua khi chạy lại. AC02, AC07 và AC08 đạt. Bốn ca thi�
 | AC07 | Nút disabled sau chọn biến thể               | TC-CAT-007 L10–17                   | localhost:8080 | ✅        | INDEX.md |
 | AC08 | Báo cáo môi trường và kết quả                | report.md và pnpm docs:check        | localhost:8080 | ✅        | INDEX.md |
 
-Evidence index: `evidence/49-catalog-real-api-acceptance/INDEX.md`. Look first: `docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/report.md`.
+Evidence index: `evidence/49-catalog-real-api-acceptance/INDEX.md`. Look first: `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md`.
 
 ### Verification
 

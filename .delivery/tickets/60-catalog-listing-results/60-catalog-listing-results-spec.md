@@ -1,6 +1,6 @@
 # 60-catalog-listing-results
 
-Nguồn `docs/supporting/plan/tasks/todo/60-catalog-listing-results/spec.md` · 22573fa16dd8 · full.
+Nguồn `docs/supporting/plan/tasks/done/60-catalog-listing-results/spec.md` · 22573fa16dd8 · full.
 
 ## 1. What the ticket does
 

@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                   |
 | --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [49-catalog-real-api-acceptance](../../../docs/supporting/plan/tasks/todo/49-catalog-real-api-acceptance/spec.md) |
+| Ticket          | [49-catalog-real-api-acceptance](../../../docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/spec.md) |
 | Linked docs     | Chưa tìm thấy catalog-flow.md trong workspace                                                                     |
 | API contract    | scripts/gen-api.mjs pin openapi-v0.9.0                                                                            |
 | External status | Sản phẩm trả HTTP 500 khi khảo sát local                                                                          |
