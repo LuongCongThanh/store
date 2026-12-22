@@ -26,6 +26,7 @@
     "agent-run": "tsx scripts/agent-run/index.ts",
     "verify-gates": "tsx scripts/verify-gates.ts",
     "gen:api": "node scripts/gen-api.mjs && prettier --write src/shared/api/generated/openapi.ts",
+    "hooks:sync": "node scripts/sync-codex-hooks.mjs && prettier --write .codex/hooks.json",
     "test": "vitest run src",
     "test:tooling": "vitest run scripts .claude/hooks e2e",
     "test:watch": "vitest",

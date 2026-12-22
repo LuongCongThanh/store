@@ -1,0 +1,54 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/run-hook.cjs')('.claude/hooks/format-edited.mjs')\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/run-hook.cjs')('.claude/hooks/block-dangerous-git.ts')\"",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/run-hook.cjs')('scripts/check-pr-command.mjs')\"",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Read|Edit|Write|MultiEdit|NotebookEdit|Bash|Glob|Grep",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/run-hook.cjs')('.claude/hooks/agent-guard.ts')\"",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node -e \"let r;try{r=require('child_process').execSync('git rev-parse --show-toplevel',{stdio:['ignore','pipe','ignore']})+''}catch(e){console.error('Hook skipped: open the repository root as the workspace so repository hooks can load.');process.exit(1)}require(r.trim()+'/scripts/run-hook.cjs')('.claude/hooks/implementer-stop.ts')\"",
+            "timeout": 600
+          }
+        ]
+      }
+    ]
+  }
+}
