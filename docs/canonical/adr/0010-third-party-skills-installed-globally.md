@@ -1,7 +1,7 @@
 ---
 status: accepted
 date: 2026-12-22
-implementation: partial
+implementation: done
 supersedes: [0002]
 superseded-by: []
 ---
@@ -40,4 +40,4 @@ Câu bị thay ở ADR 0002: "Skill lấy từ repo bên ngoài (các entry tron
 ## Trạng thái triển khai
 
 - Đã theo ADR: 14 skill (`api-security-review`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `emil-design-eng`, `grill-with-docs`, `grilling`, `hallmark`, `prototype`, `review-animations`, `tdd`, `to-spec`, `to-tickets`) đã ra khỏi repo; `agent/skills/` đã xoá.
-- Khác ADR: 10 skill do workspace `fashion-store` cài vào mọi repo (`shared/skills.txt`: `api-security-review`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `tdd`, `to-spec`, `to-tickets`) vẫn nằm trong danh sách của workspace. Tới khi workspace bỏ chúng khỏi `shared/skills.txt` và khỏi phần `.prettierignore` mà `scripts/sync.sh` ghi, `sync.sh --check` của workflow `Workspace` báo lệch và Sync PR kế tiếp sẽ đưa chúng trở lại. Ticket theo dõi: chưa mở; cần một ticket ở workspace `fashion-store` cho thay đổi này (checkout workspace không có trên máy lúc quyết định). Khi PR workspace đó merge, đổi `implementation` sang `done`.
+- Runner (`scripts/agent-run/`) và các agent `reviewer`, `implementer` gọi skill global bằng tên không tiền tố plugin.
