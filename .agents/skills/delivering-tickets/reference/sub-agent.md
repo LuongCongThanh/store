@@ -1,5 +1,7 @@
 # Sub-agent contract
 
+Before changing workers or sessions, save partial decisions, the next action and the slice handoff. Pass the DT prefix, ticket key, phase or slice, mode and paths. Read the assigned role here first, then rules, phase, overlay, DOCS and gotchas from start-run, state and the relevant plan and spec rows.
+
 The main session chooses the narrowest available tool set and passes one role, allowed paths, expected evidence and the return condition. Use runtime tool restrictions when available. A shell with unrestricted writes defeats read-only isolation. Prefer native read/search tools or an isolated read-only workspace. If unavailable, record the limitation and compare tracked and untracked changes before and after the task. Investigate unexpected edits and preserve unrelated work.
 
 | Role | Permitted work | Return |
@@ -15,8 +17,8 @@ Only the main session performs Git writes, PR actions, permission changes and ga
 ## Implementation contract
 
 - **Write before returning.** Everything the next step needs goes to disk: `state.json` (slice status, `handoff`, `next`, `devRecords`), plan rows you changed, your report section.
-- **Decisions belong to the user.** When you need one (an unapproved write, a blocker, a shared file outside the plan, a guard block, a scope question): record what you found in `notes` (keyed by the AC or test id) and the open decision in `next`, return it under *Needs user*, and stop. A blocker enters `blocked` only with the user's decision, so the main session writes it. The answer comes back to you with your context intact when the agent can message you; otherwise a new sub-agent resumes from disk.
-- **User-owned fields** (`gates`, `approvedMutations`, `userRequested`, `acceptedPreexisting`, `acceptedRedTests`, `approvedLargeFiles`) are written by the main session only. A red test outside the ticket goes under *Needs user* with its evidence (`phases/3-code.md` → *Inside a slice*).
+- **Decisions belong to the user.** When you need one (an unapproved write, a blocker, a shared file outside the plan, a guard block, a scope question): record what you found in `notes` (keyed by the AC or test id) and the open decision in `next`, return it under *Needs user*, and stop. The main session records blockers under `reference/blocker.md`. The answer comes back to you with your context intact when the agent can message you; otherwise a new sub-agent resumes from disk.
+- **Gate records** (`gates`) and **user-owned fields** (`approvedMutations`, `userRequested`, `acceptedPreexisting`, `acceptedRedTests`, `approvedLargeFiles`) are written by the main session only. A red test outside the ticket goes under *Needs user* with its evidence (`phases/3-code.md` → *Inside a slice*).
 - **A shared-file change in *Needs user*** carries its blast radius: how many files import it and from which modules, plus the option *leave it unchanged* with what the AC loses then.
 - **Return ≤ 15 lines**, in the config's `language`, exactly:
 

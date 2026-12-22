@@ -12,7 +12,7 @@ Use only the companions needed for the current step. Resolve each as described i
 | `prototype` | 2 plan | throwaway UI when G1 picks it |
 | `tdd` | 3 code | tests first at the G1-approved seams |
 | `code-review` | 5 review | Standards and Spec axes |
-| `pr` | 6 ship | PR body, only when config `git.flow` is `pr` |
+| `pr` | 7 publish | PR body when creating or updating the ticket PR |
 | `retro` | retro | the improvement categories and where each fix belongs (check over rule, review over implementation). User-invoked only (`disable-model-invocation`): read its `SKILL.md` and apply it, never wait for the user to run it |
 | `writing-for-agents` | retro | edits to skills, rules and agent instruction files |
 | `setup-matt-pocock-skills` | onboarding | once per repo, when the repo has never run it |

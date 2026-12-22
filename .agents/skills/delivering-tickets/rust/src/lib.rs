@@ -16,6 +16,7 @@ mod metrics;
 mod onboard;
 mod pin;
 mod project;
+mod publication;
 mod report;
 mod scope;
 mod shell;
@@ -43,7 +44,8 @@ const COMMANDS: &[(&str, &str, &[&str])] = &[
     ("start-run", "--key <KEY> [--agent claude|codex|copilot]", &["key", "agent"]),
     ("check-state", "--key <KEY> [--expect-phase <phase>]", &["key", "expect-phase"]),
     ("set-state", r#"--key <KEY> (--set <field.path>=<value> | --push <field.path>=<value>)... [--restore-gate g1|g2=<YYYY-MM-DD> --evidence "<source>"]"#, &["key", "set", "push", "restore-gate", "evidence"]),
-    ("transition-state", "--key <KEY> --to <phase> --next <action> --reason <reason> [--gate g1|g2] [--resolve-blocker <AC>]", &["key", "to", "next", "reason", "gate", "resolve-blocker"]),
+    ("publication", "--key <KEY> [--snapshot <file> [--decision hold|resume]]", &["key","snapshot","decision"]),
+    ("transition-state", "--key <KEY> --to <phase> --next <action> --reason <reason> [--gate g1|g2] [--resolve-blocker <AC>] [--repair <slice>]...", &["key", "to", "next", "reason", "gate", "resolve-blocker","repair"]),
     ("check-source-fingerprint", "--key <KEY> (--update | --check)", &["key", "check", "update"]),
     ("spec-decision", r#"--key <KEY> (--q <Qn> --decision <text> --source <text> | --add "<row>")"#, &["key", "q", "decision", "source", "add"]),
     ("check-test-design", "--key <KEY>", &["key"]),
@@ -56,7 +58,7 @@ const COMMANDS: &[(&str, &str, &[&str])] = &[
     ("collect-evidence", "--key <KEY> [--results <playwright, vitest or jest json>]... [--kind e2e|real]", &["key", "results", "kind"]),
     ("check-report", "--key <KEY>", &["key"]),
     ("check-staged", "--key <KEY> [--fix]", &["key", "fix"]),
-    ("check-ship", "--key <KEY> [--branch-only]", &["key", "branch-only"]),
+    ("check-ship", "--key <KEY> [--branch-only | --before-push]", &["key", "branch-only", "before-push"]),
     ("test-titles", "--base <ref>", &["base"]),
     ("check-contract", "--key <KEY> [--source <file|url>] [--pattern <regex>] [--accept]", &["key", "source", "pattern", "accept"]),
     ("save-snapshot", "--key <KEY> --name <name> --from <file> [--kind k] [--version v] [--url u] [--check]", &["key", "name", "from", "kind", "version", "url", "check"]),
@@ -78,6 +80,7 @@ const FLAGS: &[&str] = &[
     "update",
     "check",
     "branch-only",
+    "before-push",
     "trace",
     "trace-no-real",
     "no-real",
@@ -178,6 +181,27 @@ fn help() -> String {
     lines.join("\n")
 }
 
+fn incomplete(command: &str, arguments: &str, a: &Args) -> bool {
+    let incomplete = match command {
+        "spec-decision" => {
+            a.get("add").is_empty()
+                && (a.get("q").is_empty() || a.get("source").is_empty() || !a.has("decision"))
+        }
+        "publication" => a.has("decision") && !a.has("snapshot"),
+        "set-state" => !["set", "push", "restore-gate"].iter().any(|k| a.has(k)),
+        "transition-state" => {
+            ["to", "next", "reason"].iter().any(|k| a.get(k).is_empty())
+                || !matches!(a.get("gate"), "" | "g1" | "g2")
+        }
+        "check-source-fingerprint" => a.has("update") == a.has("check"),
+        "slice-gate" => a.get("label").is_empty(),
+        "test-titles" => a.get("base").is_empty(),
+        "save-snapshot" => a.get("name").is_empty() || a.get("from").is_empty(),
+        _ => false,
+    };
+    incomplete || arguments.starts_with("--key") && a.get("key").is_empty() && command != "metrics"
+}
+
 pub fn run(mut args: impl Iterator<Item = String>) -> Output {
     let command = args.next().unwrap_or_default();
     match command.as_str() {
@@ -197,23 +221,7 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
     }
     let a = Args::parse(args, options, WITH_WORDS.contains(&command.as_str()))?;
     let key = a.get("key");
-    let incomplete = match command.as_str() {
-        "spec-decision" => {
-            a.get("add").is_empty()
-                && (a.get("q").is_empty() || a.get("source").is_empty() || !a.has("decision"))
-        }
-        "set-state" => !["set", "push", "restore-gate"].iter().any(|k| a.has(k)),
-        "transition-state" => {
-            ["to", "next", "reason"].iter().any(|k| a.get(k).is_empty())
-                || !matches!(a.get("gate"), "" | "g1" | "g2")
-        }
-        "check-source-fingerprint" => a.has("update") == a.has("check"),
-        "slice-gate" => a.get("label").is_empty(),
-        "test-titles" => a.get("base").is_empty(),
-        "save-snapshot" => a.get("name").is_empty() || a.get("from").is_empty(),
-        _ => false,
-    };
-    if incomplete || arguments.starts_with("--key") && key.is_empty() && command != "metrics" {
+    if incomplete(&command, arguments, &a) {
         return Err(usage);
     }
     if matches!(key, "." | "..") || key.contains(['/', '\\', ':']) {
@@ -274,7 +282,20 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
     let mut ticket = Ticket::load(key, &config)?;
     let state = &ticket.data;
     match command.as_str() {
-        "check-ship" => return ship::run(&config, state, key, a.has("branch-only")),
+        "check-ship" => {
+            if a.has("before-push") {
+                if a.has("branch-only")
+                    || !matches!(state::word(&state["phase"]), "publish" | "done")
+                {
+                    return Err("before-push requires full checks in publish or legacy done".into());
+                }
+                match state::delivery_target(state)? {
+                    "push" | "pr" => (),
+                    target => return Err(format!("deliveryTarget {target} excludes push")),
+                }
+            }
+            return ship::run(&config, state, key, a.has("branch-only"));
+        }
         "check-scope" => return scope::run(&config, state, key, a.get("since")),
         "check-staged" => return staged::run(&config, state, key, a.has("fix")),
         "check-report" => return report::run(&config, state, key),
@@ -289,7 +310,10 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
     if command == "transition-state"
         && matches!(
             (state["phase"].as_str(), a.get("to")),
-            (Some("verify"), "review") | (Some("review"), "g2") | (Some("g2"), "ship")
+            (Some("verify"), "review")
+                | (Some("review"), "g2")
+                | (Some("g2"), "ship")
+                | (Some("ship"), "publish")
         )
         && (!state::items(&state["slices"]).is_empty() || verification::path(&config, key).exists())
     {
@@ -314,6 +338,7 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
                 Ok(red("state", problems, "STATE RED"))
             }
         }
+        "publication" => publication::run(&config, state, key, &a),
         "set-state" => workflow::set(&mut ticket, &a, real_api),
         "transition-state" => workflow::transition(&mut ticket, &a, real_api),
         "check-source-fingerprint" => fingerprint::run(&ticket, a.has("update")),
@@ -335,5 +360,65 @@ fn read_json(path: &Path) -> Result<Option<Value>, String> {
             .map_err(|_| format!("Invalid JSON in {}", path.display())),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
         Err(e) => Err(format!("Cannot read {}: {e}", path.display())),
+    }
+}
+
+#[cfg(test)]
+mod instruction_tests {
+    use super::*;
+
+    #[test]
+    fn documented_commands_include_required_options() {
+        fn collect(path: PathBuf, files: &mut Vec<PathBuf>) {
+            if path.is_dir() {
+                for entry in std::fs::read_dir(path).unwrap() {
+                    collect(entry.unwrap().path(), files);
+                }
+            } else if path.extension().is_some_and(|ext| ext == "md") {
+                files.push(path);
+            }
+        }
+        let root = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+            .parent()
+            .unwrap();
+        let mut files = vec![];
+        for dir in ["SKILL.md", "phases", "reference", "capabilities"] {
+            collect(root.join(dir), &mut files);
+        }
+        let mut failures = vec![];
+        for path in files {
+            for (i, line) in std::fs::read_to_string(&path).unwrap().lines().enumerate() {
+                for example in line.split("<dt> ").skip(1) {
+                    let example = example.split('`').next().unwrap();
+                    let mut tokens = example.split_whitespace();
+                    let Some(command) = tokens.next() else {
+                        continue;
+                    };
+                    let Some((_, usage, allowed)) =
+                        COMMANDS.iter().find(|(name, ..)| *name == command)
+                    else {
+                        continue;
+                    };
+                    // Markdown examples contain quoted prose and placeholders. Check the option names only.
+                    let mut args = Args::default();
+                    for option in tokens.filter_map(|t| t.strip_prefix("--")) {
+                        if allowed.contains(&option) {
+                            args.options.insert(
+                                option.into(),
+                                vec![if option == "gate" { "g1" } else { "value" }.into()],
+                            );
+                        }
+                    }
+                    if incomplete(command, usage, &args) {
+                        failures.push(format!("{}:{} {example}", path.display(), i + 1));
+                    }
+                }
+            }
+        }
+        assert!(
+            failures.is_empty(),
+            "Missing required options:\n{}",
+            failures.join("\n")
+        );
     }
 }

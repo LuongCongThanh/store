@@ -26,7 +26,7 @@ Entered from `phases/1-spec.md` step 1 when the ticket is a bug (`state.type = "
    Write the verdicts as the *Trace* table of spec section 1. Classify each `bug` line `local` / `display` / `external` as in `phases/1-spec.md` step 5.
 4. **Gaps.** Every line not `bug`, `fixed, not deployed` or `fixed on base` is a gap: apply `phases/1-spec.md` steps 7–8 and its *Default answers*, and ask the rest now, before diagnosis, so it covers only real bugs. *Not a bug* → that AC's owner column says `not a bug (PO)`, behaviour and tests unchanged. *Is a bug* → verdict `bug`. Every answer is a section 5 row. Every AC still gets a test-table row (`—` in each column for `not a bug` and `fixed on base`); a `fixed on base` line's owner column says ``fixed on base (`<sha>`)``, so no check asks it for a test.
 
-   No `bug` line left → skip steps 5–7: the plan holds the regression test of each `fixed, not deployed` line. No such test → no code: plan no slice; once G1 is approved, `<dt> transition-state --to g2 --gate g1 --next "present short G2" --reason "bug needs no code"` (allowed only for a bug with no slices), then a short G2 (verdict table, report, commit message) before phase 6, whose commit holds the docs only.
+   No `bug` line left → skip steps 5–7: the plan holds the regression test of each `fixed, not deployed` line. If no regression test remains, plan zero slices and follow [G1 routing](2-plan.md#g1-routing).
 5. **Diagnose** the `bug` lines locally or with one implementer (the return adds the red command, the ranked hypotheses and the root cause). Run the `diagnosing-bugs` companion skill, its phases up to instrumenting; the fix phases run in phase 3. Loops, cheapest first:
    - a unit test at the seam the code map points to, with the reported data as a fixture;
    - an E2E test with the reported response as a mocked route (capability `e2e`);
@@ -34,7 +34,7 @@ Entered from `phases/1-spec.md` step 1 when the ticket is a bug (`state.type = "
    - a real-API E2E only when the symptom needs that environment's state.
 
    The environment that showed the bug cannot be reached and the local one does not show it → *needs user*: the user gives the captured response or HAR (redacted), replayed as a fixture.
-6. **Local or external.** Root cause outside this project → its AC is `external`: draft the request (`templates/external-request.md`) for G1. Every AC `external` → `reference/blocker.md` with `resumePhase: "spec"`, then `<dt> transition-state --to blocked --next "recheck external blockers" --reason "all bug lines are blocked externally"`, stop.
+6. **Local or external.** Root cause outside this project → its AC is `external`: draft the request (`templates/external-request.md`) for G1. Every AC `external` → `reference/blocker.md` with `resumePhase: "spec"`, then `<dt> transition-state --key <KEY> --to blocked --next "recheck external blockers" --reason "all bug lines are blocked externally"`, stop.
 7. **Seam for the regression test.** Name the seam where a test exercises the bug pattern as it occurs at the call site. Only a shallower seam exists → that is the finding, for G1 (test at the shallow seam with the gap noted, or a refactor the user picks).
 8. **Write `docs/tickets/<KEY>/<KEY>-spec.md`** from `templates/spec.md`: section 1 holds the bug block and the *Trace* table. Store `state.bug`, then `<dt> transition-state --key <KEY> --to plan --next "phase 2: plan the regression slice" --reason "bug spec and diagnosis complete"`.
 

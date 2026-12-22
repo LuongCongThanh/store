@@ -1,6 +1,6 @@
 # Onboarding (first run in a project, or `--onboard`)
 
-Goal: fit the flow to the project by reusing what it already has, creating only what is missing, and only after the user approves. Main session.
+Goal: fit the flow to the project by reusing what it already has, creating only what is missing, within the authorized setup scope. Main session.
 
 ## Steps
 
@@ -13,8 +13,8 @@ Goal: fit the flow to the project by reusing what it already has, creating only 
    - **Docs:** the project's standards, test docs, naming and E2E conventions, glossary, ADR folder, retro folder, PR template → their paths go to config `docs` / `paths`.
    - **Agents:** `agents` defaults to the agents found on the machine.
    - **Audit** `audit.findings` and `audit.projectSkills` from the scan. Inspect each cited line for context, including scoped exceptions. Compare all hosts’ test commands, package manager lockfiles, Git permissions and hooks. Identify conflicting or repeated rules and missing verification commands. Show severity, source locations, impact and proposed owner of each shared rule. Match repeated tasks to existing skills or capabilities before proposing additions. Use [verification rules](verification.md) to propose path checks only for relevant changes.
-4. **Ask** the user to approve the table (grouped: commands and scripts; capabilities; hooks; docs and paths; agents; files to create). Nothing is written before the answer.
-5. **Write**, per the answer:
+4. **Resolve the table** using prior authorization and project conventions. Proceed with routine project-local configuration for the requested setup. Group uncovered changes to hooks, persistent agent instructions, installations, permissions or conflicting project rules into one decision before those writes.
+5. **Write** within that scope:
    - `delivery.config.json` (schema `<skill>/config/delivery.config.schema.json`);
    - `docs/delivery/onboarding.md` from `templates/onboarding.md`: the classified table, the decisions, the skill version used;
    - the hooks (`hook-templates/HOOKS.md`): `<dt> install-hooks --guards <list> [--agent-hooks claude]` prints the plan; rerun with `--write` (and `--merge` for each overlap the user chose to merge, `--upgrade` to move an existing pin or replace Node.js hooks). Commit the hook folder; every other clone runs `sh <paths.hooks>/dt.sh setup` once. `guards.gitHooks` in the config lists the guards taken from the skill;

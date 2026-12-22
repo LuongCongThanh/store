@@ -1,6 +1,6 @@
 # Phase 2 — plan
 
-Goal: a plan the user can approve at G1 in one pass, written to `docs/tickets/<KEY>/<KEY>-plan.md` from `templates/plan.md`. Only when an AC needs a new module, shared component or interface (not a change inside an existing feature), run the `codebase-design` companion skill for that part first.
+Goal: a verifiable plan for G1, written to `docs/tickets/<KEY>/<KEY>-plan.md` from `templates/plan.md`. Only when an AC needs a new module, shared component or interface (not a change inside an existing feature), run the `codebase-design` companion skill for that part first.
 
 **Lite mode:** no plan file. Fill spec section 6 with steps 1, 2 (test table and `test-design.json`, `check-test-design` green), 4 and 5, write the evidence map of step 6, set one slice `S1` with every `local` / `display` AC (none to code → no slice, `phases/1-bug.md` step 4), then run G1.
 
@@ -41,11 +41,16 @@ Before selecting tests consult [verification by change](../reference/verificatio
    Write the slice table into plan section 0 and `state.slices` (`status: "todo"`), `currentSlice` = the first ready slice.
 8. `<dt> transition-state --key <KEY> --to g1 --next "present G1" --reason "plan and slices complete"`, then `<dt> check-state --key <KEY>` (rejects missing dependencies, duplicate ids, cycles), then **G1** (SKILL.md → *Gates*).
 
-   Always covered: mode and slices; AC owners; the test table (layer and case per AC; bug: regression seam and root cause with ranked hypotheses); shared files; proposed ADRs; open questions from phase 1, each tied to an AC (rows settled by `default:` go in the summary table only); `pushMode` (`one-commit`, or `each` when the user wants every commit pushed).
+   Always covered: mode and slices; AC owners; the test table (layer and case per AC; bug: regression seam and root cause with ranked hypotheses); shared files; proposed ADRs; open questions from phase 1, each tied to an AC (rows settled by `default:` go in the summary table only); every choice the plan already shows (an export, a counting rule, a style value), summarized with its basis; `pushMode` (`one-commit`, or `each` when the user wants every commit pushed).
 
-   Covered when they apply: the write list; data the project cannot create + the drafted external request; an external service not ready → wait, or build against the contract with fixtures plus an alignment step; the branch rename from `<dt> check-ship --branch-only`; pre-existing violations of step 5; visual ACs: mockup files present, or values to ask for; a new screen whose mockup is missing or ambiguous → the option *throwaway UI first* (`prototype` companion skill, deleted before the first slice).
+   Covered when they apply: the write list; data the project cannot create + the drafted external request; an external service not ready → wait, or build against the contract with fixtures plus an alignment step; the branch rename from `<dt> check-ship --key <KEY> --branch-only`; pre-existing violations of step 5; visual ACs: mockup files present, or values to ask for; a new screen whose mockup is missing or ambiguous → the option *throwaway UI first* (`prototype` companion skill, deleted before the first slice).
 
-   On approval store `gates.g1` (via `--gate g1`), `approvedMutations` and `pushMode`, run `<dt> transition-state --key <KEY> --to code --gate g1 --next "phase 3: start currentSlice" --reason "G1 approved"`, then print the clear point. A needed external request does not stop phase 3: build against fixtures and add the AC to `blocked` with the decision G1 gave (`"continue"`).
+## G1 routing
+
+Store approved mutations and push mode. Close G1 with exactly one transition, then print the clear point.
+
+- Bug with zero slices → `<dt> transition-state --key <KEY> --to g2 --gate g1 --next "present short G2" --reason "G1: <decision basis>, no regression work"`. Continue at [short G2](5-review.md#short-g2).
+- Otherwise → `<dt> transition-state --key <KEY> --to code --gate g1 --next "phase 3: start currentSlice" --reason "G1: <decision basis>"`. For an external request with a recorded `continue` decision, build against fixtures and keep the AC in `blocked`.
 
 ## Done when
 

@@ -452,7 +452,7 @@ fn transitions() {
     );
 }
 
-const PHASES: [&str; 12] = [
+const PHASES: [&str; 13] = [
     "spec",
     "plan",
     "g1",
@@ -462,6 +462,7 @@ const PHASES: [&str; 12] = [
     "review",
     "g2",
     "ship",
+    "publish",
     "done",
     "respec",
     "blocked",
@@ -917,7 +918,14 @@ fn a_respec_without_changes_after_the_commit_goes_on_to_done() {
     };
     assert_eq!(respec(json!({})), (0, json!("2026-01-02")));
     assert_eq!(respec(json!({"commits":[]})).0, 1);
-    assert_eq!(respec(json!({"delta":{"acs":["AC01"]}})).0, 1);
+    for field in ["acs", "files", "tests", "tcs"] {
+        assert_eq!(respec(json!({"delta":{(field):["change"]}})).0, 1);
+        assert_eq!(respec(json!({"delta":{(field):"malformed"}})).0, 1);
+    }
+    assert_eq!(
+        respec(json!({"delta":{"base":"abc","acs":[],"files":[]}})).0,
+        0
+    );
     assert_eq!(respec(json!({"respecFrom":"code"})).0, 1);
 }
 
@@ -1043,4 +1051,27 @@ fn delivery_metrics_count_rework_without_guessing_cost() {
         assert_eq!(data[0]["phaseSeconds"]["g2"], 60);
         assert!(data[0]["tokens"].is_null());
     }
+}
+
+#[test]
+fn no_slice_bug_uses_short_g2_and_review_stops_there() {
+    let p = ticket(json!({"phase":"g1","type":"bug","slices":[],"deliveryTarget":"review"}));
+    let go = |to: &str, gate: &str| {
+        p.dt(&args(
+            "transition-state",
+            &["--to", to, "--gate", gate, "--next", "n", "--reason", "r"],
+        ))
+    };
+    go("code", "g1").code(1).has("short G2");
+    go("g2", "g1").code(0);
+    go("ship", "g2").code(1).has("deliveryTarget review");
+    assert_eq!(p.json(STATE)["phase"], "g2");
+    assert!(p.json(STATE)["gates"]["g2"].is_null());
+    p.dt(&args("set-state", &["--set", "deliveryTarget=merge"]))
+        .code(1)
+        .has("deliveryTarget");
+    assert_eq!(p.json(STATE)["deliveryTarget"], "review");
+    p.dt(&args("set-state", &["--set", "deliveryTarget=commit"]))
+        .code(0);
+    go("ship", "g2").code(0);
 }

@@ -165,7 +165,10 @@ pub fn run(cfg: &Value, s: &Value, key: &str, since: &str, no_real: bool) -> Out
             errors.push(format!("{id}: test row for an AC the spec does not have"))
         }
     }
-    if matches!(s["phase"].as_str(), Some("review" | "g2" | "ship" | "done")) {
+    if matches!(
+        s["phase"].as_str(),
+        Some("review" | "g2" | "ship" | "publish" | "done")
+    ) {
         if let Some(index) = read(&format!("{}INDEX.md", directories(cfg, key)[2]))? {
             evidence(&owners, s, &index, &mut errors)?
         }

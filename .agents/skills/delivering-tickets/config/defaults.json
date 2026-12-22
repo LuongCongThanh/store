@@ -12,7 +12,7 @@
     "commitFormat": "<KEY>: <description>",
     "exemptSubjectPattern": "^(Merge |Revert |fixup! |squash! |amend! )",
     "commitLanguage": "en",
-    "flow": "push",
+    "flow": "pr",
     "pushRejected": "merge",
     "environments": {}
   },

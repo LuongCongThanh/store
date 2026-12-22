@@ -1624,6 +1624,50 @@ fn verification_distinguishes_missing_required_checks_and_irrelevant_changes() {
 }
 
 #[test]
+fn publication_rechecks_the_actual_commit_after_hooks() {
+    let p = project(json!({"commands":{"testFiles":"echo green"}}), &[]);
+    p.git(&["switch", "-c", "feat/PROJ-1-demo"]);
+    p.write(
+        STATE,
+        state(json!({"phase":"g2","slices":[{"id":"S1","status":"done"}]})),
+    );
+    p.write("src/discount.js", "reviewed");
+    full_verify(&p).code(0);
+    let step = |to: &str, extra: &[&str]| {
+        p.dt(&args(
+            "transition-state",
+            &[&["--to", to, "--next", "n", "--reason", "r"][..], extra].concat(),
+        ))
+    };
+    step("ship", &["--gate", "g2"]).code(0);
+    p.write("src/discount.js", "changed by hook");
+    let sha = p.commit("PROJ-1: update discount");
+    p.dt(&args(
+        "set-state",
+        &["--push", &format!("commits={}", json!({"sha":sha}))],
+    ))
+    .code(0);
+    step("publish", &[]).code(1).has("STALE");
+    step("code", &["--repair", "S1"]).code(0);
+    assert!(p.json(STATE)["gates"]["g2"].is_null());
+    step("verify", &[]).code(1);
+    p.dt(&args("set-state", &["--set", "slices.S1.status=done"]))
+        .code(0);
+    step("verify", &[]).code(0);
+    full_verify(&p).code(0);
+    step("review", &[]).code(0);
+    step("g2", &[]).code(0);
+    step("ship", &["--gate", "g2"]).code(0);
+    let sha = p.commit("PROJ-1: refresh evidence");
+    p.dt(&args(
+        "set-state",
+        &["--push", &format!("commits={}", json!({"sha":sha}))],
+    ))
+    .code(0);
+    step("publish", &[]).code(0);
+}
+
+#[test]
 fn verification_rule_runs_optional_project_script_only_when_paths_match() {
     let cfg = json!({
         "commands":{"testFiles":"echo fine"},

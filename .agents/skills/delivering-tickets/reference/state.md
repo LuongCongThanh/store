@@ -33,7 +33,7 @@
   "acceptedPreexisting": [],
   "acceptedRedTests": [{ "id": "TC-ORD-006", "reason": "red 2/3 on HEAD", "since": "2026-10-19" }],
   "notes": { "Q3": "contract has no rateDate; the endpoint on staging returns it" },
-  "commits": [], "pushMode": "one-commit",
+  "commits": [], "deliveryTarget": "pr", "pushMode": "one-commit",
   "sessions": [], "transitions": [], "lastTransition": null
 }
 ```
@@ -41,18 +41,21 @@
 ## Fields
 
 - `type`: `story | bug`. `bug` (bug only): `{ "origins": [...], "redCommand", "rootCause": "<file:line — mechanism — probe>", "seam", "debugTags": [...] }`.
+- `shipStart` and `shipBase` are owned by `transition-state`. At G2 → ship they capture the prior commit count and HEAD. Append the current commit exactly once. Earlier commits belong to prior cycles.
+- `publish` is the final tracked phase. Legacy `done` uses the same recovery procedure. [Provider observations and merge holds](pr-ci.md#record-an-observation) are stored separately in the repository’s Git common directory under `dt-publication`. They are shared across local worktrees, not across clones.
+- `deliveryTarget` sets the [last authorized action](../SKILL.md#delivery-target). Restore legacy limits before writes. `pushMode` controls timing within that limit.
 - `branch`: the integration branch. `pushMode`: `one-commit | each`, set at G1; unset reads as `one-commit`.
-- `phase`: `spec | plan | g1 | code | test-real | verify | review | g2 | ship | done | respec | blocked`. `test-real` only with capability `real-api`.
+- `phase`: `spec | plan | g1 | code | test-real | verify | review | g2 | ship | publish | done | respec | blocked`. `test-real` only with capability `real-api`.
 - During `phase: "spec"` the state may lack `branch`, `next` and `mode`; from `plan` onward all three are required.
 - `slices[]`: ids unique, every `dependsOn` exists, no cycles; `status` `todo → code → done`; `startedAt` written with `code`. `handoff` ≤ 5 lines, only what later slices reuse; a work log belongs nowhere.
 - `sources.<name>`: `{ kind, ref, version, snapshot }`. `kind` ∈ `jira | github | markdown | confluence | notion | google-docs | url | openapi | file`; `version` is what the source reports (timestamp, version number, or the content sha256 for a file / markdown ticket). `apiContract` (capability `api-contract`) adds `pattern` and `scopedSha256`. `null` = not used.
-- `source-fingerprints.json` (next to the state): sha256 of every snapshot and mockup file; `<dt> check-source-fingerprint --check` detects local changes, `--update` runs only after phase 1 or respec saves an accepted version.
+- `source-fingerprints.json` (next to the state): sha256 of every snapshot and mockup file; `<dt> check-source-fingerprint --key <KEY> --check` detects local changes, `--update` runs only after phase 1 or respec saves an accepted version.
 - `delta` (respec only, until its commit): `{ acs, files, tests, tcs, base }`.
 - `blocked[]`: `ac`, `summary`, `since`, `request`, `recheck` (exit 0 = fixed), `decision` (`wait | continue | wip-commit`), `resumePhase` (`spec | plan | code | test-real | verify | review`). `check-state` rejects an incomplete item.
 - `approvedMutations` / `devRecords` (capability `real-api`): writes approved at G1 / writes made.
 - `approvedLargeFiles`: paths over `evidence.maxFileMB` the user agreed to commit; `check-staged` passes them.
-- User-owned fields (listed in `reference/sub-agent.md`) are written after the user's answer.
-- `gates.g2` is cleared when the ticket enters `g2`, or leaves `respec` for work on the code: an approval covers only what the user saw.
+- The main session records `gates` under SKILL.md → *Gates*. Other user-owned fields require the corresponding user decision.
+- `gates.g2` is cleared when the ticket enters `g2`, or leaves `respec` for work on the code: recheck the new diff against the authorization.
 - `acceptedPreexisting`: files of other work, never staged; an entry ending in `/` keeps a whole folder.
 - `notes`: the reasoning behind each spec section 5 answer, keyed by its id, read only when the answer is challenged; and what a sub-agent found for an open *needs user* item, keyed by AC or test id.
 - `next`: the one concrete next action, rewritten after every step.

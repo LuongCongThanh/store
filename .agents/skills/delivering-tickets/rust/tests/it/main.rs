@@ -9,5 +9,6 @@ mod install;
 mod install_hooks;
 mod installer;
 mod onboard;
+mod publication;
 mod server;
 mod state;
