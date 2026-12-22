@@ -16,7 +16,7 @@ Ngày quyết định: 30/11/2026, maintainer chọn trong phiên thảo luận 
 
 Skill lấy từ repo bên ngoài (các entry trong `skills-lock.json`) được giữ đúng từng byte như nguồn tại `commit` đã pin. (Thay một phần bởi [ADR 0010](0010-third-party-skills-installed-globally.md): skill bên thứ ba đã có bản global cùng tên ra khỏi repo; câu này chỉ áp cho các skill bên ngoài còn ở lại.) Không định dạng, sửa chữ hay căn bảng các file này trong repo. `computedHash` là hash (lock version 2) của chính nội dung nguồn đó, nên cài lại bằng skills CLI từ `commit` đã pin cho ra cùng hash.
 
-`.prettierignore` liệt kê từng thư mục skill bên ngoài (không loại cả `.agents/skills/`), vì skill do repo tự viết vẫn phải qua Prettier. Mirror trong `.claude/skills/` và `.github/skills/` của skill bên ngoài là symlink tới `.agents/skills/`. (Ghi chú 2026-12-07: 10 skill do workspace cài (`shared/skills.txt`) là bản chép, không phải symlink: `scripts/sync.sh` của workspace cài bằng `--copy` vì repo commit thư mục thật, và symlink thay thư mục đã track làm hỏng backup `git stash` của lint-staged.)
+`.prettierignore` liệt kê từng thư mục skill bên ngoài (không loại cả `.agents/skills/`), vì skill do repo tự viết vẫn phải qua Prettier. Mirror trong `.claude/skills/` và `.github/skills/` của skill bên ngoài là symlink tới `.agents/skills/`. (Ghi chú 2026-12-07: 10 skill do workspace cài (`shared/skills.txt`) là bản chép, không phải symlink: `scripts/sync.sh` của workspace cài bằng `--copy` vì repo commit thư mục thật, và symlink thay thư mục đã track làm hỏng backup `git stash` của lint-staged. Ghi chú 2026-12-22: 10 skill này đã ra khỏi repo theo [ADR 0010](0010-third-party-skills-installed-globally.md).)
 
 ## Các phương án đã cân nhắc
 

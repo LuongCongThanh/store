@@ -10,7 +10,7 @@ Project skills exposed to Copilot are under `.github/skills/`; their canonical s
 
 ## Ticket delivery
 
-- To deliver or resume a ticket, use the project skill `storefront-delivery-ticket` (`.github/skills/storefront-delivery-ticket/`, a copy of `.agents/skills/storefront-delivery-ticket/`): "Use the /storefront-delivery-ticket skill for <KEY>". It runs the vendored `delivering-tickets` skill (`.agents/skills/delivering-tickets/`, pinned in `skills-lock.json`) with the storefront's rules on top.
+- To deliver or resume a ticket, use the project skill `storefront-delivery-ticket` (`.github/skills/storefront-delivery-ticket/`, a copy of `.agents/skills/storefront-delivery-ticket/`): "Use the /storefront-delivery-ticket skill for <KEY>". It runs the vendored `delivering-tickets` skill (`.agents/skills/delivering-tickets/`, pinned in `skills-lock.json`) with the storefront's rules on top; do not use a global `delivering-tickets` for a ticket here.
 - Config: `delivery.config.json`. Ticket state: `.delivery/<key>/state.json`. Ticket docs: `.delivery/tickets/<KEY>/`. Evidence: `evidence/<KEY>/`. Project lessons: `docs/supporting/delivery/gotchas/`.
 - Never edit `state.json` by hand: phase changes go through `dt transition-state`, other fields through `dt set-state`; `dt start-run` prints the `dt` path to use.
 - The base skill's adapter for this agent: `reference/agents/copilot.md` inside `.agents/skills/delivering-tickets/`.

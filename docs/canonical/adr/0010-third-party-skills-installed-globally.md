@@ -10,8 +10,6 @@ superseded-by: []
 
 ## Bối cảnh
 
-Ngày quyết định: 22/12/2026, maintainer chọn trong phiên thảo luận về skill `storefront-delivery-ticket`.
-
 [ADR 0002](0002-external-skills-byte-identical-to-upstream.md) giữ mọi skill bên ngoài trong `.agents/skills/`, kèm mirror trong `.claude/skills/` và `.github/skills/`, đúng từng byte như `commit` đã pin. Trên máy của maintainer, hầu hết các skill đó đã cài global (`~/.agents/skills/`, với link trong `~/.claude/skills/`), nên mỗi agent thấy hai bản cùng tên với nội dung khác nhau. Repo be-demo đã chuyển sang cài global (ADR 0034 của be-demo).
 
 ## Quyết định
@@ -22,6 +20,7 @@ Ngày quyết định: 22/12/2026, maintainer chọn trong phiên thảo luận 
   - `delivering-tickets`: bản vendor được pin là nền của `storefront-delivery-ticket`, `$schema` của `delivery.config.json` và lệnh `dt` của runner.
   - `vitest`: skill do repo tự viết cho Vitest của storefront; bản global cùng tên là một skill khác.
   - `storefront-delivery-ticket` và các skill khác do repo tự viết.
+- `prototype` trong repo là bản của `emilkowalski/skills`; bản global cùng tên là của `mattpocock/skills`, bản mà `storefront-workflow` vốn chọn. Repo dùng bản global đó.
 - Thư mục cũ `agent/skills/` (không agent nào đọc) bị xoá.
 
 Câu bị thay ở ADR 0002: "Skill lấy từ repo bên ngoài (các entry trong `skills-lock.json`) được giữ đúng từng byte" giờ chỉ áp cho các skill bên ngoài còn ở lại repo.
@@ -41,4 +40,4 @@ Câu bị thay ở ADR 0002: "Skill lấy từ repo bên ngoài (các entry tron
 ## Trạng thái triển khai
 
 - Đã theo ADR: 14 skill (`api-security-review`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `emil-design-eng`, `grill-with-docs`, `grilling`, `hallmark`, `prototype`, `review-animations`, `tdd`, `to-spec`, `to-tickets`) đã ra khỏi repo; `agent/skills/` đã xoá.
-- Khác ADR: 10 skill do workspace `fashion-store` cài vào mọi repo (`shared/skills.txt`: `api-security-review`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `tdd`, `to-spec`, `to-tickets`) vẫn nằm trong danh sách của workspace. Tới khi workspace bỏ chúng khỏi `shared/skills.txt` và khỏi phần `.prettierignore` mà `scripts/sync.sh` ghi, `sync.sh --check` của workflow `Workspace` báo lệch và Sync PR kế tiếp sẽ đưa chúng trở lại. Khi PR workspace đó merge, đổi `implementation` sang `done`.
+- Khác ADR: 10 skill do workspace `fashion-store` cài vào mọi repo (`shared/skills.txt`: `api-security-review`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `grill-with-docs`, `grilling`, `tdd`, `to-spec`, `to-tickets`) vẫn nằm trong danh sách của workspace. Tới khi workspace bỏ chúng khỏi `shared/skills.txt` và khỏi phần `.prettierignore` mà `scripts/sync.sh` ghi, `sync.sh --check` của workflow `Workspace` báo lệch và Sync PR kế tiếp sẽ đưa chúng trở lại. Ticket theo dõi: chưa mở; cần một ticket ở workspace `fashion-store` cho thay đổi này (checkout workspace không có trên máy lúc quyết định). Khi PR workspace đó merge, đổi `implementation` sang `done`.
