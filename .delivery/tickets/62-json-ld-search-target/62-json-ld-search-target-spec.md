@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                      |
 | --------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [62-json-ld-search-target](../../../docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md) · 6bbe2d54028a |
+| Ticket          | [62-json-ld-search-target](../../../docs/supporting/plan/tasks/done/62-json-ld-search-target/spec.md) · 6bbe2d54028a |
 | Linked docs     | `docs/canonical/architecture/README.md`                                                                              |
 | API contract    | —                                                                                                                    |
 | External status | —                                                                                                                    |

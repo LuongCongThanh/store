@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                                     |
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [62-json-ld-search-target](../../../docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md) — JSON-LD tìm kiếm của site trỏ tới `/search` |
+| Ticket  | [62-json-ld-search-target](../../../docs/supporting/plan/tasks/done/62-json-ld-search-target/spec.md) — JSON-LD tìm kiếm của site trỏ tới `/search` |
 | Code    | `fix/62-json-ld-search-target` — commits: `git log --oneline --grep "62-json-ld-search-target"`                                                     |
 | Date    | 2026-12-23                                                                                                                                          |
 | Mode    | full (slice S1)                                                                                                                                     |

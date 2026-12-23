@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                              |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [63-git-tests-ignore-hook-env](../../../docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) · fcffde725a4b |
+| Ticket          | [63-git-tests-ignore-hook-env](../../../docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/spec.md) · fcffde725a4b |
 | Linked docs     | —                                                                                                                            |
 | API contract    | —                                                                                                                            |
 | External status | —                                                                                                                            |

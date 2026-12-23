@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                                                             |
 | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [63-git-tests-ignore-hook-env](../../../docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md) — Test tạo repo git tạm không bị biến GIT_* của hook làm lệch |
+| Ticket  | [63-git-tests-ignore-hook-env](../../../docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/spec.md) — Test tạo repo git tạm không bị biến GIT_* của hook làm lệch |
 | Code    | `fix/63-git-tests-ignore-hook-env` — commits: `git log --oneline --grep "63-git-tests-ignore-hook-env"`                                                                     |
 | Date    | 2026-12-23                                                                                                                                                                  |
 | Mode    | full (slice S1)                                                                                                                                                             |

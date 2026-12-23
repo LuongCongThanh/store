@@ -1,6 +1,6 @@
 # 58-flaky-backend-client-abort-test: Plan
 
-Spec: [58-flaky-backend-client-abort-test-spec.md](58-flaky-backend-client-abort-test-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/plan.md`.
+Spec: [58-flaky-backend-client-abort-test-spec.md](58-flaky-backend-client-abort-test-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/plan.md`.
 
 ## 0. Slices
 
@@ -14,7 +14,7 @@ Spec: [58-flaky-backend-client-abort-test-spec.md](58-flaky-backend-client-abort
 | ---- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- | --------------------- | ----------------------- |
 | AC01 | src/shared/api/backend-client.ts                                                                                                                                                                                                                                     | `send` chờ fetch và đọc body song song với `rejectOnAbort(signal)`, gỡ listener ở `finally`         | —                     | —                       |
 | AC02 | src/shared/api/backend-client.test.ts                                                                                                                                                                                                                                | handler `stalledSizes` kết thúc khi bị huỷ; test huỷ trước khi request; test fetch không nghe abort | —                     | —                       |
-| AC03 | docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/plan.md, docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/report.md, docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md, docs/supporting/plan/README.md | timeout chốt chặn 1 s cho request bị huỷ; `testTimeout` giữ 10 s; gate repo                         | —                     | —                       |
+| AC03 | docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/plan.md, docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/report.md, docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/spec.md, docs/supporting/plan/README.md | timeout chốt chặn 1 s cho request bị huỷ; `testTimeout` giữ 10 s; gate repo                         | —                     | —                       |
 
 Shared files (G1 approves each): `src/shared/api/backend-client.ts` là transport dùng chung của browser và server client; thay đổi chỉ thêm đường kết thúc khi signal huỷ, không đổi mapping lỗi hay request gửi đi.
 
