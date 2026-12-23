@@ -15,6 +15,8 @@ Riêng Storefront:
 
 `.github/workflows/ci.yml` chạy trên mọi PR và khi push vào `main`/`dev`, gồm các job: Commit message policy, Documentation, Lint & format, OpenAPI contract, Typecheck, Unit tests, Tooling tests (Windows), Unit coverage, Production build, Production browser (Chromium). Build dùng URL placeholder công khai khai báo trong workflow; không cần credential production. Job OpenAPI contract cần truy cập nguồn contract đã pin. `pr-title.yml` kiểm tiêu đề PR; `pr-body.yml` kiểm các mục của template và AI attribution.
 
+`publish-image.yml` chạy sau khi `CI` xanh cho một lần push vào `dev` (hoặc chạy tay): build `Dockerfile` và đẩy `ghcr.io/luongcongthanh/fashion-store:dev` cùng `:sha-<7 ký tự>` lên GHCR. Máy demo tự kéo tag `dev`, nên merge PR vào `dev` là tự deploy demo. URL công khai ghi vào bản build lấy từ biến repository `DEMO_SITE_URL`.
+
 ## Quy trình làm việc
 
 1. Đọc spec của task và diff hiện tại; làm tiếp việc đang dở trước khi nhận task khác. Việc bảo trì tương tác mà maintainer yêu cầu rõ được làm ngay trong checkout hiện tại. Task runner vẫn chỉ nhận task theo vòng đời task.
