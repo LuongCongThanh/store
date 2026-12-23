@@ -137,6 +137,7 @@ const eslintConfig = tseslint.config(
       'src/**/*.d.ts',
       '.skills/**',
       '.claude/**',
+      '.codex/**',
       '.agent/**',
       '.agents/**',
     ],

@@ -31,5 +31,5 @@ Skill lấy từ repo bên ngoài (các entry trong `skills-lock.json`) được
 
 ## Trạng thái triển khai
 
-- Đã theo ADR: 10 skill bên ngoài còn ở lại repo (`delivering-tickets` và 9 skill chưa có bản global) có tên trong `.prettierignore` (ba vị trí).
+- Đã theo ADR: 5 skill bên ngoài còn ở lại repo (`delivering-tickets` và 4 skill chưa có bản global) có tên trong `.prettierignore` (ba vị trí).
 - Ngày 22/12/2026, [ADR 0010](0010-third-party-skills-installed-globally.md) đưa 14 skill ra khỏi repo, trong đó có 10 skill do workspace cài vào mọi repo (`shared/skills.txt` của workspace). Phần còn lệch nằm ở mục _Trạng thái triển khai_ của ADR 0010: workspace vẫn liệt kê 10 skill đó, nên Sync PR kế tiếp sẽ đưa chúng trở lại cho tới khi workspace bỏ chúng.

@@ -1,19 +1,5 @@
 {
   "skills": {
-    "animation-vocabulary": {
-      "commit": "107aeda7d9886d25bb812097a30a05bda3e5a92f",
-      "computedHash": "9c7f01918f4bacf2378c8644155f3cfc875244afba6047feac7e1bda8b65eefd",
-      "skillPath": "skills/animation-vocabulary/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "apple-design": {
-      "commit": "56de6f5d6642f761b5e17629fccf53e303b3da9b",
-      "computedHash": "4752d2d4207173cf812960e8c1308103aab1786a4919e571d6722653f56b9696",
-      "skillPath": "skills/apple-design/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
     "delivering-tickets": {
       "commit": "6ec68739765cb673d04ed30e7453693e511dabb5",
       "computedHash": "c5466a4cba6eaed532b3fed46e2a729aea714767774f4b935c141def6d8cd6d7",
@@ -22,32 +8,11 @@
       "source": "LuongCongThanh/delivery-ticket",
       "sourceType": "github"
     },
-    "find-animation-opportunities": {
-      "commit": "86cf9f7d91c6de0215cbb2e36fccfe6c8127a841",
-      "computedHash": "e62e151525e9269ab118aeeff57cc121aa2923091ff75a85c523a35a01fad20c",
-      "skillPath": "skills/find-animation-opportunities/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
     "frontend-a11y": {
       "commit": "4adeee6732a12d1540f49a4d50a38ce8c97f9a53",
       "computedHash": "a75b4ef44b6b14f0eef8e48238f6e8e15c44cf3d329bf517e6bbc471de74efd2",
       "skillPath": "skills/frontend-a11y/SKILL.md",
       "source": "affaan-m/ECC",
-      "sourceType": "github"
-    },
-    "improve-animations": {
-      "commit": "86cf9f7d91c6de0215cbb2e36fccfe6c8127a841",
-      "computedHash": "d1fd903616de3877eb28102be78a19f0585f09e073d719dae2485960317e8c87",
-      "skillPath": "skills/improve-animations/SKILL.md",
-      "source": "emilkowalski/skills",
-      "sourceType": "github"
-    },
-    "pick-ui-library": {
-      "commit": "f6f79ca1d8e9e2d82c8b90d7481b70ca66f4adfb",
-      "computedHash": "cbfae520514ad32123b55dc8e7fd28ab909ee1ace522744b4e4d447238e04cd9",
-      "skillPath": "skills/pick-ui-library/SKILL.md",
-      "source": "emilkowalski/skills",
       "sourceType": "github"
     },
     "playwright-best-practices": {
@@ -65,8 +30,8 @@
       "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
       "skillPath": "skills/react-best-practices/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
