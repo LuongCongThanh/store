@@ -48,10 +48,10 @@
     "ticket": {
       "kind": "markdown",
       "url": "docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md",
-      "version": "fcffde725a4b",
-      "snapshot": ".delivery/63-git-tests-ignore-hook-env/sources/ticket.md",
-      "sha256": "fcffde725a4b3d84109603b69b9c7f399a1ac7f1924057375f02d942ffab7230",
-      "fetchedAt": "2026-12-23T01:43:28.798Z"
+      "version": "0413a9ead732",
+      "snapshot": ".delivery/63-git-tests-ignore-hook-env/sources/ticket-0413a9ead732.md",
+      "sha256": "0413a9ead73267c5af1b0fd0ca950fbb8e2c71580a0d9e35273d4b66724d995e",
+      "fetchedAt": "2026-12-23T02:07:50.119Z"
     },
     "apiContract": null
   },
@@ -66,6 +66,11 @@
     {
       "sha": "fcf786287862dde3c9c935630d0dc03b5fa69fe4",
       "date": "2026-12-23T09:03:34+07:00"
+    },
+    {
+      "sha": "94c45b8f18632bfc924c796e8c3df52175ba8051",
+      "date": "2026-12-23T09:07:57+07:00",
+      "note": "tracker: status review, PR 261"
     }
   ],
   "sessions": [
