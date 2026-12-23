@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 blocked-by:
   - 59-shop-route-structure
 pr:
