@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "drops every GIT_ variable and keeps the rest",
+  "title": "drops every GIT_ variable and keeps the rest",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T02:02:47.115Z"
+}

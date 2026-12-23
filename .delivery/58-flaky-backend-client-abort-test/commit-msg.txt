@@ -1,0 +1,15 @@
+fix: 58-flaky-backend-client-abort-test end requests when their signal aborts
+
+- send races the fetch and the body read against rejectOnAbort(signal), so the
+  client's own timeout ends a request as REQUEST_TIMEOUT and a caller abort as
+  REQUEST_CANCELED even when the abort never reaches the fetch [AC01, AC02]
+- root cause: the signal that new Request(..., { signal }) derives is held only
+  through a WeakRef; a request waiting on a handler that never answers is
+  unreferenced, GC collects that signal and the abort is lost. A forced-GC probe
+  hung 40 of 40 rounds before the fix and none after; it was not the abort order
+- an abort reason that is not an Error now maps to REQUEST_CANCELED
+- tests: the stalled handler settles once aborted, the canceled request has a
+  1 s guard timeout, new cases for a signal aborted before the request starts
+  and for a fetch that ignores abort; 200 separate runs green, slowest test
+  38 ms; the 10 s test timeout is unchanged [AC03]
+- docs: plan, report, spec digest, state, evidence

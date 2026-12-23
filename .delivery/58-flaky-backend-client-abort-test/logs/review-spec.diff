@@ -1,0 +1,117 @@
+diff --git a/src/shared/api/backend-client.test.ts b/src/shared/api/backend-client.test.ts
+index 70c47b0..b690bd1 100644
+--- a/src/shared/api/backend-client.test.ts
++++ b/src/shared/api/backend-client.test.ts
+@@ -32,4 +32,18 @@ function sizesAcceptingNewToken(seen: Array<string | null>) {
+ }
+ 
++/** Far below the 10 s test timeout: a request that should have been canceled fails fast as REQUEST_TIMEOUT. */
++const GUARD_TIMEOUT_MS = 1_000;
++
++/** A sizes endpoint that never answers and settles only once its request is aborted. */
++function stalledSizes() {
++  return http.get(
++    `${ORIGIN}/api/v1/sizes`,
++    ({ request }) =>
++      new Promise<Response>((resolve) => {
++        request.signal.addEventListener('abort', () => resolve(HttpResponse.error()), { once: true });
++      }),
++  );
++}
++
+ /** A refresh endpoint that answers with `response`, recording each request. */
+ function refreshEndpoint(calls: Request[], response: () => Response = () => HttpResponse.json({ accessToken: 'token-new' })) {
+@@ -197,12 +211,39 @@ describe('backend client: failures without a response', () => {
+ 
+   it('maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED', async () => {
+-    server.use(http.get(`${ORIGIN}/api/v1/sizes`, () => new Promise<never>(() => undefined)));
++    server.use(stalledSizes());
+ 
+     await expect(client({ timeoutMs: 20 }).api.GET('/api/v1/sizes')).rejects.toMatchObject({ status: 0, code: 'REQUEST_TIMEOUT' });
+ 
++    // The guard timeout turns a lost cancel into a wrong code instead of a hang.
++    const controller = new AbortController();
++    const pending = client({ timeoutMs: GUARD_TIMEOUT_MS }).api.GET('/api/v1/sizes', { signal: controller.signal });
++    controller.abort();
++    await expect(pending).rejects.toMatchObject({ status: 0, code: 'REQUEST_CANCELED' });
++  });
++
++  it.each([
++    { reason: undefined, label: 'the default reason' },
++    { reason: 'navigated away', label: 'a reason that is not an Error' },
++  ])('maps a signal aborted before the request starts to REQUEST_CANCELED, with $label', async ({ reason }) => {
++    server.use(stalledSizes());
++    const controller = new AbortController();
++    controller.abort(reason);
++
++    await expect(client({ timeoutMs: GUARD_TIMEOUT_MS }).api.GET('/api/v1/sizes', { signal: controller.signal })).rejects.toMatchObject({
++      status: 0,
++      code: 'REQUEST_CANCELED',
++    });
++  });
++
++  it('ends on its timeout or a caller abort even when the fetch never sees the abort', async () => {
++    const deafFetch = vi.fn<typeof fetch>(() => new Promise<never>(() => undefined));
++
++    await expect(client({ timeoutMs: 20, fetch: deafFetch }).api.GET('/api/v1/sizes')).rejects.toMatchObject({ status: 0, code: 'REQUEST_TIMEOUT' });
++
+     const controller = new AbortController();
+-    const pending = client().api.GET('/api/v1/sizes', { signal: controller.signal });
++    const pending = client({ timeoutMs: GUARD_TIMEOUT_MS, fetch: deafFetch }).api.GET('/api/v1/sizes', { signal: controller.signal });
+     controller.abort();
+     await expect(pending).rejects.toMatchObject({ status: 0, code: 'REQUEST_CANCELED' });
++    expect(deafFetch).toHaveBeenCalledTimes(2);
+   });
+ });
+diff --git a/src/shared/api/backend-client.ts b/src/shared/api/backend-client.ts
+index 34d19f6..2b8c56c 100644
+--- a/src/shared/api/backend-client.ts
++++ b/src/shared/api/backend-client.ts
+@@ -42,4 +42,29 @@ function noResponseError(error: unknown, timedOut: boolean): ApiError {
+ }
+ 
++/**
++ * A promise that rejects once the signal aborts: with its reason, or an `AbortError` when the reason is
++ * not an `Error`. `send` races the fetch against it, so a timeout or a cancel ends the request even when
++ * the abort never reaches the fetch: the signal that `new Request(..., { signal })` derives is held only
++ * weakly, and a fetch nothing else references (a stalled mock) can lose it to garbage collection.
++ * `release` removes the listener once the request ends.
++ */
++function rejectOnAbort(signal: AbortSignal): { promise: Promise<never>; release: () => void } {
++  let onAbort = (): void => undefined;
++  const promise = new Promise<never>((_, reject) => {
++    onAbort = () => {
++      // `abort(reason)` nhận giá trị bất kỳ; lý do không phải Error vẫn là người gọi huỷ.
++      reject(signal.reason instanceof Error ? signal.reason : new DOMException('Request aborted', 'AbortError'));
++    };
++    if (signal.aborted) onAbort();
++    else signal.addEventListener('abort', onAbort, { once: true });
++  });
++  return {
++    promise,
++    release: () => {
++      signal.removeEventListener('abort', onAbort);
++    },
++  };
++}
++
+ /**
+  * Sends a `Request` as `fetch(url, init)`: the same request on the wire, in the shape the repo's fetch
+@@ -81,7 +106,8 @@ export function createBackendClient(options: BackendClientOptions): BackendClien
+     const timeout = timeoutMs === undefined ? null : AbortSignal.timeout(timeoutMs);
+     const signal = timeout === null ? request.signal : AbortSignal.any([request.signal, timeout]);
++    const aborted = rejectOnAbort(signal);
+     try {
+-      const response = await baseFetch(new Request(request, { signal }));
+-      const text = await response.text();
++      const response = await Promise.race([baseFetch(new Request(request, { signal })), aborted.promise]);
++      const text = await Promise.race([response.text(), aborted.promise]);
+       // openapi-fetch parses every 2xx body as JSON; a body that is not JSON is the Backend's fault, not ours.
+       if (response.ok && text !== '') {
+@@ -101,4 +127,6 @@ export function createBackendClient(options: BackendClientOptions): BackendClien
+       options.rethrow?.(error);
+       throw noResponseError(error, timeout?.aborted === true);
++    } finally {
++      aborted.release();
+     }
+   }

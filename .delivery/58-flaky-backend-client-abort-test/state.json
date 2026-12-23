@@ -1,0 +1,144 @@
+{
+  "key": "58-flaky-backend-client-abort-test",
+  "url": "docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md",
+  "title": "Test timeout và abort của backend client không chập chờn",
+  "type": "bug",
+  "phase": "publish",
+  "deliveryTarget": "pr",
+  "gates": {
+    "g1": "2026-12-23",
+    "g2": "2026-12-23"
+  },
+  "bug": {
+    "origins": [
+      "58-flaky-backend-client-abort-test"
+    ],
+    "redCommand": "NODE_OPTIONS=--expose-gc vitest run probe (gc() while the stalled request waits): 40/40 hang; plain 200-round probe: 2/200 hang",
+    "rootCause": "src/shared/api/backend-client.ts:84 send awaits only baseFetch; the signal new Request(..., { signal }) derives is held through a WeakRef, a stalled request chain is unreferenced, GC collects it and the abort never reaches the fetch",
+    "seam": "send in backend-client.ts; test with a fetch that ignores abort",
+    "debugTags": []
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-23T02:20:00Z",
+      "handoff": {
+        "exports": [
+          "rejectOnAbort(signal) in backend-client.ts: send races fetch and body read against it"
+        ],
+        "decisions": [
+          "root cause is GC of the Request-derived signal, not abort ordering; a non-Error abort reason maps to REQUEST_CANCELED"
+        ],
+        "forNext": [
+          "verify: 200-run repeat script and forced-GC probe on final code"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md",
+      "version": "913262cf21d7",
+      "snapshot": ".delivery/58-flaky-backend-client-abort-test/sources/ticket-913262cf21d7.md",
+      "sha256": "913262cf21d792a682055a2c4ca8d8a2cb9f4147f54b22072c22fce556c0ac8e",
+      "fetchedAt": "2026-12-23T02:51:20.059Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "c62eacc26d6be944e8eb85b68e5d97921ccc7be6",
+      "date": "2026-12-23T09:49:46+07:00"
+    },
+    {
+      "sha": "c3122a4e2b65f243dd4a8f477b3510d4d972ce5e",
+      "date": "2026-12-23T09:51:31+07:00",
+      "note": "tracker: status review, PR 262"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "6a3c1ade-760b-4244-a428-1f7eafdcf07a",
+      "agent": "claude",
+      "since": "2026-12-23T02:21:08.710Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-23T02:21:08.710Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-23T02:21:17.218Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-23T02:21:17.334Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-23T02:28:25.725Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-23T02:46:32.901Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-23T02:49:26.532Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-23T02:49:26.703Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-23T02:50:10.301Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-23T02:50:10.301Z",
+    "reason": "current ticket commit created"
+  },
+  "mode": "full",
+  "branch": "fix/58-flaky-backend-client-abort-test",
+  "next": "finish saved delivery target",
+  "currentSlice": "S1",
+  "pushMode": "one-commit",
+  "deliveryMetrics": {
+    "workers": 0,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 1,
+    "fixRounds": 1,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "d73be5d8ecc85590b36dc89e6f5e8e3005b0b360"
+}

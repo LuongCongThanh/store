@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "stops everything when .agent-stop exists in the MAIN repo root (agent runs in a worktree)",
+  "title": "stops everything when .agent-stop exists in the MAIN repo root (agent runs in a worktree)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.9,
+  "files": [],
+  "collectedAt": "2026-12-23T02:02:47.115Z"
+}

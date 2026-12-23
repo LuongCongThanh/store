@@ -1,0 +1,11 @@
+{
+  "ac": "AC01-AC02",
+  "test": "keeps git in the temp repo under a parent GIT_DIR",
+  "title": "keeps git in the temp repo under a parent GIT_DIR",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.7,
+  "files": [],
+  "collectedAt": "2026-12-23T02:02:47.115Z"
+}
