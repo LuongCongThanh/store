@@ -1,6 +1,6 @@
 ---
 status: todo
-blocked-by: [54-api-client-foundation, 55-mock-boundary-real-backend-e2e]
+blocked-by: [54-api-client-foundation, 55-mock-boundary-real-backend-e2e, 86-api-contract-bump]
 pr:
 kind: logic
 approved:
