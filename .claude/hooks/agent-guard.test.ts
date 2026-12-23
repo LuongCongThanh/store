@@ -6,6 +6,8 @@ import { basename, join, resolve } from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import { gitTestEnv } from '../../scripts/agent-run/testkit';
+
 import { parseApproved } from './agent-guard';
 
 const HOOK = resolve(__dirname, 'agent-guard.ts');
@@ -17,7 +19,7 @@ let main: string;
 let wt: string;
 
 function git(cwd: string, ...args: string[]) {
-  execFileSync('git', args, { cwd, stdio: 'ignore' });
+  execFileSync('git', args, { cwd, stdio: 'ignore', env: gitTestEnv() });
 }
 
 function run(input: object, env: Record<string, string> = {}, cwd = wt) {

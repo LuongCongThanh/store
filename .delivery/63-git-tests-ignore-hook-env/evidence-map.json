@@ -1,0 +1,9 @@
+{
+  "keeps git in the temp repo under a parent GIT_DIR": "AC01-AC02",
+  "drops every GIT_ variable and keeps the rest": "AC03",
+  "step:lint": "AC04",
+  "step:typecheck": "AC04",
+  "step:tests": "AC04",
+  "stops everything when .agent-stop exists in the MAIN repo root (agent runs in a worktree)": "AC01",
+  "switches two task branches in one Git checkout, preserving local edits and ignored files": "AC01"
+}
