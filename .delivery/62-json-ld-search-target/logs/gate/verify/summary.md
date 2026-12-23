@@ -2,14 +2,14 @@
 
 | Step | Status | Time | Log / note |
 | --- | --- | --- | --- |
-| lint | GREEN | 8.2 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/lint.log` |
-| typecheck | GREEN | 7.4 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/typecheck.log` |
-| tests | GREEN | 7.1 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/tests.log` |
+| lint | GREEN | 10.8 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/lint.log` |
+| typecheck | GREEN | 4.6 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/typecheck.log` |
+| tests | GREEN | 3.8 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/tests.log` |
 | cap:boundaries | GREEN | 1.9 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/cap_boundaries.log` |
-| script:docs | GREEN | 3.4 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/script_docs.log` |
+| script:docs | GREEN | 2.9 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/script_docs.log` |
 | scope | GREEN | 0 s | ok |
-| ac-trace | GREEN | 0.2 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/ac-trace.log` |
-| script:build | GREEN | 17.6 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/script_build.log` |
+| ac-trace | GREEN | 0.3 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/ac-trace.log` |
+| script:build | GREEN | 16.3 s | `C:/Users/SMD415~2/AppData/Local/Temp/delivering-tickets/62-json-ld-search-target/verify/script_build.log` |
 
 
 GATE GREEN
