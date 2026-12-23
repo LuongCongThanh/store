@@ -60,3 +60,10 @@ Thứ tự đề xuất: 62 và 58 (nhỏ, rủi ro thấp) → 63 → 61 → 83
 1. Người duyệt chọn ticket trong mục 3 và chuyển sang `ready-for-agent`.
 2. Agent giao từng ticket bằng `storefront-delivery-ticket <KEY>`, mỗi ticket một PR vào `dev`; merge sau khi CI xanh và người duyệt đồng ý.
 3. Sau mỗi merge, đóng ticket bằng một PR docs nhỏ theo [tracker](../../agents/issue-tracker.md#đóng-ticket-sau-khi-merge).
+
+## 6. Quyết định ngày 2026-12-23
+
+- Người duyệt chuyển 58, 61, 62, 63 và 83 sang `ready-for-agent`.
+- Thứ tự giao: 58 trước, vì test chập chờn của ticket này làm đỏ job `Unit coverage` của chính PR báo cáo này (#258). 62 và 63 chạy song song với 58, mỗi ticket một worktree. 61 làm sau khi ba ticket trên merge, rồi đến 83.
+- Tạo [ticket 84](../plan/tasks/todo/84-catalog-real-api-reacceptance/spec.md) để nghiệm thu lại AC01, AC03, AC04, AC06 của ticket 49. Ticket để `todo` đến khi kho ảnh be-demo hết trả 503.
+- 77 và 57 giữ `todo`: 77 chờ Phase 0 xong; 57 chờ chuỗi auth/cart (50 → 53) bắt đầu.
