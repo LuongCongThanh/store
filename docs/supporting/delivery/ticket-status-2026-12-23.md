@@ -42,7 +42,7 @@ Contract Version tối thiểu là phiên bản đầu tiên chứa commit đón
 | 81, 82 | Đăng ký bằng Link kích hoạt, Đổi mật khẩu                                                     | `(auth)`, `account`     | 50; pin từ `openapi-v0.12.0` (81) và `openapi-v0.14.0` (82) |
 | 51     | [Giỏ hàng server](../plan/tasks/todo/51-server-cart/spec.md)                                  | `cart`                  | 50; pin từ `openapi-v0.10.0`                                |
 | 52     | [Đặt đơn COD](../plan/tasks/todo/52-cod-checkout-real-api/spec.md)                            | `checkout`              | 51                                                          |
-| 53     | [Lịch sử đơn](../plan/tasks/todo/53-order-history-guest-lookup/spec.md)                       | `orders`                | 52; pin từ `openapi-v0.19.0`                                |
+| 53     | [Lịch sử đơn](../plan/tasks/todo/53-order-history-cancel/spec.md)                             | `orders`                | 52; pin từ `openapi-v0.19.0`                                |
 | 84     | [Nghiệm thu lại catalog SSR](../plan/tasks/todo/84-catalog-real-api-reacceptance/spec.md)     | `products`              | Kho ảnh be-demo (presign 503)                               |
 | 70     | [Form tư vấn may đo](../plan/tasks/todo/70-tailoring-consultation-form/spec.md)               | `home`                  | Endpoint be-demo                                            |
 | 71, 75 | Người mẫu 3D trang chủ, Trình thiết kế 3D đợt 1                                               | `home`, `products` (3D) | Model vest                                                  |

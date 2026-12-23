@@ -47,7 +47,7 @@ Thứ tự đề xuất: 62 và 58 (nhỏ, rủi ro thấp) → 63 → 61 → 83
 | 81, 82 | Đăng ký bằng Link kích hoạt, Đổi mật khẩu                                           | `(auth)`, `account`     | 50; be-demo task 96 (81) và 100 (82)              |
 | 51     | [Giỏ hàng server](../plan/tasks/todo/51-server-cart/spec.md)                        | `cart`                  | 50; be-demo task 66 phát hành contract            |
 | 52     | [Đặt đơn COD](../plan/tasks/todo/52-cod-checkout-real-api/spec.md)                  | `checkout`              | 51                                                |
-| 53     | [Lịch sử đơn](../plan/tasks/todo/53-order-history-guest-lookup/spec.md)             | `orders`                | 52; be-demo task 30                               |
+| 53     | [Lịch sử đơn](../plan/tasks/todo/53-order-history-cancel/spec.md)                   | `orders`                | 52; be-demo task 30                               |
 | 70     | [Form tư vấn may đo](../plan/tasks/todo/70-tailoring-consultation-form/spec.md)     | `home`                  | Endpoint be-demo                                  |
 | 71, 75 | Người mẫu 3D trang chủ, Trình thiết kế 3D đợt 1                                     | `home`, `products` (3D) | Model vest                                        |
 | 78     | [Ngân sách KTX2](../plan/tasks/todo/78-ktx2-size-budget/spec.md)                    | Asset 3D                | KTX-Software                                      |
