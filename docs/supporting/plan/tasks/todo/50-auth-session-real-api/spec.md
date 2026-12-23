@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/50-auth-session-real-api`
 
-Cross-repo blocked by: be-demo#98, be-demo#99, be-demo#100
+Cross-repo blocked by: — (be-demo#98, be-demo#99, be-demo#100 đã `done`; pin Contract Version từ `openapi-v0.14.0` trở lên, Storefront đang pin `openapi-v0.9.0`)
 
 ## Problem Statement
 

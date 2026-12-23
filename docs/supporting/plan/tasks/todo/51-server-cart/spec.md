@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/51-server-cart`
 
-Cross-repo blocked by: be-demo#66
+Cross-repo blocked by: — (be-demo#66 đã `done`; pin Contract Version từ `openapi-v0.10.0` trở lên, Storefront đang pin `openapi-v0.9.0`)
 
 Work Item: `P2-CRT-SF` trong Phase 2 (workspace `docs/business-implementation/phases/phase-2.md`). Hành trình: J1, J4 trong critical journeys (workspace `docs/testing/critical-journeys.md`).
 
