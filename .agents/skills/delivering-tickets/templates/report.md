@@ -31,7 +31,17 @@ Link the gate summary and `verification.json`. List optional skips with reasons 
 
 ## 4. Code review
 
-Review mode and isolation limitations (if any).
+How it ran (`check-report` needs every row; one line each):
+
+| | |
+| --- | --- |
+| Base | <fixed point sha> |
+| Diffs | <review-standards.diff / review-spec.diff: files, lines> |
+| Mode | <parallel / sequential / main; isolation limits> |
+| Standards sources | <docs.standards, docs.testing files> |
+| Spec inputs | <spec, plan, API contract, userRequested> |
+| Mechanical checks | <each mechanical check and its result> |
+| Rounds | <rounds run (0–2), their fixes, round check result> |
 
 ### 4.1 Standards
 
@@ -56,6 +66,13 @@ Review mode and isolation limitations (if any).
 
 | Date | Request | Files | Tests |
 | --- | --- | --- | --- |
+
+### 4.6 Review gaps
+
+<one row per gap, or a line saying there is none>
+
+| # | Gap | Touches (AC id / behavior / safety / none; keep these words) | Recommendation | Decision (user, date: answer; "not asked: reason" only for none) |
+| --- | --- | --- | --- | --- |
 
 ## 5. Risks and open items
 

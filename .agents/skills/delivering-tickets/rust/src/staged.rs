@@ -1,6 +1,6 @@
 use crate::{
     config,
-    scope::{directories, git, test_pattern},
+    scope::{git, test_pattern, ticket_folders},
     state::{items, SECRETS},
     Output, Value,
 };
@@ -59,7 +59,7 @@ fn inspect(
         "--diff-filter=ACMR",
     ])?;
     let files: Vec<_> = names.split_terminator('\0').collect();
-    let dirs = directories(cfg, key.unwrap_or(""));
+    let dirs = ticket_folders(cfg, key.unwrap_or(""));
     let test = test_pattern(cfg)?;
     let limit = config::number(cfg, "/evidence/maxFileMB");
     let secret = config::strings(cfg, "/guards/secretPaths")

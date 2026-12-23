@@ -2,7 +2,7 @@
 name: delivering-tickets
 description: Deliver or resume Jira tickets, GitHub issues or Markdown tickets by key, URL or file (“làm PROJ-260”, “làm tiếp #45”). Also use for delivering-tickets onboarding and updates.
 argument-hint: <ticket-url-or-key-or-file> [spec|plan|code|test-real|verify|review|ship|publish|done] [--lite|--full] [--onboard] | --onboard | --update
-version: 0.6.0
+version: 0.6.1
 ---
 
 # delivering-tickets
@@ -22,6 +22,7 @@ Use `"<skill>/bin/dt"` as `<dt>` until `start-run` prints the `DT` prefix. In Po
 1. Identify the host (`claude`, `codex` or `copilot`). Apply [runtime rules](reference/runtime.md) to questions, workers and companion lookup. For `--onboard` or a missing `delivery.config.json`, complete [onboarding](reference/onboarding.md) first. Without a ticket, finish after onboarding.
 2. Run `<dt> start-run --key <KEY> --agent <host>` alone. If the host is unknown or incorrect, rerun with the correct host. Read each `READ` file once, including any new paths printed by later transitions. Resolve errors before phase work and repeat the failed check.
 3. `NO STATE` → begin phase 1. Otherwise restore [pending work](reference/resume.md) on a fresh session, handoff or resume flag. Restore the delivery target before branch recovery, including on `BRANCH RED`. Check sources before acting on `next`. Treat a requested phase as a destination and follow the allowed transitions and gates.
+4. Several tickets in one request, or added to it later in the session, form a [batch](GLOSSARY.md): set each one's `retroFile` per [ticket retro](phases/7-publish.md#ticket-retro) step 2 once its state exists.
 
 ## Delivery target
 
@@ -58,7 +59,7 @@ spec → plan → G1 → code → [test-real] → verify → review → G2 → s
 | verify | `verification.json`, full gate summary and `evidence/<KEY>/` |
 | review | findings fixed or reported, G2 |
 | ship | the ticket commit |
-| publish | retro, push, [PR and CI](reference/pr-ci.md), final report and merge decision |
+| publish | ticket retro, push, [PR and CI](reference/pr-ci.md), final report and merge decision |
 
 
 ## Mode
@@ -91,7 +92,7 @@ A gate records a decision. A check verifies evidence. The main session applies t
 1. Resolve routine choices from the user's instructions, saved decisions, project conventions and phase defaults. Record the source in spec section 5 with `spec-decision`. Summarize the phase's gate items as a progress update and continue when the criteria below hold. Treat phase requests for confirmation as subject to these rules.
 2. **G1** closes automatically when the plan checks pass, the scope matches the ACs and all material questions are settled. Use `one-commit` unless directed otherwise. Include compatible shared-file edits required by the ACs after checking consumers. Ask about breaking changes, new lasting policy, shared-environment mutations and exceptions outside existing authority. Record only authorized mutations.
 3. **GΔ** closes automatically for source changes that leave requirements, decisions, scope and side effects unchanged. For material changes, reuse explicit instructions covering the delta or ask about the uncovered impact before implementation.
-4. **G2** closes when the applicable review, evidence and ship checks pass and the planned actions fit the delivery request. Use a non-protected ticket branch. Separate ticket-status updates need their own authority. A push mode sets timing only. Fix in-scope failures first. Surface unresolved risks, open ACs and missing permissions together. Apply the same scope limits to short G2 and resumed writes.
+4. **G2** closes when the applicable review, evidence and ship checks pass and the planned actions fit the delivery request. Code ships only after the [two-axis review](phases/5-review.md) is reported in section 4; the move to ship runs `check-report`. Each open [review gap](GLOSSARY.md) that touches an AC, behavior or safety is a *needs user* question at G2; record the answer in section 4.6 before ship. Use a non-protected ticket branch. Separate ticket-status updates need their own authority. A push mode sets timing only. Fix in-scope failures first. Surface unresolved risks, open ACs and missing permissions together. Apply the same scope limits to short G2 and resumed writes.
 5. Use the phase's normal transitions. In `--reason` distinguish automatic decisions from user instructions and cite the basis. Re-evaluate after changes. Reuse a decision only while its scope and conditions still hold.
 6. **Merge** requires an explicit yes for the current PR and verified revision. Ask once when [ready](reference/pr-ci.md#merge-decision). Respect a recorded hold until the user reopens the decision. Only explicit approval authorizes merge.
 

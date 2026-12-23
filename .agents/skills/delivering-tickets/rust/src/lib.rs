@@ -322,6 +322,17 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
             return Ok(result);
         }
     }
+    // Code ships only with its two-axis review reported in section 4.
+    if command == "transition-state"
+        && state["phase"] == "g2"
+        && a.get("to") == "ship"
+        && !state::items(&state["slices"]).is_empty()
+    {
+        let result = report::run(&config, state, key)?;
+        if result.0 != 0 {
+            return Ok(result);
+        }
+    }
     if state.is_null() {
         return Err(if command == "check-source-fingerprint" {
             format!("Missing state for {key}")
@@ -331,7 +342,8 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
     }
     match command.as_str() {
         "check-state" => {
-            let problems = state::problems(state, a.get("expect-phase"), real_api);
+            let mut problems = state::problems(state, a.get("expect-phase"), real_api);
+            problems.extend(state::retro_file(state, &config));
             if problems.is_empty() {
                 Ok((0, format!("STATE OK ({})", state::text(&state["phase"]))))
             } else {
@@ -339,7 +351,7 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
             }
         }
         "publication" => publication::run(&config, state, key, &a),
-        "set-state" => workflow::set(&mut ticket, &a, real_api),
+        "set-state" => workflow::set(&mut ticket, &a, &config, real_api),
         "transition-state" => workflow::transition(&mut ticket, &a, real_api),
         "check-source-fingerprint" => fingerprint::run(&ticket, a.has("update")),
         _ => unreachable!("{command} is in COMMANDS but not dispatched"),

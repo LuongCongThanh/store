@@ -2,10 +2,12 @@ use crate::{
     config,
     docs::*,
     scope::{directories, section},
-    state::items,
+    state::{items, text},
     Output, Value,
 };
+use chrono::DateTime;
 use regex::Regex;
+use std::{fs, time::SystemTime};
 
 fn quality(report: &str, limit: u64, out: &mut Vec<String>) {
     let lines: Vec<_> = report.lines().collect();
@@ -70,6 +72,82 @@ fn quality(report: &str, limit: u64, out: &mut Vec<String>) {
         out.push("header \"Results\" needs final test counts (n/n)".into())
     }
 }
+/// Rows of section 4's *How it ran* table; each names what the review covered.
+const REVIEW_ROWS: [&str; 7] = [
+    "Base",
+    "Diffs",
+    "Mode",
+    "Standards sources",
+    "Spec inputs",
+    "Mechanical checks",
+    "Rounds",
+];
+/// When the ticket last went back to implementation: a review log older than that is stale.
+fn last_code_entry(s: &Value) -> Option<SystemTime> {
+    items(&s["transitions"])
+        .iter()
+        .rev()
+        .find(|t| t["to"] == "code")
+        .and_then(|t| DateTime::parse_from_rfc3339(t["at"].as_str()?).ok())
+        .map(SystemTime::from)
+}
+/// A ticket with slices changed code: it ships only with fresh reports of both review axes and
+/// a section 4 that says how the review ran and lists its review gaps. From G2 on, a gap that
+/// touches an AC, behavior or safety needs the user's decision.
+fn code_review(section: &str, s: &Value, state_dir: &str, out: &mut Vec<String>) {
+    if items(&s["slices"]).is_empty() {
+        return;
+    }
+    let since = last_code_entry(s);
+    for axis in ["standards", "spec"] {
+        let log = format!("{state_dir}logs/review-{axis}.md");
+        match fs::metadata(&log).and_then(|m| m.modified()) {
+            Err(_) => out.push(format!("section 4: {log} is missing (phase 5 step 3)")),
+            Ok(at) if since.is_some_and(|code| at < code) => out.push(format!(
+                "section 4: {log} predates the last return to code; review again (phase 5 step 3)"
+            )),
+            Ok(_) => {}
+        }
+    }
+    let rows: Vec<Vec<String>> = section
+        .lines()
+        .filter(|l| l.starts_with('|'))
+        .map(split)
+        .collect();
+    for name in REVIEW_ROWS {
+        if !rows
+            .iter()
+            .any(|c| c.first().is_some_and(|f| f == name) && c.get(1).is_some_and(|v| filled(v)))
+        {
+            out.push(format!("section 4: \"How it ran\" needs its {name} row"))
+        }
+    }
+    let Some(gaps) = section.split("\n### 4.6").nth(1) else {
+        out.push("section 4: subsection 4.6 Review gaps is missing".into());
+        return;
+    };
+    if !matches!(text(&s["phase"]), "g2" | "ship" | "publish" | "done") {
+        return;
+    }
+    let gaps = gaps.split("\n### ").next().unwrap_or("");
+    for cells in gaps
+        .lines()
+        .filter(|l| l.starts_with('|'))
+        .map(split)
+        .skip(2)
+    {
+        let cell = |i: usize| cells.get(i).map_or("", String::as_str);
+        let none = !filled(cell(2)) || cell(2).eq_ignore_ascii_case("none");
+        let decision = cell(4);
+        if !none && (!filled(decision) || decision.to_lowercase().starts_with("not asked")) {
+            out.push(format!(
+                "section 4.6: gap {} touches {} and needs the user's decision (ask it at G2)",
+                cell(0),
+                cell(2)
+            ))
+        }
+    }
+}
 pub fn run(cfg: &Value, s: &Value, key: &str) -> Output {
     let file = format!("{}{key}-report.md", directories(cfg, key)[0]);
     let report = read(&file)?
@@ -114,6 +192,7 @@ pub fn run(cfg: &Value, s: &Value, key: &str) -> Output {
             out.push(format!("{id}: blocker needs its request in section 3"))
         }
     }
+    code_review(&section(&report, 4), s, &directories(cfg, key)[1], &mut out);
     let mut fence = false;
     if !section(&report, 7).lines().any(|l| {
         if l.trim_start().starts_with("```") {
