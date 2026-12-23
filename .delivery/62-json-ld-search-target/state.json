@@ -3,7 +3,7 @@
   "url": "docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md",
   "title": "JSON-LD tìm kiếm của site trỏ tới /search",
   "type": "bug",
-  "phase": "ship",
+  "phase": "publish",
   "deliveryTarget": "pr",
   "gates": {
     "g1": "2026-12-23",
@@ -64,9 +64,14 @@
   "notes": {},
   "commits": [
     {
-      "sha": "906dc7f",
+      "sha": "906dc7f400fb77d4677d927306af20176438c597",
       "date": "2026-12-23",
       "note": "fix: point the site SearchAction at /search"
+    },
+    {
+      "sha": "8295ff9551b4ce468cbd7c69f042720593425b7c",
+      "date": "2026-12-23T10:40:26+07:00",
+      "note": "tracker: status review, PR 263"
     }
   ],
   "sessions": [
@@ -111,17 +116,22 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-23T03:37:11.382Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-23T03:43:27.603Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-23T03:37:11.382Z",
-    "reason": "G2 auto: VERIFICATION OK, REPORT OK, review r1 no findings, scope OK; the pre-existing search E2E flake is documented as out of scope; authority: AGENTS.md ready-for-agent tasks may open a PR"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-23T03:43:27.603Z",
+    "reason": "current ticket commit created"
   },
   "mode": "full",
   "branch": "fix/62-json-ld-search-target",
-  "next": "publish: wait for CI on PR 263, then the user's review",
+  "next": "wait for CI on PR 263, then the user's review",
   "currentSlice": "S1",
   "pushMode": "one-commit",
   "shipStart": 0,
