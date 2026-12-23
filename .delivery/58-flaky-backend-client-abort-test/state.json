@@ -1,6 +1,6 @@
 {
   "key": "58-flaky-backend-client-abort-test",
-  "url": "docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/spec.md",
+  "url": "docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md",
   "title": "Test timeout và abort của backend client không chập chờn",
   "type": "bug",
   "phase": "publish",
@@ -46,7 +46,7 @@
   "sources": {
     "ticket": {
       "kind": "markdown",
-      "url": "docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/spec.md",
+      "url": "docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md",
       "version": "913262cf21d7",
       "snapshot": ".delivery/58-flaky-backend-client-abort-test/sources/ticket-913262cf21d7.md",
       "sha256": "913262cf21d792a682055a2c4ca8d8a2cb9f4147f54b22072c22fce556c0ac8e",

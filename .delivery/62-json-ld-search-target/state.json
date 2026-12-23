@@ -1,6 +1,6 @@
 {
   "key": "62-json-ld-search-target",
-  "url": "docs/supporting/plan/tasks/done/62-json-ld-search-target/spec.md",
+  "url": "docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md",
   "title": "JSON-LD tìm kiếm của site trỏ tới /search",
   "type": "bug",
   "phase": "ship",
@@ -47,7 +47,7 @@
   "sources": {
     "ticket": {
       "kind": "markdown",
-      "url": "docs/supporting/plan/tasks/done/62-json-ld-search-target/spec.md",
+      "url": "docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md",
       "version": "aaa9d06a2f4f",
       "snapshot": ".delivery/62-json-ld-search-target/sources/ticket-aaa9d06a2f4f.md",
       "sha256": "aaa9d06a2f4fd9ce24bee9906df2f4e328166d34497ee5ad298adaf3bf8b9de3",

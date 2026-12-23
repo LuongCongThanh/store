@@ -1,6 +1,6 @@
 {
   "key": "63-git-tests-ignore-hook-env",
-  "url": "docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/spec.md",
+  "url": "docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md",
   "title": "Test tạo repo git tạm không bị biến GIT_* của hook làm lệch",
   "type": "bug",
   "phase": "publish",
@@ -47,7 +47,7 @@
   "sources": {
     "ticket": {
       "kind": "markdown",
-      "url": "docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/spec.md",
+      "url": "docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md",
       "version": "0413a9ead732",
       "snapshot": ".delivery/63-git-tests-ignore-hook-env/sources/ticket-0413a9ead732.md",
       "sha256": "0413a9ead73267c5af1b0fd0ca950fbb8e2c71580a0d9e35273d4b66724d995e",
