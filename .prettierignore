@@ -17,6 +17,10 @@ package-lock.json
 yarn.lock
 .markdownlint.json
 
+# Local agent state, ignored by git on the machines that have it.
+.claude/settings.local.json
+.impeccable/hook.cache.json
+
 # Externally sourced skills (the names in skills-lock.json) and their mirrors: keep identical to upstream.
 # Repo-authored skills in the same folders stay formatted.
 .agents/skills/delivering-tickets/
