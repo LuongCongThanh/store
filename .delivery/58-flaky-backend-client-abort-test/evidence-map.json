@@ -1,0 +1,9 @@
+{
+  "maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED": "AC01-AC03",
+  "maps a signal aborted before the request starts to REQUEST_CANCELED, with 'the default reason'": "AC02",
+  "maps a signal aborted before the request starts to REQUEST_CANCELED, with 'a reason that is not an Error'": "AC02",
+  "ends on its timeout or a caller abort even when the fetch never sees the abort": "AC01-AC02",
+  "step:lint": "AC03",
+  "step:typecheck": "AC03",
+  "step:tests": "AC03"
+}

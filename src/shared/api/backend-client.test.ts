@@ -31,6 +31,20 @@ function sizesAcceptingNewToken(seen: Array<string | null>) {
   });
 }
 
+/** Far below the 10 s test timeout: a request that should have been canceled fails fast as REQUEST_TIMEOUT. */
+const GUARD_TIMEOUT_MS = 1_000;
+
+/** A sizes endpoint that never answers and settles only once its request is aborted. */
+function stalledSizes() {
+  return http.get(
+    `${ORIGIN}/api/v1/sizes`,
+    ({ request }) =>
+      new Promise<Response>((resolve) => {
+        request.signal.addEventListener('abort', () => resolve(HttpResponse.error()), { once: true });
+      }),
+  );
+}
+
 /** A refresh endpoint that answers with `response`, recording each request. */
 function refreshEndpoint(calls: Request[], response: () => Response = () => HttpResponse.json({ accessToken: 'token-new' })) {
   return http.post(`${ORIGIN}/api/v1/auth/refresh`, ({ request }) => {
@@ -196,13 +210,40 @@ describe('backend client: failures without a response', () => {
   });
 
   it('maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED', async () => {
-    server.use(http.get(`${ORIGIN}/api/v1/sizes`, () => new Promise<never>(() => undefined)));
+    server.use(stalledSizes());
 
     await expect(client({ timeoutMs: 20 }).api.GET('/api/v1/sizes')).rejects.toMatchObject({ status: 0, code: 'REQUEST_TIMEOUT' });
 
+    // The guard timeout turns a lost cancel into a wrong code instead of a hang.
     const controller = new AbortController();
-    const pending = client().api.GET('/api/v1/sizes', { signal: controller.signal });
+    const pending = client({ timeoutMs: GUARD_TIMEOUT_MS }).api.GET('/api/v1/sizes', { signal: controller.signal });
     controller.abort();
     await expect(pending).rejects.toMatchObject({ status: 0, code: 'REQUEST_CANCELED' });
+  });
+
+  it.each([
+    { reason: undefined, label: 'the default reason' },
+    { reason: 'navigated away', label: 'a reason that is not an Error' },
+  ])('maps a signal aborted before the request starts to REQUEST_CANCELED, with $label', async ({ reason }) => {
+    server.use(stalledSizes());
+    const controller = new AbortController();
+    controller.abort(reason);
+
+    await expect(client({ timeoutMs: GUARD_TIMEOUT_MS }).api.GET('/api/v1/sizes', { signal: controller.signal })).rejects.toMatchObject({
+      status: 0,
+      code: 'REQUEST_CANCELED',
+    });
+  });
+
+  it('ends on its timeout or a caller abort even when the fetch never sees the abort', async () => {
+    const deafFetch = vi.fn<typeof fetch>(() => new Promise<never>(() => undefined));
+
+    await expect(client({ timeoutMs: 20, fetch: deafFetch }).api.GET('/api/v1/sizes')).rejects.toMatchObject({ status: 0, code: 'REQUEST_TIMEOUT' });
+
+    const controller = new AbortController();
+    const pending = client({ timeoutMs: GUARD_TIMEOUT_MS, fetch: deafFetch }).api.GET('/api/v1/sizes', { signal: controller.signal });
+    controller.abort();
+    await expect(pending).rejects.toMatchObject({ status: 0, code: 'REQUEST_CANCELED' });
+    expect(deafFetch).toHaveBeenCalledTimes(2);
   });
 });

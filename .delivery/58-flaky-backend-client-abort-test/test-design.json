@@ -1,0 +1,31 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Fetch không nghe abort vẫn kết thúc bằng timeout hoặc huỷ", "Lặp 200 lần không lỗi, test chậm nhất dưới 1 s"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["timeout của client → REQUEST_TIMEOUT", "người gọi huỷ khi đang chờ hoặc trước khi request bắt đầu → REQUEST_CANCELED"],
+        "invalid": ["request bị huỷ không bao giờ kết thúc"]
+      }
+    },
+    "cases": ["Signal đã huỷ trước khi request bắt đầu → REQUEST_CANCELED", "Probe ép gc() 40 vòng đúng mã"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Request bị huỷ có timeoutMs 1 s làm chốt chặn", "testTimeout không đổi; lint, typecheck, test xanh"]
+  }
+]
