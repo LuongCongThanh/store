@@ -2,6 +2,15 @@
 
 All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
 
+## 0.6.1 (2026-12-23)
+
+- Each ticket writes its own ticket retro (`templates/ticket-retro.md`, under `<paths.retro>/tickets/`, path in `state.retroFile`) and a one-line retro note when it is published, or at G2 for target `review`. Repairs add their rework rows. The periodic retro reads the ticket retros the notes point at; notes in the old 3–5 line format still count.
+- Tickets of one request form a batch: their ticket retros share one folder, `<yyyy-mm-dd>+<KEY>+<KEY>…/`, one file per ticket, so batch branches never conflict on them. A ticket started after a cleared context finds its batch folder from the other tickets' state or published files. A conflict only in the retro queue keeps both lines without a Repair.
+- Code ships only after the two-axis review is reported: report section 4 states how it ran (every row) and lists review gaps in 4.6; G2 asks each gap that touches an AC, behavior or safety. `check-report` refuses a ticket with slices without fresh logs of both axes, and from G2 on without the user's decision on such a gap. `transition-state` runs it on the move to ship.
+- Upgrading: a ticket with slices that reached review under 0.6.0 reruns phase 5 step 6 to fill section 4 before it ships.
+- `check-scope` and the verification inputs leave ticket retros out; `check-staged` scans them for tokens; `check-state` and `set-state` keep `retroFile` under `<paths.retro>/tickets/`. Configured folders and plumbing paths accept a trailing slash, `./` and backslashes.
+- The glossary lists `publish` as a phase.
+
 ## 0.6.0 (2026-12-21)
 
 - Record review, commit, push and PR endpoints independently of push timing. Restore the limit before resuming a ticket.

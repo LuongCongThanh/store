@@ -14,7 +14,7 @@
 
 - **Scope = the ACs + what the user asks.** Change code only where an AC or the ticket's API contract requires it. A mockup shows how an AC looks; a mockup element with no AC is a G1 question. Lines that render or trigger an AC's outcome are the ticket's, old or new, and so are lint / type errors on lines the ticket changes. Other pre-existing issues go to the report.
 - **The user can widen scope.** A change the user asks for is done: record it in `state.userRequested` and the report section *Requested changes*, test it like an AC change, and keep it through review.
-- **Plan = the file list.** A file the ticket needs but the plan does not name → add it to its AC's plan row first. `check-scope` flags changed files that are neither planned, user-requested nor ticket plumbing (tests of planned files, the ticket's own markdown file, ticket docs, `.delivery/<key>/`, `evidence/<KEY>/`, glossary, ADRs).
+- **Plan = the file list.** A file the ticket needs but the plan does not name → add it to its AC's plan row first. `check-scope` flags changed files that are neither planned, user-requested nor ticket plumbing (tests of planned files, the ticket's own markdown file, ticket docs, `.delivery/<key>/`, `evidence/<KEY>/`, glossary, ADRs, the retro queue, ticket retros).
 - **Shared code** (the config's `sharedPaths`: code other features import) follows the G1 scope criteria in SKILL.md, keeps the old behaviour as the default, and runs its consumers' tests.
 
 ## One home per kind of knowledge

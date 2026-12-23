@@ -7,8 +7,9 @@ pub fn files(cfg: &Value, s: &Value, key: &str) -> Result<Vec<String>, String> {
     files.extend(ship::committed(cfg, s, key));
     files.sort();
     files.dedup();
-    let dirs = scope::directories(cfg, key);
-    files.retain(|f| !dirs.iter().any(|p| f.starts_with(p)));
+    let folders = scope::ticket_folders(cfg, key);
+    let queue = crate::config::normalize(crate::config::string(cfg, "/paths/retroQueue"));
+    files.retain(|f| *f != queue && !folders.iter().any(|p| f.starts_with(p)));
     Ok(files)
 }
 

@@ -1,12 +1,12 @@
-# Retro (every `retro.every` done tickets)
+# Retro (every `retro.every` published tickets)
 
 Run when phase 7 finds the retro queue at or over config `retro.every` (default 7) and the user agrees. It is a gate: propose, the user picks, then write.
 
 ## Steps
 
-1. **Read** `.delivery/retro-queue.md` (config `paths.retroQueue`) and, for a note that needs detail, that ticket's report and `.delivery/<key>/logs/`.
+1. **Read** `.delivery/retro-queue.md` (config `paths.retroQueue`) and the ticket retro each retro note points at, reading a batch folder's files together; for a rework row that needs detail, that ticket's report and `.delivery/<key>/logs/`. A note from before ticket retros (3–5 lines under `## <KEY>`) stands on its own.
    Read `<dt> metrics --last <retro.every>` alongside the queue. Compare similar tickets by mode and scope. Separate time spent waiting for approvals from active work where evidence permits.
-2. **Group** the notes into repeated problems (same cause on two or more tickets first, then single costly ones). Read the `retro` companion's `SKILL.md` (it is user-invoked only, so read it rather than invoke it) and apply its categories and its *Implementation vs Review* rule to the queue, not to one session: a mechanical violation gets a check, a judgement call gets a standards line, and instruction files carry pointers only. For each problem, give the first category that fits:
+2. **Group** the rework rows into repeated problems (same cause on two or more tickets first, including the tickets of one batch, then single costly ones). Read the `retro` companion's `SKILL.md` (it is user-invoked only, so read it rather than invoke it) and apply its categories and its *Implementation vs Review* rule to the queue, not to one session: a mechanical violation gets a check, a judgement call gets a standards line, and instruction files carry pointers only. For each problem, give the first category that fits:
    - **Automated check:** a machine could catch it → a regression test, a project script, a lint rule or a guard. An existing check that sat unwired or broken is the finding.
    - **Coding standard:** review caught it late or missed it → a line in the project's standards file (config `docs.standards`).
    - **Navigation:** finding a file or fact took long → a pointer where it was needed.

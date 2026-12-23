@@ -102,9 +102,14 @@ fn restore(s: &mut Value, a: &Args) -> Result<String, String> {
     s["notes"][format!("{gate}Restored")] = json!(format!("{date}: {evidence}"));
     Ok(format!("restore gates.{gate}"))
 }
-pub fn set(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
+pub fn set(t: &mut Ticket, a: &Args, cfg: &Value, real_api: bool) -> Output {
     let s = &mut t.data;
-    let green = state::problems(s, "", real_api).is_empty();
+    let check = |s: &Value| {
+        let mut problems = state::problems(s, "", real_api);
+        problems.extend(state::retro_file(s, cfg));
+        problems
+    };
+    let green = check(s).is_empty();
     let mut done = vec![];
     for op in ["set", "push"] {
         for raw in a.all(op) {
@@ -121,7 +126,7 @@ pub fn set(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
         }
     }
     state::validate_shape(s)?;
-    let problems = state::problems(s, "", real_api);
+    let problems = check(s);
     if green && !problems.is_empty() {
         return Ok(red(
             "state",

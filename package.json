@@ -11,6 +11,7 @@
     "dev": "next dev --port 3000",
     "prebuild": "node -e \"require('node:fs').rmSync('public/mockServiceWorker.js', { force: true })\"",
     "build": "next build --webpack",
+    "build:ci": "tsx scripts/ci-env.ts build -- pnpm build && pnpm check:no-msw",
     "check:no-msw": "tsx scripts/check-no-msw.ts",
     "start": "next start",
     "lint": "eslint src && pnpm lint:boundaries",

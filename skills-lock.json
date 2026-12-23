@@ -15,9 +15,9 @@
       "sourceType": "github"
     },
     "delivering-tickets": {
-      "commit": "e2950eb9bff5c0abe60668d93584e3906f35b245",
-      "computedHash": "e8215ec0aa87a496efd8972535a18b6ae20f96d1e17435641d74850dfca04284",
-      "ref": "v0.6.0",
+      "commit": "6ec68739765cb673d04ed30e7453693e511dabb5",
+      "computedHash": "c5466a4cba6eaed532b3fed46e2a729aea714767774f4b935c141def6d8cd6d7",
+      "ref": "v0.6.1",
       "skillPath": "SKILL.md",
       "source": "LuongCongThanh/delivery-ticket",
       "sourceType": "github"

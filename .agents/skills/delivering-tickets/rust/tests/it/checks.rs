@@ -1586,6 +1586,30 @@ fn token_shapes_of_each_service_are_caught() {
     }
 }
 
+/// Section 4 of a finished two-axis review, with `gaps` as subsection 4.6.
+fn code_review(gaps: &str) -> String {
+    format!(
+        "## 4. Code review\n\n| | |\n| --- | --- |\n| Base | `abc1234` |\n\
+        | Diffs | review-standards.diff 40 lines |\n| Mode | parallel |\n\
+        | Standards sources | docs/standards.md |\n| Spec inputs | spec, plan |\n\
+        | Mechanical checks | check-scope OK |\n| Rounds | 1: fixed a test name |\n\n\
+        ### 4.6 Review gaps\n\n{gaps}"
+    )
+}
+/// The ticket passed its review: both logs and a report whose ACs all pass.
+fn reviewed(p: &Project) {
+    p.write(".delivery/proj-1/logs/review-standards.md", "standards");
+    p.write(".delivery/proj-1/logs/review-spec.md", "spec");
+    p.write(
+        REPORT_FILE,
+        REPORT
+            .replace(
+                "| AC02 | total | — | — | ⏸ blocked | — |",
+                "| AC02 | total | b.test.js | — | ✅ | `evidence/PROJ-1/INDEX.md` |",
+            )
+            .replace("## 4. Code review\n\nNone.", &code_review("None.")),
+    );
+}
 fn full_verify(p: &Project) -> Run {
     let tmp = p.path(".git").display().to_string();
     p.dt_env(
@@ -1633,6 +1657,7 @@ fn publication_rechecks_the_actual_commit_after_hooks() {
     );
     p.write("src/discount.js", "reviewed");
     full_verify(&p).code(0);
+    reviewed(&p);
     let step = |to: &str, extra: &[&str]| {
         p.dt(&args(
             "transition-state",
@@ -1657,6 +1682,10 @@ fn publication_rechecks_the_actual_commit_after_hooks() {
     full_verify(&p).code(0);
     step("review", &[]).code(0);
     step("g2", &[]).code(0);
+    step("ship", &["--gate", "g2"])
+        .code(1)
+        .has("predates the last return to code");
+    reviewed(&p);
     step("ship", &["--gate", "g2"]).code(0);
     let sha = p.commit("PROJ-1: refresh evidence");
     p.dt(&args(
@@ -1704,6 +1733,7 @@ fn verification_rule_runs_optional_project_script_only_when_paths_match() {
 #[test]
 fn verification_rejects_stale_ship_and_records_failed_command_exit() {
     let p = project(json!({"commands":{"testFiles":"exit 7"}}), &[]);
+    reviewed(&p);
     p.write("src/discount.js", "changed");
     p.write(
         STATE,
@@ -1806,4 +1836,155 @@ fn verification_invalid_plan_preserves_last_record() {
         full_verify(&p).code(2).has("filename");
         assert_eq!(p.read(file), before);
     }
+}
+
+/// Ticket retros are committed with any ticket: scope lets them through, the rest of the retro
+/// folder stays unplanned, and the staged scan reads them for tokens.
+#[test]
+fn ticket_retros_are_plumbing_and_scanned() {
+    let p = project(json!({"paths":{"retro":"docs\\retro/"}}), &[]);
+    p.write("docs/retro/tickets/2026-12-23-PROJ-1.md", "# Ticket retro");
+    p.write("docs/retro/INDEX.md", "index");
+    p.dt(&args("check-scope", &[]))
+        .code(1)
+        .lacks("docs/retro/tickets/")
+        .has("unplanned file docs/retro/INDEX.md");
+    p.write(
+        "docs/retro/tickets/2026-12-23-PROJ-1.md",
+        "token ghp_Abcdefghij1234567890",
+    );
+    p.git(&["add", "-A"]);
+    p.dt(&args("check-staged", &[]))
+        .code(1)
+        .has("token-shaped text in docs/retro/tickets/2026-12-23-PROJ-1.md");
+}
+
+#[test]
+fn retro_file_lives_in_the_ticket_retros() {
+    let p = project(json!({}), &[]);
+    for wrong in [
+        "docs/delivery/retro/x.md",
+        "docs/delivery/retro/tickets/x.txt",
+        "docs/tickets/PROJ-1/PROJ-1-spec.md",
+        "docs/delivery/retro/tickets/../INDEX.md",
+    ] {
+        p.write(STATE, state(json!({ "retroFile": wrong })));
+        p.dt(&args("check-state", &[]))
+            .code(1)
+            .has("retroFile must be a .md file under docs/delivery/retro/tickets/");
+        p.write(STATE, state(json!({})));
+        p.dt(&args(
+            "set-state",
+            &["--set", &format!("retroFile={wrong}")],
+        ))
+        .code(1)
+        .has("retroFile");
+    }
+    for right in [
+        "docs/delivery/retro/tickets/2026-12-23-PROJ-1.md",
+        "docs/delivery/retro/tickets/2026-12-23+PROJ-1+PROJ-2/PROJ-1.md",
+        ".\\docs\\delivery\\retro\\tickets\\2026-12-23-PROJ-1.md",
+    ] {
+        p.write(STATE, state(json!({ "retroFile": right })));
+        p.dt(&args("check-state", &[])).code(0).lacks("retroFile");
+    }
+}
+
+/// A ticket that changed code ships only with fresh reports of both review axes, a section 4 that
+/// says how the review ran, and the user's decision on each review gap that touches an AC.
+#[test]
+fn report_needs_the_code_review() {
+    let slices = json!({"slices":[{"id":"S1","acs":["AC01"],"dependsOn":[],"status":"done"}],
+        "blocked":[{"ac":"AC02","summary":"s","since":"2026-01-01","request":"r","recheck":"c","decision":"continue","resumePhase":"verify"}]});
+    let p = project(
+        json!({}),
+        &[(REPORT_FILE, REPORT), (STATE, &state(slices.clone()))],
+    );
+    p.dt(&args("check-report", &[]))
+        .code(1)
+        .has("section 4: .delivery/proj-1/logs/review-standards.md is missing")
+        .has("section 4: .delivery/proj-1/logs/review-spec.md is missing")
+        .has("section 4: \"How it ran\" needs its Base row")
+        .has("section 4: \"How it ran\" needs its Rounds row")
+        .has("section 4: subsection 4.6 Review gaps is missing");
+    p.write(".delivery/proj-1/logs/review-standards.md", "ok");
+    p.write(".delivery/proj-1/logs/review-spec.md", "ok");
+    let with = |section: String| REPORT.replace("## 4. Code review\n\nNone.", &section);
+    p.write(REPORT_FILE, with(code_review("None.")));
+    p.dt(&args("check-report", &[])).code(0);
+    p.write(
+        REPORT_FILE,
+        with(code_review(
+            "<one row per gap, or a line saying there is none>",
+        )),
+    );
+    p.dt(&args("check-report", &[]))
+        .code(1)
+        .has("template placeholder");
+
+    // A gap on an AC is listed during review and needs the user's decision from G2 on.
+    let gap =
+        "| # | Gap | Touches | Recommendation | Decision |\n| --- | --- | --- | --- | --- |\n\
+        | 1 | AC01 assertion unverified | AC01 | add a test | {decision} |\n\
+        | 2 | naming smell | none | rename later | not asked: style only |";
+    p.write(
+        REPORT_FILE,
+        with(code_review(&gap.replace("{decision}", "—"))),
+    );
+    p.dt(&args("check-report", &[])).code(0);
+    let mut at_g2 = slices.clone();
+    at_g2["phase"] = json!("g2");
+    p.write(STATE, state(at_g2.clone()));
+    p.dt(&args("check-report", &[]))
+        .code(1)
+        .has("section 4.6: gap 1 touches AC01 and needs the user's decision")
+        .lacks("gap 2");
+    p.write(
+        REPORT_FILE,
+        with(code_review(
+            &gap.replace("{decision}", "not asked: no time"),
+        )),
+    );
+    p.dt(&args("check-report", &[])).code(1).has("gap 1");
+    p.write(
+        REPORT_FILE,
+        with(code_review(
+            &gap.replace("{decision}", "user, 2026-12-23: accept"),
+        )),
+    );
+    p.dt(&args("check-report", &[])).code(0);
+
+    // Logs written before the last return to code describe an older diff.
+    at_g2["transitions"] = json!([{"from":"publish","to":"code","at":"2999-01-01T00:00:00.000Z"}]);
+    p.write(STATE, state(at_g2));
+    p.dt(&args("check-report", &[]))
+        .code(1)
+        .has("review-standards.md predates the last return to code");
+}
+
+/// The move to ship runs the report check itself, so an agent that skips it cannot ship.
+#[test]
+fn ship_needs_the_reported_review() {
+    let p = project(json!({"commands":{"testFiles":"echo green"}}), &[]);
+    p.write(
+        STATE,
+        state(json!({"phase":"g2","slices":[{"id":"S1","status":"done"}]})),
+    );
+    p.write("src/discount.js", "reviewed");
+    full_verify(&p).code(0);
+    let ship = || {
+        p.dt(&args(
+            "transition-state",
+            &[
+                "--to", "ship", "--gate", "g2", "--next", "n", "--reason", "r",
+            ],
+        ))
+    };
+    ship().code(2).has("PROJ-1-report.md");
+    reviewed(&p);
+    std::fs::remove_file(p.path(".delivery/proj-1/logs/review-spec.md")).unwrap();
+    ship().code(1).has("review-spec.md is missing");
+    assert!(p.json(STATE)["gates"]["g2"].is_null());
+    reviewed(&p);
+    ship().code(0);
 }

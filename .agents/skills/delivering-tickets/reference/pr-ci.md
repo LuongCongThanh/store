@@ -48,13 +48,13 @@ Include provider, repository slug, observation time and sanitized run IDs when a
 
 ## Repair
 
-For a failed hook, changed verification inputs, conflict resolution or CI defect, identify the affected ACs and slices. Check sources first. Use [respec](../phases/respec.md) only for changed requirements. Otherwise run from `ship`, `publish` or legacy `done`:
+A conflict only in the retro queue keeps both sides' lines, with no Repair. For a failed hook, changed verification inputs, any other conflict resolution or CI defect, identify the affected ACs and slices. Check sources first. Use [respec](../phases/respec.md) only for changed requirements. Otherwise run from `ship`, `publish` or legacy `done`:
 
 ```text
 <dt> transition-state --key <KEY> --to code --repair <ready-slice> --next "reproduce failure" --reason "<job or hook and SHA>"
 ```
 
-Repeat `--repair` for each affected slice, first naming one with satisfied dependencies. If none exists, add a scoped slice and tests to the plan and state first. The command reopens the slices and clears G2 atomically. Resume phases 3–7 including regression checks, full verification, fresh evidence and both review axes. Preserve published history. Reuse the same PR and retro entry and restart monitoring on the new head.
+Repeat `--repair` for each affected slice, first naming one with satisfied dependencies. If none exists, add a scoped slice and tests to the plan and state first. The command reopens the slices and clears G2 atomically. Resume phases 3–7 including regression checks, full verification, fresh evidence and both review axes. Preserve published history. Reuse the same PR and ticket retro and restart monitoring on the new head.
 
 ## Merge decision
 

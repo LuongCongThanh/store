@@ -78,14 +78,14 @@ fn history(cfg: &Value, s: &Value, key: &str, out: &mut Vec<String>, errors: &mu
 fn strays(cfg: &Value, key: &str) -> Option<String> {
     let roots: Vec<String> = ["/paths/tickets", "/paths/state", "/paths/evidence"]
         .iter()
-        .map(|p| format!("{}/", config::string(cfg, p).trim_end_matches('/')).replace('\\', "/"))
+        .filter_map(|p| config::folder(cfg, p))
         .collect();
     let configured: Vec<String> = cfg["paths"]
         .as_object()
         .map(|o| {
             o.values()
                 .filter_map(Value::as_str)
-                .map(|v| v.trim_end_matches('/').to_owned())
+                .map(|v| config::normalize(v).trim_end_matches('/').to_owned())
                 .collect()
         })
         .unwrap_or_default();
@@ -322,7 +322,8 @@ pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
         }
     }
     let phase = text(&s["phase"]);
-    let issues = state::problems(s, "", cfg["capabilities"]["real-api"]["enabled"] == true);
+    let mut issues = state::problems(s, "", cfg["capabilities"]["real-api"]["enabled"] == true);
+    issues.extend(state::retro_file(s, &cfg));
     let mut errors: Vec<_> = issues.iter().map(|e| format!("FAIL state: {e}")).collect();
     let branch = match s["branch"].as_str().filter(|b| !b.is_empty()) {
         None => "BRANCH not set yet (phase 1 step 0)".into(),
