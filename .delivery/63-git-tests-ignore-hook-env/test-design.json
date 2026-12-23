@@ -1,0 +1,39 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Commit trong repo tạm dưới GIT_DIR của repo mồi nằm ở repo tạm, repo mồi không đổi", "Hai test tái hiện xanh với GIT_DIR trỏ repo mồi"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["user-flow"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Lệnh git của test không kế thừa GIT_* của hook", "Push branch ticket từ worktree tạm qua hook, không --no-verify"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["biến không bắt đầu bằng GIT_ được giữ"],
+        "invalid": ["GIT_DIR, GIT_WORK_TREE, GIT_INDEX_FILE bị bỏ"]
+      }
+    },
+    "cases": ["gitTestEnv bỏ mọi GIT_* và giữ PATH", "Không helper thì lệnh git lệch sang repo mồi"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["lint, typecheck, test xanh"]
+  }
+]

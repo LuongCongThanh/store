@@ -9,6 +9,7 @@ import { prepareCheckout } from './checkout';
 import { realRunner, type Runner } from './exec';
 import { updateState } from './state';
 import type { Task } from './tasks';
+import { gitTestEnv } from './testkit';
 
 it('switches two task branches in one Git checkout, preserving local edits and ignored files', async () => {
   const root = mkdtempSync(join(tmpdir(), 'storefront-checkout-'));
@@ -16,10 +17,10 @@ it('switches two task branches in one Git checkout, preserving local edits and i
   const run: Runner = (cmd, args, options) => {
     if (cmd === 'corepack') return Promise.resolve({ code: 0, stdout: '', stderr: '' });
     calls.push(args);
-    return realRunner(cmd, args, options);
+    return realRunner(cmd, args, { ...options, env: options.env ?? gitTestEnv() });
   };
   const git = async (...args: string[]) => {
-    const result = await realRunner('git', args, { cwd: root });
+    const result = await realRunner('git', args, { cwd: root, env: gitTestEnv() });
     expect(result.code, result.stderr).toBe(0);
     return result.stdout;
   };

@@ -1,0 +1,140 @@
+{
+  "key": "63-git-tests-ignore-hook-env",
+  "url": "docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md",
+  "title": "Test tạo repo git tạm không bị biến GIT_* của hook làm lệch",
+  "type": "bug",
+  "phase": "publish",
+  "deliveryTarget": "pr",
+  "gates": {
+    "g1": "2026-12-23",
+    "g2": "2026-12-23"
+  },
+  "bug": {
+    "origins": [
+      "63-git-tests-ignore-hook-env"
+    ],
+    "redCommand": "GIT_DIR=<decoy>/.git pnpm exec vitest run .claude/hooks/agent-guard.test.ts scripts/agent-run/checkout.test.ts",
+    "rootCause": ".claude/hooks/agent-guard.test.ts:19 and scripts/agent-run/checkout.test.ts:16 inherit process.env GIT_DIR; probe: decoy repo received config, commits, feat/x, worktree",
+    "seam": "gitTestEnv in scripts/agent-run/testkit.ts with real git under decoy GIT_DIR",
+    "debugTags": []
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-23T02:10:00Z",
+      "handoff": {
+        "exports": [
+          "gitTestEnv(env = process.env) in scripts/agent-run/testkit.ts drops every GIT_* variable"
+        ],
+        "decisions": [
+          "only tests change; realRunner and hooks keep process.env"
+        ],
+        "forNext": [
+          "verify: decoy repro, push from a worktree at publish"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md",
+      "version": "fcffde725a4b",
+      "snapshot": ".delivery/63-git-tests-ignore-hook-env/sources/ticket.md",
+      "sha256": "fcffde725a4b3d84109603b69b9c7f399a1ac7f1924057375f02d942ffab7230",
+      "fetchedAt": "2026-12-23T01:43:28.798Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "fcf786287862dde3c9c935630d0dc03b5fa69fe4",
+      "date": "2026-12-23T09:03:34+07:00"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "6a3c1ade-760b-4244-a428-1f7eafdcf07a",
+      "agent": "claude",
+      "since": "2026-12-23T01:45:43.229Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-23T01:45:43.229Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-23T01:47:48.596Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-23T01:47:48.707Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-23T01:51:30.072Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-23T01:54:47.585Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-23T02:02:48.783Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-23T02:02:48.951Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-23T02:03:47.783Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-23T02:03:47.783Z",
+    "reason": "current ticket commit created"
+  },
+  "mode": "full",
+  "branch": "fix/63-git-tests-ignore-hook-env",
+  "next": "finish saved delivery target",
+  "currentSlice": "S1",
+  "pushMode": "one-commit",
+  "deliveryMetrics": {
+    "workers": 0,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 1,
+    "fixRounds": 1,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "d73be5d8ecc85590b36dc89e6f5e8e3005b0b360"
+}

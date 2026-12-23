@@ -27,6 +27,15 @@ export function fakeRunner(...handlers: Handler[]): FakeRunner {
   return { runner, calls, opts };
 }
 
+/**
+ * Environment for a test's `git` call on a temporary repository: `env` without any `GIT_*`
+ * variable. A Git hook in a worktree exports GIT_DIR, which would point the call at the real
+ * repository. Tests set their author with `git config` or `-c`.
+ */
+export function gitTestEnv(env: NodeJS.ProcessEnv = process.env): NodeJS.ProcessEnv {
+  return Object.fromEntries(Object.entries(env).filter(([name]) => !name.startsWith('GIT_')));
+}
+
 /** Handler matching `cmd args...` by prefix of the joined command line. */
 export const on =
   (prefix: string, result: Partial<RunResult> | ((args: string[], opts: RunOptions) => Partial<RunResult> | void)): Handler =>
