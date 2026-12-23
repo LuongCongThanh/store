@@ -17,7 +17,7 @@ Prerequisites: the base URL and a token for every role the tests use (`<dt> api 
    - test defect (selector, timing, viewport) → fix the test; its assertions stay as strict as the AC;
    - green only because the AC's branch never occurred in the data → the test proves nothing for that AC: annotate it `partial` (`test.info().annotations.push({ type: 'partial', description: '<branch seen> only' })`), leave it out of `evidence-map.json` for that AC, and treat the AC as missing data (next line);
    - other service's defect or missing data → `reference/blocker.md`; the test stays red.
-6. Green, or only blocked ACs left and the user chose *continue* → `<dt> transition-state --key <KEY> --to verify --next "phase 4: verify and evidence" --reason "real API green or accepted blockers recorded"`. Verify collects these runs with `<dt> collect-evidence --key <KEY> --kind real --results .delivery/<key>/logs/real-<set>.json`.
+6. Green, or only blocked ACs left and the user chose *continue* → `<dt> transition-state --key <KEY> --to verify --next "phase 4: verify and evidence" --reason "real API green or accepted blockers recorded"`. Verify collects these runs with `<dt> collect-evidence --key <KEY> --kind real --results .delivery/<key>/logs/real-<set>.json`. A check run by a script instead of the test runner writes that file itself as `{"tests":[{"title":"<TC id>: <outcome>","status":"passed|failed","error":"<first line>"}]}`, so its AC reaches the evidence index.
 
 ## Done when
 

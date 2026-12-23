@@ -45,7 +45,7 @@ Each matching Rust regex on a repository-relative path requires the named gate s
 
 Run `<dt> check-verification --key <KEY>` before advancing. For tickets with slices or a verification record, `dt` checks this automatically at `verify → review`, `review → g2` and `g2 → ship`. A docs-only bug without slices or a record can use short G2.
 
-The check requires a passing AC trace, acceptable step results and a matching summary hash. It compares the config and changed inputs outside the ticket’s docs, state and evidence directories. Check ticket source versions separately per [source checks](source-check.md).
+The check requires a passing AC trace, acceptable step results and a matching summary hash. It compares the config and changed inputs outside the ticket’s docs, state and evidence directories, its own ticket file, the retro queue and the ticket retros. Check ticket source versions separately per [source checks](source-check.md).
 
 - Missing record, including a ticket from an older version → run full verify.
 - Missing or changed summary, incomplete checks or `STALE` → resolve the cause and rerun full verify. Refresh affected evidence and review the current diff before G2.

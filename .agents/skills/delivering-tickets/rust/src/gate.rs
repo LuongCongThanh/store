@@ -211,10 +211,14 @@ fn steps(cfg: &Value, s: &Value, key: &str, a: &Args) -> Result<GatePlan, String
     {
         return Err("Invalid ticket key for project commands".into());
     }
-    let mut files = if a.get("files").is_empty() {
-        verification::files(cfg, s, key)?
-    } else {
+    // why: a retro changes the project outside any ticket's plan; the ticket's commits and scope are not its own.
+    let retro = a.get("label") == "retro";
+    let mut files = if !a.get("files").is_empty() {
         split(a.get("files"))
+    } else if retro {
+        scope::changed("")?
+    } else {
+        verification::files(cfg, s, key)?
     };
     let dirs = scope::directories(cfg, key);
     let changed = files.clone();
@@ -254,12 +258,33 @@ fn steps(cfg: &Value, s: &Value, key: &str, a: &Args) -> Result<GatePlan, String
             list.push(Step::Run(n.into(), c))
         }
     };
-    let lint = if !files.is_empty() && !cmd("lintFiles").is_empty() {
-        fill(cmd("lintFiles"))?
+    let source =
+        Regex::new(r"(?i)\.([cm]?[jt]sx?|go|rs|py|java|kt|swift|cs|rb|php|cpp|vue|svelte)$")
+            .unwrap();
+    // why: a linter given only data or doc files (a slice of `.json` and `.md`) fails with "no files to lint".
+    let sources: Vec<String> = files
+        .iter()
+        .filter(|f| source.is_match(f))
+        .cloned()
+        .collect();
+    if !files.is_empty() && !cmd("lintFiles").is_empty() {
+        if !sources.is_empty() {
+            add(
+                &mut result,
+                "lint",
+                shell::fill(cmd("lintFiles"), &sources)?,
+            )
+        } else if wide {
+            add(&mut result, "lint", fill(cmd("lint"))?)
+        } else {
+            result.push(Step::Skip(
+                "lint",
+                "no source file to lint among these files".into(),
+            ))
+        }
     } else {
-        fill(cmd("lint"))?
-    };
-    add(&mut result, "lint", lint);
+        add(&mut result, "lint", fill(cmd("lint"))?)
+    }
     if wide || cfg["gate"]["typecheckOnSlice"] == true {
         let scoped = tool("scoped-typecheck");
         add(
@@ -301,9 +326,6 @@ fn steps(cfg: &Value, s: &Value, key: &str, a: &Args) -> Result<GatePlan, String
         add(&mut result, "tests", fill(&with_exclude(related, &suffix))?)
     } else {
         let selected = tests(cfg, &files)?;
-        let source =
-            Regex::new(r"(?i)\.(jsx?|tsx?|go|rs|py|java|kt|swift|cs|rb|php|cpp|vue|svelte)$")
-                .unwrap();
         if selected.is_empty() {
             if wide
                 && specs.is_empty()
@@ -423,7 +445,9 @@ fn steps(cfg: &Value, s: &Value, key: &str, a: &Args) -> Result<GatePlan, String
             }
         }
     }
-    result.push(Step::Scope);
+    if !retro {
+        result.push(Step::Scope);
+    }
     let no_real = !a.get("trace-no-real").is_empty();
     if a.get("label") == "verify" && a.get("files").is_empty() {
         result.push(Step::Trace(false));

@@ -2,7 +2,7 @@
 name: delivering-tickets
 description: Deliver or resume Jira tickets, GitHub issues or Markdown tickets by key, URL or file (“làm PROJ-260”, “làm tiếp #45”). Also use for delivering-tickets onboarding and updates.
 argument-hint: <ticket-url-or-key-or-file> [spec|plan|code|test-real|verify|review|ship|publish|done] [--lite|--full] [--onboard] | --onboard | --update
-version: 0.6.1
+version: 0.6.3
 ---
 
 # delivering-tickets

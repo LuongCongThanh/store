@@ -731,6 +731,13 @@ fn upsert(text: &str, block: &str) -> String {
     }
 }
 fn write_blocks(cfg: &Value, create: bool) -> Output {
+    if cfg["instructionBlocks"] == false {
+        return Ok((
+            0,
+            "SKIP instructionBlocks is false: the project's own instructions point at the flow"
+                .into(),
+        ));
+    }
     let mut lines = vec![];
     for agent in config::strings(cfg, "/agents") {
         let Some((file, invocation)) = agent_file(agent) else {
@@ -823,6 +830,8 @@ fn resolves(
                 Some(name @ ("test" | "install" | "exec" | "dlx" | "x")) => {
                     Ok(format!("{manager} {name}"))
                 }
+                // why: `npm ci` and `npm i` are the manager's own commands, not scripts (fashion-store-cms retro 2).
+                Some(name @ ("ci" | "i")) if first == Some(name) => Ok(format!("{manager} {name}")),
                 Some(name) if !scripts[name].is_null() => Ok(format!("script {name}")),
                 Some(name) if manager != "npm" && local(name) => Ok(format!("binary {name}")),
                 Some(name) => Err(format!("no package script or binary \"{name}\"")),
@@ -896,6 +905,9 @@ fn verify(cfg: Option<Value>) -> Output {
     for agent in config::strings(&cfg, "/agents") {
         let file = agent_file(agent).map_or("?", |(file, _)| file);
         checks.push(match block_status(file) {
+            _ if cfg["instructionBlocks"] == false => {
+                (true, format!("block {file}: off (instructionBlocks false)"))
+            }
             "block present" => (true, format!("block {file}")),
             status => (
                 false,
@@ -986,6 +998,8 @@ mod tests {
             ("npm run lint -- --fix", "script lint"),
             ("yarn jest {files}", "binary jest"),
             ("npm test", "npm test"),
+            ("npm ci", "npm ci"),
+            ("pnpm i --frozen-lockfile", "pnpm i"),
             ("npx --no jest", "binary jest"),
             ("CI=1 python tools/check.py", "file tools/check.py"),
             ("node {files}", "node"),
@@ -999,6 +1013,7 @@ mod tests {
             ("", "empty command"),
             ("npm run gone", "no package script"),
             ("npm run jest", "no package script"),
+            ("npm run ci", "no package script"),
             ("npx tsc", "npx would download it"),
             ("node gone.js", "not found"),
             ("nope", "not on PATH"),

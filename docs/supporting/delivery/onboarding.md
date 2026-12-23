@@ -1,6 +1,6 @@
 # Delivery onboarding — storefront
 
-Ngày 2026-12-19 (cập nhật lên 0.6.0 ngày 2026-12-22, lên 0.6.1 ngày 2026-12-23, `dt onboard --verify` đạt) · delivering-tickets 0.6.1 · Claude, Codex, Copilot.
+Ngày 2026-12-19 (cập nhật lên 0.6.0 ngày 2026-12-22, lên 0.6.1 ngày 2026-12-23, lên 0.6.3 ngày 2026-12-24, `dt onboard --verify` đạt) · delivering-tickets 0.6.3 · Claude, Codex, Copilot.
 
 ## 1. Scan result
 

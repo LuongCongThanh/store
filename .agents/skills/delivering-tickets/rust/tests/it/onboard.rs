@@ -130,6 +130,36 @@ fn verify_is_green_only_when_everything_is_in_place() {
         .line("FAIL no delivery.config.json");
 }
 
+/// fashion-store-cms retro 2: its overlay skill is the agents' pointer (ADR 0007), and `npm ci` was "no package script".
+#[test]
+fn verify_respects_projects_without_instruction_blocks() {
+    let config = json!({"agents":["claude","codex"],"instructionBlocks":false,
+        "commands":{"install":"npm ci","test":"npm test"}});
+    let p = Project::new(
+        config,
+        &[
+            ("package.json", r#"{"scripts":{}}"#),
+            ("CLAUDE.md", "# Rules\n"),
+        ],
+    );
+    let cache = p.root.parent().unwrap().join("cache").display().to_string();
+    let dt = |args: &[&str]| p.dt_env(args, &[("DT_CACHE_DIR", &cache)]);
+    dt(&["onboard", "--verify"])
+        .line("OK config matches the schema")
+        .line("OK command install (npm ci)")
+        .line("OK block CLAUDE.md: off (instructionBlocks false)")
+        .line("OK block AGENTS.md: off (instructionBlocks false)")
+        .lacks("FAIL block");
+    dt(&["onboard", "--write-blocks", "--create"])
+        .code(0)
+        .has("SKIP instructionBlocks is false");
+    assert_eq!(
+        std::fs::read_to_string(p.path("CLAUDE.md")).unwrap(),
+        "# Rules\n"
+    );
+    assert!(!p.path("AGENTS.md").exists());
+}
+
 /// Projects set up before the skill moved to Rust name scripts that no longer exist.
 #[test]
 fn old_script_commands_are_reported_with_their_replacement() {

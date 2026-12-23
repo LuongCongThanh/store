@@ -40,6 +40,12 @@ fn apply(state: &mut Value, op: &str, raw: &str) -> Result<String, String> {
         .split_once('=')
         .filter(|(f, _)| !f.is_empty())
         .ok_or_else(|| format!("bad --{op} {raw}: expected <field.path>=<value>"))?;
+    // why: `slices[0].status` would write a literal key `slices[0]` and leave the slice unchanged.
+    if field.contains(['[', ']']) {
+        return Err(format!(
+            "{field}: use slices.0 or slices.<id>, not slices[0]"
+        ));
+    }
     let value = serde_json::from_str(value).unwrap_or_else(|_| Value::String(value.into()));
     let first = field.split('.').next().unwrap();
     let owner = match first {

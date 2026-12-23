@@ -610,6 +610,41 @@ fn install_companions(p: &Project, dir: &str, skip: &str) {
 }
 const CODEX: [(&str, &str); 2] = [("DT_AGENT", "codex"), ("DT_SESSION_ID", "s-1")];
 
+/// Issue #17: `start-run --key 83` started phase 1 although the ticket's state is under `83-suits`.
+#[test]
+fn start_run_resolves_a_bare_ticket_number() {
+    let cfg = json!({"git":{"keyPattern":"\\d+"},"paths":{"tickets":"docs/tickets"}});
+    let suits = state(json!({"key":"83-suits","branch":"main"}));
+    let p = Project::new(
+        cfg.clone(),
+        &[
+            (".delivery/83-suits/state.json", &suits),
+            ("docs/tickets/todo/830-shirts.md", "# 830"),
+            ("docs/tickets/84-hats/84-hats-spec.md", "# 84"),
+        ],
+    );
+    let start = |key: &str| p.dt_env(&["start-run", "--key", key], &CODEX);
+    start("83")
+        .code(0)
+        .line("KEY 83-suits (from 83): pass --key 83-suits to every later command")
+        .lacks("NO STATE");
+    // A ticket file names a ticket that has no state yet.
+    start("830")
+        .line("KEY 830-shirts (from 830): pass --key 830-shirts to every later command")
+        .has("NO STATE for 830-shirts");
+    // A ticket with a folder of its own: the files in it are that ticket's.
+    start("84").line("KEY 84-hats (from 84): pass --key 84-hats to every later command");
+    // The full key and an id with no ticket are left as they are.
+    start("83-suits").lacks("KEY ");
+    start("7").lacks("KEY ").has("NO STATE for 7");
+
+    p.write("docs/tickets/done/83-socks.md", "# 83");
+    start("83")
+        .code(1)
+        .has("KEY 83 names several tickets: 83-socks, 83-suits: pass the full key with --key")
+        .lacks("NO STATE");
+}
+
 #[test]
 fn start_run() {
     let cases: Vec<(&str, Value, Value)> = vec![

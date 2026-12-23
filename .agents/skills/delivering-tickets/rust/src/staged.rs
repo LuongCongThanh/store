@@ -103,8 +103,12 @@ fn inspect(
             if scan && SECRETS.is_match(&body) {
                 errors.push(format!("token-shaped text in {file}"))
             }
-            if is_test && forbidden.iter().any(|p| p.find(&body).is_some()) {
-                errors.push(format!("focused or skipped test in {file}"))
+            // why: a skip already on the base is not this change's; only the lines this commit adds can focus or skip a test.
+            if is_test {
+                let lines = added(file)?;
+                if forbidden.iter().any(|p| p.find(&lines).is_some()) {
+                    errors.push(format!("focused or skipped test in {file}"))
+                }
             }
         }
     }
@@ -116,6 +120,25 @@ fn inspect(
         lines.push(format!("UNSTAGED {} generated file(s)", generated.len()));
     }
     Ok((lines, errors, files.len()))
+}
+/// The lines the index adds to a file, one per line, without the leading `+`.
+fn added(file: &str) -> Result<String, String> {
+    let diff = git(&[
+        "--literal-pathspecs",
+        "diff",
+        "--cached",
+        "-U0",
+        "--no-color",
+        "--no-ext-diff",
+        "--",
+        file,
+    ])?;
+    Ok(diff
+        .lines()
+        .filter(|l| !l.starts_with("+++"))
+        .filter_map(|l| l.strip_prefix('+'))
+        .collect::<Vec<_>>()
+        .join("\n"))
 }
 pub fn titles(cfg: &Value, base: &str) -> Output {
     let test = test_pattern(cfg)?;

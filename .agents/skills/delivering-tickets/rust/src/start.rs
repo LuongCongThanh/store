@@ -236,6 +236,69 @@ fn check_release(root: &Path, exe: &str) -> Result<(), String> {
     }
 }
 
+/// The tickets under `dir`, down to `depth` folders, whose file or folder name starts with `prefix`.
+// why: a ticket is a file (`todo/83-suits.md`) or a folder of its own (`83-suits/83-suits-spec.md`); the files in
+// such a folder are that ticket's, never other tickets.
+fn ticket_files(dir: &Path, prefix: &str, depth: u8, out: &mut Vec<String>) {
+    let Ok(entries) = std::fs::read_dir(dir) else {
+        return;
+    };
+    for entry in entries.flatten() {
+        let path = entry.path();
+        let name = entry.file_name().to_string_lossy().to_lowercase();
+        if path.is_dir() && !path.is_symlink() {
+            if name.starts_with(prefix) {
+                out.push(name)
+            } else if depth > 0 {
+                ticket_files(&path, prefix, depth - 1, out)
+            }
+        } else if let Some(stem) = name.strip_suffix(".md") {
+            if stem.starts_with(prefix) {
+                out.push(stem.into())
+            }
+        }
+    }
+}
+/// The ticket a bare tracker id names (`83` → `83-suits`); `Err` when several tickets start with it.
+// why: users name tickets by number, while the state and the ticket file use the slug.
+fn resolve_key(cfg: &Value, key: &str) -> Result<String, String> {
+    let state = config::folder(cfg, "/paths/state").unwrap_or_default();
+    let tickets = config::folder(cfg, "/paths/tickets").unwrap_or_default();
+    // An invalid pattern is reported by the config check; the key is then used as given.
+    let whole = config::pattern(config::string(cfg, "/git/keyPattern"))
+        .ok()
+        .and_then(|p| p.find(key))
+        .is_some_and(|m| m.range() == (0..key.len()));
+    let own = |root: &str, name: &str| Path::new(&format!("{root}{name}")).is_dir();
+    if !whole || own(&state, &key.to_lowercase()) || own(&tickets, key) {
+        return Ok(key.into());
+    }
+    let prefix = format!("{}-", key.to_lowercase());
+    let mut found: Vec<String> = std::fs::read_dir(if state.is_empty() { "." } else { &state })
+        .map(|entries| {
+            entries
+                .flatten()
+                .filter(|e| e.path().join("state.json").is_file())
+                .map(|e| e.file_name().to_string_lossy().to_lowercase())
+                .filter(|name| name.starts_with(&prefix))
+                .collect()
+        })
+        .unwrap_or_default();
+    if !tickets.is_empty() {
+        ticket_files(Path::new(&tickets), &prefix, 3, &mut found);
+    }
+    found.sort();
+    found.dedup();
+    match found.as_slice() {
+        [one] => Ok(one.clone()),
+        [] => Ok(key.into()),
+        many => Err(format!(
+            "KEY {key} names several tickets: {}: pass the full key with --key",
+            many.join(", ")
+        )),
+    }
+}
+
 pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
     let agent = agent::selected(a)?;
     let root = skill_root()?;
@@ -264,6 +327,19 @@ pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
         out.push(agent::UNKNOWN.into());
         return Ok((1, out.join("\n")));
     }
+    let resolved = match resolve_key(&cfg, key) {
+        Ok(found) => found,
+        Err(several) => {
+            out.push(several);
+            return Ok((1, out.join("\n")));
+        }
+    };
+    if resolved != key {
+        out.push(format!(
+            "KEY {resolved} (from {key}): pass --key {resolved} to every later command"
+        ));
+    }
+    let key = resolved.as_str();
     out.push(format!("AGENT {agent}"));
     out.push(read(&format!("reference/agents/{agent}.md")));
     out.push(read("reference/rules.md"));
