@@ -45,9 +45,18 @@ export function ciJobEnv(workflow: string, job: string): Record<string, string> 
   return env;
 }
 
-/** One shell command line; each argument is quoted, so a Windows shell keeps `-t "a b"` as one argument. */
-export function shellCommand(args: readonly string[]): string {
-  return args.map((arg) => (/^[\w@%+=:,./-]+$/.test(arg) ? arg : `"${arg.replace(/(["\\])/g, '\\$1')}"`)).join(' ');
+const PLAIN_ARG = /^[\w@%+=:,./-]+$/;
+
+function quote(arg: string, platform: NodeJS.Platform): string {
+  if (PLAIN_ARG.test(arg)) return arg;
+  // cmd.exe has no single quotes; POSIX single quotes keep `$` and backslashes literal.
+  if (platform === 'win32') return `"${arg.replace(/(["\\])/g, '\\$1')}"`;
+  return `'${arg.replace(/'/g, `'\\''`)}'`;
+}
+
+/** One shell command line; each argument is quoted, so the shell keeps `-t "a b"` as one argument (Windows included). */
+export function shellCommand(args: readonly string[], platform: NodeJS.Platform = process.platform): string {
+  return args.map((arg) => quote(arg, platform)).join(' ');
 }
 
 function main(): void {

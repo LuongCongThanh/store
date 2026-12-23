@@ -49,9 +49,14 @@ describe('ciJobEnv', () => {
 });
 
 describe('shellCommand', () => {
-  it('keeps plain arguments and quotes the rest as single arguments', () => {
-    expect(shellCommand(['pnpm', 'exec', 'vitest', 'run', '-t', 'aborts "slow" request'])).toBe(
-      'pnpm exec vitest run -t "aborts \\"slow\\" request"',
-    );
+  it.each([
+    ['win32', 'pnpm exec vitest run -t "aborts \\"slow\\" $request"'],
+    ['linux', 'pnpm exec vitest run -t \'aborts "slow" $request\''],
+  ] as const)('keeps plain arguments and quotes the rest as single arguments on %s', (platform, expected) => {
+    expect(shellCommand(['pnpm', 'exec', 'vitest', 'run', '-t', 'aborts "slow" $request'], platform)).toBe(expected);
+  });
+
+  it('keeps a single quote inside a POSIX argument', () => {
+    expect(shellCommand(["it's"], 'linux')).toBe("'it'\\''s'");
   });
 });
