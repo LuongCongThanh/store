@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "falls back to the local storefront when the variable is empty",
+  "title": "falls back to the local storefront when the variable is empty",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

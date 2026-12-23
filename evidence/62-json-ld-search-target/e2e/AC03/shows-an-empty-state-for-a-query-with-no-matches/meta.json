@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "shows an empty state for a query with no matches",
+  "title": "shows an empty state for a query with no matches",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

@@ -1,0 +1,15 @@
+{
+  "points the vi SearchAction at the search page of the configured site origin": "AC01-AC02",
+  "points the en SearchAction at the search page of the configured site origin": "AC01-AC02",
+  "returns the configured site origin without a trailing slash": "AC01",
+  "falls back to the local storefront when the variable is empty": "AC01",
+  "header search input navigates to results and lists matching products": "AC03",
+  "a query missing Vietnamese diacritics still finds the (accented) product": "AC03",
+  "a query with no match shows a clear empty state, not a blank page": "AC03",
+  "search state is independent of the PLP filter URL-state": "AC03",
+  "renders matching products for a query term": "AC03",
+  "shows an empty state for a query with no matches": "AC03",
+  "step:lint": "AC04",
+  "step:typecheck": "AC04",
+  "step:tests": "AC04"
+}

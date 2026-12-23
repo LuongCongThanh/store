@@ -1,0 +1,14 @@
+fix: 62-json-ld-search-target point the site SearchAction at /search
+
+- the WebSite JSON-LD of the shop layout now targets
+  <origin>/<locale>/search?q={search_term_string} instead of /products, which
+  never read q; url uses the same origin [AC01]
+- the origin comes from NEXT_PUBLIC_SITE_URL through a new readSiteOrigin() in
+  the env module (trailing slashes stripped, http://localhost:3000 outside
+  Next.js); the hard-coded antigravity.store origin is gone
+- tests: the shop layout test reads its application/ld+json block for vi and
+  en, red before the fix; readSiteOrigin cases in env.test.ts [AC01, AC02]
+- /vi/search?q= filters by keyword: e2e/search.spec.ts 4/4 [AC03]; that spec is
+  flaky while the dev server compiles cold, on dev as well, recorded in the
+  evidence as out of scope
+- docs: plan, report, spec digest, state, evidence

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["locale vi", "locale en", "origin có / cuối"],
+        "invalid": ["biến origin rỗng → mặc định http://localhost:3000"]
+      }
+    },
+    "cases": ["vi và en trỏ /{locale}/search?q= của origin cấu hình", "SSR thật của hai locale có target /search"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Layout render đúng một thẻ application/ld+json với target, url, query-input"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["user-flow"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["/vi/search?q= liệt kê sản phẩm khớp từ khoá, trạng thái rỗng khi không khớp"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["lint, typecheck, test, format:check xanh"]
+  }
+]

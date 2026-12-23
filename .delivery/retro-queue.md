@@ -1,3 +1,8 @@
+## 62-json-ld-search-target (2026-12-23, full, 1 slices)
+
+- `e2e/search.spec.ts` chập chờn lúc dev server biên dịch nguội sau `pnpm build` (test header search, lỗi JSON khi 4 worker), có cả trên `dev` (A/B); ghi bằng chứng E2E khi cache đã ấm.
+- Gate có bước build: phải đặt biến môi trường như CI mỗi lần chạy, kể cả lần chạy lại.
+
 ## 58-flaky-backend-client-abort-test (2026-12-23, full, 1 slices)
 
 - Vitest 4 không có `--repeat`; script lặp gọi qua `shell: true` trên Windows làm `-t "…"` bị tách và chạy gần cả bộ test. Gọi thẳng `node node_modules/vitest/vitest.mjs`, kiểm số file mỗi lượt.

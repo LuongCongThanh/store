@@ -148,3 +148,19 @@ describe('readServerApiOrigin', () => {
     expect(String(error.mock.calls[0]?.[0])).toContain('API_ORIGIN');
   });
 });
+
+describe('readSiteOrigin', () => {
+  it('returns the configured site origin without a trailing slash', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://shop.example//');
+    const { readSiteOrigin } = await loadFresh();
+
+    expect(readSiteOrigin()).toBe('https://shop.example');
+  });
+
+  it('falls back to the local storefront when the variable is empty', async () => {
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
+    const { readSiteOrigin } = await loadFresh();
+
+    expect(readSiteOrigin()).toBe('http://localhost:3000');
+  });
+});

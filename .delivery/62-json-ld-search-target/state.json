@@ -1,0 +1,129 @@
+{
+  "key": "62-json-ld-search-target",
+  "url": "docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md",
+  "title": "JSON-LD tìm kiếm của site trỏ tới /search",
+  "type": "bug",
+  "phase": "ship",
+  "deliveryTarget": "pr",
+  "gates": {
+    "g1": "2026-12-23",
+    "g2": "2026-12-23"
+  },
+  "bug": {
+    "origins": [
+      "62-json-ld-search-target"
+    ],
+    "redCommand": "pnpm exec vitest run \"src/app/[locale]/(shop)/layout.test.tsx\": 2 failed (target /products, origin antigravity.store)",
+    "rootCause": "src/app/[locale]/(shop)/layout.tsx:19 hard-codes /products and the antigravity.store origin",
+    "seam": "layout.test.tsx renders the shop layout and reads its application/ld+json",
+    "debugTags": []
+  },
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-23T03:10:00Z",
+      "handoff": {
+        "exports": [
+          "readSiteOrigin() in src/shared/config/env.ts: NEXT_PUBLIC_SITE_URL without trailing slash, default http://localhost:3000"
+        ],
+        "decisions": [
+          "WebSite url and SearchAction target share the env origin; root metadataBase unchanged"
+        ],
+        "forNext": [
+          "verify: e2e/search.spec.ts and SSR JSON-LD of both locales"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md",
+      "version": "aaa9d06a2f4f",
+      "snapshot": ".delivery/62-json-ld-search-target/sources/ticket-aaa9d06a2f4f.md",
+      "sha256": "aaa9d06a2f4fd9ce24bee9906df2f4e328166d34497ee5ad298adaf3bf8b9de3",
+      "fetchedAt": "2026-12-23T03:39:26.288Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "906dc7f",
+      "date": "2026-12-23",
+      "note": "fix: point the site SearchAction at /search"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "6a3c1ade-760b-4244-a428-1f7eafdcf07a",
+      "agent": "claude",
+      "since": "2026-12-23T02:57:48.412Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-23T02:57:48.412Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-23T02:58:19.938Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-23T02:58:19.998Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-23T02:59:39.762Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-23T03:10:20.145Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-23T03:37:11.169Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-23T03:37:11.382Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-23T03:37:11.382Z",
+    "reason": "G2 auto: VERIFICATION OK, REPORT OK, review r1 no findings, scope OK; the pre-existing search E2E flake is documented as out of scope; authority: AGENTS.md ready-for-agent tasks may open a PR"
+  },
+  "mode": "full",
+  "branch": "fix/62-json-ld-search-target",
+  "next": "publish: wait for CI on PR 263, then the user's review",
+  "currentSlice": "S1",
+  "pushMode": "one-commit",
+  "shipStart": 0,
+  "shipBase": "d73be5d8ecc85590b36dc89e6f5e8e3005b0b360"
+}

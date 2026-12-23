@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "a query missing Vietnamese diacritics still finds the (accented) product",
+  "title": "a query missing Vietnamese diacritics still finds the (accented) product",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.4,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

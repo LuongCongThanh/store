@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "returns the configured site origin without a trailing slash",
+  "title": "returns the configured site origin without a trailing slash",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

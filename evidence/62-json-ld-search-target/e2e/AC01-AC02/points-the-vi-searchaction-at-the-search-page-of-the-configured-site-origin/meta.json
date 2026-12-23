@@ -1,0 +1,11 @@
+{
+  "ac": "AC01-AC02",
+  "test": "points the vi SearchAction at the search page of the configured site origin",
+  "title": "points the vi SearchAction at the search page of the configured site origin",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}
