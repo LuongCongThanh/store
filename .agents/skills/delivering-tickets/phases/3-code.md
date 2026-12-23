@@ -4,7 +4,7 @@ Who runs it: SKILL.md → *Sub-agents* (keep small slices local and assign at mo
 
 **Read only:** `state.json` (`next`, the `handoff` of the slice's `dependsOn`), the slice row in plan section 0, its AC rows in plan sections 1–2 and spec sections 2 and 5, the project's standards and test docs (config `docs`), and the project gotchas the topic needs (`paths.gotchas`). Another slice's code: search its signature. The report and the whole spec / plan stay closed.
 
-Use the `tdd` companion skill: tests first, then code, in thin steps. The seams it asks you to confirm are the slice's rows of the plan test table, approved at G1: build on them as confirmed. For an additional test of the same AC, update the plan and test design and rerun trace and design checks. Escalate scope changes under *Needs user*.
+Use the `tdd` companion skill: tests first, then code, in thin steps. The seams it asks you to confirm are the slice's rows of the plan test table, approved at G1: build on them as confirmed. A test already green on `HEAD`, because the old behaviour gives the same result, proves the change only by going red when you revert the part it guards: show that instead. For an additional test of the same AC, update the plan and test design and rerun trace and design checks. Escalate scope changes under *Needs user*.
 
 **Bug ticket:** the slice is the fix phases of `diagnosing-bugs`. Turn the minimised repro into the regression test at `state.bug.seam`, see it red, fix the root cause, see it green, re-run `state.bug.redCommand` on the original scenario. Before the slice check, search for every tag in `state.bug.debugTags`: none may remain.
 

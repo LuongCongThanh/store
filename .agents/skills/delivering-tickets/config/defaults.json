@@ -1,6 +1,7 @@
 {
   "language": "vi",
   "agents": [],
+  "instructionBlocks": true,
   "git": {
     "baseBranch": "main",
     "protectedBranches": [

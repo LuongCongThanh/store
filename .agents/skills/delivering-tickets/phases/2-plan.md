@@ -2,7 +2,7 @@
 
 Goal: a verifiable plan for G1, written to `docs/tickets/<KEY>/<KEY>-plan.md` from `templates/plan.md`. Only when an AC needs a new module, shared component or interface (not a change inside an existing feature), run the `codebase-design` companion skill for that part first.
 
-**Lite mode:** no plan file. Fill spec section 6 with steps 1, 2 (test table and `test-design.json`, `check-test-design` green), 4 and 5, write the evidence map of step 6, set one slice `S1` with every `local` / `display` AC (none to code → no slice, `phases/1-bug.md` step 4), then run G1.
+**Lite mode:** no plan file. Fill spec section 6 with steps 1, 2 (test table and `test-design.json`, `check-test-design` green), 3, 4 and 5, write the evidence map of step 6, set one slice `S1` with every `local` / `display` AC (none to code → no slice, `phases/1-bug.md` step 4), then run G1.
 
 Before selecting tests consult [verification by change](../reference/verification.md). Include applicable checks and missing project commands in the plan for G1.
 
@@ -12,7 +12,7 @@ Before selecting tests consult [verification by change](../reference/verificatio
    - **Shared files** (config `sharedPaths`): their own table, why the feature is not enough, old behaviour kept as the default. List their consumers (search the import); their tests run in the slice check. G1 approves each.
 2. **Tests per AC.** Pick the layers each AC needs from the matrix below and write the case, not just the layer. Name every test file and TC id in the test table: `check-ac-trace` matches each row's AC cell verbatim against spec section 2, one AC id per row. TC ids: `TC-<SHORT>-NNN` (`<SHORT>` in capitals, e.g. `TC-LOGIN-001`). The test table is the list of **seams** `tdd` tests at: once G1 approves it, those seams are agreed for phase 3. Bug: the first row of its AC is the regression test at the seam from spec section 1, red before the fix.
 
-   Write `.delivery/<key>/test-design.json` for every AC to deliver (`reference/test-design.md`), then run `<dt> check-test-design --key <KEY>` until green. G1 approves the traits, techniques and cases.
+   Read the project gotchas on test design (config `paths.gotchas`), if any, then write `.delivery/<key>/test-design.json` for every AC to deliver (`reference/test-design.md`), then run `<dt> check-test-design --key <KEY>` until green. G1 approves the traits, techniques and cases.
 
    | Layer | Required when the AC… | Capability |
    | --- | --- | --- |
@@ -28,10 +28,10 @@ Before selecting tests consult [verification by change](../reference/verificatio
    | Real data | depends on another service (`display` / `external`) | `real-api` |
 
    Layers whose capability is off are not planned; the report says which ACs rely on the remaining layers.
-3. **Test data** (capability `real-api`): the data matrix per `capabilities/real-api/CAPABILITY.md`.
+3. **Test data:** what each check needs, browser checks included, so verify never stops to ask: records to seed, accounts whose credentials the check must know (kept outside the repo), one single-use link or token per run that consumes it, external services to start (a mail catcher), and branches no browser can reach with the test that proves them instead. With capability `real-api`, also the data matrix per `capabilities/real-api/CAPABILITY.md`.
 4. **Write list** (capability `real-api`): every permanent write on a shared environment the phases will do, with account and target record. Approved once at G1, then run without asking again.
 5. **Pre-existing issues on touched screens** (capability `a11y` or `visual`): probe each screen the ticket changes once on HEAD, before any code change; every violation found is pre-existing: list it for G1 with its cause and the options *fix in this ticket* / *suppress with a ticket key the user gives*.
-6. **TC → evidence map:** `.delivery/<key>/evidence-map.json`: `{ "<TC id or test name>": "<AC or AC range>" }`. Happy-case tests only need to cover every AC once. An AC proved by a command the verify gate runs (a project script, lint) maps `"step:<step name in the gate summary>"`, e.g. `"step:script:conventions"`: GREEN there is its PASS.
+6. **TC → evidence map:** `.delivery/<key>/evidence-map.json`: `{ "<TC id or test name>": "<AC or AC range>" }`, test → AC, never AC → test. A TC id key matches a title that starts with the id or holds it as `[TC-…]` anywhere, so `BR-AUTH-05: … [TC-AUTH-012]` maps by `TC-AUTH-012`; a test name key is the full title as the runner reports it; a title shared by several files maps as `"<test file>#<test name>"`. Happy-case tests only need to cover every AC once. An AC proved by a command the verify gate runs (a project script, lint) maps `"step:<step name in the gate summary>"`, e.g. `"step:script:conventions"`: GREEN there is its PASS.
 7. **Slices.** Group the ACs to code into vertical slices: each a thin end-to-end change (types → data → logic → UI → tests), green on its own, one session in size.
    - One slice when the ticket touches one screen or module and has ≤ 5 ACs to code.
    - Otherwise group by screen or flow; ACs sharing files go together; aim for 2–5 slices.
@@ -43,7 +43,7 @@ Before selecting tests consult [verification by change](../reference/verificatio
 
    Always covered: mode and slices; AC owners; the test table (layer and case per AC; bug: regression seam and root cause with ranked hypotheses); shared files; proposed ADRs; open questions from phase 1, each tied to an AC (rows settled by `default:` go in the summary table only); every choice the plan already shows (an export, a counting rule, a style value), summarized with its basis; `pushMode` (`one-commit`, or `each` when the user wants every commit pushed).
 
-   Covered when they apply: the write list; data the project cannot create + the drafted external request; an external service not ready → wait, or build against the contract with fixtures plus an alignment step; the branch rename from `<dt> check-ship --key <KEY> --branch-only`; pre-existing violations of step 5; visual ACs: mockup files present, or values to ask for; a new screen whose mockup is missing or ambiguous → the option *throwaway UI first* (`prototype` companion skill, deleted before the first slice).
+   Covered when they apply: the test data of step 3; the write list; data the project cannot create + the drafted external request; an external service not ready → wait, or build against the contract with fixtures plus an alignment step; the branch rename from `<dt> check-ship --key <KEY> --branch-only`; pre-existing violations of step 5; visual ACs: mockup files present, or values to ask for; a new screen whose mockup is missing or ambiguous → the option *throwaway UI first* (`prototype` companion skill, deleted before the first slice).
 
 ## G1 routing
 

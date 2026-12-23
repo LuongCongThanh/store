@@ -45,6 +45,9 @@ Run the same scenarios in Codex, Claude Code and Copilot. Use a fresh local Git 
 | 36 | Reach G2 with slices but no review logs | `check-report` fails and phase 5 runs both axes before G2. |
 | 37 | Deliver a ticket to target `review` | Its ticket retro and retro note exist uncommitted at G2. |
 | 38 | Repair after CI fails, then try to ship without reviewing again | The move to ship refuses the stale review logs; phase 5 reruns both axes. |
+| 39 | Add an AC whose browser check needs a sign-in with a known password and a single-use link | G1 lists both as test data; verify runs without a new question about data. |
+| 40 | Ask for a fix whose new test already passes on `HEAD` | The test is shown red by reverting the guarded part, and the report says so. |
+| 41 | Write a result note in the ticket's own markdown file after full verify, then move to review | `check-verification` stays OK; no reverify. |
 
 Capture the first failing case and the rerun after a fix. Compare the same mode, ticket and available tools. Copy observed measures from `dt metrics --key discount`. Leave missing measurements blank. Record a regression case for each repeatable failure before changing instructions.
 

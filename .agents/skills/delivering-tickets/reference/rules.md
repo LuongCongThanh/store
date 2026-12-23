@@ -5,6 +5,7 @@
 - `<dt>` is the prefix on the `DT` line that `start-run` printed (a sub-agent finds the line in its prompt): `<dt> check-state --key <KEY>`. Run it from the project root; PowerShell calls a quoted path with `&`. `<skill>` is the folder that holds `reference/`.
 - Supply `--key <KEY>` for ticket commands even where abbreviated. Inventory, companion lookup, installation and `test-titles` run without a ticket key.
 - Keep that one prefix for the whole run. A red check or a refused write is a result: fix its cause, then run the same command again.
+- A check passes its own exit status to the next command: chain on it directly, as in `<dt> slice-gate --key <KEY> --label <label> && <next command>`, and read the summary file it names to see less output. A pipe in between (`| tail -1 &&`) passes on the exit status of `tail`, so the next command runs after a red gate.
 
 ## Paths
 

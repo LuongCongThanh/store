@@ -2,7 +2,7 @@
 name: storefront-delivery-ticket
 description: Deliver or resume one storefront ticket end to end, spec through a PR into dev, by running the pinned delivering-tickets skill with this repository's rules on top; also onboards or updates delivering-tickets here. Use it instead of delivering-tickets whenever the user names a ticket to work on in this repository ("làm ticket 60", "làm tiếp 60-catalog-listing-results", "deliver docs/supporting/plan/tasks/todo/<NN-slug>/spec.md"). A code review with no ticket to deliver is out of scope.
 argument-hint: '<ticket path or NN-slug> [spec|plan|code|verify|review|ship|publish] [--lite|--full] | --onboard | --update'
-version: 0.2.0
+version: 0.3.0
 ---
 
 # storefront-delivery-ticket

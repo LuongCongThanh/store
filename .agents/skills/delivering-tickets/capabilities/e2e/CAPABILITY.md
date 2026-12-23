@@ -55,4 +55,4 @@ With `evidence.media: false` neither produces files worth keeping; the JSON resu
 
 ## Cypress
 
-`collect-evidence` reads Playwright, Vitest and Jest JSON. With Cypress, map each spec file in `evidence-map.json` (a file key: PASS when the verify gate ran it green), and keep the Cypress run's console summary in the verify log.
+`collect-evidence` reads Playwright, Vitest and Jest JSON, and a script's own `{"tests":[…]}` ([real API](../real-api/PHASE.md)). With Cypress, map each spec file in `evidence-map.json` (a file key: PASS when the verify gate ran it green), and keep the Cypress run's console summary in the verify log.

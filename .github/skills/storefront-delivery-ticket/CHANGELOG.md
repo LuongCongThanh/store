@@ -2,6 +2,15 @@
 
 All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
 
+## 0.3.0
+
+### Changed: delivering-tickets 0.6.3
+
+- Runs on the vendored `delivering-tickets` 0.6.3 (0.6.2 and 0.6.3 together). No storefront rule changes: the overlay neither repeats nor contradicts the new text.
+- _Plan_: the base now lists the test data every check needs, browser checks included, and reads the project gotchas before `test-design.json`; G1 asks about that data.
+- _Verify_: a note in the ticket's own file after full verify keeps `check-verification` OK, and an evidence-map key matches a title holding `[TC-…]` anywhere.
+- _Ship_: after a rebase onto `dev`, `check-ship` no longer counts the commits of `dev` as foreign.
+
 ## 0.2.0
 
 ### Changed: delivering-tickets 0.6.1 and the lessons of retro 1

@@ -47,6 +47,14 @@ pub fn directories(cfg: &Value, key: &str) -> [String; 3] {
         dir("/paths/evidence", key),
     ]
 }
+/// The repository file the ticket is read from (`sources.ticket` of kind markdown or file); empty otherwise.
+pub fn ticket_file(s: &Value) -> String {
+    let source = &s["sources"]["ticket"];
+    match source["kind"].as_str() {
+        Some("markdown" | "file") => config::normalize(source["ref"].as_str().unwrap_or("")),
+        _ => String::new(),
+    }
+}
 /// The ticket's own folders plus the ticket retros: written by the flow, never reviewed code.
 pub fn ticket_folders(cfg: &Value, key: &str) -> Vec<String> {
     let mut folders = directories(cfg, key).to_vec();
@@ -138,11 +146,7 @@ pub fn inspect(cfg: &Value, s: &Value, key: &str, since: &str) -> Result<Report,
         config::normalize(config::string(cfg, "/glossaryPath")),
         config::normalize(config::string(cfg, "/paths/retroQueue")),
     ];
-    let source = &s["sources"]["ticket"];
-    let ticket_file = match source["kind"].as_str() {
-        Some("markdown" | "file") => source["ref"].as_str().unwrap_or("").replace('\\', "/"),
-        _ => String::new(),
-    };
+    let ticket_file = ticket_file(s);
     for f in files {
         let matches = |at: &str| config::starts_with_any(cfg, at, &f);
         let is_shared = matches("/sharedPaths");
