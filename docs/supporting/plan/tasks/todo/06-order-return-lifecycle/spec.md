@@ -45,3 +45,7 @@ Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hà
 
 - Đối chiếu hợp đồng API với backend để xác nhận dữ liệu lịch sử yêu cầu, kết quả từ chối và tín hiệu xác nhận đã nhận đủ hàng.
 - Nếu API tương ứng chưa có, thống nhất phạm vi dùng MSW theo [API integration](../../../../../canonical/architecture/api-integration.md) trước khi triển khai. Task này chỉ ghi yêu cầu của storefront.
+
+## Comments
+
+- 2026-12-23: Giữ `todo`. Spec mâu thuẫn với be-demo: Đổi trả là đối tượng riêng của module `refunds-returns`, không phải trạng thái đơn (`RETURN_REQUESTED`/`RETURNED` không có trong vòng đời đơn); MVP nhận yêu cầu qua hotline hoặc Zalo và Quản lý shop ghi nhận (BR-RET-04, BR-RET-01.3); chấp nhận theo từng dòng (BR-RET-08). Contract `openapi-v0.22.2` chưa có endpoint Đổi trả. Người dùng chốt lấy mô hình be-demo làm chuẩn; viết lại spec này và mục Trả hàng của `GLOSSARY.md` bằng `storefront-workflow`.

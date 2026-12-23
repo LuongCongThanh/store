@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 blocked-by: []
 pr:
 kind: ui
@@ -37,3 +37,7 @@ Hướng đã chốt:
 - [ ] Tween, ScrollTrigger và Lenis được gỡ khi rời trang (test unmount).
 - [ ] Trang chủ vẫn chạy như trước: test journey và gate hiện có xanh.
 - [ ] LCP và FPS không tệ hơn ngưỡng trong metric ticket 69; ghi số trong `metric.md`.
+
+## Comments
+
+- 2026-12-23: Người dùng chuyển sang `ready-for-agent`: 69 đã `done`, trang chủ đã dùng GSAP và Lenis. Làm song song với 86, 85, 57 trong worktree riêng.
