@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 blocked-by: []
 pr:
 kind: refactor
@@ -41,3 +41,7 @@ Tìm nguyên nhân gốc của từng triệu chứng trước khi sửa.
 - [ ] Không tăng timeout của test hay của `expect`, không thêm `waitForTimeout`, để làm cách sửa.
 - [ ] Report ghi nguyên nhân gốc của hai triệu chứng kèm bằng chứng trước và sau khi sửa.
 - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check` xanh.
+
+## Comments
+
+- 2026-12-23: Người dùng chuyển sang `ready-for-agent`. Giao sau 86 (cùng sửa `e2e/support/`), rebase lên `dev` sau khi 86 merge.

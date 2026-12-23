@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 blocked-by: []
 pr:
 kind: logic
@@ -56,3 +56,7 @@ Ngoài phạm vi:
 - [ ] Trang chi tiết: chọn một màu thì hiện ảnh của màu đó cùng ảnh chung, ảnh chính đứng đầu; có test ở seam hook hoặc component.
 - [ ] Danh sách catalog và trang chi tiết render SSR với be-demo local ở Contract Version mới, cả `vi` và `en`; bằng chứng ghi trong report.
 - [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm build` xanh; các spec catalog của `pnpm test:e2e` xanh với fixture đã cập nhật.
+
+## Comments
+
+- 2026-12-23: Người dùng chuyển sang `ready-for-agent`: không phụ thuộc ticket khác. Thứ tự giao: 86 → 85 → 57, vì 85 cũng sửa `e2e/support/` và `vitest` 5 của 57 có thể đổi kết quả test.

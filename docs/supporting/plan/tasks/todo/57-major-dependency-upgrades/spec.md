@@ -1,5 +1,5 @@
 ---
-status: todo
+status: ready-for-agent
 blocked-by: []
 pr:
 kind: refactor
@@ -48,3 +48,7 @@ Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trư�
 
 - `pnpm typecheck`, `pnpm lint`, `pnpm test`, `pnpm build`.
 - CI trên PR, gồm Tooling tests (Windows) và Production browser (Chromium).
+
+## Comments
+
+- 2026-12-23: Người dùng chuyển sang `ready-for-agent`. Giao sau 85. Ba PR theo ba nhóm trong Solution; ticket giữ `review` đến khi PR cuối merge.
