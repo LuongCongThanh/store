@@ -45,7 +45,7 @@
   },
   "projectScripts": [
     { "name": "docs", "command": "pnpm docs:check", "phase": "verify", "required": true },
-    { "name": "build", "command": "pnpm build", "phase": "verify", "required": false },
+    { "name": "build", "command": "pnpm build:ci", "phase": "verify", "required": false },
     { "name": "tooling-lint", "command": "pnpm lint:tooling", "phase": "verify", "required": false },
     { "name": "tooling-tests", "command": "pnpm test:tooling", "phase": "verify", "required": false }
   ],
