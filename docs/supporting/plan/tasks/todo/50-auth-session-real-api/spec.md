@@ -18,7 +18,7 @@ Cross-repo blocked by: — (be-demo#98, be-demo#99, be-demo#100 đã `done`; pin
 
 ## Problem Statement
 
-Đăng nhập, hồ sơ và đăng xuất trên Storefront đang chạy qua MSW với path cũ (`/api/auth/*/`, `/api/auth/me/`) và axios `src/shared/api/legacy/http.ts`. Backend đổi luồng định danh theo ADR 0022 của be-demo: đăng nhập phải khai `X-Client-Surface: storefront` và Backend tự từ chối Tài khoản nội bộ bằng lỗi chung; `GET /auth/me` bị gỡ, hồ sơ ở `GET`/`PATCH /me`; đăng nhập Google lần đầu phải có đồng ý dữ liệu; không còn khoá đăng nhập. Giỏ hàng gộp khi đăng nhập ([51](../51-server-cart/spec.md)) và lịch sử đơn ([53](../53-order-history-guest-lookup/spec.md)) đều cần session thật.
+Đăng nhập, hồ sơ và đăng xuất trên Storefront đang chạy qua MSW với path cũ (`/api/auth/*/`, `/api/auth/me/`) và axios `src/shared/api/legacy/http.ts`. Backend đổi luồng định danh theo ADR 0022 của be-demo: đăng nhập phải khai `X-Client-Surface: storefront` và Backend tự từ chối Tài khoản nội bộ bằng lỗi chung; `GET /auth/me` bị gỡ, hồ sơ ở `GET`/`PATCH /me`; đăng nhập Google lần đầu phải có đồng ý dữ liệu; không còn khoá đăng nhập. Giỏ hàng ([51](../51-server-cart/spec.md)) và lịch sử đơn ([53](../53-order-history-cancel/spec.md)) chỉ dành cho Khách hàng đã đăng nhập (ADR 0027 của be-demo) nên đều cần session thật.
 
 Phần nền đã thuộc ticket khác: [54](../../done/54-api-client-foundation/spec.md) pin Contract Version mới nhất và tạo client `/api/v1` (Bearer, một lần refresh khi 401, session store inject, client SSR theo request, map `ErrorResponseDto` thành `ApiError`). [55](../../done/55-mock-boundary-real-backend-e2e/spec.md) cấm MSW trong build production và thêm project Playwright `real-backend`. Ticket này chỉ làm màn hình và flow.
 
@@ -26,13 +26,13 @@ Ngoài phạm vi: đăng ký bằng Link kích hoạt, đặt mật khẩu và q
 
 ## Solution
 
-Chuyển phiên đăng nhập và hồ sơ sang endpoint thật qua client của 54: đăng nhập email và Google, refresh, đăng xuất, đăng xuất mọi thiết bị, `GET`/`PATCH /me`. Hàm gọi API mới đặt trong `(auth)/_lib/api/auth.ts` và `account/_lib/api/profile.ts` (ADR 0005), theo mẫu `createCatalogApi(client)` ở `products/_lib/api/catalog.api.ts`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Khách vãng lai, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `legacy/http.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
+Chuyển phiên đăng nhập và hồ sơ sang endpoint thật qua client của 54: đăng nhập email và Google, refresh, đăng xuất, đăng xuất mọi thiết bị, `GET`/`PATCH /me`. Hàm gọi API mới đặt trong `(auth)/_lib/api/auth.ts` và `account/_lib/api/profile.ts` (ADR 0005), theo mẫu `createCatalogApi(client)` ở `products/_lib/api/catalog.api.ts`. Auth store (`src/modules/auth/stores/auth.store.ts`) cài `SessionStore` cho `getBrowserBackendClient()`, nối `onSessionExpired` về trạng thái Người chưa đăng nhập, và bỏ `refreshToken` khỏi store (refresh token chỉ nằm trong cookie HttpOnly của Backend). Gỡ endpoint auth/profile cũ khỏi `legacy/http.ts`; giữ handler MSW tương ứng cho test cho tới khi không còn test nào dùng. Backend là nguồn sự thật cho session và quyền; Storefront không tự suy role.
 
 ## Acceptance criteria
 
 - [ ] Client của 54 gắn `X-Client-Surface: storefront` vào **mọi** request.
 - [ ] Đăng nhập, đăng xuất và đăng xuất mọi thiết bị dùng endpoint `/api/v1/auth/*` qua client của 54 (US-502, US-508).
-- [ ] Tải lại trang khi refresh cookie còn hạn thì khôi phục session (gọi refresh lúc khởi động). Refresh thất bại thì về trạng thái Khách vãng lai, không vòng lặp.
+- [ ] Tải lại trang khi refresh cookie còn hạn thì khôi phục session (gọi refresh lúc khởi động). Refresh thất bại thì về trạng thái Người chưa đăng nhập, không vòng lặp.
 - [ ] Không lưu access token hay refresh token trong `localStorage`, `sessionStorage` hoặc URL; store không còn field `refreshToken`.
 - [ ] SSR không rò session giữa các request. Refresh cookie có `Path=/api/v1/auth`, nên request trang không mang session: trang cần đăng nhập (`/account`, `/checkout`) lấy dữ liệu người dùng ở client. Nếu cần SSR có session, dừng và ghi đề xuất cho Backend thay vì tự đổi cookie.
 - [ ] Trang tài khoản đọc và sửa hồ sơ qua `GET/PATCH /api/v1/me`: họ tên, số điện thoại, ngôn ngữ giao diện và ngôn ngữ email; email chỉ đọc (US-505, US-506). Storefront không tự lọc theo loại Tài khoản: Backend từ chối Tài khoản nội bộ ngay lúc đăng nhập.

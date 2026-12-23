@@ -77,7 +77,7 @@ Wishlist chưa có endpoint Backend và chỉ chạy trên MSW. Quyết định 
 
 Trong phạm vi: `src/integrations/backend/adapters/{browser,server}.ts`, `src/integrations/backend/env/config.ts` và test, `src/shared/lib/env.ts` và test, `public/mockServiceWorker.js` (xoá khỏi git), `.gitignore`, `package.json` (scripts, bỏ khoá `msw`), `eslint.config.mjs`, `scripts/check-no-msw.ts` và test, `.github/workflows/ci.yml`, `playwright.config.ts`, `playwright.real-backend.config.ts`, `e2e/support/playwright-base.ts`, `e2e/real-backend/**`, `e2e/production/**` (assertion mới ở dưới), `docs/canonical/architecture/api-integration.md` (mục MSW boundary), `docs/canonical/testing/strategy.md`.
 
-Ngoài phạm vi: xoá handler hay fixture MSW của auth, cart, checkout, orders (thuộc [50](../../todo/50-auth-session-real-api/spec.md)–[53](../../todo/53-order-history-guest-lookup/spec.md)); mọi thay đổi wishlist (tích hợp API sau, F23); seed dữ liệu Backend; chạy suite real-backend trong CI.
+Ngoài phạm vi: xoá handler hay fixture MSW của auth, cart, checkout, orders (thuộc [50](../../todo/50-auth-session-real-api/spec.md)–[53](../../todo/53-order-history-cancel/spec.md)); mọi thay đổi wishlist (tích hợp API sau, F23); seed dữ liệu Backend; chạy suite real-backend trong CI.
 
 `allow-test-changes: true` chỉ cho: `src/integrations/backend/env/config.test.ts` (bỏ case `VITE_API_MOCKING`), `adapters/server.test.ts` nếu seam env đổi.
 

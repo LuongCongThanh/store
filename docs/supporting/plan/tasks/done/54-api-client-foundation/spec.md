@@ -46,7 +46,7 @@ Cookie đi qua rewrite `/api/v1/*` của `next.config.ts`, nên là cookie first
 
 ## Solution
 
-Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau interface được inject. Endpoint nhận client qua tham số, không tự chọn môi trường. Catalog chuyển sang client này. Không chuyển màn hình auth, cart, checkout, orders (thuộc [50](../../todo/50-auth-session-real-api/spec.md)–[53](../../todo/53-order-history-guest-lookup/spec.md)); `fetcher.ts` và `runtime.ts` giữ nguyên cho các flow đó tới khi chúng cutover. Không đổi hành vi nhìn thấy được.
+Một client `/api/v1` dùng chung cho browser và server, chỉ lo transport: base URL, header auth, một lần refresh khi 401, timeout và map lỗi. Session nằm sau interface được inject. Endpoint nhận client qua tham số, không tự chọn môi trường. Catalog chuyển sang client này. Không chuyển màn hình auth, cart, checkout, orders (thuộc [50](../../todo/50-auth-session-real-api/spec.md)–[53](../../todo/53-order-history-cancel/spec.md)); `fetcher.ts` và `runtime.ts` giữ nguyên cho các flow đó tới khi chúng cutover. Không đổi hành vi nhìn thấy được.
 
 ### 1. Pin contract
 
