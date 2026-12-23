@@ -2,6 +2,15 @@
 
 All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
 
+## 0.2.0
+
+### Changed: delivering-tickets 0.6.1 and the lessons of retro 1
+
+- Runs on the vendored `delivering-tickets` 0.6.1: every published ticket writes a ticket retro under `docs/supporting/delivery/retro/tickets/` and a one-line note in the retro queue; code ships only after the two-axis review is reported in report section 4.
+- _Verify_ adds four rules from retro 1: builds run through `pnpm build:ci` (the gate's `build` script), which takes the CI job's `env` from `ci.yml`; ports in `E2E_PORTS` are checked first; E2E evidence comes from a warm dev server, `evidence/<KEY>/` is formatted before `docs:check` and cites only committed paths; Git reproductions run against a scratch repository through `GIT_DIR`.
+- _Ship and publish_: ticket retros are Vietnamese docs that pass `pnpm docs:check`.
+- Project integration: a new worktree installs dependencies before its first commit, so Husky hooks run; commitlint reads a `.claude/` path in a commit message as a tool name.
+
 ## 0.1.0
 
 ### Changed: a versioned overlay for all three agents
