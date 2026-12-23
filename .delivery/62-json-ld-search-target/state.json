@@ -48,10 +48,10 @@
     "ticket": {
       "kind": "markdown",
       "url": "docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md",
-      "version": "6bbe2d54028a",
-      "snapshot": ".delivery/62-json-ld-search-target/sources/ticket.md",
-      "sha256": "6bbe2d54028a00833f115abf18af835e80d64b6621fe439d1f66c6a10de31835",
-      "fetchedAt": "2026-12-23T02:56:51.325Z"
+      "version": "aaa9d06a2f4f",
+      "snapshot": ".delivery/62-json-ld-search-target/sources/ticket-aaa9d06a2f4f.md",
+      "sha256": "aaa9d06a2f4fd9ce24bee9906df2f4e328166d34497ee5ad298adaf3bf8b9de3",
+      "fetchedAt": "2026-12-23T03:39:26.288Z"
     },
     "apiContract": null
   },
@@ -62,7 +62,13 @@
   "acceptedPreexisting": [],
   "acceptedRedTests": [],
   "notes": {},
-  "commits": [],
+  "commits": [
+    {
+      "sha": "906dc7f",
+      "date": "2026-12-23",
+      "note": "fix: point the site SearchAction at /search"
+    }
+  ],
   "sessions": [
     {
       "id": "6a3c1ade-760b-4244-a428-1f7eafdcf07a",
@@ -115,7 +121,7 @@
   },
   "mode": "full",
   "branch": "fix/62-json-ld-search-target",
-  "next": "phase 6: commit, push, PR",
+  "next": "publish: wait for CI on PR 263, then the user's review",
   "currentSlice": "S1",
   "pushMode": "one-commit",
   "shipStart": 0,
