@@ -1,0 +1,3 @@
+## scripts/agent-run/testkit.test.ts
+it('keeps git in the temp repo under a parent GIT_DIR', () => {
+it('drops every GIT_ variable and keeps the rest', () => {

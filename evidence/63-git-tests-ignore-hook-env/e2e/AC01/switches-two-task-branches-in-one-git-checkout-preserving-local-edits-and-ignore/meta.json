@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "switches two task branches in one Git checkout, preserving local edits and ignored files",
+  "title": "switches two task branches in one Git checkout, preserving local edits and ignored files",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.4,
+  "files": [],
+  "collectedAt": "2026-12-23T02:02:47.115Z"
+}
