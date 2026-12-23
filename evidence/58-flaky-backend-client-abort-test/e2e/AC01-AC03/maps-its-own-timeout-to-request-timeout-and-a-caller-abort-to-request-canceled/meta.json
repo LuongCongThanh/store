@@ -1,0 +1,11 @@
+{
+  "ac": "AC01-AC03",
+  "test": "maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED",
+  "title": "maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T02:49:05.713Z"
+}

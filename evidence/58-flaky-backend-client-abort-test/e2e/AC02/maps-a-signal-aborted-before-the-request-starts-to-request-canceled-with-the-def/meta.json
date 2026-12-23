@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "maps a signal aborted before the request starts to REQUEST_CANCELED, with 'the default reason'",
+  "title": "maps a signal aborted before the request starts to REQUEST_CANCELED, with 'the default reason'",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T02:49:05.713Z"
+}
