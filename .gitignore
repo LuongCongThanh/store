@@ -40,6 +40,7 @@ graphify-out/
 !.claude/skills/storefront-workflow
 !.claude/skills/delivering-tickets
 !.claude/skills/storefront-delivery-ticket
+!.claude/skills/storefront-delivery-update
 !.claude/skills/feature
 !.claude/skills/vitest
 .agent/
