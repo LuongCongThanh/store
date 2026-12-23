@@ -1,0 +1,111 @@
+diff --git a/src/app/[locale]/(shop)/layout.test.tsx b/src/app/[locale]/(shop)/layout.test.tsx
+new file mode 100644
+index 0000000..7ffacb3
+--- /dev/null
++++ b/src/app/[locale]/(shop)/layout.test.tsx
+@@ -0,0 +1,33 @@
++import { renderToStaticMarkup } from 'react-dom/server';
++import { describe, expect, it, vi } from 'vitest';
++
++import ShopLayout from '@/app/[locale]/(shop)/layout';
++
++vi.mock('@/shared/components/Header', () => ({ Header: () => <header /> }));
++vi.mock('@/shared/components/Footer', () => ({ Footer: () => <footer /> }));
++
++/** Renders the shop layout and returns its parsed `application/ld+json` block. */
++async function renderJsonLd(locale: string): Promise<unknown> {
++  const html = renderToStaticMarkup(await ShopLayout({ children: <p>Page</p>, params: Promise.resolve({ locale }) }));
++  const container = document.createElement('div');
++  container.innerHTML = html;
++  const scripts = container.querySelectorAll('script[type="application/ld+json"]');
++  expect(scripts).toHaveLength(1);
++  return JSON.parse(scripts[0]?.textContent ?? '') as unknown;
++}
++
++describe('Shop layout WebSite JSON-LD', () => {
++  it.each(['vi', 'en'])('points the %s SearchAction at the search page of the configured site origin', async (locale) => {
++    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://shop.example/');
++
++    await expect(renderJsonLd(locale)).resolves.toMatchObject({
++      '@type': 'WebSite',
++      url: `https://shop.example/${locale}`,
++      potentialAction: {
++        '@type': 'SearchAction',
++        target: `https://shop.example/${locale}/search?q={search_term_string}`,
++        'query-input': 'required name=search_term_string',
++      },
++    });
++  });
++});
+diff --git a/src/app/[locale]/(shop)/layout.tsx b/src/app/[locale]/(shop)/layout.tsx
+index 17b9b3a..e646a17 100644
+--- a/src/app/[locale]/(shop)/layout.tsx
++++ b/src/app/[locale]/(shop)/layout.tsx
+@@ -1,4 +1,5 @@
+ import { Footer } from '@/shared/components/Footer';
+ import { Header } from '@/shared/components/Header';
++import { readSiteOrigin } from '@/shared/config/env';
+ 
+ interface ShopLayoutProps {
+@@ -9,4 +10,5 @@ interface ShopLayoutProps {
+ export default async function ShopLayout({ children, params }: ShopLayoutProps) {
+   const { locale } = await params;
++  const siteOrigin = readSiteOrigin();
+ 
+   const jsonLd = {
+@@ -14,8 +16,8 @@ export default async function ShopLayout({ children, params }: ShopLayoutProps)
+     '@type': 'WebSite',
+     name: 'ANTIGRAVITY.STORE',
+-    url: `https://antigravity.store/${locale}`,
++    url: `${siteOrigin}/${locale}`,
+     potentialAction: {
+       '@type': 'SearchAction',
+-      target: `https://antigravity.store/${locale}/products?q={search_term_string}`,
++      target: `${siteOrigin}/${locale}/search?q={search_term_string}`,
+       'query-input': 'required name=search_term_string',
+     },
+diff --git a/src/shared/config/env.test.ts b/src/shared/config/env.test.ts
+index 5182388..4a91cdf 100644
+--- a/src/shared/config/env.test.ts
++++ b/src/shared/config/env.test.ts
+@@ -149,2 +149,18 @@ describe('readServerApiOrigin', () => {
+   });
+ });
++
++describe('readSiteOrigin', () => {
++  it('returns the configured site origin without a trailing slash', async () => {
++    vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://shop.example//');
++    const { readSiteOrigin } = await loadFresh();
++
++    expect(readSiteOrigin()).toBe('https://shop.example');
++  });
++
++  it('falls back to the local storefront when the variable is empty', async () => {
++    vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
++    const { readSiteOrigin } = await loadFresh();
++
++    expect(readSiteOrigin()).toBe('http://localhost:3000');
++  });
++});
+diff --git a/src/shared/config/env.ts b/src/shared/config/env.ts
+index b49af42..b9e45b8 100644
+--- a/src/shared/config/env.ts
++++ b/src/shared/config/env.ts
+@@ -70,4 +70,17 @@ export function parseEnv(input: Record<string, string | undefined> = process.env
+ const hasProcess = typeof process !== 'undefined';
+ 
++const DEFAULT_SITE_ORIGIN = 'http://localhost:3000';
++
++/**
++ * Storefront origin (`NEXT_PUBLIC_SITE_URL`) without a trailing slash, for absolute URLs such as JSON-LD.
++ * `parseEnv` already requires the variable when Next.js loads; the local default only covers code run
++ * outside Next.js. Read literally so Next.js can inline it.
++ */
++export function readSiteOrigin(): string {
++  const configured = hasProcess ? process.env.NEXT_PUBLIC_SITE_URL : undefined;
++  if (configured === undefined || configured === '') return DEFAULT_SITE_ORIGIN;
++  return configured.replace(/\/+$/, '');
++}
++
+ let warnedMissingServerOrigin = false;
+ 

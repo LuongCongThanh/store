@@ -69,6 +69,19 @@ export function parseEnv(input: Record<string, string | undefined> = process.env
 
 const hasProcess = typeof process !== 'undefined';
 
+const DEFAULT_SITE_ORIGIN = 'http://localhost:3000';
+
+/**
+ * Storefront origin (`NEXT_PUBLIC_SITE_URL`) without a trailing slash, for absolute URLs such as JSON-LD.
+ * `parseEnv` already requires the variable when Next.js loads; the local default only covers code run
+ * outside Next.js. Read literally so Next.js can inline it.
+ */
+export function readSiteOrigin(): string {
+  const configured = hasProcess ? process.env.NEXT_PUBLIC_SITE_URL : undefined;
+  if (configured === undefined || configured === '') return DEFAULT_SITE_ORIGIN;
+  return configured.replace(/\/+$/, '');
+}
+
 let warnedMissingServerOrigin = false;
 
 /**

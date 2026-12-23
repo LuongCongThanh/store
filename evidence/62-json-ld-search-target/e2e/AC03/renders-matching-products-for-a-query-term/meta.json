@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "renders matching products for a query term",
+  "title": "renders matching products for a query term",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

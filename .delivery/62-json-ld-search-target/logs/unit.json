@@ -1,0 +1,318 @@
+{
+  "numTotalTestSuites": 8,
+  "numPassedTestSuites": 8,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 26,
+  "numPassedTests": 26,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1797994877980,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv accepts the minimal development environment and defaults API_ORIGIN",
+          "status": "passed",
+          "title": "accepts the minimal development environment and defaults API_ORIGIN",
+          "duration": 4.051500000000033,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv defaults API_ORIGIN in test as well",
+          "status": "passed",
+          "title": "defaults API_ORIGIN in test as well",
+          "duration": 0.6001000000001113,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv requires API_ORIGIN in production and names it",
+          "status": "passed",
+          "title": "requires API_ORIGIN in production and names it",
+          "duration": 1.1278999999999542,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv accepts a production environment with API_ORIGIN",
+          "status": "passed",
+          "title": "accepts a production environment with API_ORIGIN",
+          "duration": 0.48880000000008295,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv refuses API mocking in production and names NEXT_PUBLIC_API_MOCKING",
+          "status": "passed",
+          "title": "refuses API mocking in production and names NEXT_PUBLIC_API_MOCKING",
+          "duration": 0.5533000000000357,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv allows API mocking in development and test",
+          "status": "passed",
+          "title": "allows API mocking in development and test",
+          "duration": 0.26279999999997017,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv requires NEXT_PUBLIC_SITE_URL and names it",
+          "status": "passed",
+          "title": "requires NEXT_PUBLIC_SITE_URL and names it",
+          "duration": 0.7269999999998618,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv rejects a malformed URL and names the variable",
+          "status": "passed",
+          "title": "rejects a malformed URL and names the variable",
+          "duration": 0.3706999999999425,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv rejects an API_MOCKING value other than true or false",
+          "status": "passed",
+          "title": "rejects an API_MOCKING value other than true or false",
+          "duration": 0.49489999999991596,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv accepts the optional variables",
+          "status": "passed",
+          "title": "accepts the optional variables",
+          "duration": 0.33789999999999054,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv throws an EnvValidationError listing every problem",
+          "status": "passed",
+          "title": "throws an EnvValidationError listing every problem",
+          "duration": 0.31359999999995125,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv accepts an optional IMAGE_STORAGE_HOST hostname and rejects a URL or wildcard",
+          "status": "passed",
+          "title": "accepts an optional IMAGE_STORAGE_HOST hostname and rejects a URL or wildcard",
+          "duration": 0.6884000000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv treats empty values as unset",
+          "status": "passed",
+          "title": "treats empty values as unset",
+          "duration": 0.28719999999998436,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv reports an empty API_ORIGIN in production once, as required",
+          "status": "passed",
+          "title": "reports an empty API_ORIGIN in production once, as required",
+          "duration": 0.5975000000000819,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["parseEnv"],
+          "fullName": "parseEnv rejects an API_ORIGIN with a trailing slash",
+          "status": "passed",
+          "title": "rejects an API_ORIGIN with a trailing slash",
+          "duration": 0.3348000000000866,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["readServerApiOrigin"],
+          "fullName": "readServerApiOrigin returns the configured origin without a trailing slash",
+          "status": "passed",
+          "title": "returns the configured origin without a trailing slash",
+          "duration": 0.9809000000000196,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["readServerApiOrigin"],
+          "fullName": "readServerApiOrigin falls back to the local Backend quietly outside production",
+          "status": "passed",
+          "title": "falls back to the local Backend quietly outside production",
+          "duration": 1.1802000000000135,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["readServerApiOrigin"],
+          "fullName": "readServerApiOrigin uses the same default origin as parseEnv",
+          "status": "passed",
+          "title": "uses the same default origin as parseEnv",
+          "duration": 0.7442999999998392,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["readServerApiOrigin"],
+          "fullName": "readServerApiOrigin logs loudly once when production has no origin",
+          "status": "passed",
+          "title": "logs loudly once when production has no origin",
+          "duration": 0.8628000000001066,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["readSiteOrigin"],
+          "fullName": "readSiteOrigin returns the configured site origin without a trailing slash",
+          "status": "passed",
+          "title": "returns the configured site origin without a trailing slash",
+          "duration": 0.6762999999998556,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["readSiteOrigin"],
+          "fullName": "readSiteOrigin falls back to the local storefront when the variable is empty",
+          "status": "passed",
+          "title": "falls back to the local storefront when the variable is empty",
+          "duration": 0.5842999999999847,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797994879590,
+      "endTime": 1797994879607.5842,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/shared/config/env.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Shop layout WebSite JSON-LD"],
+          "fullName": "Shop layout WebSite JSON-LD points the vi SearchAction at the search page of the configured site origin",
+          "status": "passed",
+          "title": "points the vi SearchAction at the search page of the configured site origin",
+          "duration": 23.43549999999982,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Shop layout WebSite JSON-LD"],
+          "fullName": "Shop layout WebSite JSON-LD points the en SearchAction at the search page of the configured site origin",
+          "status": "passed",
+          "title": "points the en SearchAction at the search page of the configured site origin",
+          "duration": 2.4248999999999796,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797994879617,
+      "endTime": 1797994879643.4248,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/layout.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["SearchClient (FE-INT-006)"],
+          "fullName": "SearchClient (FE-INT-006) renders matching products for a query term",
+          "status": "passed",
+          "title": "renders matching products for a query term",
+          "duration": 88.61699999999973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SearchClient (FE-INT-006)"],
+          "fullName": "SearchClient (FE-INT-006) shows an empty state for a query with no matches",
+          "status": "passed",
+          "title": "shows an empty state for a query with no matches",
+          "duration": 15.31269999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["SearchClient (FE-INT-006)"],
+          "fullName": "SearchClient (FE-INT-006) shows an error state when the request fails",
+          "status": "passed",
+          "title": "shows an error state when the request fails",
+          "duration": 28.964100000000144,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1797994880462,
+      "endTime": 1797994880594.964,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/search/_lib/components/SearchClient.test.tsx"
+    }
+  ]
+}
