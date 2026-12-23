@@ -1,12 +1,12 @@
 {
-  "fingerprint": "550a84a13f659d3eb28610bd83e1ff9256fedbb33ed30e3a9974c39d9ae06fc4",
+  "fingerprint": "28f0cebc3ade160891b010f831c29dea4715b3c9f55f98e8d515ac192b0adfc7",
   "checks": [
     {
       "name": "lint",
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 12151,
+      "durationMs": 8752,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -15,7 +15,7 @@
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 5083,
+      "durationMs": 5113,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -24,7 +24,7 @@
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 5976,
+      "durationMs": 7307,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -33,7 +33,7 @@
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 1933,
+      "durationMs": 1955,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -42,7 +42,7 @@
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 2863,
+      "durationMs": 2879,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -51,7 +51,7 @@
       "status": "PASS",
       "required": true,
       "exitCode": null,
-      "durationMs": 113,
+      "durationMs": 115,
       "reason": "ok",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -60,7 +60,7 @@
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 149,
+      "durationMs": 304,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     },
@@ -69,10 +69,10 @@
       "status": "PASS",
       "required": true,
       "exitCode": 0,
-      "durationMs": 16677,
+      "durationMs": 17427,
       "reason": "",
       "evidence": "logs/gate/verify/summary.md"
     }
   ],
-  "summaryHash": "b5fcc58152d745a668aaa50da05bd51e77ec540b247a4acea23a6ca9133ecdec"
+  "summaryHash": "f558c51d1ce727dcb92ce13d5c82c2a82f46ad1fb444c1a091809e9e0f587dbb"
 }

@@ -47,10 +47,10 @@
     "ticket": {
       "kind": "markdown",
       "url": "docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md",
-      "version": "bcd8582ad39f",
-      "snapshot": ".delivery/58-flaky-backend-client-abort-test/sources/ticket.md",
-      "sha256": "bcd8582ad39f435444dd9fc175c904349945dd3cdbba0128c9ca95d0166247c2",
-      "fetchedAt": "2026-12-23T02:12:17.214Z"
+      "version": "913262cf21d7",
+      "snapshot": ".delivery/58-flaky-backend-client-abort-test/sources/ticket-913262cf21d7.md",
+      "sha256": "913262cf21d792a682055a2c4ca8d8a2cb9f4147f54b22072c22fce556c0ac8e",
+      "fetchedAt": "2026-12-23T02:51:20.059Z"
     },
     "apiContract": null
   },
@@ -65,6 +65,11 @@
     {
       "sha": "c62eacc26d6be944e8eb85b68e5d97921ccc7be6",
       "date": "2026-12-23T09:49:46+07:00"
+    },
+    {
+      "sha": "c3122a4e2b65f243dd4a8f477b3510d4d972ce5e",
+      "date": "2026-12-23T09:51:31+07:00",
+      "note": "tracker: status review, PR 262"
     }
   ],
   "sessions": [
