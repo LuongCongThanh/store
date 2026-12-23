@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Đăng ký bằng Link kích hoạt và một trang đặt mật khẩu
 
-Cross-repo blocked by: be-demo#96
+Cross-repo blocked by: — (be-demo#96 đã `done`; pin Contract Version từ `openapi-v0.12.0` trở lên, Storefront đang pin `openapi-v0.9.0`)
 
 ## Yêu cầu
 

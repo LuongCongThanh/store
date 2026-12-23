@@ -1,6 +1,6 @@
 # 63-git-tests-ignore-hook-env: Plan
 
-Spec: [63-git-tests-ignore-hook-env-spec.md](63-git-tests-ignore-hook-env-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/plan.md`.
+Spec: [63-git-tests-ignore-hook-env-spec.md](63-git-tests-ignore-hook-env-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/plan.md`.
 
 ## 0. Slices
 
@@ -15,7 +15,7 @@ Spec: [63-git-tests-ignore-hook-env-spec.md](63-git-tests-ignore-hook-env-spec.m
 | AC01 | scripts/agent-run/checkout.test.ts, .claude/hooks/agent-guard.test.ts                                                                                                                                                                              | lệnh `git` của test dùng `env: gitTestEnv()`         | —                     | —                       |
 | AC02 | —                                                                                                                                                                                                                                                  | push từ worktree tạm lúc publish, kiểm hook không đỏ | —                     | —                       |
 | AC03 | scripts/agent-run/testkit.ts, scripts/agent-run/testkit.test.ts                                                                                                                                                                                    | `gitTestEnv()` bỏ mọi biến `GIT_*`, giữ biến khác    | —                     | —                       |
-| AC04 | docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/plan.md, docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/report.md, docs/supporting/plan/tasks/todo/63-git-tests-ignore-hook-env/spec.md, docs/supporting/plan/README.md | gate repo                                            | —                     | —                       |
+| AC04 | docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/plan.md, docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/report.md, docs/supporting/plan/tasks/done/63-git-tests-ignore-hook-env/spec.md, docs/supporting/plan/README.md | gate repo                                            | —                     | —                       |
 
 Shared files (G1 approves each): không có (`scripts/` và `.claude/` nằm ngoài `sharedPaths`; `testkit.ts` chỉ test dùng).
 

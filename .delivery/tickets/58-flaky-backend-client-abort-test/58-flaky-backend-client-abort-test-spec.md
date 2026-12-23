@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                                          |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [58-flaky-backend-client-abort-test](../../../docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md) · bcd8582ad39f |
+| Ticket          | [58-flaky-backend-client-abort-test](../../../docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/spec.md) · bcd8582ad39f |
 | Linked docs     | `docs/canonical/architecture/api-integration.md`                                                                                         |
 | API contract    | —                                                                                                                                        |
 | External status | —                                                                                                                                        |

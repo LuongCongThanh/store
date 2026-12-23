@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/53-order-history-guest-lookup`
 
-Cross-repo blocked by: be-demo#30
+Cross-repo blocked by: — (be-demo#30 đã `done`; pin Contract Version từ `openapi-v0.19.0` trở lên, Storefront đang pin `openapi-v0.9.0`)
 
 Work Item: `P2-ORD-SF` trong Phase 2 (workspace `docs/business-implementation/phases/phase-2.md`). Hành trình: J7 trong critical journeys (workspace `docs/testing/critical-journeys.md`).
 

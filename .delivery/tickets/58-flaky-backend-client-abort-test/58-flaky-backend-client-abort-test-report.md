@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                                                                      |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ticket  | [58-flaky-backend-client-abort-test](../../../docs/supporting/plan/tasks/todo/58-flaky-backend-client-abort-test/spec.md) — Test timeout và abort của backend client không chập chờn |
+| Ticket  | [58-flaky-backend-client-abort-test](../../../docs/supporting/plan/tasks/done/58-flaky-backend-client-abort-test/spec.md) — Test timeout và abort của backend client không chập chờn |
 | Code    | `fix/58-flaky-backend-client-abort-test` — commits: `git log --oneline --grep "58-flaky-backend-client-abort-test"`                                                                  |
 | Date    | 2026-12-23                                                                                                                                                                           |
 | Mode    | full (slice S1)                                                                                                                                                                      |

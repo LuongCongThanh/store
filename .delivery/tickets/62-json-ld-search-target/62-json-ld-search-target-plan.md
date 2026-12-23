@@ -1,6 +1,6 @@
 # 62-json-ld-search-target: Plan
 
-Spec: [62-json-ld-search-target-spec.md](62-json-ld-search-target-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/62-json-ld-search-target/plan.md`.
+Spec: [62-json-ld-search-target-spec.md](62-json-ld-search-target-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/62-json-ld-search-target/plan.md`.
 
 ## 0. Slices
 
@@ -15,7 +15,7 @@ Spec: [62-json-ld-search-target-spec.md](62-json-ld-search-target-spec.md) (deci
 | AC01 | src/app/[locale]/(shop)/layout.tsx, src/shared/config/env.ts                                                                                                                                                                           | `target` → `${origin}/${locale}/search?q=…`; `readSiteOrigin()` từ env | —                     | —                       |
 | AC02 | src/app/[locale]/(shop)/layout.test.tsx, src/shared/config/env.test.ts                                                                                                                                                                 | test đọc JSON-LD cho `vi`, `en`; test `readSiteOrigin`                 | —                     | —                       |
 | AC03 | —                                                                                                                                                                                                                                      | chạy `e2e/search.spec.ts`                                              | —                     | —                       |
-| AC04 | docs/supporting/plan/tasks/todo/62-json-ld-search-target/plan.md, docs/supporting/plan/tasks/todo/62-json-ld-search-target/report.md, docs/supporting/plan/tasks/todo/62-json-ld-search-target/spec.md, docs/supporting/plan/README.md | gate repo                                                              | —                     | —                       |
+| AC04 | docs/supporting/plan/tasks/done/62-json-ld-search-target/plan.md, docs/supporting/plan/tasks/done/62-json-ld-search-target/report.md, docs/supporting/plan/tasks/done/62-json-ld-search-target/spec.md, docs/supporting/plan/README.md | gate repo                                                              | —                     | —                       |
 
 Shared files (G1 approves each): `src/shared/config/env.ts` thêm một reader mới, không đổi `parseEnv` hay `readServerApiOrigin`.
 
