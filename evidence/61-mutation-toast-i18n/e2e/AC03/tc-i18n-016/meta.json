@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-I18N-016",
+  "title": "[TC-I18N-016] toasts the English success message after requesting a return",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T03:26:04.766Z"
+}

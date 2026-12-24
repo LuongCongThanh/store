@@ -1,5 +1,5 @@
 ---
-status: ready-for-agent
+status: in-progress
 blocked-by:
   - 59-shop-route-structure
 pr:

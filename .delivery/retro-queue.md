@@ -1,0 +1,1 @@
+- 61-mutation-toast-i18n (2026-12-24, full, 1 slices): plan/test-design cap và e2e-required conflict; review thiếu test 3 hook → docs/supporting/delivery/retro/tickets/2026-12-24-61-mutation-toast-i18n.md

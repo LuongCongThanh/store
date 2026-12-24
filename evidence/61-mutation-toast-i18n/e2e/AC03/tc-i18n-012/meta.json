@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-I18N-012",
+  "title": "[TC-I18N-012] toasts the English success message after deleting an address",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T03:26:04.766Z"
+}

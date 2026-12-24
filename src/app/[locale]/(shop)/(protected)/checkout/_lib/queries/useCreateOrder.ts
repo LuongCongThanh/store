@@ -4,6 +4,7 @@ import { useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
 import { useQueryClient } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 
 import type { CheckoutInput } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
 import { createOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
@@ -20,6 +21,7 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
 export const useCreateOrder = (locale: string, reservationId: string | null) => {
   const qc = useQueryClient();
   const router = useRouter();
+  const t = useTranslations('checkout.mutations');
   const { items, clearCart } = useCart();
   // Generated fresh every render, but only the first one sticks — the ref keeps the same key across
   // re-renders and retries of this hook instance.
@@ -28,7 +30,7 @@ export const useCreateOrder = (locale: string, reservationId: string | null) => 
   return useApiMutation({
     mutationFn: async (data: CheckoutInput) => {
       if (reservationId === null) {
-        throw new Error('Chưa giữ chỗ sản phẩm — vui lòng thử lại.');
+        throw new Error(t('reservationMissing'));
       }
       return createOrder({
         ...data,
@@ -37,8 +39,8 @@ export const useCreateOrder = (locale: string, reservationId: string | null) => 
         requestKey: requestKeyRef.current,
       });
     },
-    successMessage: 'Đặt hàng thành công!',
-    errorFallback: 'Đặt hàng thất bại. Vui lòng thử lại.',
+    successMessage: t('orderPlaced'),
+    errorFallback: t('placeOrderFailed'),
     onSuccess: async (order) => {
       clearCart();
       await qc.invalidateQueries({ queryKey: orderKeys.list() });

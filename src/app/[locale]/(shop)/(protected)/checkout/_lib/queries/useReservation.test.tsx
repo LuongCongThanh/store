@@ -6,6 +6,7 @@ import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockCatalogStockForTesting } from '@/testing/msw/mocks/catalog-fixtures';
 import { resetMockReservationsForTesting } from '@/testing/msw/mocks/reservation-fixtures';
 import { server } from '@/testing/msw/msw-server';
+import { TestIntlProvider, type TestLocale } from '@/testing/render';
 
 import { useReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation';
 import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
@@ -19,11 +20,15 @@ function cartLine(skuId: string, quantity: number): CartLine {
   return { skuId, quantity, price: 0, stock: 0, name: '', image: null, color: null, size: null };
 }
 
-function renderReservation(items: CartLine[]) {
+function renderReservation(items: CartLine[], locale: TestLocale = 'vi') {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 } } });
   return renderHook(({ items: hookItems }: { items: CartLine[] }) => useReservation(hookItems), {
     initialProps: { items },
-    wrapper: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>,
+    wrapper: ({ children }) => (
+      <TestIntlProvider locale={locale}>
+        <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+      </TestIntlProvider>
+    ),
   });
 }
 
@@ -85,5 +90,21 @@ describe('useReservation (checkout, issue #16)', () => {
     rerender({ items: [cartLine(SKU_HIGH_STOCK, 2)] });
 
     await waitFor(() => expect(result.current.reservationId).not.toBe(firstReservationId));
+  });
+});
+
+describe('useReservation in the en locale', () => {
+  it('[TC-I18N-009] surfaces the English fallback when the reservation fails without an API error', async () => {
+    // Lỗi HTTP nào cũng thành ApiError (giữ message backend); lỗi ngoài HTTP mới rơi vào fallback.
+    registerAuthRuntimeAdapter({
+      getAccessToken: () => {
+        throw new Error('session store unavailable');
+      },
+      refreshSession: () => Promise.reject(new Error('not used in this test')),
+    });
+    const { result } = renderReservation([cartLine(SKU_HIGH_STOCK, 1)], 'en');
+
+    await waitFor(() => expect(result.current.error).not.toBeNull());
+    expect(result.current.error).toBe("Couldn't reserve your items. Please try again.");
   });
 });

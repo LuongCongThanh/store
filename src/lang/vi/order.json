@@ -18,5 +18,11 @@
     "CANCELLED": "Đã huỷ",
     "RETURN_REQUESTED": "Yêu cầu trả hàng",
     "RETURNED": "Đã trả hàng"
+  },
+  "mutations": {
+    "cancelled": "Đã huỷ đơn hàng",
+    "cancelFailed": "Huỷ đơn hàng thất bại. Vui lòng thử lại.",
+    "returnRequested": "Đã gửi yêu cầu trả hàng",
+    "returnRequestFailed": "Gửi yêu cầu trả hàng thất bại. Vui lòng thử lại."
   }
 }
