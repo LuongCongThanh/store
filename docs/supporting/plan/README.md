@@ -41,6 +41,7 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 84  | [Nghiệm thu lại catalog SSR khi kho ảnh hoạt động](tasks/todo/84-catalog-real-api-reacceptance/spec.md)             | `todo`            | kho ảnh be-demo (presign 503)                                                                                                                                                          |
 | 85  | [E2E tìm kiếm ổn định khi dev server biên dịch nguội](tasks/todo/85-search-e2e-cold-start-flake/spec.md)            | `ready-for-agent` | —                                                                                                                                                                                      |
 | 86  | [Nâng API Contract lên `openapi-v0.22.2`](tasks/todo/86-api-contract-bump/spec.md)                                  | `ready-for-agent` | —                                                                                                                                                                                      |
+| 87  | [Bật lại job CI production-browser](tasks/todo/87-resume-production-browser-ci/spec.md)                             | `todo`            | —                                                                                                                                                                                      |
 
 ## done: đã hoàn tất
 
