@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                              |
 | ------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [61-mutation-toast-i18n](../../../docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/spec.md) — Thông báo kết quả của mutation theo i18n |
+| Ticket  | [61-mutation-toast-i18n](../../../docs/supporting/plan/tasks/done/61-mutation-toast-i18n/spec.md) — Thông báo kết quả của mutation theo i18n |
 | Code    | `fix/61-mutation-toast-i18n` — commits: `git log --oneline --grep "61-mutation-toast-i18n"`                                                  |
 | Date    | 2026-12-24                                                                                                                                   |
 | Mode    | full (slice S1)                                                                                                                              |

@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by:
   - 59-shop-route-structure
 pr: 274

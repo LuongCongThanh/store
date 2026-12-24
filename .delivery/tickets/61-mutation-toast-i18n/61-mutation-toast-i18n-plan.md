@@ -1,6 +1,6 @@
 # 61-mutation-toast-i18n: Plan
 
-Spec: [61-mutation-toast-i18n-spec.md](61-mutation-toast-i18n-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/plan.md`.
+Spec: [61-mutation-toast-i18n-spec.md](61-mutation-toast-i18n-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/61-mutation-toast-i18n/plan.md`.
 
 ## 0. Slices
 
@@ -24,7 +24,7 @@ Files:
 - AC02: src/lang/vi/address.json, src/lang/en/address.json, src/lang/vi/profile.json, src/lang/en/profile.json, src/lang/vi/order.json, src/lang/en/order.json, src/lang/vi/checkout.json, src/lang/en/checkout.json, src/lang/locale-parity.test.ts
 - AC03: src/testing/render.tsx, src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.test.tsx, src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.test.tsx, src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.test.tsx, src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.test.tsx, src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress.test.tsx, src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress.test.tsx
 - AC04: src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test.tsx, src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.test.tsx
-- AC05: docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/spec.md, docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/plan.md, docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/report.md, docs/supporting/plan/README.md
+- AC05: docs/supporting/plan/tasks/done/61-mutation-toast-i18n/spec.md, docs/supporting/plan/tasks/done/61-mutation-toast-i18n/plan.md, docs/supporting/plan/tasks/done/61-mutation-toast-i18n/report.md, docs/supporting/plan/README.md
 
 Shared files (G1 approves each):
 

@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                  |
 | --------------- | ---------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [61-mutation-toast-i18n](../../../docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/spec.md) · 82794ea0bd30 |
+| Ticket          | [61-mutation-toast-i18n](../../../docs/supporting/plan/tasks/done/61-mutation-toast-i18n/spec.md) · 82794ea0bd30 |
 | Linked docs     | `.claude/rules/data/localization.md`                                                                             |
 | API contract    | —                                                                                                                |
 | External status | —                                                                                                                |
