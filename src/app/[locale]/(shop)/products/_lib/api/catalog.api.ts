@@ -18,7 +18,10 @@ export type CatalogSort = 'newest' | 'price_asc' | 'price_desc';
 export interface CategoryNode {
   readonly id: string;
   readonly slug: string;
+  /** Vietnamese name (`nameVi`), the fallback for every locale. */
   readonly name: string;
+  /** English name; absent when the Category has no English translation. */
+  readonly nameEn?: string;
   readonly children: readonly CategoryNode[];
 }
 

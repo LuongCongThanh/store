@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-CAT-003",
+  "title": "[TC-CAT-003] keeps the Vietnamese names in vi",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T07:50:18.446Z"
+}

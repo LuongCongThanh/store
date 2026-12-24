@@ -1,0 +1,11 @@
+fix: 83-category-english-names show category names in the page locale
+
+- Category tree keeps the Vietnamese name and the English translation; useCategoryTree picks
+  nameEn in en and falls back to the Vietnamese name when it is missing (AC01)
+- Category page reads its title, breadcrumb and not-found text through next-intl and keeps
+  the slug and filters (AC02)
+- Locale change on a filled cache renames categories without a new request; server HTML and
+  hydration checked in both locales (AC03)
+- Tests: unit (mapper, catalogQuery, useCategoryTree), component (CategoryPageClient),
+  e2e (catalog.spec.ts TC-CAT-009, TC-CAT-010)
+- Docs: ticket 83 spec, plan, report, state and evidence

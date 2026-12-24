@@ -98,3 +98,20 @@ describe('catalog mappers', () => {
     expect(toProductListParams({ page: 1, size: ['M'] })).toMatchObject({ page: 1, size: ['M'], q: undefined });
   });
 });
+
+describe('category mapper names (BR-CAT-10)', () => {
+  function categoryDto(nameVi: string, nameEn: string | null): Schemas['CategoryTreeNodeDto'] {
+    return { id: nameVi, slug: nameVi, name: `${nameVi} (legacy)`, nameVi, nameEn, thumbnailUrl: null, bannerUrl: null, children: [] };
+  }
+
+  it('[TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one', () => {
+    const translated = toCategory({ ...categoryDto('Phụ kiện', null), children: [categoryDto('Khăn quàng', 'Scarves')] });
+
+    expect(translated).toEqual({
+      id: 'Phụ kiện',
+      slug: 'Phụ kiện',
+      name: 'Phụ kiện',
+      children: [{ id: 'Khăn quàng', slug: 'Khăn quàng', name: 'Khăn quàng', nameEn: 'Scarves', children: [] }],
+    });
+  });
+});

@@ -1,0 +1,408 @@
+diff --git a/e2e/catalog.spec.ts b/e2e/catalog.spec.ts
+index 6b54c14..95be9d3 100644
+--- a/e2e/catalog.spec.ts
++++ b/e2e/catalog.spec.ts
+@@ -57 +57,43 @@ test.describe('Catalog browse (PLP + Category + Gender filter)', () => {
+ });
++
++test.describe('Category names by locale (SF-I18N-01, BR-CAT-10)', () => {
++  const cases = [
++    { path: '/en/categories/khan-quang', name: 'Scarves', otherLocaleName: 'Khăn quàng' },
++    { path: '/en/categories/that-lung', name: 'Thắt lưng', otherLocaleName: undefined },
++    { path: '/vi/categories/khan-quang', name: 'Khăn quàng', otherLocaleName: 'Scarves' },
++  ] as const;
++
++  for (const { path, name, otherLocaleName } of cases) {
++    test(`[TC-CAT-009] ${path}: the server HTML shows no name of the other locale and hydration keeps "${name}"`, async ({ page }) => {
++      const hydrationErrors: string[] = [];
++      page.on('console', (message) => {
++        if (message.type() === 'error' && /hydrat/i.test(message.text())) hydrationErrors.push(message.text());
++      });
++
++      const response = await page.goto(path);
++      expect(response?.status()).toBe(200);
++      // Bỏ <script> (payload dehydrate giữ cả hai tên trong cache); phần còn lại là markup server render.
++      const markup = (await response?.text())?.replace(/<script[\s\S]*?<\/script>/g, '') ?? '';
++      if (otherLocaleName !== undefined) expect(markup).not.toContain(otherLocaleName);
++
++      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
++      expect(hydrationErrors).toEqual([]);
++    });
++  }
++
++  test('[TC-CAT-010] after hydration en shows English names, falls back to Vietnamese and keeps slug and filters', async ({ page }) => {
++    await page.goto('/en/categories/khan-quang?gender=women');
++
++    await expect(page.getByRole('heading', { level: 1, name: 'Scarves' })).toBeVisible();
++    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveText(/HomeCategoriesAccessoriesScarves/);
++    const categoryNav = page.getByRole('complementary').getByRole('navigation', { name: 'Categories' });
++    // Nhánh chứa danh mục đang xem mở sẵn.
++    await expect(categoryNav.getByRole('button', { name: 'Accessories' })).toHaveAttribute('aria-expanded', 'true');
++    await expect(categoryNav.getByRole('link', { name: 'Scarves' })).toBeVisible();
++    await expect(page).toHaveURL(/\/en\/categories\/khan-quang\?gender=women$/);
++
++    await categoryNav.getByRole('link', { name: 'Thắt lưng' }).click();
++    await expect(page).toHaveURL(/\/en\/categories\/that-lung/);
++    await expect(page.getByRole('heading', { level: 1, name: 'Thắt lưng' })).toBeVisible();
++  });
++});
+diff --git a/e2e/support/catalog-fixtures.ts b/e2e/support/catalog-fixtures.ts
+index 1905721..3962485 100644
+--- a/e2e/support/catalog-fixtures.ts
++++ b/e2e/support/catalog-fixtures.ts
+@@ -83,5 +83,5 @@ export const catalogProducts: CatalogProductFixture[] = productSeeds.map(({ id,
+ 
+-/** A visible Category node; the contract's localized names and images are not read by the Storefront yet. */
+-function categoryNode(id: string, slug: string, name: string, children: CategoryTreeNode[] = []): CategoryTreeNode {
+-  return { id, slug, name, nameVi: name, nameEn: null, thumbnailUrl: null, bannerUrl: null, children };
++/** A visible Category node: `name` is the Vietnamese name; `nameEn` stays null unless a translation is given. Images are not read by the Storefront yet. */
++function categoryNode(id: string, slug: string, name: string, children: CategoryTreeNode[] = [], nameEn: string | null = null): CategoryTreeNode {
++  return { id, slug, name, nameVi: name, nameEn, thumbnailUrl: null, bannerUrl: null, children };
+ }
+@@ -98,3 +98,8 @@ export const categoryTree: CategoryTreeNode[] = [
+   categoryNode('cat-bags', 'bags', 'Bags'),
+-  categoryNode('cat-accessories', 'accessories', 'Accessories', [categoryNode('cat-hats', 'hats', 'Hats & Caps')]),
++  categoryNode('cat-accessories', 'accessories', 'Accessories', [
++    categoryNode('cat-hats', 'hats', 'Hats & Caps'),
++    // Ticket 83: một danh mục có bản dịch Anh và một danh mục thiếu bản dịch (BR-CAT-10).
++    categoryNode('cat-scarves', 'khan-quang', 'Khăn quàng', [], 'Scarves'),
++    categoryNode('cat-belts', 'that-lung', 'Thắt lưng'),
++  ]),
+ ];
+diff --git a/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.test.tsx b/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.test.tsx
+new file mode 100644
+index 0000000..d0733f3
+--- /dev/null
++++ b/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.test.tsx
+@@ -0,0 +1,84 @@
++import { screen, within } from '@testing-library/react';
++import { http, HttpResponse } from 'msw';
++import { NextIntlClientProvider } from 'next-intl';
++import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
++
++import { CategoryPageClient } from '@/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient';
++import enCommon from '@/lang/en/common.json';
++import enProduct from '@/lang/en/product.json';
++import viCommon from '@/lang/vi/common.json';
++import viProduct from '@/lang/vi/product.json';
++import { server } from '@/testing/msw/msw-server';
++import { renderWithProviders } from '@/testing/render';
++
++vi.mock('next/navigation', () => ({
++  usePathname: () => '/en/categories/khan-quang',
++  useRouter: () => ({ push: vi.fn() }),
++  useSearchParams: () => new URLSearchParams(),
++}));
++
++const MESSAGES = { vi: { common: viCommon, product: viProduct }, en: { common: enCommon, product: enProduct } } as const;
++
++function categoryDto(slug: string, nameVi: string, nameEn: string | null, children: unknown[] = []) {
++  return { id: slug, slug, name: nameVi, nameVi, nameEn, thumbnailUrl: null, bannerUrl: null, children };
++}
++
++beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
++beforeEach(() => {
++  server.use(
++    http.get('*/api/v1/categories', () =>
++      HttpResponse.json([
++        categoryDto('phu-kien', 'Phụ kiện', 'Accessories', [
++          categoryDto('khan-quang', 'Khăn quàng', 'Scarves'),
++          categoryDto('that-lung', 'Thắt lưng', null),
++        ]),
++      ]),
++    ),
++    http.get('*/api/v1/products', () => HttpResponse.json({ data: [], meta: { page: 1, total: 0, totalPages: 0 } })),
++    http.get('*/api/v1/sizes', () => HttpResponse.json([])),
++    http.get('*/api/v1/colors', () => HttpResponse.json([])),
++  );
++});
++afterEach(() => server.resetHandlers());
++afterAll(() => server.close());
++
++function renderCategory(slug: string, locale: 'vi' | 'en') {
++  return renderWithProviders(
++    <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
++      <CategoryPageClient slug={slug} />
++    </NextIntlClientProvider>,
++  );
++}
++
++describe('CategoryPageClient (SF-I18N-01)', () => {
++  it('[TC-CAT-005] shows the English title, breadcrumb and category tree for a translated category in en', async () => {
++    renderCategory('khan-quang', 'en');
++
++    expect(await screen.findByRole('heading', { level: 1, name: 'Scarves' })).toBeVisible();
++    const breadcrumb = screen.getByRole('navigation', { name: 'Breadcrumb' });
++    expect(breadcrumb).toHaveTextContent(/^HomeCategoriesAccessoriesScarves$/);
++    const tree = screen.getByRole('navigation', { name: 'Categories' });
++    expect(within(tree).getByRole('button', { name: 'Accessories' })).toBeVisible();
++  });
++
++  it('[TC-CAT-006] falls back to the Vietnamese name for an untranslated category in en', async () => {
++    renderCategory('that-lung', 'en');
++
++    expect(await screen.findByRole('heading', { level: 1, name: 'Thắt lưng' })).toBeVisible();
++    expect(screen.getByRole('navigation', { name: 'Breadcrumb' })).toHaveTextContent(/^HomeCategoriesAccessoriesThắt lưng$/);
++  });
++
++  it('[TC-CAT-007] reports an unknown category in English', async () => {
++    renderCategory('khong-co', 'en');
++
++    expect(await screen.findByRole('heading', { level: 1, name: 'Category not found' })).toBeVisible();
++    expect(screen.getByText("The category you're looking for doesn't exist.")).toBeVisible();
++  });
++
++  it('[TC-CAT-008] keeps the Vietnamese title and breadcrumb in vi', async () => {
++    renderCategory('khan-quang', 'vi');
++
++    expect(await screen.findByRole('heading', { level: 1, name: 'Khăn quàng' })).toBeVisible();
++    expect(screen.getByRole('navigation', { name: 'Đường dẫn' })).toHaveTextContent(/^Trang chủDanh mụcPhụ kiệnKhăn quàng$/);
++  });
++});
+diff --git a/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.tsx b/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.tsx
+index f2012b1..6cb2657 100644
+--- a/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.tsx
++++ b/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.tsx
+@@ -43,2 +43,3 @@ export function CategoryPageClient({ slug }: CategoryPageClientProps): React.JSX
+ function CategoryPageContent({ slug, categories }: { readonly slug: string; readonly categories: readonly CategoryEntry[] }): React.JSX.Element {
++  const t = useTranslations('product');
+   const trail = getCategoryTrail(categories, slug);
+@@ -49,4 +50,4 @@ function CategoryPageContent({ slug, categories }: { readonly slug: string; read
+       <div className="flex min-h-100 flex-col items-center justify-center text-center">
+-        <h1 className="text-2xl font-bold">Không tìm thấy danh mục</h1>
+-        <p className="text-muted-foreground mt-2">Danh mục bạn tìm không tồn tại.</p>
++        <h1 className="text-2xl font-bold">{t('categoryPage.notFoundTitle')}</h1>
++        <p className="text-muted-foreground mt-2">{t('categoryPage.notFoundDescription')}</p>
+       </div>
+@@ -57,6 +58,6 @@ function CategoryPageContent({ slug, categories }: { readonly slug: string; read
+     <>
+-      <nav className="text-muted-foreground mb-8 flex items-center gap-1.5 text-sm">
+-        <span>Trang chủ</span>
++      <nav aria-label={t('categoryPage.breadcrumbLabel')} className="text-muted-foreground mb-8 flex items-center gap-1.5 text-sm">
++        <span>{t('categoryPage.home')}</span>
+         <ChevronRight className="size-3.5" />
+-        <span>Danh mục</span>
++        <span>{t('categories')}</span>
+         {trail.slice(0, -1).map((ancestor) => (
+diff --git a/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts b/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts
+index 5d8ed87..0a1f669 100644
+--- a/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts
++++ b/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts
+@@ -20,3 +20,6 @@ export interface CategoryNode {
+   readonly slug: string;
++  /** Vietnamese name (`nameVi`), the fallback for every locale. */
+   readonly name: string;
++  /** English name; absent when the Category has no English translation. */
++  readonly nameEn?: string;
+   readonly children: readonly CategoryNode[];
+diff --git a/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts b/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
+index 2527e23..d5e4fc2 100644
+--- a/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
++++ b/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
+@@ -100 +100,18 @@ describe('catalog mappers', () => {
+ });
++
++describe('category mapper names (BR-CAT-10)', () => {
++  function categoryDto(nameVi: string, nameEn: string | null): Schemas['CategoryTreeNodeDto'] {
++    return { id: nameVi, slug: nameVi, name: nameVi, nameVi, nameEn, thumbnailUrl: null, bannerUrl: null, children: [] };
++  }
++
++  it('[TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one', () => {
++    const translated = toCategory({ ...categoryDto('Phụ kiện', null), children: [categoryDto('Khăn quàng', 'Scarves')] });
++
++    expect(translated).toEqual({
++      id: 'Phụ kiện',
++      slug: 'Phụ kiện',
++      name: 'Phụ kiện',
++      children: [{ id: 'Khăn quàng', slug: 'Khăn quàng', name: 'Khăn quàng', nameEn: 'Scarves', children: [] }],
++    });
++  });
++});
+diff --git a/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts b/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts
+index 7a87e93..d5b75ad 100644
+--- a/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts
++++ b/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts
+@@ -31,3 +31,4 @@ export function toSummary(dto: Schemas['ProductListItemResponseDto']): ProductSu
+ export function toCategory(dto: Schemas['CategoryTreeNodeDto']): CategoryNode {
+-  return { id: dto.id, slug: dto.slug, name: dto.name, children: dto.children.map(toCategory) };
++  const node = { id: dto.id, slug: dto.slug, name: dto.nameVi, children: dto.children.map(toCategory) };
++  return dto.nameEn === null ? node : { ...node, nameEn: dto.nameEn };
+ }
+diff --git a/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts b/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts
+index 48a3ede..aec251c 100644
+--- a/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts
++++ b/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts
+@@ -9,2 +9,3 @@ import {
+   selectRelated,
++  localizeCategoryData,
+   toCategoryData,
+@@ -56 +57,21 @@ describe('related products policy', () => {
+ });
++
++describe('category names by locale (SF-I18N-01, BR-CAT-10)', () => {
++  const data = toCategoryData([
++    { id: 'a', slug: 'phu-kien', name: 'Phụ kiện', children: [{ id: 'b', slug: 'khan-quang', name: 'Khăn quàng', nameEn: 'Scarves', children: [] }] },
++  ]);
++
++  it('[TC-CAT-002] uses the English name in en and falls back to the Vietnamese name when it is missing', () => {
++    const english = localizeCategoryData(data, 'en');
++
++    expect(english.tree[0]?.name).toBe('Phụ kiện');
++    expect(english.tree[0]?.children[0]?.name).toBe('Scarves');
++    expect(english.flat.map((category) => category.name)).toEqual(['Phụ kiện', 'Scarves']);
++  });
++
++  it('[TC-CAT-003] keeps the Vietnamese names in vi', () => {
++    const vietnamese = localizeCategoryData(data, 'vi');
++
++    expect(vietnamese.flat.map((category) => category.name)).toEqual(['Phụ kiện', 'Khăn quàng']);
++  });
++});
+diff --git a/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts b/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts
+index b8ad55d..6120b5e 100644
+--- a/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts
++++ b/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts
+@@ -25,2 +25,14 @@ export type CategoryData = ReturnType<typeof toCategoryData>;
+ 
++function localizeCategory(node: CategoryNode): CategoryNode {
++  return { id: node.id, slug: node.slug, name: node.nameEn ?? node.name, children: node.children.map(localizeCategory) };
++}
++
++/**
++ * The Category names a locale reads (BR-CAT-10): English when translated, otherwise Vietnamese. The
++ * cache keeps both names, so switching locale re-selects without fetching again.
++ */
++export function localizeCategoryData(data: CategoryData, locale: string): CategoryData {
++  return locale === 'en' ? toCategoryData(data.tree.map(localizeCategory)) : data;
++}
++
+ /** Resolves a category slug to its id; `undefined` when the slug is not in the tree. */
+diff --git a/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx b/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx
+new file mode 100644
+index 0000000..c093c2f
+--- /dev/null
++++ b/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx
+@@ -0,0 +1,42 @@
++import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
++import { renderHook } from '@testing-library/react';
++import { NextIntlClientProvider } from 'next-intl';
++import { afterAll, afterEach, beforeAll, describe, expect, it } from 'vitest';
++
++import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
++import { CATALOG_REFERENCE_STALE_TIME, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
++import { useCategoryTree } from '@/app/[locale]/(shop)/products/_lib/queries/useCategoryTree';
++import { server } from '@/testing/msw/msw-server';
++
++type Locale = 'vi' | 'en';
++
++// Không đăng ký handler nào cho /categories: `onUnhandledRequest: 'error'` làm test đỏ nếu đổi locale gọi lại API.
++beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
++afterEach(() => server.resetHandlers());
++afterAll(() => server.close());
++
++describe('useCategoryTree (SF-I18N-01)', () => {
++  it('[TC-CAT-004] switches category names with the locale on a filled cache without fetching again', () => {
++    const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, staleTime: CATALOG_REFERENCE_STALE_TIME } } });
++    queryClient.setQueryData(
++      catalogKeys.categories(),
++      toCategoryData([{ id: 'b', slug: 'khan-quang', name: 'Khăn quàng', nameEn: 'Scarves', children: [] }]),
++    );
++    let locale: Locale = 'vi';
++    function Providers({ children }: { readonly children: React.ReactNode }) {
++      return (
++        <NextIntlClientProvider locale={locale} messages={{}}>
++          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
++        </NextIntlClientProvider>
++      );
++    }
++    const { result, rerender } = renderHook(() => useCategoryTree(), { wrapper: Providers });
++    expect(result.current.data?.flat[0]?.name).toBe('Khăn quàng');
++
++    locale = 'en';
++    rerender();
++
++    expect(result.current.data?.flat[0]?.name).toBe('Scarves');
++    expect(result.current.isFetching).toBe(false);
++  });
++});
+diff --git a/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.ts b/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.ts
+index dfb3fe0..50b6c77 100644
+--- a/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.ts
++++ b/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.ts
+@@ -2,3 +2,6 @@
+ 
++import { useCallback } from 'react';
++
+ import { useQuery } from '@tanstack/react-query';
++import { useLocale } from 'next-intl';
+ 
+@@ -6,6 +9,13 @@ import { getCategoryTree } from '@/app/[locale]/(shop)/products/_lib/api/catalog
+ import { catalogKeys } from '@/app/[locale]/(shop)/products/_lib/queries/catalogKeys';
+-import { CATALOG_REFERENCE_STALE_TIME, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
++import type { CategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
++import { CATALOG_REFERENCE_STALE_TIME, localizeCategoryData, toCategoryData } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
+ 
+-/** The visible Category tree from the API, plus a flat list for slug lookups and breadcrumbs. */
++/**
++ * The visible Category tree from the API, plus a flat list for slug lookups and breadcrumbs, with
++ * names in the current locale. The cache key has no locale: the cache holds both names.
++ */
+ export function useCategoryTree() {
++  const locale = useLocale();
++  // Identity ổn định theo locale để TanStack Query giữ kết quả `select` giữa các lần render.
++  const select = useCallback((data: CategoryData) => localizeCategoryData(data, locale), [locale]);
+   return useQuery({
+@@ -14,2 +24,3 @@ export function useCategoryTree() {
+     staleTime: CATALOG_REFERENCE_STALE_TIME,
++    select,
+   });
+diff --git a/src/lang/en/product.json b/src/lang/en/product.json
+index a96822f..7d8fa68 100644
+--- a/src/lang/en/product.json
++++ b/src/lang/en/product.json
+@@ -25,3 +25,8 @@
+   "allGenders": "All genders",
+-  "genderOptions": { "men": "Men", "women": "Women", "kids": "Kids", "unisex": "Unisex" },
++  "genderOptions": {
++    "men": "Men",
++    "women": "Women",
++    "kids": "Kids",
++    "unisex": "Unisex"
++  },
+   "size": "Size",
+@@ -44,3 +49,9 @@
+   "nextPage": "Next page",
+-  "pagination": "Pagination"
++  "pagination": "Pagination",
++  "categoryPage": {
++    "breadcrumbLabel": "Breadcrumb",
++    "home": "Home",
++    "notFoundTitle": "Category not found",
++    "notFoundDescription": "The category you're looking for doesn't exist."
++  }
+ }
+diff --git a/src/lang/vi/product.json b/src/lang/vi/product.json
+index 4c1f79f..593b07d 100644
+--- a/src/lang/vi/product.json
++++ b/src/lang/vi/product.json
+@@ -25,3 +25,8 @@
+   "allGenders": "Tất cả",
+-  "genderOptions": { "men": "Nam", "women": "Nữ", "kids": "Trẻ em", "unisex": "Unisex" },
++  "genderOptions": {
++    "men": "Nam",
++    "women": "Nữ",
++    "kids": "Trẻ em",
++    "unisex": "Unisex"
++  },
+   "size": "Kích thước",
+@@ -44,3 +49,9 @@
+   "nextPage": "Trang sau",
+-  "pagination": "Phân trang"
++  "pagination": "Phân trang",
++  "categoryPage": {
++    "breadcrumbLabel": "Đường dẫn",
++    "home": "Trang chủ",
++    "notFoundTitle": "Không tìm thấy danh mục",
++    "notFoundDescription": "Danh mục bạn tìm không tồn tại."
++  }
+ }

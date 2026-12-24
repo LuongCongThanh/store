@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-CAT-006",
+  "title": "[TC-CAT-006] falls back to the Vietnamese name for an untranslated category in en",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-24T07:50:18.446Z"
+}

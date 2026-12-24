@@ -23,6 +23,18 @@ export function toCategoryData(tree: readonly CategoryNode[]) {
 
 export type CategoryData = ReturnType<typeof toCategoryData>;
 
+function localizeCategory(node: CategoryNode): CategoryNode {
+  return { id: node.id, slug: node.slug, name: node.nameEn ?? node.name, children: node.children.map(localizeCategory) };
+}
+
+/**
+ * The Category names a locale reads (BR-CAT-10): English when translated, otherwise Vietnamese. The
+ * cache keeps both names, so switching locale re-selects without fetching again.
+ */
+export function localizeCategoryData(data: CategoryData, locale: string): CategoryData {
+  return locale === 'en' ? toCategoryData(data.tree.map(localizeCategory)) : data;
+}
+
 /** Resolves a category slug to its id; `undefined` when the slug is not in the tree. */
 export function resolveCategoryId(categories: CategoryData | undefined, slug: string): string | undefined {
   return categories?.flat.find((category) => category.slug === slug)?.id;
