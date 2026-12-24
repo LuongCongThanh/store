@@ -1,0 +1,430 @@
+diff --git a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress.ts b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress.ts
+index b2fd548..2a7f0bf 100644
+--- a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress.ts
++++ b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress.ts
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { deleteAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
+ import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
+@@ -8,10 +9,11 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
+ 
+ export const useDeleteAddress = () => {
+   const qc = useQueryClient();
++  const t = useTranslations('address.mutations');
+   return useApiMutation({
+     mutationFn: async (id: string) => deleteAddress(id),
+-    successMessage: 'Đã xoá địa chỉ',
+-    errorFallback: 'Xoá địa chỉ thất bại. Vui lòng thử lại.',
++    successMessage: t('deleted'),
++    errorFallback: t('deleteFailed'),
+     onSuccess: async () => {
+       await qc.invalidateQueries({ queryKey: addressKeys.list() });
+     },
+diff --git a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.ts b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.ts
+index ed79464..1565898 100644
+--- a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.ts
++++ b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.ts
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { createAddress, updateAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
+ import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
+@@ -10,10 +11,11 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
+ /** Create when `id` is absent, update otherwise — one mutation for the add/edit form. */
+ export const useSaveAddress = () => {
+   const qc = useQueryClient();
++  const t = useTranslations('address.mutations');
+   return useApiMutation({
+     mutationFn: async ({ id, data }: { id?: string; data: AddressInput }) => (id === undefined ? createAddress(data) : updateAddress(id, data)),
+-    successMessage: (_result, variables) => (variables.id === undefined ? 'Đã thêm địa chỉ' : 'Đã cập nhật địa chỉ'),
+-    errorFallback: 'Lưu địa chỉ thất bại. Vui lòng thử lại.',
++    successMessage: (_result, variables) => (variables.id === undefined ? t('created') : t('updated')),
++    errorFallback: t('saveFailed'),
+     onSuccess: async () => {
+       await qc.invalidateQueries({ queryKey: addressKeys.list() });
+     },
+diff --git a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress.ts b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress.ts
+index f41641b..9ef5d63 100644
+--- a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress.ts
++++ b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress.ts
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { setDefaultAddress } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/address';
+ import { addressKeys } from '@/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/addressKeys';
+@@ -8,10 +9,11 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
+ 
+ export const useSetDefaultAddress = () => {
+   const qc = useQueryClient();
++  const t = useTranslations('address.mutations');
+   return useApiMutation({
+     mutationFn: async (id: string) => setDefaultAddress(id),
+-    successMessage: 'Đã đặt làm địa chỉ mặc định',
+-    errorFallback: 'Cập nhật thất bại. Vui lòng thử lại.',
++    successMessage: t('defaultSet'),
++    errorFallback: t('setDefaultFailed'),
+     onSuccess: async () => {
+       await qc.invalidateQueries({ queryKey: addressKeys.list() });
+     },
+diff --git a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.ts b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.ts
+index 017236f..542e76d 100644
+--- a/src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.ts
++++ b/src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.ts
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { updateProfile } from '@/app/[locale]/(shop)/(protected)/account/_lib/api/profile';
+ import type { Profile } from '@/shared/api/schemas/profile.schema';
+@@ -10,10 +11,11 @@ const profileKey = ['profile'] as const;
+ 
+ export const useUpdateProfile = () => {
+   const qc = useQueryClient();
++  const t = useTranslations('profile.mutations');
+   return useApiMutation({
+     mutationFn: async (data: Partial<Profile>) => updateProfile(data),
+-    successMessage: 'Cập nhật thông tin thành công',
+-    errorFallback: 'Cập nhật thông tin thất bại. Vui lòng thử lại.',
++    successMessage: t('updated'),
++    errorFallback: t('updateFailed'),
+     onSuccess: async () => {
+       await qc.invalidateQueries({ queryKey: profileKey });
+     },
+diff --git a/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.ts b/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.ts
+index 42bcd1b..4c97a73 100644
+--- a/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.ts
++++ b/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.ts
+@@ -4,6 +4,7 @@ import { useRef } from 'react';
+ import { useRouter } from 'next/navigation';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import type { CheckoutInput } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/schemas/checkout.schema';
+ import { createOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+@@ -20,6 +21,7 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
+ export const useCreateOrder = (locale: string, reservationId: string | null) => {
+   const qc = useQueryClient();
+   const router = useRouter();
++  const t = useTranslations('checkout.mutations');
+   const { items, clearCart } = useCart();
+   // Generated fresh every render, but only the first one sticks — the ref keeps the same key across
+   // re-renders and retries of this hook instance.
+@@ -28,7 +30,7 @@ export const useCreateOrder = (locale: string, reservationId: string | null) =>
+   return useApiMutation({
+     mutationFn: async (data: CheckoutInput) => {
+       if (reservationId === null) {
+-        throw new Error('Chưa giữ chỗ sản phẩm — vui lòng thử lại.');
++        throw new Error(t('reservationMissing'));
+       }
+       return createOrder({
+         ...data,
+@@ -37,8 +39,8 @@ export const useCreateOrder = (locale: string, reservationId: string | null) =>
+         requestKey: requestKeyRef.current,
+       });
+     },
+-    successMessage: 'Đặt hàng thành công!',
+-    errorFallback: 'Đặt hàng thất bại. Vui lòng thử lại.',
++    successMessage: t('orderPlaced'),
++    errorFallback: t('placeOrderFailed'),
+     onSuccess: async (order) => {
+       clearCart();
+       await qc.invalidateQueries({ queryKey: orderKeys.list() });
+diff --git a/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.ts b/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.ts
+index 04d9359..ddfdf65 100644
+--- a/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.ts
++++ b/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.ts
+@@ -3,6 +3,7 @@
+ import { useMemo } from 'react';
+ 
+ import { useQuery } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { createReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/api/checkout';
+ import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
+@@ -26,6 +27,7 @@ interface ReservationState {
+  * stock — a failed attempt shouldn't silently retry behind the customer's back.
+  */
+ export function useReservation(items: CartLine[]): ReservationState {
++  const t = useTranslations('checkout.mutations');
+   const itemsKey = useMemo(() => items.map((i) => `${i.skuId}:${String(i.quantity)}`).join(','), [items]);
+ 
+   const { data, isPending, error } = useQuery({
+@@ -41,6 +43,6 @@ export function useReservation(items: CartLine[]): ReservationState {
+     // `useQuery` reports `isPending: true` forever while `enabled: false` (v5 behavior) — gate on
+     // `itemsKey` so an empty cart doesn't read as "still reserving".
+     isPending: itemsKey !== '' && isPending,
+-    error: error == null ? null : error instanceof ApiError ? error.message : 'Không thể giữ chỗ sản phẩm. Vui lòng thử lại.',
++    error: error == null ? null : error instanceof ApiError ? error.message : t('reservationFailed'),
+   };
+ }
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.ts
+index 207cfe5..79328a0 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.ts
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.ts
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { cancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+ import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
+@@ -8,10 +9,11 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
+ 
+ export const useCancelOrder = (id: string) => {
+   const qc = useQueryClient();
++  const t = useTranslations('order.mutations');
+   return useApiMutation({
+     mutationFn: async () => cancelOrder(id),
+-    successMessage: 'Đã huỷ đơn hàng',
+-    errorFallback: 'Huỷ đơn hàng thất bại. Vui lòng thử lại.',
++    successMessage: t('cancelled'),
++    errorFallback: t('cancelFailed'),
+     onSuccess: async () => {
+       await qc.invalidateQueries({ queryKey: orderKeys.detail(id) });
+       await qc.invalidateQueries({ queryKey: orderKeys.list() });
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts
+index bdd1062..cce3787 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts
+@@ -1,6 +1,7 @@
+ 'use client';
+ 
+ import { useQueryClient } from '@tanstack/react-query';
++import { useTranslations } from 'next-intl';
+ 
+ import { requestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+ import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
+@@ -8,10 +9,11 @@ import { useApiMutation } from '@/shared/queries/useApiMutation';
+ 
+ export const useRequestReturn = (id: string) => {
+   const qc = useQueryClient();
++  const t = useTranslations('order.mutations');
+   return useApiMutation({
+     mutationFn: async () => requestReturn(id),
+-    successMessage: 'Đã gửi yêu cầu trả hàng',
+-    errorFallback: 'Gửi yêu cầu trả hàng thất bại. Vui lòng thử lại.',
++    successMessage: t('returnRequested'),
++    errorFallback: t('returnRequestFailed'),
+     onSuccess: async () => {
+       await qc.invalidateQueries({ queryKey: orderKeys.detail(id) });
+       await qc.invalidateQueries({ queryKey: orderKeys.list() });
+diff --git a/src/lang/en/address.json b/src/lang/en/address.json
+index ad4dca0..bf0aa01 100644
+--- a/src/lang/en/address.json
++++ b/src/lang/en/address.json
+@@ -1,3 +1,12 @@
+ {
+-  "loadError": "Could not load the address list"
++  "loadError": "Could not load the address list",
++  "mutations": {
++    "created": "Address added",
++    "updated": "Address updated",
++    "saveFailed": "Couldn't save the address. Please try again.",
++    "deleted": "Address deleted",
++    "deleteFailed": "Couldn't delete the address. Please try again.",
++    "defaultSet": "Set as your default address",
++    "setDefaultFailed": "Couldn't set the default address. Please try again."
++  }
+ }
+diff --git a/src/lang/en/checkout.json b/src/lang/en/checkout.json
+index 2171262..e0d16a7 100644
+--- a/src/lang/en/checkout.json
++++ b/src/lang/en/checkout.json
+@@ -25,5 +25,11 @@
+     "summary": "Order Summary",
+     "subtotal": "Subtotal",
+     "total": "Total"
++  },
++  "mutations": {
++    "orderPlaced": "Order placed!",
++    "placeOrderFailed": "Couldn't place the order. Please try again.",
++    "reservationMissing": "Your items aren't reserved yet. Please try again.",
++    "reservationFailed": "Couldn't reserve your items. Please try again."
+   }
+ }
+diff --git a/src/lang/en/order.json b/src/lang/en/order.json
+index 6adee66..33b0401 100644
+--- a/src/lang/en/order.json
++++ b/src/lang/en/order.json
+@@ -18,5 +18,11 @@
+     "CANCELLED": "Cancelled",
+     "RETURN_REQUESTED": "Return requested",
+     "RETURNED": "Returned"
++  },
++  "mutations": {
++    "cancelled": "Order cancelled",
++    "cancelFailed": "Couldn't cancel the order. Please try again.",
++    "returnRequested": "Return request sent",
++    "returnRequestFailed": "Couldn't send the return request. Please try again."
+   }
+ }
+diff --git a/src/lang/en/profile.json b/src/lang/en/profile.json
+index 34db3ed..5b78a3e 100644
+--- a/src/lang/en/profile.json
++++ b/src/lang/en/profile.json
+@@ -1,3 +1,7 @@
+ {
+-  "loadError": "Could not load profile information"
++  "loadError": "Could not load profile information",
++  "mutations": {
++    "updated": "Profile updated",
++    "updateFailed": "Couldn't update your profile. Please try again."
++  }
+ }
+diff --git a/src/lang/vi/address.json b/src/lang/vi/address.json
+index 8b103a9..a188869 100644
+--- a/src/lang/vi/address.json
++++ b/src/lang/vi/address.json
+@@ -1,3 +1,12 @@
+ {
+-  "loadError": "Không thể tải danh sách địa chỉ"
++  "loadError": "Không thể tải danh sách địa chỉ",
++  "mutations": {
++    "created": "Đã thêm địa chỉ",
++    "updated": "Đã cập nhật địa chỉ",
++    "saveFailed": "Lưu địa chỉ thất bại. Vui lòng thử lại.",
++    "deleted": "Đã xoá địa chỉ",
++    "deleteFailed": "Xoá địa chỉ thất bại. Vui lòng thử lại.",
++    "defaultSet": "Đã đặt làm địa chỉ mặc định",
++    "setDefaultFailed": "Cập nhật thất bại. Vui lòng thử lại."
++  }
+ }
+diff --git a/src/lang/vi/checkout.json b/src/lang/vi/checkout.json
+index 45ea871..90ded0c 100644
+--- a/src/lang/vi/checkout.json
++++ b/src/lang/vi/checkout.json
+@@ -25,5 +25,11 @@
+     "summary": "Tóm tắt đơn hàng",
+     "subtotal": "Tạm tính",
+     "total": "Tổng cộng"
++  },
++  "mutations": {
++    "orderPlaced": "Đặt hàng thành công!",
++    "placeOrderFailed": "Đặt hàng thất bại. Vui lòng thử lại.",
++    "reservationMissing": "Chưa giữ chỗ sản phẩm — vui lòng thử lại.",
++    "reservationFailed": "Không thể giữ chỗ sản phẩm. Vui lòng thử lại."
+   }
+ }
+diff --git a/src/lang/vi/order.json b/src/lang/vi/order.json
+index f071082..7a635f4 100644
+--- a/src/lang/vi/order.json
++++ b/src/lang/vi/order.json
+@@ -18,5 +18,11 @@
+     "CANCELLED": "Đã huỷ",
+     "RETURN_REQUESTED": "Yêu cầu trả hàng",
+     "RETURNED": "Đã trả hàng"
++  },
++  "mutations": {
++    "cancelled": "Đã huỷ đơn hàng",
++    "cancelFailed": "Huỷ đơn hàng thất bại. Vui lòng thử lại.",
++    "returnRequested": "Đã gửi yêu cầu trả hàng",
++    "returnRequestFailed": "Gửi yêu cầu trả hàng thất bại. Vui lòng thử lại."
+   }
+ }
+diff --git a/src/lang/vi/profile.json b/src/lang/vi/profile.json
+index 662d004..cca1ad2 100644
+--- a/src/lang/vi/profile.json
++++ b/src/lang/vi/profile.json
+@@ -1,3 +1,7 @@
+ {
+-  "loadError": "Không thể tải thông tin hồ sơ"
++  "loadError": "Không thể tải thông tin hồ sơ",
++  "mutations": {
++    "updated": "Cập nhật thông tin thành công",
++    "updateFailed": "Cập nhật thông tin thất bại. Vui lòng thử lại."
++  }
+ }
+diff --git a/src/testing/render.tsx b/src/testing/render.tsx
+index 9d7b8cb..e65ab47 100644
+--- a/src/testing/render.tsx
++++ b/src/testing/render.tsx
+@@ -3,6 +3,17 @@ import { render, type RenderOptions } from '@testing-library/react';
+ import { NextIntlClientProvider } from 'next-intl';
+ import type { AbstractIntlMessages } from 'use-intl';
+ 
++import enAddress from '@/lang/en/address.json';
++import enAuth from '@/lang/en/auth.json';
++import enCart from '@/lang/en/cart.json';
++import enCheckout from '@/lang/en/checkout.json';
++import enCommon from '@/lang/en/common.json';
++import enHome from '@/lang/en/home.json';
++import enOrder from '@/lang/en/order.json';
++import enPayment from '@/lang/en/payment.json';
++import enProduct from '@/lang/en/product.json';
++import enProfile from '@/lang/en/profile.json';
++import enWishlist from '@/lang/en/wishlist.json';
+ import address from '@/lang/vi/address.json';
+ import auth from '@/lang/vi/auth.json';
+ import cart from '@/lang/vi/cart.json';
+@@ -15,11 +26,43 @@ import product from '@/lang/vi/product.json';
+ import profile from '@/lang/vi/profile.json';
+ import wishlist from '@/lang/vi/wishlist.json';
+ 
+-// Charge toàn bộ namespace `vi` thật (không phải `{}`) để component gọi `useTranslations` render
++// Charge toàn bộ namespace thật (không phải `{}`) để component gọi `useTranslations` render
+ // đúng nội dung catalog thay vì rơi về key thô — khớp với danh sách module ở `src/i18n/request.ts`.
+ // Cast giống `src/i18n/request.ts`: JSON tĩnh (vd. mảng string trong `home.json`) không khớp hoàn
+ // toàn index signature của `AbstractIntlMessages`, nhưng đây đúng là shape next-intl chấp nhận runtime.
+-const messages = { common, auth, product, cart, order, payment, home, checkout, wishlist, profile, address } as unknown as AbstractIntlMessages;
++const MESSAGES = {
++  vi: { common, auth, product, cart, order, payment, home, checkout, wishlist, profile, address },
++  en: {
++    common: enCommon,
++    auth: enAuth,
++    product: enProduct,
++    cart: enCart,
++    order: enOrder,
++    payment: enPayment,
++    home: enHome,
++    checkout: enCheckout,
++    wishlist: enWishlist,
++    profile: enProfile,
++    address: enAddress,
++  },
++} as unknown as Record<TestLocale, AbstractIntlMessages>;
++
++export type TestLocale = 'vi' | 'en';
++
++interface TestIntlProviderProps {
++  readonly children: React.ReactNode;
++  /** Mặc định `vi`, như locale mặc định của storefront. */
++  readonly locale?: TestLocale;
++}
++
++/** Intl context với catalog thật của `locale`, cho test dựng hook hoặc component gọi `useTranslations`. */
++export function TestIntlProvider({ children, locale = 'vi' }: TestIntlProviderProps) {
++  return (
++    <NextIntlClientProvider locale={locale} messages={MESSAGES[locale]}>
++      {children}
++    </NextIntlClientProvider>
++  );
++}
+ 
+ function createTestQueryClient() {
+   return new QueryClient({
+@@ -33,9 +76,9 @@ function createTestQueryClient() {
+ function Providers({ children }: { readonly children: React.ReactNode }) {
+   const queryClient = createTestQueryClient();
+   return (
+-    <NextIntlClientProvider locale="vi" messages={messages}>
++    <TestIntlProvider>
+       <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+-    </NextIntlClientProvider>
++    </TestIntlProvider>
+   );
+ }
+ 

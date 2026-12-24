@@ -8,6 +8,8 @@ import { resetMockCatalogStockForTesting } from '@/testing/msw/mocks/catalog-fix
 import { resetMockOrderDbForTesting } from '@/testing/msw/mocks/order-fixtures';
 import { resetMockReservationsForTesting } from '@/testing/msw/mocks/reservation-fixtures';
 import { server } from '@/testing/msw/msw-server';
+import { TestIntlProvider, type TestLocale } from '@/testing/render';
+import { notify } from '@/shared/utils/notification';
 
 import { readCartItemsForTest, resetCartForTest } from '@/app/[locale]/(shop)/cart/_lib/testing/cart.fixture';
 import { useCart } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
@@ -48,15 +50,21 @@ beforeEach(() => {
   });
 });
 
-function renderCreateOrder(reservationId: string | null) {
+function renderCreateOrder(reservationId: string | null, locale: TestLocale = 'vi') {
   const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 }, mutations: { retry: false } } });
   return renderHook(
     () => {
       const cart = useCart();
-      const createOrder = useCreateOrder('vi', reservationId);
+      const createOrder = useCreateOrder(locale, reservationId);
       return { cart, createOrder };
     },
-    { wrapper: ({ children }) => <QueryClientProvider client={queryClient}>{children}</QueryClientProvider> },
+    {
+      wrapper: ({ children }) => (
+        <TestIntlProvider locale={locale}>
+          <QueryClientProvider client={queryClient}>{children}</QueryClientProvider>
+        </TestIntlProvider>
+      ),
+    },
   );
 }
 
@@ -91,5 +99,41 @@ describe('useCreateOrder (checkout, issue #16)', () => {
     await waitFor(() => expect(push).toHaveBeenCalledTimes(1));
     expect(push.mock.calls[0]?.[0]).toMatch(/^\/vi\/checkout\/success\?orderId=\d+$/);
     expect(readCartItemsForTest()).toHaveLength(0);
+  });
+});
+
+describe('useCreateOrder in the en locale', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('[TC-I18N-008] toasts the English success message once the order is placed', async () => {
+    const success = vi.spyOn(notify, 'success');
+    const reservation = await createReservation([{ skuId: SKU, quantity: 1 }]);
+    const { result } = renderCreateOrder(reservation.reservationId, 'en');
+    act(() => {
+      result.current.cart.addToCart(SKU, 1, 14);
+    });
+    await waitFor(() => expect(result.current.cart.items).toHaveLength(1));
+
+    act(() => {
+      result.current.createOrder.mutate(ADDRESS);
+    });
+
+    await waitFor(() => expect(result.current.createOrder.isSuccess).toBe(true));
+    expect(success).toHaveBeenCalledWith('Order placed!');
+  });
+
+  it('[TC-I18N-010] toasts the English fallback and reports the missing reservation in English', async () => {
+    const failure = vi.spyOn(notify, 'error');
+    const { result } = renderCreateOrder(null, 'en');
+
+    act(() => {
+      result.current.createOrder.mutate(ADDRESS);
+    });
+
+    await waitFor(() => expect(result.current.createOrder.isError).toBe(true));
+    expect(failure).toHaveBeenCalledWith("Couldn't place the order. Please try again.");
+    expect(result.current.createOrder.error).toMatchObject({ message: "Your items aren't reserved yet. Please try again." });
   });
 });

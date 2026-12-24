@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "surfaces a translated error when the requested quantity exceeds stock",
+  "title": "surfaces a translated error when the requested quantity exceeds stock",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T03:26:04.766Z"
+}

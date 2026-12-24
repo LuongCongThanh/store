@@ -1,3 +1,12 @@
 {
-  "loadError": "Không thể tải danh sách địa chỉ"
+  "loadError": "Không thể tải danh sách địa chỉ",
+  "mutations": {
+    "created": "Đã thêm địa chỉ",
+    "updated": "Đã cập nhật địa chỉ",
+    "saveFailed": "Lưu địa chỉ thất bại. Vui lòng thử lại.",
+    "deleted": "Đã xoá địa chỉ",
+    "deleteFailed": "Xoá địa chỉ thất bại. Vui lòng thử lại.",
+    "defaultSet": "Đã đặt làm địa chỉ mặc định",
+    "setDefaultFailed": "Cập nhật thất bại. Vui lòng thử lại."
+  }
 }

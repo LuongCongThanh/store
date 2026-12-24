@@ -1,0 +1,15 @@
+fix: 61-mutation-toast-i18n translate mutation toasts and reservation errors
+
+- the address, profile, order and checkout mutation hooks and useReservation
+  read their success, fallback and error messages from next-intl
+  (<namespace>.mutations.*, checkout.reservation.failed) instead of
+  hard-coded Vietnamese [AC01]
+- new keys in src/lang/vi and src/lang/en; the vi wording is unchanged; a
+  parity test compares every namespace's keys across both locales [AC02]
+- en tests through the real hooks and MSW: a success and a fallback toast for
+  each of the eight hooks [AC03]
+- src/testing/render.tsx exports TestIntlProvider and renderHookWithProviders;
+  the two checkout hook tests only gain the provider in their wrapper, every
+  existing assertion unchanged [AC04]
+- lint, typecheck, test, format:check, docs:check and build green [AC05]
+- docs: plan, report, spec digest, state, evidence, tracker status in-progress

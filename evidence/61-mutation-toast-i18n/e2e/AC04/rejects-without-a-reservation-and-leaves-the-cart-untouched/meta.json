@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "rejects without a reservation and leaves the cart untouched",
+  "title": "rejects without a reservation and leaves the cart untouched",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.1,
+  "files": [],
+  "collectedAt": "2026-12-24T03:26:04.766Z"
+}

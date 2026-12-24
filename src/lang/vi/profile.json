@@ -1,3 +1,7 @@
 {
-  "loadError": "Không thể tải thông tin hồ sơ"
+  "loadError": "Không thể tải thông tin hồ sơ",
+  "mutations": {
+    "updated": "Cập nhật thông tin thành công",
+    "updateFailed": "Cập nhật thông tin thất bại. Vui lòng thử lại."
+  }
 }

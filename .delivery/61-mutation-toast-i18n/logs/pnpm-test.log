@@ -1,0 +1,14 @@
+$ vitest run src
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+
+ RUN  v4.1.12 E:/my-doc/project/FT/test/store
+
+Not implemented: navigation to another Document
+
+ Test Files  111 passed (111)
+      Tests  737 passed (737)
+   Start at  10:23:26
+   Duration  37.02s (transform 4.35s, setup 114.10s, import 101.34s, tests 26.94s, environment 391.43s)
+

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["ui-change"],
+    "layers": ["unit", "component", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["locale en: chuỗi tiếng Anh", "locale vi: chuỗi tiếng Việt như cũ"],
+        "invalid": ["lỗi ApiError: giữ message backend, không dùng chuỗi dịch"]
+      }
+    },
+    "cases": ["Ở locale en, toast và lỗi giữ chỗ của 8 hook hiện chữ tiếng Anh"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Mọi namespace có ở cả vi và en với cùng tập khoá phẳng"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["ui-change"],
+    "layers": ["unit", "component", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["mutation thành công → toast thành công tiếng Anh"],
+        "invalid": ["response sai schema → toast fallback tiếng Anh", "thiếu reservation → toast fallback tiếng Anh"]
+      }
+    },
+    "cases": ["address, profile, order, checkout ở locale en hiện toast thành công và toast lỗi fallback tiếng Anh"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Test cũ của useCreateOrder và useReservation xanh, assertion không đổi"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["lint, typecheck, test, format:check xanh"]
+  }
+]

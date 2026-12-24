@@ -25,5 +25,13 @@
     "summary": "Tóm tắt đơn hàng",
     "subtotal": "Tạm tính",
     "total": "Tổng cộng"
+  },
+  "mutations": {
+    "orderPlaced": "Đặt hàng thành công!",
+    "placeOrderFailed": "Đặt hàng thất bại. Vui lòng thử lại.",
+    "reservationMissing": "Chưa giữ chỗ sản phẩm — vui lòng thử lại."
+  },
+  "reservation": {
+    "failed": "Không thể giữ chỗ sản phẩm. Vui lòng thử lại."
   }
 }

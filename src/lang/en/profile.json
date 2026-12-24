@@ -1,3 +1,7 @@
 {
-  "loadError": "Could not load profile information"
+  "loadError": "Could not load profile information",
+  "mutations": {
+    "updated": "Profile updated",
+    "updateFailed": "Couldn't update your profile. Please try again."
+  }
 }

@@ -1,8 +1,8 @@
 ---
-status: ready-for-agent
+status: review
 blocked-by:
   - 59-shop-route-structure
-pr:
+pr: 274
 kind: ui
 approved:
   files: []
