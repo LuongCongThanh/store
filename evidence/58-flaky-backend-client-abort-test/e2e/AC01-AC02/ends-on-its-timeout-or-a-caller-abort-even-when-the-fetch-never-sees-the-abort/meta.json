@@ -1,0 +1,11 @@
+{
+  "ac": "AC01-AC02",
+  "test": "ends on its timeout or a caller abort even when the fetch never sees the abort",
+  "title": "ends on its timeout or a caller abort even when the fetch never sees the abort",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-23T02:49:05.713Z"
+}

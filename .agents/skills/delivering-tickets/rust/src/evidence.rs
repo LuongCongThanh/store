@@ -66,11 +66,18 @@ fn files(dir: &Path) -> Result<Vec<PathBuf>, String> {
     all.sort();
     Ok(all)
 }
-fn tests<'a>(suite: &'a Value, out: &mut Vec<(&'a str, &'a Value)>) {
+/// One collected result: the test file (may be empty), the test title and the result.
+type Found<'a> = (&'a str, &'a str, &'a Value);
+/// Playwright JSON (`suites`).
+fn tests<'a>(suite: &'a Value, out: &mut Vec<Found<'a>>) {
     for spec in items(&suite["specs"]) {
+        let file = match text(&spec["file"]) {
+            "" => text(&suite["file"]),
+            file => file,
+        };
         for case in items(&spec["tests"]) {
             if let Some(last) = items(&case["results"]).last() {
-                out.push((text(&spec["title"]), last))
+                out.push((file, text(&spec["title"]), last))
             }
         }
     }
@@ -79,15 +86,36 @@ fn tests<'a>(suite: &'a Value, out: &mut Vec<(&'a str, &'a Value)>) {
     }
 }
 /// Vitest and Jest JSON (`testResults`); tests that did not run are left out.
-fn runner_tests<'a>(report: &'a Value, out: &mut Vec<(&'a str, &'a Value)>) {
-    for case in items(&report["testResults"])
-        .iter()
-        .flat_map(|file| items(&file["assertionResults"]))
-    {
-        if matches!(text(&case["status"]), "passed" | "failed") {
-            out.push((text(&case["title"]), case))
+fn runner_tests<'a>(report: &'a Value, out: &mut Vec<Found<'a>>) {
+    for file in items(&report["testResults"]) {
+        for case in items(&file["assertionResults"]) {
+            if matches!(text(&case["status"]), "passed" | "failed") {
+                out.push((text(&file["name"]), text(&case["title"]), case))
+            }
         }
     }
+}
+/// A script's own results (`{"tests":[{"title","status","error"}]}`), for checks no test runner runs, such as a real-API script.
+fn plain_tests<'a>(report: &'a Value, out: &mut Vec<Found<'a>>) {
+    for case in items(&report["tests"]) {
+        if matches!(text(&case["status"]), "passed" | "failed") {
+            out.push((text(&case["file"]), text(&case["title"]), case))
+        }
+    }
+}
+/// The evidence-map key `<file>#<title>` that names this result: the title matches exactly and the file by its path end.
+fn file_title<'m>(
+    mapping: &'m serde_json::Map<String, Value>,
+    file: &str,
+    title: &str,
+) -> Option<&'m str> {
+    let file = posix(Path::new(file));
+    mapping.keys().map(String::as_str).find(|key| {
+        key.split_once('#').is_some_and(|(at, name)| {
+            let at = config::normalize(at);
+            name == title && !at.is_empty() && (file == at || file.ends_with(&format!("/{at}")))
+        })
+    })
 }
 /// Failures for the tests of Vitest and Jest files that failed outside a test (an import, `beforeAll`), by title or id.
 // why: such a file reports its tests as skipped or not at all, and the PASS of an earlier run would stay as proof.
@@ -167,6 +195,29 @@ fn media(result: &Value, prefix: &str, dir: &Path) -> Result<Vec<String>, String
         names.push(name);
     }
     Ok(names)
+}
+/// Why an evidence-map entry cannot be used, if it cannot: each key names a test, a test file or `step:<gate step>`, and its value the ACs it proves.
+fn map_problem(key: &str, value: &Value) -> Option<String> {
+    let ac = Regex::new(r"^\s*AC[0-9]+\s*$").unwrap();
+    let Some(value) = value.as_str() else {
+        return Some(format!(
+            "\"{key}\" maps to {value}, not to AC ids such as \"AC01\""
+        ));
+    };
+    let reversed =
+        value.trim_start().starts_with("step:") || (ac.is_match(key) && !ac.is_match(value));
+    if reversed {
+        return Some(format!(
+            "\"{key}\": \"{value}\" is reversed: the key is the test or step, the value its ACs (\"{value}\": \"{key}\")"
+        ));
+    }
+    let ids = expand(value, true).unwrap_or_default();
+    if ids.is_empty() || value.contains(['/', '\\', ':']) {
+        return Some(format!(
+            "\"{key}\" maps to \"{value}\", not to AC ids such as \"AC01\""
+        ));
+    }
+    None
 }
 fn acs(s: &str) -> Result<Vec<u64>, String> {
     Ok(expand(s, true)?
@@ -264,6 +315,11 @@ pub fn run(cfg: &Value, key: &str, a: &Args) -> Output {
         ));
     };
     let mapping = map.as_object().ok_or("Invalid evidence map")?;
+    for (name, ac) in mapping {
+        if let Some(problem) = map_problem(name, ac) {
+            return Err(format!("evidence-map.json: {problem}"));
+        }
+    }
     safe(root)?;
     fs::create_dir_all(root).map_err(|e| e.to_string())?;
     files(root)?;
@@ -286,36 +342,49 @@ pub fn run(cfg: &Value, key: &str, a: &Args) -> Output {
         }
     }
     let id_regex = Regex::new(r"^\[?([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)[\]:(\s]").unwrap();
-    let file_key = Regex::new(r"(?i)[\\/]|[.][a-z0-9]+$").unwrap();
+    // why: projects put the rule code first and the test id last (`BR-AUTH-05: … [TC-CLOCK-012]`).
+    let bracket_id = Regex::new(r"\[([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\]").unwrap();
+    let test_file = crate::scope::test_pattern(cfg)?;
+    // A key is a test file only as check-ac-trace reads one: it matches testFilePattern and has no spaces.
+    // why: a title such as `weight is in g/m` holds a `/` and is not a path.
+    let file_key = |k: &str| !k.contains(char::is_whitespace) && test_file.find(k).is_some();
     fn step(k: &str) -> Option<&str> {
         k.strip_prefix("step:").map(str::trim)
     }
     let ids: Vec<_> = mapping
         .keys()
-        .filter(|k| !file_key.is_match(k) && step(k).is_none())
+        .filter(|k| !file_key(k) && step(k).is_none())
         .collect();
     let at = now();
     let mut unmapped = vec![];
+    let mut matched = HashSet::new();
     for input in a.all("results") {
         let report = read_json(Path::new(input))?.ok_or_else(|| format!("Missing {input}"))?;
         let mut results = vec![];
         tests(&report, &mut results);
         runner_tests(&report, &mut results);
+        plain_tests(&report, &mut results);
         let unrun = unrun_tests(&report, &ids, &mut output);
-        results.extend(unrun.iter().map(|(title, case)| (title.as_str(), case)));
-        for (title, r) in results {
+        results.extend(unrun.iter().map(|(title, case)| ("", title.as_str(), case)));
+        for (file, title, r) in results {
+            let leading = id_regex.captures(title).and_then(|m| m.get(1));
             let id = if mapping.contains_key(title) {
                 title
+            } else if let Some(key) = file_title(mapping, file, title) {
+                key
             } else {
-                id_regex
-                    .captures(title)
-                    .and_then(|m| m.get(1))
-                    .map_or("", |m| m.as_str())
+                leading
+                    .into_iter()
+                    .chain(bracket_id.captures_iter(title).filter_map(|m| m.get(1)))
+                    .map(|m| m.as_str())
+                    .find(|id| mapping.contains_key(*id))
+                    .unwrap_or("")
             };
             let Some(ac) = map[id].as_str() else {
                 unmapped.push(title.chars().take(80).collect::<String>());
                 continue;
             };
+            matched.insert(id.to_owned());
             let name = slug(id, 80);
             if ac.is_empty() || ac.contains(['/', '\\', ':']) || name.is_empty() {
                 return Err("Invalid evidence folder".into());
@@ -334,7 +403,9 @@ pub fn run(cfg: &Value, key: &str, a: &Args) -> Output {
                 clear_run(&folder, &old)?;
             }
             fs::create_dir_all(&folder).map_err(|e| e.to_string())?;
-            let short = id_regex.replace(title, "");
+            let tag = format!("[{id}]");
+            let untagged = title.replacen(&tag, "", 1);
+            let short = id_regex.replace(&untagged, "");
             let label = if short.trim().is_empty() {
                 title
             } else {
@@ -355,6 +426,7 @@ pub fn run(cfg: &Value, key: &str, a: &Args) -> Output {
                 .as_str()
                 .or_else(|| r["error"]["message"].as_str())
                 .or_else(|| r["failureMessages"][0].as_str())
+                .or_else(|| r["error"].as_str())
                 .unwrap_or("");
             let error = first_line(err);
             let seconds = (r["duration"].as_f64().unwrap_or(0.) / 100.).round() / 10.;
@@ -417,7 +489,7 @@ pub fn run(cfg: &Value, key: &str, a: &Args) -> Output {
             rows.push(json!({"ac":ac,"test":name,"kind":"step","result":result,"error":error,"files":[],"folder":"logs/"}));
             continue;
         }
-        if !file_key.is_match(name) {
+        if !file_key(name) {
             continue;
         }
         let error = if !Path::new(name).exists() {
@@ -446,6 +518,19 @@ pub fn run(cfg: &Value, key: &str, a: &Args) -> Output {
         output.push(format!(
             "unmapped (not collected): {}",
             unmapped.join(" | ")
+        ))
+    }
+    // A test key that no result of this run or of an earlier one names gives its AC no row.
+    let indexed: HashSet<&str> = rows.iter().map(|r| text(&r["test"])).collect();
+    let unmatched: Vec<_> = ids
+        .iter()
+        .map(|k| k.as_str())
+        .filter(|k| !matched.contains(*k) && !indexed.contains(k))
+        .collect();
+    if !unmatched.is_empty() {
+        output.push(format!(
+            "WARN map keys no result matched (the title holds the id at its start or as [ID], or the key is the full title or <file>#<title>): {}",
+            unmatched.join(" | ")
         ))
     }
     let limit = config::number(cfg, "/evidence/maxFileMB");

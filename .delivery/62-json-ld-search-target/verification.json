@@ -1,0 +1,78 @@
+{
+  "fingerprint": "8657426202177ccb5106f482f6ae3b7605cd81dd0da8f1cb20a0f54f8d095a3b",
+  "checks": [
+    {
+      "name": "lint",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 10793,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 4599,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "tests",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 3767,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "cap:boundaries",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 1868,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:docs",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 2870,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "scope",
+      "status": "PASS",
+      "required": true,
+      "exitCode": null,
+      "durationMs": 115,
+      "reason": "ok",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "ac-trace",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 261,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:build",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 16304,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    }
+  ],
+  "summaryHash": "f7bb01f1b74d9091a20d5a1c9f6543fec7b5cc570dab5c3678b046b98d4586da"
+}

@@ -168,24 +168,32 @@ fn commits(
     let base = config::string(cfg, "/git/baseBranch");
     let remote = format!("origin/{base}");
     let has_remote = exists(&remote);
-    let upstream = if on_origin {
-        Some(format!("origin/{branch}"))
-    } else if has_remote {
+    let base_ref = if has_remote {
         Some(remote.clone())
     } else if exists(base) {
-        Some(base.into())
+        Some(base.to_string())
     } else {
         None
     };
+    let upstream = if on_origin {
+        Some(format!("origin/{branch}"))
+    } else {
+        base_ref.clone()
+    };
     if let Some(upstream) = upstream {
         let token = key_token(key, id)?;
-        let log = git(&[
-            "log",
-            "--format=%H %s",
-            "--end-of-options",
-            &format!("{upstream}..HEAD"),
-            "--",
-        ])?;
+        let mut range = vec![
+            "log".to_string(),
+            "--format=%H %s".into(),
+            "--end-of-options".into(),
+            format!("{upstream}..HEAD"),
+        ];
+        // why: after a rebase onto the base, origin/<branch> is behind and the base's new commits sit in the range.
+        if let Some(base_ref) = base_ref.filter(|b| *b != upstream) {
+            range.push(format!("^{base_ref}"))
+        }
+        range.push("--".into());
+        let log = git(&range.iter().map(String::as_str).collect::<Vec<_>>())?;
         let mut foreign = vec![];
         for row in log.lines() {
             let Some((sha, msg)) = row.split_once(' ') else {

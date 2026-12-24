@@ -10,7 +10,7 @@ Storefront sở hữu client, Backend sở hữu domain/transport, CMS sở hữ
 | Node catalog client | `API_BASE_URL` từ `NEXT_PUBLIC_SITE_URL`, mặc định `http://localhost:3000` |
 | Public SSR reader   | Gọi thẳng `API_ORIGIN` + `/api/v1`                                         |
 
-`API_ORIGIN` mặc định `http://localhost:8080`. Khai báo local theo `.env.example`, giữ origin nhất quán. `NEXT_PUBLIC_SITE_URL` là origin Storefront duy nhất. Schema `src/shared/config/env.ts` được `next.config.ts` gọi khi khởi động: thiếu `NEXT_PUBLIC_SITE_URL`, hoặc thiếu `API_ORIGIN` khi `NODE_ENV=production`, thì `next dev/build/start` dừng và nêu tên biến. Code app không gọi `parseEnv`; nó import các hàm đọc lúc chạy cùng file (`API_BASE_URL`, `readServerApiOrigin`). Same-origin proxy không chứng minh cookie auth thật đã hoạt động; không đặt secret trong biến `NEXT_PUBLIC_*`.
+`API_ORIGIN` mặc định `http://localhost:8080`. Khai báo local theo `.env.example`, giữ origin nhất quán. `NEXT_PUBLIC_SITE_URL` là origin Storefront duy nhất. Schema `src/shared/config/env.ts` được `next.config.ts` gọi khi khởi động: thiếu `NEXT_PUBLIC_SITE_URL`, hoặc thiếu `API_ORIGIN` khi `NODE_ENV=production`, thì `next dev/build/start` dừng và nêu tên biến. Code app không gọi `parseEnv`; nó import các hàm đọc lúc chạy cùng file (`API_BASE_URL`, `readServerApiOrigin`, và `readSiteOrigin` cho origin Storefront không có `/` cuối trong URL tuyệt đối như JSON-LD). Same-origin proxy không chứng minh cookie auth thật đã hoạt động; không đặt secret trong biến `NEXT_PUBLIC_*`.
 
 `next.config.ts` đặt header bảo mật cho mọi route (`X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`; thêm HSTS khi `NODE_ENV=production`) và giới hạn host ảnh của `/_next/image` (`src/shared/config/next-policy.ts`): `i.pravatar.cc`, `placehold.co`, `localhost` chỉ ngoài production, và host storage của Backend nếu đặt `IMAGE_STORAGE_HOST` (hostname trần, ví dụ `bucket.s3.amazonaws.com`). Không đặt biến này thì không có host storage nào được phép. Content-Security-Policy chưa có (task riêng).
 
@@ -84,12 +84,12 @@ Nguồn nghiệp vụ thuộc `be-demo/GLOSSARY.md`, ADR và OpenAPI của Backe
 ## Điều kiện giữ khi cutover
 
 - Product → Variant → SKU; giá, discount, stock, filter/sort và các hành động Order theo API. Backend là nguồn sự thật; không dùng localStorage hay catalog mới để viết lại OrderLine snapshot.
-- Cart Guest thuộc server/cookie; Customer cart đồng nhất đa thiết bị. Quote xác nhận subtotal, Voucher, shipping và tổng; thay đổi giá/stock phải lấy quote mới với feedback rõ.
+- Chỉ Khách hàng đã đăng nhập có Giỏ hàng (ADR 0027 của be-demo): giỏ ở server, đồng nhất đa thiết bị; không có giỏ vãng lai hay gộp giỏ. Người chưa đăng nhập chỉ xem, tìm và lọc Sản phẩm. Quote xác nhận subtotal, Voucher, shipping và tổng; thay đổi giá/stock phải lấy quote mới với feedback rõ.
 - Retry/double-click đặt đơn dùng idempotency key cho cùng lần đặt. API quản lý reservation/expiry, concurrency tồn kho và Order transition.
 - Payment return phục vụ UX; API IPN xác thực và quyết định paid. Shipping/email/side effects do API/worker xử lý. Storefront không tự quyết refund hoặc inventory.
 - Customer tách khỏi role nội bộ; API enforce authorization/ownership. Consent, retention và access/erasure cần contract trước go-live.
 - Một Store/một Warehouse; không tenant header và không gọi CMS từ Storefront. Wishlist ngoài MVP API có thể tiếp tục local trong boundary riêng.
 
-Readiness cần đi qua API thật: publish/stock → catalog; Guest cart → quote → đặt/thanh toán → tra cứu; return/refund và consent khi nằm trong phạm vi release. Kiểm endpoint, integration và browser journey trước khi gỡ mock.
+Readiness cần đi qua API thật: publish/stock → catalog; đăng nhập → giỏ → quote → đặt/thanh toán → lịch sử đơn; return/refund và consent khi nằm trong phạm vi release. Kiểm endpoint, integration và browser journey trước khi gỡ mock.
 
 Chi tiết nghiệp vụ lịch sử được giữ tại [commerce context](../../supporting/plan/tasks/done/07-workflow-structure-map/commerce-context.md), cần xác minh lại với Backend trước khi áp dụng.

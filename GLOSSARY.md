@@ -82,13 +82,18 @@ Cùng nghĩa với `be-demo/GLOSSARY.md`.
 
 **Người mua** (`Buyer`)
 
-Người đặt đơn trên Storefront, gồm cả Khách vãng lai và Khách hàng.
+Người đặt đơn trên Storefront. Từ ADR 0027 của be-demo, mọi Người mua là Khách hàng đã đăng nhập; "Người mua" dùng khi nói về vai trò mua hàng, "Khách hàng" khi nói về Tài khoản.
 _Tránh_: user, khách (chung chung)
 
 **Khách vãng lai** (`Guest`)
 
-Người mua không có Tài khoản.
+Đã bỏ theo ADR 0027 của be-demo: không còn mua hàng không cần Tài khoản. Giữ mục này để đọc được tài liệu và code cũ; không dùng cho tính năng mới.
 _Tránh_: anonymous user, khách lẻ
+
+**Người chưa đăng nhập** (`Visitor`)
+
+Người dùng Storefront chưa đăng nhập; chỉ xem, tìm và lọc Sản phẩm.
+_Tránh_: Khách vãng lai, guest
 
 **Khách hàng** (`Customer`)
 

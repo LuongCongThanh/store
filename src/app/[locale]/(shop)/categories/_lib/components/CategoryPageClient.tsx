@@ -41,24 +41,25 @@ export function CategoryPageClient({ slug }: CategoryPageClientProps): React.JSX
 }
 
 function CategoryPageContent({ slug, categories }: { readonly slug: string; readonly categories: readonly CategoryEntry[] }): React.JSX.Element {
+  const t = useTranslations('product');
   const trail = getCategoryTrail(categories, slug);
   const category = trail.at(-1);
 
   if (category === undefined) {
     return (
       <div className="flex min-h-100 flex-col items-center justify-center text-center">
-        <h1 className="text-2xl font-bold">Không tìm thấy danh mục</h1>
-        <p className="text-muted-foreground mt-2">Danh mục bạn tìm không tồn tại.</p>
+        <h1 className="text-2xl font-bold">{t('categoryPage.notFoundTitle')}</h1>
+        <p className="text-muted-foreground mt-2">{t('categoryPage.notFoundDescription')}</p>
       </div>
     );
   }
 
   return (
     <>
-      <nav className="text-muted-foreground mb-8 flex items-center gap-1.5 text-sm">
-        <span>Trang chủ</span>
+      <nav aria-label={t('categoryPage.breadcrumbLabel')} className="text-muted-foreground mb-8 flex items-center gap-1.5 text-sm">
+        <span>{t('categoryPage.home')}</span>
         <ChevronRight className="size-3.5" />
-        <span>Danh mục</span>
+        <span>{t('categories')}</span>
         {trail.slice(0, -1).map((ancestor) => (
           <Fragment key={ancestor.id}>
             <ChevronRight className="size-3.5" />

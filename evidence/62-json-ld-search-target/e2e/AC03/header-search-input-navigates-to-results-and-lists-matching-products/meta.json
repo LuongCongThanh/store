@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "header search input navigates to results and lists matching products",
+  "title": "header search input navigates to results and lists matching products",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 2.2,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

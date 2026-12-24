@@ -29,7 +29,8 @@ export function toSummary(dto: Schemas['ProductListItemResponseDto']): ProductSu
 }
 
 export function toCategory(dto: Schemas['CategoryTreeNodeDto']): CategoryNode {
-  return { id: dto.id, slug: dto.slug, name: dto.name, children: dto.children.map(toCategory) };
+  const node = { id: dto.id, slug: dto.slug, name: dto.nameVi, children: dto.children.map(toCategory) };
+  return dto.nameEn === null ? node : { ...node, nameEn: dto.nameEn };
 }
 
 function toImages(dtos: Array<Schemas['ImageResponseDto']>): ProductImage[] {

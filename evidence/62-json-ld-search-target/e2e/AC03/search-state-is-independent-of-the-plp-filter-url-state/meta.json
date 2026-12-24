@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "search state is independent of the PLP filter URL-state",
+  "title": "search state is independent of the PLP filter URL-state",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.3,
+  "files": [],
+  "collectedAt": "2026-12-23T03:37:09.479Z"
+}

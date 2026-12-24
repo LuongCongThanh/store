@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-CAT-005",
+  "title": "[TC-CAT-005] shows the English title, breadcrumb and category tree for a translated category in en",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.5,
+  "files": [],
+  "collectedAt": "2026-12-24T07:50:18.446Z"
+}

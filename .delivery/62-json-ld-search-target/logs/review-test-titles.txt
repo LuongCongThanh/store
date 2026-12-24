@@ -1,0 +1,4 @@
+## src/shared/config/env.test.ts
+describe('readSiteOrigin', () => {
+it('returns the configured site origin without a trailing slash', async () => {
+it('falls back to the local storefront when the variable is empty', async () => {

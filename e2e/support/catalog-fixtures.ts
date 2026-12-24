@@ -81,9 +81,9 @@ export const catalogProducts: CatalogProductFixture[] = productSeeds.map(({ id, 
   searchTerms: [...searchTerms],
 }));
 
-/** A visible Category node; the contract's localized names and images are not read by the Storefront yet. */
-function categoryNode(id: string, slug: string, name: string, children: CategoryTreeNode[] = []): CategoryTreeNode {
-  return { id, slug, name, nameVi: name, nameEn: null, thumbnailUrl: null, bannerUrl: null, children };
+/** A visible Category node: `name` is the Vietnamese name; `nameEn` stays null unless a translation is given. Images are not read by the Storefront yet. */
+function categoryNode(id: string, slug: string, name: string, children: CategoryTreeNode[] = [], nameEn: string | null = null): CategoryTreeNode {
+  return { id, slug, name, nameVi: name, nameEn, thumbnailUrl: null, bannerUrl: null, children };
 }
 
 export const categoryTree: CategoryTreeNode[] = [
@@ -96,7 +96,12 @@ export const categoryTree: CategoryTreeNode[] = [
     categoryNode('cat-hoodies', 'hoodies', 'Hoodies & Sweatshirts'),
   ]),
   categoryNode('cat-bags', 'bags', 'Bags'),
-  categoryNode('cat-accessories', 'accessories', 'Accessories', [categoryNode('cat-hats', 'hats', 'Hats & Caps')]),
+  categoryNode('cat-accessories', 'accessories', 'Accessories', [
+    categoryNode('cat-hats', 'hats', 'Hats & Caps'),
+    // Ticket 83: một danh mục có bản dịch Anh và một danh mục thiếu bản dịch (BR-CAT-10).
+    categoryNode('cat-scarves', 'khan-quang', 'Khăn quàng', [], 'Scarves'),
+    categoryNode('cat-belts', 'that-lung', 'Thắt lưng'),
+  ]),
 ];
 
 export const catalogSizes: Size[] = [

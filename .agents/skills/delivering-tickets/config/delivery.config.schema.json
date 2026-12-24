@@ -12,7 +12,11 @@
     "agents": {
       "type": "array",
       "items": { "type": "string", "enum": ["claude", "codex", "copilot"] },
-      "description": "Agents used in this project; each gets an instruction block."
+      "description": "Agents used in this project; each gets an instruction block unless instructionBlocks is false."
+    },
+    "instructionBlocks": {
+      "type": "boolean",
+      "description": "false when the project's own instructions point at the flow (an overlay skill): onboard neither writes nor requires the agent blocks."
     },
     "git": {
       "type": "object",

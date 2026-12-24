@@ -27,7 +27,7 @@ _Avoid_: requirement, rule, criterion
 ## Flow
 
 **Phase**:
-One named step of the flow (spec, plan, code, test-real, verify, review, ship, done, respec, blocked) with its own instructions and exit criterion.
+One named step of the flow (spec, plan, code, test-real, verify, review, ship, publish, respec, blocked; legacy done) with its own instructions and exit criterion.
 _Avoid_: stage, step
 
 **Mode**:
@@ -114,12 +114,24 @@ _Avoid_: driver, integration
 The proof that each AC holds: a text index, check logs, and screenshots or video when media evidence is on.
 _Avoid_: artifacts, attachments
 
-**Retro note**:
-A few lines written when a ticket is done: what went wrong and what the user had to correct.
+**Review gap**:
+What the two-axis review could not settle in scope: an AC whose assertion stays unverified, a reported finding on an AC, behavior or safety, an axis run with reduced isolation or without part of its diff, a check not run. Listed in report section 4.6 and asked at G2 when it touches an AC, behavior or safety.
+_Avoid_: open issue, gap (a spec-vs-design gap is a separate document)
+
+**Ticket retro**:
+The file each ticket writes from `templates/ticket-retro.md` when it is published, or at G2 for target review; path in `state.retroFile`.
 _Avoid_: lessons learned, postmortem
 
+**Batch**:
+The tickets one request asked to deliver together, or added to it in the same session; their ticket retros share one folder.
+_Avoid_: group, bundle
+
+**Retro note**:
+One line per published ticket in the retro queue: its main rework cause and a pointer to its ticket retro.
+_Avoid_: lessons learned
+
 **Retro**:
-The periodic review of the retro notes of several tickets that turns repeated mistakes into changes, split into project improvements and skill improvements.
+The periodic review of the ticket retros of several tickets that turns repeated mistakes into changes, split into project improvements and skill improvements.
 _Avoid_: retrospective meeting, review
 
 **Gotcha**:

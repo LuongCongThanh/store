@@ -27,6 +27,28 @@ pub fn strings<'a>(cfg: &'a Value, at: &str) -> Vec<&'a str> {
         .filter_map(Value::as_str)
         .collect()
 }
+/// A path as git prints it: forward slashes, no leading `./`.
+pub fn normalize(path: &str) -> String {
+    let path = path.replace('\\', "/");
+    let mut rest = path.as_str();
+    while let Some(next) = rest.strip_prefix("./") {
+        rest = next
+    }
+    rest.to_owned()
+}
+fn folder_prefix(path: &str) -> Option<String> {
+    let path = normalize(path);
+    let path = path.trim_end_matches('/');
+    (!path.is_empty() && path != ".").then(|| format!("{path}/"))
+}
+/// A configured folder as a `/`-terminated prefix of git paths; `None` when unset or the root.
+pub fn folder(cfg: &Value, at: &str) -> Option<String> {
+    folder_prefix(string(cfg, at))
+}
+/// Where ticket retros live: `tickets/` in the retro folder.
+pub fn ticket_retros(cfg: &Value) -> Option<String> {
+    folder(cfg, "/paths/retro").map(|retro| format!("{retro}tickets/"))
+}
 pub fn starts_with_any(cfg: &Value, at: &str, file: &str) -> bool {
     strings(cfg, at).iter().any(|p| file.starts_with(p))
 }
@@ -178,5 +200,34 @@ fn validate(v: &Value, rule: &Value, schema: &Value, at: &str, out: &mut Vec<Str
                 validate(child, r, schema, &field, out)
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn folder_prefixes_read_like_git_paths() {
+        for (configured, prefix) in [
+            ("docs/tickets", Some("docs/tickets/")),
+            ("docs/tickets/", Some("docs/tickets/")),
+            ("./docs\\tickets\\", Some("docs/tickets/")),
+            ("././docs", Some("docs/")),
+            ("", None),
+            (".", None),
+            ("./", None),
+            ("/", None),
+        ] {
+            assert_eq!(
+                folder_prefix(configured).as_deref(),
+                prefix,
+                "{configured:?}"
+            );
+        }
+        assert_eq!(
+            normalize(".\\.delivery\\retro-queue.md"),
+            ".delivery/retro-queue.md"
+        );
     }
 }

@@ -1,0 +1,267 @@
+{
+  "numTotalTestSuites": 11,
+  "numPassedTestSuites": 11,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 20,
+  "numPassedTests": 20,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798098568454,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["CategoryPageClient (SF-I18N-01)"],
+          "fullName": "CategoryPageClient (SF-I18N-01) [TC-CAT-005] shows the English title, breadcrumb and category tree for a translated category in en",
+          "status": "passed",
+          "title": "[TC-CAT-005] shows the English title, breadcrumb and category tree for a translated category in en",
+          "duration": 461.59520000000066,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["CategoryPageClient (SF-I18N-01)"],
+          "fullName": "CategoryPageClient (SF-I18N-01) [TC-CAT-006] falls back to the Vietnamese name for an untranslated category in en",
+          "status": "passed",
+          "title": "[TC-CAT-006] falls back to the Vietnamese name for an untranslated category in en",
+          "duration": 165.22519999999986,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["CategoryPageClient (SF-I18N-01)"],
+          "fullName": "CategoryPageClient (SF-I18N-01) [TC-CAT-007] reports an unknown category in English",
+          "status": "passed",
+          "title": "[TC-CAT-007] reports an unknown category in English",
+          "duration": 23.241299999999683,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["CategoryPageClient (SF-I18N-01)"],
+          "fullName": "CategoryPageClient (SF-I18N-01) [TC-CAT-008] keeps the Vietnamese title and breadcrumb in vi",
+          "status": "passed",
+          "title": "[TC-CAT-008] keeps the Vietnamese title and breadcrumb in vi",
+          "duration": 81.88879999999972,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798098573421,
+      "endTime": 1798098574153.889,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers maps a paginated list to summaries and meta only",
+          "status": "passed",
+          "title": "maps a paginated list to summaries and meta only",
+          "duration": 5.525100000000293,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers maps the category tree recursively",
+          "status": "passed",
+          "title": "maps the category tree recursively",
+          "duration": 0.8218999999999141,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers keeps only code/name/hex fields of sizes and colors",
+          "status": "passed",
+          "title": "keeps only code/name/hex fields of sizes and colors",
+          "duration": 0.9551000000001295,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers defaults a null description and drops images without a url",
+          "status": "passed",
+          "title": "defaults a null description and drops images without a url",
+          "duration": 1.1304000000000087,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)",
+          "status": "passed",
+          "title": "a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)",
+          "duration": 0.5846000000001368,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers builds list params from a ProductQuery",
+          "status": "passed",
+          "title": "builds list params from a ProductQuery",
+          "duration": 1.1159999999999854,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["category mapper names (BR-CAT-10)"],
+          "fullName": "category mapper names (BR-CAT-10) [TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one",
+          "status": "passed",
+          "title": "[TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one",
+          "duration": 0.5025999999998021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798098571863,
+      "endTime": 1798098571874.5027,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["catalog query policy"],
+          "fullName": "catalog query policy builds the PLP query with page size 12 and the API gender spelling",
+          "status": "passed",
+          "title": "builds the PLP query with page size 12 and the API gender spelling",
+          "duration": 3.030999999999949,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog query policy"],
+          "fullName": "catalog query policy scopes search to q, page and newest sort only",
+          "status": "passed",
+          "title": "scopes search to q, page and newest sort only",
+          "duration": 0.6702999999997701,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog query policy"],
+          "fullName": "catalog query policy resolves slugs through the flat category list",
+          "status": "passed",
+          "title": "resolves slugs through the flat category list",
+          "duration": 0.7476999999998952,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["related products policy"],
+          "fullName": "related products policy asks for one extra row in the same Category, newest first",
+          "status": "passed",
+          "title": "asks for one extra row in the same Category, newest first",
+          "duration": 0.4796999999998661,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["related products policy"],
+          "fullName": "related products policy drops the current Product and keeps at most four",
+          "status": "passed",
+          "title": "drops the current Product and keeps at most four",
+          "duration": 0.49539999999979045,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["related products policy"],
+          "fullName": "related products policy is empty before the page has loaded",
+          "status": "passed",
+          "title": "is empty before the page has loaded",
+          "duration": 0.3226999999997133,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["category names by locale (SF-I18N-01, BR-CAT-10)"],
+          "fullName": "category names by locale (SF-I18N-01, BR-CAT-10) [TC-CAT-002] uses the English name in en and falls back to the Vietnamese name when it is missing",
+          "status": "passed",
+          "title": "[TC-CAT-002] uses the English name in en and falls back to the Vietnamese name when it is missing",
+          "duration": 0.6973000000002685,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["category names by locale (SF-I18N-01, BR-CAT-10)"],
+          "fullName": "category names by locale (SF-I18N-01, BR-CAT-10) [TC-CAT-003] keeps the Vietnamese names in vi",
+          "status": "passed",
+          "title": "[TC-CAT-003] keeps the Vietnamese names in vi",
+          "duration": 0.41049999999995634,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798098571908,
+      "endTime": 1798098571915.6973,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useCategoryTree (SF-I18N-01)"],
+          "fullName": "useCategoryTree (SF-I18N-01) [TC-CAT-004] switches category names with the locale on a filled cache without fetching again",
+          "status": "passed",
+          "title": "[TC-CAT-004] switches category names with the locale on a filled cache without fetching again",
+          "duration": 33.84349999999995,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798098572567,
+      "endTime": 1798098572600.8435,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx"
+    }
+  ]
+}

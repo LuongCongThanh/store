@@ -1,0 +1,131 @@
+{
+  "key": "61-mutation-toast-i18n",
+  "url": "docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/spec.md",
+  "title": "Thông báo kết quả của mutation theo i18n",
+  "type": "story",
+  "phase": "publish",
+  "mode": "full",
+  "branch": "fix/61-mutation-toast-i18n",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T02:48:31Z",
+      "handoff": {
+        "exports": [
+          "TestIntlProvider({locale}) in src/testing/render.tsx"
+        ],
+        "decisions": [
+          "<ns>.mutations.* keys; ApiError keeps backend message"
+        ],
+        "forNext": [
+          "TC-I18N-009 reaches the fallback through a throwing getAccessToken"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/61-mutation-toast-i18n/spec.md",
+      "version": "82794ea0bd30",
+      "snapshot": ".delivery/61-mutation-toast-i18n/sources/ticket-82794ea0bd30.md",
+      "sha256": "82794ea0bd303e7dc5b759aa6a5bea439f9c45cdbb806d3793efe5b034fce03a",
+      "fetchedAt": "2026-12-24T03:00:00.000Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q2": "next-intl useTranslations throws 'No intl context found' without a provider; useCreateOrder.test.tsx and useReservation.test.tsx wrap only QueryClientProvider",
+    "Q4": "http.ts request() turns every HTTP and network failure into ApiError; schema.parse throws ZodError, which useApiMutation maps to errorFallback"
+  },
+  "commits": [
+    {
+      "sha": "589f0429e5ee0b94ec4b7ca8c7bad434d92b692b",
+      "date": "2026-12-24T10:31:33+07:00",
+      "note": "fix: translate mutation toasts and reservation errors"
+    }
+  ],
+  "next": "finish saved delivery target",
+  "sessions": [
+    {
+      "id": "467cb4b9-1f14-44c9-81c7-eb2219459f8c",
+      "agent": "claude",
+      "since": "2026-12-24T02:42:53.584Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T02:42:53.584Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T02:48:05.766Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T02:48:17.974Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-24T03:08:00.040Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T03:14:19.359Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T03:31:11.439Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T03:31:11.638Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T03:32:01.013Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T03:32:01.013Z",
+    "reason": "current ticket commit created"
+  },
+  "currentSlice": "S1",
+  "shipStart": 0,
+  "shipBase": "228ddb9ff62385e7206bb942681f9e61f801c555",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-24-61-mutation-toast-i18n.md"
+}

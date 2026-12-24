@@ -1,3 +1,12 @@
 {
-  "loadError": "Could not load the address list"
+  "loadError": "Could not load the address list",
+  "mutations": {
+    "created": "Address added",
+    "updated": "Address updated",
+    "saveFailed": "Couldn't save the address. Please try again.",
+    "deleted": "Address deleted",
+    "deleteFailed": "Couldn't delete the address. Please try again.",
+    "defaultSet": "Set as your default address",
+    "setDefaultFailed": "Couldn't set the default address. Please try again."
+  }
 }

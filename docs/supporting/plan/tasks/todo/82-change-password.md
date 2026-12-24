@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Đổi mật khẩu trong trang tài khoản
 
-Cross-repo blocked by: be-demo#100
+Cross-repo blocked by: — (be-demo#100 đã `done`; pin Contract Version từ `openapi-v0.14.0` trở lên, Storefront đang pin `openapi-v0.9.0`)
 
 ## Yêu cầu
 
@@ -31,5 +31,5 @@ Cross-repo blocked by: be-demo#100
 **Kiểm tra.**
 
 - `pnpm typecheck`, `pnpm test`.
-- Playwright project `real-backend`: đăng nhập ở hai context → đổi mật khẩu ở context 1 → context 1 vẫn dùng được, context 2 về Khách vãng lai sau lần gọi API kế tiếp.
+- Playwright project `real-backend`: đăng nhập ở hai context → đổi mật khẩu ở context 1 → context 1 vẫn dùng được, context 2 về trạng thái Người chưa đăng nhập sau lần gọi API kế tiếp.
 - Kiểm trên trình duyệt: vi + en, sáng + tối, mobile và desktop.

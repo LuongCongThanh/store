@@ -40,4 +40,5 @@ Câu bị thay ở ADR 0002: "Skill lấy từ repo bên ngoài (các entry tron
 ## Trạng thái triển khai
 
 - Đã theo ADR: 14 skill (`api-security-review`, `code-review`, `codebase-design`, `diagnosing-bugs`, `domain-modeling`, `emil-design-eng`, `grill-with-docs`, `grilling`, `hallmark`, `prototype`, `review-animations`, `tdd`, `to-spec`, `to-tickets`) đã ra khỏi repo; `agent/skills/` đã xoá.
+- Ngày 24/12/2026, thêm 5 skill của `emilkowalski/skills` đã có bản global ra khỏi repo: `animation-vocabulary`, `apple-design`, `find-animation-opportunities`, `improve-animations`, `pick-ui-library`.
 - Runner (`scripts/agent-run/`) và các agent `reviewer`, `implementer` gọi skill global bằng tên không tiền tố plugin.

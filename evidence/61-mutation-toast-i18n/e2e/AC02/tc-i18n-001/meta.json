@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-I18N-001",
+  "title": "[TC-I18N-001] en and vi have the same keys in wishlist.json",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T03:26:04.766Z"
+}

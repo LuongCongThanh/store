@@ -40,14 +40,26 @@ pub fn changed(since: &str) -> Result<Vec<String>, String> {
     Ok(files.into_iter().collect())
 }
 pub fn directories(cfg: &Value, key: &str) -> [String; 3] {
-    let dir = |at: &str, id: &str| {
-        format!("{}/{id}/", config::string(cfg, at).trim_end_matches('/')).replace('\\', "/")
-    };
+    let dir = |at: &str, id: &str| format!("{}{id}/", config::folder(cfg, at).unwrap_or_default());
     [
         dir("/paths/tickets", key),
         dir("/paths/state", &key.to_lowercase()),
         dir("/paths/evidence", key),
     ]
+}
+/// The repository file the ticket is read from (`sources.ticket` of kind markdown or file); empty otherwise.
+pub fn ticket_file(s: &Value) -> String {
+    let source = &s["sources"]["ticket"];
+    match source["kind"].as_str() {
+        Some("markdown" | "file") => config::normalize(source["ref"].as_str().unwrap_or("")),
+        _ => String::new(),
+    }
+}
+/// The ticket's own folders plus the ticket retros: written by the flow, never reviewed code.
+pub fn ticket_folders(cfg: &Value, key: &str) -> Vec<String> {
+    let mut folders = directories(cfg, key).to_vec();
+    folders.extend(config::ticket_retros(cfg));
+    folders
 }
 pub fn test_pattern(cfg: &Value) -> Result<regress::Regex, String> {
     regress::Regex::new(config::string(cfg, "/testFilePattern")).map_err(|e| e.to_string())
@@ -127,17 +139,14 @@ pub fn inspect(cfg: &Value, s: &Value, key: &str, since: &str) -> Result<Report,
     let mut counts = [0; 5];
     let test = test_pattern(cfg)?;
     let snapshot = Regex::new(r"(^|/)(__snapshots__|[^/]*-snapshots)/").unwrap();
-    let adr = format!("{}/", config::string(cfg, "/paths/adr"));
+    let adr = config::folder(cfg, "/paths/adr");
+    let folders = ticket_folders(cfg, key);
     let plumbing = [
-        "delivery.config.json",
-        config::string(cfg, "/glossaryPath"),
-        config::string(cfg, "/paths/retroQueue"),
+        "delivery.config.json".to_owned(),
+        config::normalize(config::string(cfg, "/glossaryPath")),
+        config::normalize(config::string(cfg, "/paths/retroQueue")),
     ];
-    let source = &s["sources"]["ticket"];
-    let ticket_file = match source["kind"].as_str() {
-        Some("markdown" | "file") => source["ref"].as_str().unwrap_or("").replace('\\', "/"),
-        _ => String::new(),
-    };
+    let ticket_file = ticket_file(s);
     for f in files {
         let matches = |at: &str| config::starts_with_any(cfg, at, &f);
         let is_shared = matches("/sharedPaths");
@@ -151,9 +160,9 @@ pub fn inspect(cfg: &Value, s: &Value, key: &str, since: &str) -> Result<Report,
             }
         } else if requested.contains(&f) {
             1
-        } else if dirs.iter().any(|p| f.starts_with(p))
-            || f.starts_with(&adr)
-            || plumbing.contains(&f.as_str())
+        } else if folders.iter().any(|p| f.starts_with(p))
+            || adr.as_ref().is_some_and(|a| f.starts_with(a.as_str()))
+            || plumbing.contains(&f)
             || f == ticket_file
             || matches("/localePaths")
             || matches("/e2ePaths")

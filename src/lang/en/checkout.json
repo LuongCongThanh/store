@@ -25,5 +25,13 @@
     "summary": "Order Summary",
     "subtotal": "Subtotal",
     "total": "Total"
+  },
+  "mutations": {
+    "orderPlaced": "Order placed!",
+    "placeOrderFailed": "Couldn't place the order. Please try again.",
+    "reservationMissing": "Your items aren't reserved yet. Please try again."
+  },
+  "reservation": {
+    "failed": "Couldn't reserve your items. Please try again."
   }
 }

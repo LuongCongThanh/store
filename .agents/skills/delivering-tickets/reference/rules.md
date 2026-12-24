@@ -5,6 +5,7 @@
 - `<dt>` is the prefix on the `DT` line that `start-run` printed (a sub-agent finds the line in its prompt): `<dt> check-state --key <KEY>`. Run it from the project root; PowerShell calls a quoted path with `&`. `<skill>` is the folder that holds `reference/`.
 - Supply `--key <KEY>` for ticket commands even where abbreviated. Inventory, companion lookup, installation and `test-titles` run without a ticket key.
 - Keep that one prefix for the whole run. A red check or a refused write is a result: fix its cause, then run the same command again.
+- A check passes its own exit status to the next command: chain on it directly, as in `<dt> slice-gate --key <KEY> --label <label> && <next command>`, and read the summary file it names to see less output. A pipe in between (`| tail -1 &&`) passes on the exit status of `tail`, so the next command runs after a red gate.
 
 ## Paths
 
@@ -14,7 +15,7 @@
 
 - **Scope = the ACs + what the user asks.** Change code only where an AC or the ticket's API contract requires it. A mockup shows how an AC looks; a mockup element with no AC is a G1 question. Lines that render or trigger an AC's outcome are the ticket's, old or new, and so are lint / type errors on lines the ticket changes. Other pre-existing issues go to the report.
 - **The user can widen scope.** A change the user asks for is done: record it in `state.userRequested` and the report section *Requested changes*, test it like an AC change, and keep it through review.
-- **Plan = the file list.** A file the ticket needs but the plan does not name → add it to its AC's plan row first. `check-scope` flags changed files that are neither planned, user-requested nor ticket plumbing (tests of planned files, the ticket's own markdown file, ticket docs, `.delivery/<key>/`, `evidence/<KEY>/`, glossary, ADRs).
+- **Plan = the file list.** A file the ticket needs but the plan does not name → add it to its AC's plan row first. `check-scope` flags changed files that are neither planned, user-requested nor ticket plumbing (tests of planned files, the ticket's own markdown file, ticket docs, `.delivery/<key>/`, `evidence/<KEY>/`, glossary, ADRs, the retro queue, ticket retros).
 - **Shared code** (the config's `sharedPaths`: code other features import) follows the G1 scope criteria in SKILL.md, keeps the old behaviour as the default, and runs its consumers' tests.
 
 ## One home per kind of knowledge

@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "stays idle (no reservationId, not pending) for an empty cart",
+  "title": "stays idle (no reservationId, not pending) for an empty cart",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T03:26:04.766Z"
+}

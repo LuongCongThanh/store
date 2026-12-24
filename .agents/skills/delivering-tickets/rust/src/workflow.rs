@@ -40,6 +40,12 @@ fn apply(state: &mut Value, op: &str, raw: &str) -> Result<String, String> {
         .split_once('=')
         .filter(|(f, _)| !f.is_empty())
         .ok_or_else(|| format!("bad --{op} {raw}: expected <field.path>=<value>"))?;
+    // why: `slices[0].status` would write a literal key `slices[0]` and leave the slice unchanged.
+    if field.contains(['[', ']']) {
+        return Err(format!(
+            "{field}: use slices.0 or slices.<id>, not slices[0]"
+        ));
+    }
     let value = serde_json::from_str(value).unwrap_or_else(|_| Value::String(value.into()));
     let first = field.split('.').next().unwrap();
     let owner = match first {
@@ -102,9 +108,14 @@ fn restore(s: &mut Value, a: &Args) -> Result<String, String> {
     s["notes"][format!("{gate}Restored")] = json!(format!("{date}: {evidence}"));
     Ok(format!("restore gates.{gate}"))
 }
-pub fn set(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
+pub fn set(t: &mut Ticket, a: &Args, cfg: &Value, real_api: bool) -> Output {
     let s = &mut t.data;
-    let green = state::problems(s, "", real_api).is_empty();
+    let check = |s: &Value| {
+        let mut problems = state::problems(s, "", real_api);
+        problems.extend(state::retro_file(s, cfg));
+        problems
+    };
+    let green = check(s).is_empty();
     let mut done = vec![];
     for op in ["set", "push"] {
         for raw in a.all(op) {
@@ -121,7 +132,7 @@ pub fn set(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
         }
     }
     state::validate_shape(s)?;
-    let problems = state::problems(s, "", real_api);
+    let problems = check(s);
     if green && !problems.is_empty() {
         return Ok(red(
             "state",

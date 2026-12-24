@@ -1,0 +1,23 @@
+## e2e/catalog.spec.ts
+test(`[TC-CAT-009] ${path}: the server HTML shows no name of the other locale and hydration keeps "${name}"`, async ({ page }) => {
+test('[TC-CAT-010] after hydration en shows English names, falls back to Vietnamese and keeps slug and filters', async ({ page }) => {
+
+## src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.test.tsx
+describe('CategoryPageClient (SF-I18N-01)', () => {
+it('[TC-CAT-005] shows the English title, breadcrumb and category tree for a translated category in en', async () => {
+it('[TC-CAT-006] falls back to the Vietnamese name for an untranslated category in en', async () => {
+it('[TC-CAT-007] reports an unknown category in English', async () => {
+it('[TC-CAT-008] keeps the Vietnamese title and breadcrumb in vi', async () => {
+
+## src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
+describe('category mapper names (BR-CAT-10)', () => {
+it('[TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one', () => {
+
+## src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts
+describe('category names by locale (SF-I18N-01, BR-CAT-10)', () => {
+it('[TC-CAT-002] uses the English name in en and falls back to the Vietnamese name when it is missing', () => {
+it('[TC-CAT-003] keeps the Vietnamese names in vi', () => {
+
+## src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx
+describe('useCategoryTree (SF-I18N-01)', () => {
+it('[TC-CAT-004] switches category names with the locale on a filled cache without fetching again', () => {

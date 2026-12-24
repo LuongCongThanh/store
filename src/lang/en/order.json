@@ -18,5 +18,11 @@
     "CANCELLED": "Cancelled",
     "RETURN_REQUESTED": "Return requested",
     "RETURNED": "Returned"
+  },
+  "mutations": {
+    "cancelled": "Order cancelled",
+    "cancelFailed": "Couldn't cancel the order. Please try again.",
+    "returnRequested": "Return request sent",
+    "returnRequestFailed": "Couldn't send the return request. Please try again."
   }
 }

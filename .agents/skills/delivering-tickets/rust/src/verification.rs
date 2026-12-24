@@ -7,8 +7,12 @@ pub fn files(cfg: &Value, s: &Value, key: &str) -> Result<Vec<String>, String> {
     files.extend(ship::committed(cfg, s, key));
     files.sort();
     files.dedup();
-    let dirs = scope::directories(cfg, key);
-    files.retain(|f| !dirs.iter().any(|p| f.starts_with(p)));
+    let folders = scope::ticket_folders(cfg, key);
+    let queue = crate::config::normalize(crate::config::string(cfg, "/paths/retroQueue"));
+    // why: status and result notes in the ticket's own file are records, not tested input;
+    // its AC changes go through the source check (fashion-store-cms retro 2).
+    let ticket = scope::ticket_file(s);
+    files.retain(|f| *f != queue && *f != ticket && !folders.iter().any(|p| f.starts_with(p)));
     Ok(files)
 }
 

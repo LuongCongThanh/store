@@ -1,0 +1,36 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["en, nameEn có giá trị → nameEn", "vi → nameVi"],
+        "invalid": ["en, nameEn null → nameVi"]
+      }
+    },
+    "cases": ["Tên danh mục theo locale, fallback tên Việt khi thiếu bản dịch"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["en có bản dịch", "vi"],
+        "invalid": ["en thiếu bản dịch", "slug không tồn tại"]
+      }
+    },
+    "cases": ["Tiêu đề, cây, breadcrumb và thông báo không tìm thấy đúng locale; slug và bộ lọc giữ nguyên"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["HTML server và UI sau hydration ở hai locale; đổi locale trên cache đã có dữ liệu"]
+  }
+]

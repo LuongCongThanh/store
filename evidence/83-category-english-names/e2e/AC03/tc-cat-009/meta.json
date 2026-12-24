@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-CAT-009",
+  "title": "[TC-CAT-009] /vi/categories/khan-quang: the server HTML shows no name of the other locale and hydration keeps \"Khăn quàng\"",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.7,
+  "files": [],
+  "collectedAt": "2026-12-24T07:50:18.446Z"
+}

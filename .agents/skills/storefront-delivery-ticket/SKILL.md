@@ -2,7 +2,7 @@
 name: storefront-delivery-ticket
 description: Deliver or resume one storefront ticket end to end, spec through a PR into dev, by running the pinned delivering-tickets skill with this repository's rules on top; also onboards or updates delivering-tickets here. Use it instead of delivering-tickets whenever the user names a ticket to work on in this repository ("làm ticket 60", "làm tiếp 60-catalog-listing-results", "deliver docs/supporting/plan/tasks/todo/<NN-slug>/spec.md"). A code review with no ticket to deliver is out of scope.
 argument-hint: '<ticket path or NN-slug> [spec|plan|code|verify|review|ship|publish] [--lite|--full] | --onboard | --update'
-version: 0.1.0
+version: 0.3.0
 ---
 
 # storefront-delivery-ticket
@@ -44,17 +44,22 @@ Next.js changes also read the relevant guide under `node_modules/next/dist/docs/
 
 **Verify.** Focused checks first, then the root checks `CONTRIBUTING.md`, scoped rules and the runner require; the base's ticket-only test selection never replaces a required project gate. E2E runs when a browser flow or E2E infrastructure changes. Record exact commands, results and unverified behavior.
 
+- **CI environment.** Build with `pnpm build:ci` (the gate's `build` script): it takes the `env` of CI job `build` from `.github/workflows/ci.yml`, then runs `check:no-msw`, so `.env.local` and its MSW stay out. A Playwright run against a build takes job `production-browser`: `pnpm exec tsx scripts/ci-env.ts production-browser -- <command>`.
+- **Ports.** Before Playwright, confirm the ports in `e2e/support/playwright-base.ts` (`E2E_PORTS`) are free. A port held by a process this run did not start stays held: report it and use another port.
+- **Evidence.** Record E2E evidence from a warm dev server: a cold compile right after `pnpm build` flakes ([gotcha](../../../docs/supporting/delivery/gotchas/e2e.md)). Run `pnpm exec prettier --write evidence/<KEY>/` before the gate's `docs:check`, and cite only paths that exist in the ticket commit; a deleted scratch probe fails `docs:check`.
+- **Repro commands.** A reproduction that writes Git state (hooks, config, commits) runs against a scratch repository through `GIT_DIR`, and shows red there before the fix.
+
 **Review.** Standards and Spec separately, reading the assertions that prove each AC. Follow the base's review isolation, record the actual mode, fix verified in-scope findings and refresh evidence after changes.
 
-**Ship and publish.** The base's ship and publish phases with the [Git and publish](references/project-integration.md#git-and-publish) adaptations. The report names the PR, the canonical report, AC evidence, remaining findings and the next action.
+**Ship and publish.** The base's ship and publish phases with the [Git and publish](references/project-integration.md#git-and-publish) adaptations. The report names the PR, the canonical report, AC evidence, remaining findings and the next action. Ticket retros land in `docs/supporting/delivery/retro/tickets/` and pass `pnpm docs:check` like any doc; write them in Vietnamese (config `language`).
 
 **Agents.** Claude Code and Copilot start this skill as `/storefront-delivery-ticket <KEY>`, Codex as `$storefront-delivery-ticket <KEY>`; the instruction block in `AGENTS.md`, `CLAUDE.md` and `.github/copilot-instructions.md` says the same. `dt onboard --write-blocks` would replace those blocks with the base's template, which names `delivering-tickets`: after running it, restore this skill's name in all three.
 
 ## Retro
 
-Sort each lesson by where it belongs (base ADR 0006):
+Each published ticket leaves a ticket retro and a one-line note in `.delivery/retro-queue.md` (base phase 7, _Ticket retro_). The periodic retro follows the base's `reference/retro.md`; sort each lesson by where it belongs (base ADR 0006):
 
-- A trap of this repository → `docs/supporting/delivery/gotchas/<topic>.md` (config `paths.gotchas`), or a fix in the project itself (script, test, config).
+- A trap of this repository → `docs/supporting/delivery/gotchas/<topic>.md` (config `paths.gotchas`; `start-run` prints `READ` for each file in code, verify and review), or a fix in the project itself (script, test, config).
 - A storefront rule the flow must follow → this file, with a `CHANGELOG.md` entry and a version bump.
 - A flaw in the flow that any project would hit → an issue or PR on `LuongCongThanh/delivery-ticket`; it reaches this repository through a release adopted by [Update](references/project-integration.md#update).
 

@@ -1,5 +1,6 @@
 import { Footer } from '@/shared/components/Footer';
 import { Header } from '@/shared/components/Header';
+import { readSiteOrigin } from '@/shared/config/env';
 
 interface ShopLayoutProps {
   readonly children: React.ReactNode;
@@ -8,15 +9,16 @@ interface ShopLayoutProps {
 
 export default async function ShopLayout({ children, params }: ShopLayoutProps) {
   const { locale } = await params;
+  const siteOrigin = readSiteOrigin();
 
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'ANTIGRAVITY.STORE',
-    url: `https://antigravity.store/${locale}`,
+    url: `${siteOrigin}/${locale}`,
     potentialAction: {
       '@type': 'SearchAction',
-      target: `https://antigravity.store/${locale}/products?q={search_term_string}`,
+      target: `${siteOrigin}/${locale}/search?q={search_term_string}`,
       'query-input': 'required name=search_term_string',
     },
   };

@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-CAT-002",
+  "title": "[TC-CAT-002] uses the English name in en and falls back to the Vietnamese name when it is missing",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T07:50:18.446Z"
+}

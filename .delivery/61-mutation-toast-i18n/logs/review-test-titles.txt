@@ -1,0 +1,26 @@
+## src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.test.tsx
+describe('useSaveAddress in the en locale', () => {
+it('[TC-I18N-002] toasts the English success message after adding an address', async () => {
+it('[TC-I18N-003] toasts the English fallback when the response cannot be read', async () => {
+
+## src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.test.tsx
+describe('useUpdateProfile in the en locale', () => {
+it('[TC-I18N-004] toasts the English success message after saving the profile', async () => {
+it('[TC-I18N-005] toasts the English fallback when the response cannot be read', async () => {
+
+## src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test.tsx
+describe('useCreateOrder in the en locale', () => {
+it('[TC-I18N-008] toasts English messages for a placed order and for a missing reservation', async () => {
+
+## src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.test.tsx
+describe('useReservation in the en locale', () => {
+it('[TC-I18N-009] surfaces the English fallback when the reservation fails without an API error', async () => {
+
+## src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.test.tsx
+describe('useCancelOrder in the en locale', () => {
+it('[TC-I18N-006] toasts the English success message after cancelling a pending order', async () => {
+it('[TC-I18N-007] toasts the English fallback when the response cannot be read', async () => {
+
+## src/lang/locale-parity.test.ts
+describe('message catalogs', () => {
+it('[TC-I18N-001] vi and en have the same namespaces and the same keys in each', () => {

@@ -7,6 +7,7 @@ import {
   RELATED_LIMIT,
   resolveCategoryId,
   selectRelated,
+  localizeCategoryData,
   toCategoryData,
 } from '@/app/[locale]/(shop)/products/_lib/queries/catalogQuery';
 
@@ -52,5 +53,25 @@ describe('related products policy', () => {
 
   it('is empty before the page has loaded', () => {
     expect(selectRelated(undefined, 'me')).toEqual([]);
+  });
+});
+
+describe('category names by locale (SF-I18N-01, BR-CAT-10)', () => {
+  const data = toCategoryData([
+    { id: 'a', slug: 'phu-kien', name: 'Phụ kiện', children: [{ id: 'b', slug: 'khan-quang', name: 'Khăn quàng', nameEn: 'Scarves', children: [] }] },
+  ]);
+
+  it('[TC-CAT-002] uses the English name in en and falls back to the Vietnamese name when it is missing', () => {
+    const english = localizeCategoryData(data, 'en');
+
+    expect(english.tree[0]?.name).toBe('Phụ kiện');
+    expect(english.tree[0]?.children[0]?.name).toBe('Scarves');
+    expect(english.flat.map((category) => category.name)).toEqual(['Phụ kiện', 'Scarves']);
+  });
+
+  it('[TC-CAT-003] keeps the Vietnamese names in vi', () => {
+    const vietnamese = localizeCategoryData(data, 'vi');
+
+    expect(vietnamese.flat.map((category) => category.name)).toEqual(['Phụ kiện', 'Khăn quàng']);
   });
 });

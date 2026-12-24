@@ -113,14 +113,14 @@ On only when onboarding detects what they need and the user approves. A disabled
 | `evidence/<KEY>/` | `INDEX.md` (AC → proof → result), short verify logs; screenshots / video only when `evidence.media: true`; latest run per test kept; a file > 5 MB asks before commit | commit |
 | `docs/delivery/onboarding.md` | onboarding result | commit |
 | `docs/delivery/gotchas/` | project lessons | commit |
-| `docs/delivery/retro/` (or the project's existing retro folder) | `<YYYY-MM-DD>-retro-<n>.md` + `INDEX.md` | commit |
+| `docs/delivery/retro/` (or the project's existing retro folder) | `<YYYY-MM-DD>-retro-<n>.md` + `INDEX.md`; ticket retros in `tickets/` | commit |
 
 All paths are overridable in the config. State and snapshots never hold tokens or secrets.
 
 ## Retro (ADR 0006)
 
-- **Every ticket** (phase done): 3–5 lines in `.delivery/retro-queue.md` — what went wrong, hook blocks, user corrections. No changes.
-- **Every `retro.every` (default 7) done tickets:** full retro as a gate. Report `docs/delivery/retro/<date>-retro-<n>.md`: scope (tickets, dates); repeated mistakes with evidence; **improvements to the project** (gotchas, hooks, scripts, tests — files and reasons); **improvements to the skill** (files and reasons, committed in the skill repo with a CHANGELOG entry); rejected proposals with reasons (not proposed again); left for later. One line per retro in `INDEX.md`. Clear the queue afterwards.
+- **Every ticket** (phase publish, or G2 at target review): its own [ticket retro](../phases/7-publish.md#ticket-retro) and a retro note in `.delivery/retro-queue.md`. No changes.
+- **Every `retro.every` (default 7) published tickets:** full retro as a gate. Report `docs/delivery/retro/<date>-retro-<n>.md`: scope (tickets, dates); repeated mistakes with evidence; **improvements to the project** (gotchas, hooks, scripts, tests — files and reasons); **improvements to the skill** (files and reasons, committed in the skill repo with a CHANGELOG entry); rejected proposals with reasons (not proposed again); left for later. One line per retro in `INDEX.md`. Clear the queue afterwards.
 - Lesson home: project-specific → project; true for every project → skill; unsure → project.
 
 ## Scripts

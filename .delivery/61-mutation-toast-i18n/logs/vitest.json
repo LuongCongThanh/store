@@ -1,0 +1,1837 @@
+{
+  "numTotalTestSuites": 58,
+  "numPassedTestSuites": 58,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 159,
+  "numPassedTests": 159,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798082520803,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] vi and en have the same namespaces",
+          "status": "passed",
+          "title": "[TC-I18N-001] vi and en have the same namespaces",
+          "duration": 2.291900000000169,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in address.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in address.json",
+          "duration": 0.9209999999998217,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in auth.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in auth.json",
+          "duration": 0.5589999999997417,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in cart.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in cart.json",
+          "duration": 0.5005000000001019,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in checkout.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in checkout.json",
+          "duration": 0.5027000000000044,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in common.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in common.json",
+          "duration": 0.6039000000000669,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in home.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in home.json",
+          "duration": 0.9112999999997555,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in order.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in order.json",
+          "duration": 0.5020000000004075,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in payment.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in payment.json",
+          "duration": 0.6060999999999694,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in product.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in product.json",
+          "duration": 0.7415999999998348,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in profile.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in profile.json",
+          "duration": 0.47000000000025466,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["message catalogs"],
+          "fullName": "message catalogs [TC-I18N-001] en and vi have the same keys in wishlist.json",
+          "status": "passed",
+          "title": "[TC-I18N-001] en and vi have the same keys in wishlist.json",
+          "duration": 0.3380000000001928,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082529241,
+      "endTime": 1798082529249.47,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/lang/locale-parity.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["enableApiMockingServer"],
+          "fullName": "enableApiMockingServer boots the MSW node server and intercepts matching requests when mocking is enabled",
+          "status": "passed",
+          "title": "boots the MSW node server and intercepts matching requests when mocking is enabled",
+          "duration": 617.3043000000007,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["enableApiMockingServer"],
+          "fullName": "enableApiMockingServer does nothing when mocking is disabled",
+          "status": "passed",
+          "title": "does nothing when mocking is disabled",
+          "duration": 2.796299999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082525894,
+      "endTime": 1798082526514.7964,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/testing/msw/adapters/server.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["createSession / access token"],
+          "fullName": "createSession / access token issues an access token that decodes to the user id and expires ACCESS_TOKEN_TTL_MS later",
+          "status": "passed",
+          "title": "issues an access token that decodes to the user id and expires ACCESS_TOKEN_TTL_MS later",
+          "duration": 4.287900000000263,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["createSession / access token"],
+          "fullName": "createSession / access token findUserByAccessToken resolves the user for a valid, unexpired Bearer token",
+          "status": "passed",
+          "title": "findUserByAccessToken resolves the user for a valid, unexpired Bearer token",
+          "duration": 1.0036000000000058,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["createSession / access token"],
+          "fullName": "createSession / access token findUserByAccessToken returns undefined once the token has expired",
+          "status": "passed",
+          "title": "findUserByAccessToken returns undefined once the token has expired",
+          "duration": 1.0579999999999927,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["createSession / access token"],
+          "fullName": "createSession / access token findUserByAccessToken returns undefined for a missing/malformed header",
+          "status": "passed",
+          "title": "findUserByAccessToken returns undefined for a missing/malformed header",
+          "duration": 0.6077000000000226,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["rotateRefreshToken"],
+          "fullName": "rotateRefreshToken rotates a fresh refresh token into a new access+refresh pair",
+          "status": "passed",
+          "title": "rotates a fresh refresh token into a new access+refresh pair",
+          "duration": 1.1382000000003245,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["rotateRefreshToken"],
+          "fullName": "rotateRefreshToken detects reuse of an already-rotated-out token and revokes the whole family",
+          "status": "passed",
+          "title": "detects reuse of an already-rotated-out token and revokes the whole family",
+          "duration": 0.7550999999998567,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["rotateRefreshToken"],
+          "fullName": "rotateRefreshToken expires once the idle TTL elapses since the token was issued",
+          "status": "passed",
+          "title": "expires once the idle TTL elapses since the token was issued",
+          "duration": 0.6546000000003005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["rotateRefreshToken"],
+          "fullName": "rotateRefreshToken expires once the absolute TTL elapses since the family was created, even if rotated in between",
+          "status": "passed",
+          "title": "expires once the absolute TTL elapses since the family was created, even if rotated in between",
+          "duration": 0.7175999999999476,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["rotateRefreshToken"],
+          "fullName": "rotateRefreshToken returns expired for a token that was never issued",
+          "status": "passed",
+          "title": "returns expired for a token that was never issued",
+          "duration": 0.48070000000006985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["revokeByRefreshToken (logout)"],
+          "fullName": "revokeByRefreshToken (logout) invalidates the whole family so a later rotation attempt fails",
+          "status": "passed",
+          "title": "invalidates the whole family so a later rotation attempt fails",
+          "duration": 0.6759000000001834,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["revokeByRefreshToken (logout)"],
+          "fullName": "revokeByRefreshToken (logout) is a no-op for an unknown token",
+          "status": "passed",
+          "title": "is a no-op for an unknown token",
+          "duration": 0.9666999999999462,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["createResetToken / consumeResetToken"],
+          "fullName": "createResetToken / consumeResetToken consumes a matching token+uid exactly once",
+          "status": "passed",
+          "title": "consumes a matching token+uid exactly once",
+          "duration": 0.7058000000001812,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["createResetToken / consumeResetToken"],
+          "fullName": "createResetToken / consumeResetToken rejects a mismatched uid",
+          "status": "passed",
+          "title": "rejects a mismatched uid",
+          "duration": 0.41069999999990614,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["createResetToken / consumeResetToken"],
+          "fullName": "createResetToken / consumeResetToken rejects an expired token",
+          "status": "passed",
+          "title": "rejects an expired token",
+          "duration": 0.44699999999966167,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082529094,
+      "endTime": 1798082529108.447,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/testing/msw/mocks/auth-fixtures.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["normalizeSearchText"],
+          "fullName": "normalizeSearchText strips Vietnamese diacritics and lowercases",
+          "status": "passed",
+          "title": "strips Vietnamese diacritics and lowercases",
+          "duration": 1.3467000000000553,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["normalizeSearchText"],
+          "fullName": "normalizeSearchText maps đ/Đ to d, which NFD decomposition does not handle on its own",
+          "status": "passed",
+          "title": "maps đ/Đ to d, which NFD decomposition does not handle on its own",
+          "duration": 0.3200000000001637,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["normalizeSearchText"],
+          "fullName": "normalizeSearchText trims surrounding whitespace",
+          "status": "passed",
+          "title": "trims surrounding whitespace",
+          "duration": 0.17579999999998108,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["matchesSearchQuery"],
+          "fullName": "matchesSearchQuery matches an empty query against anything",
+          "status": "passed",
+          "title": "matches an empty query against anything",
+          "duration": 0.2946999999999207,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["matchesSearchQuery"],
+          "fullName": "matchesSearchQuery matches a plain case-insensitive substring",
+          "status": "passed",
+          "title": "matches a plain case-insensitive substring",
+          "duration": 0.1610000000000582,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["matchesSearchQuery"],
+          "fullName": "matchesSearchQuery matches when the query is missing Vietnamese diacritics (\"thiếu dấu\")",
+          "status": "passed",
+          "title": "matches when the query is missing Vietnamese diacritics (\"thiếu dấu\")",
+          "duration": 0.13430000000016662,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["matchesSearchQuery"],
+          "fullName": "matchesSearchQuery matches a slight misspelling via per-token fuzzy tolerance (\"sai chính tả nhẹ\")",
+          "status": "passed",
+          "title": "matches a slight misspelling via per-token fuzzy tolerance (\"sai chính tả nhẹ\")",
+          "duration": 0.34149999999999636,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["matchesSearchQuery"],
+          "fullName": "matchesSearchQuery does not match an unrelated query",
+          "status": "passed",
+          "title": "does not match an unrelated query",
+          "duration": 0.17909999999983484,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["matchesSearchQuery"],
+          "fullName": "matchesSearchQuery does not match when the misspelling is too large to be \"slight\"",
+          "status": "passed",
+          "title": "does not match when the misspelling is too large to be \"slight\"",
+          "duration": 0.20980000000008658,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082529356,
+      "endTime": 1798082529359.3416,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/testing/msw/mocks/search-match.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useCreateOrder (checkout, issue #16)"],
+          "fullName": "useCreateOrder (checkout, issue #16) rejects without a reservation and leaves the cart untouched",
+          "status": "passed",
+          "title": "rejects without a reservation and leaves the cart untouched",
+          "duration": 105.84159999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useCreateOrder (checkout, issue #16)"],
+          "fullName": "useCreateOrder (checkout, issue #16) clears the cart through useCart and redirects to the success page once the order is placed",
+          "status": "passed",
+          "title": "clears the cart through useCart and redirects to the success page once the order is placed",
+          "duration": 168.17409999999927,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useCreateOrder in the en locale"],
+          "fullName": "useCreateOrder in the en locale [TC-I18N-008] toasts the English success message once the order is placed",
+          "status": "passed",
+          "title": "[TC-I18N-008] toasts the English success message once the order is placed",
+          "duration": 157.26569999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useCreateOrder in the en locale"],
+          "fullName": "useCreateOrder in the en locale [TC-I18N-010] toasts the English fallback and reports the missing reservation in English",
+          "status": "passed",
+          "title": "[TC-I18N-010] toasts the English fallback and reports the missing reservation in English",
+          "duration": 76.85580000000027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527497,
+      "endTime": 1798082528005.8557,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useCreateOrder.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useReservation (checkout, issue #16)"],
+          "fullName": "useReservation (checkout, issue #16) stays idle (no reservationId, not pending) for an empty cart",
+          "status": "passed",
+          "title": "stays idle (no reservationId, not pending) for an empty cart",
+          "duration": 24.52220000000034,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useReservation (checkout, issue #16)"],
+          "fullName": "useReservation (checkout, issue #16) reserves the given items exactly once and resolves a reservationId",
+          "status": "passed",
+          "title": "reserves the given items exactly once and resolves a reservationId",
+          "duration": 97.55879999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useReservation (checkout, issue #16)"],
+          "fullName": "useReservation (checkout, issue #16) surfaces a translated error when the requested quantity exceeds stock",
+          "status": "passed",
+          "title": "surfaces a translated error when the requested quantity exceeds stock",
+          "duration": 81.79219999999987,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useReservation (checkout, issue #16)"],
+          "fullName": "useReservation (checkout, issue #16) does not re-reserve when the item set is unchanged across re-renders",
+          "status": "passed",
+          "title": "does not re-reserve when the item set is unchanged across re-renders",
+          "duration": 104.25790000000052,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useReservation (checkout, issue #16)"],
+          "fullName": "useReservation (checkout, issue #16) reserves again when the item set actually changes",
+          "status": "passed",
+          "title": "reserves again when the item set actually changes",
+          "duration": 83.38850000000002,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useReservation in the en locale"],
+          "fullName": "useReservation in the en locale [TC-I18N-009] surfaces the English fallback when the reservation fails without an API error",
+          "status": "passed",
+          "title": "[TC-I18N-009] surfaces the English fallback when the reservation fails without an API error",
+          "duration": 69.53799999999956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527199,
+      "endTime": 1798082527661.538,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/checkout/_lib/queries/useReservation.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) cancels a PENDING order",
+          "status": "passed",
+          "title": "cancels a PENDING order",
+          "duration": 53.94370000000072,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) cancels a PROCESSING order",
+          "status": "passed",
+          "title": "cancels a PROCESSING order",
+          "duration": 8.467099999999846,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects cancelling a PACKED order",
+          "status": "passed",
+          "title": "rejects cancelling a PACKED order",
+          "duration": 9.737500000000182,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects cancelling a SHIPPED order",
+          "status": "passed",
+          "title": "rejects cancelling a SHIPPED order",
+          "duration": 5.5646999999999025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects cancelling a DELIVERED order",
+          "status": "passed",
+          "title": "rejects cancelling a DELIVERED order",
+          "duration": 5.083800000000338,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects cancelling a CANCELLED order",
+          "status": "passed",
+          "title": "rejects cancelling a CANCELLED order",
+          "duration": 4.8901999999998225,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects cancelling a RETURN_REQUESTED order",
+          "status": "passed",
+          "title": "rejects cancelling a RETURN_REQUESTED order",
+          "duration": 4.341499999999542,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects cancelling a RETURNED order",
+          "status": "passed",
+          "title": "rejects cancelling a RETURNED order",
+          "duration": 4.602600000000166,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) 404s cancelling an order that does not exist / is not the Customer’s own",
+          "status": "passed",
+          "title": "404s cancelling an order that does not exist / is not the Customer’s own",
+          "duration": 5.805999999999585,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Cancel — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects for a signed-out request",
+          "status": "passed",
+          "title": "rejects for a signed-out request",
+          "duration": 12.113999999999578,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) requests a return for a DELIVERED order within the 7-day window",
+          "status": "passed",
+          "title": "requests a return for a DELIVERED order within the 7-day window",
+          "duration": 6.7830000000003565,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request past the 7-day window",
+          "status": "passed",
+          "title": "rejects a return request past the 7-day window",
+          "duration": 5.687799999999697,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) accepts a return request right at the edge of the window (just under 7 days)",
+          "status": "passed",
+          "title": "accepts a return request right at the edge of the window (just under 7 days)",
+          "duration": 4.40940000000046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a PENDING order",
+          "status": "passed",
+          "title": "rejects a return request for a PENDING order",
+          "duration": 5.659300000000258,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a PROCESSING order",
+          "status": "passed",
+          "title": "rejects a return request for a PROCESSING order",
+          "duration": 4.404700000000048,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a PACKED order",
+          "status": "passed",
+          "title": "rejects a return request for a PACKED order",
+          "duration": 3.6252999999996973,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a SHIPPED order",
+          "status": "passed",
+          "title": "rejects a return request for a SHIPPED order",
+          "duration": 4.211800000000039,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a CANCELLED order",
+          "status": "passed",
+          "title": "rejects a return request for a CANCELLED order",
+          "duration": 4.520599999999831,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a RETURN_REQUESTED order",
+          "status": "passed",
+          "title": "rejects a return request for a RETURN_REQUESTED order",
+          "duration": 4.645799999999326,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects a return request for a RETURNED order",
+          "status": "passed",
+          "title": "rejects a return request for a RETURNED order",
+          "duration": 4.0078999999996086,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) 404s requesting a return for an order that does not exist / is not the Customer’s own",
+          "status": "passed",
+          "title": "404s requesting a return for an order that does not exist / is not the Customer’s own",
+          "duration": 4.244200000000092,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)"],
+          "fullName": "Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17) rejects for a signed-out request",
+          "status": "passed",
+          "title": "rejects for a signed-out request",
+          "duration": 4.524500000000444,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082526852,
+      "endTime": 1798082527024.5244,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder allows cancel from PENDING",
+          "status": "passed",
+          "title": "allows cancel from PENDING",
+          "duration": 1.1071000000001732,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder allows cancel from PROCESSING",
+          "status": "passed",
+          "title": "allows cancel from PROCESSING",
+          "duration": 0.2549000000003616,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder refuses cancel from PACKED",
+          "status": "passed",
+          "title": "refuses cancel from PACKED",
+          "duration": 0.17709999999988213,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder refuses cancel from SHIPPED",
+          "status": "passed",
+          "title": "refuses cancel from SHIPPED",
+          "duration": 0.1451999999999316,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder refuses cancel from DELIVERED",
+          "status": "passed",
+          "title": "refuses cancel from DELIVERED",
+          "duration": 0.11409999999978027,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder refuses cancel from CANCELLED",
+          "status": "passed",
+          "title": "refuses cancel from CANCELLED",
+          "duration": 0.09130000000004657,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder refuses cancel from RETURN_REQUESTED",
+          "status": "passed",
+          "title": "refuses cancel from RETURN_REQUESTED",
+          "duration": 0.08550000000013824,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canCancelOrder"],
+          "fullName": "canCancelOrder refuses cancel from RETURNED",
+          "status": "passed",
+          "title": "refuses cancel from RETURNED",
+          "duration": 0.09549999999990177,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canRequestReturn"],
+          "fullName": "canRequestReturn refuses when the order was never DELIVERED",
+          "status": "passed",
+          "title": "refuses when the order was never DELIVERED",
+          "duration": 0.2478000000000975,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canRequestReturn"],
+          "fullName": "canRequestReturn refuses DELIVERED with no delivered_at (shouldn’t happen, but no false-allow either)",
+          "status": "passed",
+          "title": "refuses DELIVERED with no delivered_at (shouldn’t happen, but no false-allow either)",
+          "duration": 0.1663999999996122,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canRequestReturn"],
+          "fullName": "canRequestReturn allows within the 7-day window",
+          "status": "passed",
+          "title": "allows within the 7-day window",
+          "duration": 0.1491000000000895,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["canRequestReturn"],
+          "fullName": "canRequestReturn refuses once the 7-day window has passed",
+          "status": "passed",
+          "title": "refuses once the 7-day window has passed",
+          "duration": 0.10910000000012587,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["isWithinReturnWindow — the seam canRequestReturn and the mock server both go through"],
+          "fullName": "isWithinReturnWindow — the seam canRequestReturn and the mock server both go through is exactly RETURN_WINDOW_MS wide",
+          "status": "passed",
+          "title": "is exactly RETURN_WINDOW_MS wide",
+          "duration": 0.11869999999998981,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082529427,
+      "endTime": 1798082529430.2478,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate formats a date only for vi",
+          "status": "passed",
+          "title": "formats a date only for vi",
+          "duration": 18.439800000000105,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate formats date and time for vi with the time first",
+          "status": "passed",
+          "title": "formats date and time for vi with the time first",
+          "duration": 0.948699999999917,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate formats a date only for en",
+          "status": "passed",
+          "title": "formats a date only for en",
+          "duration": 1.2960000000002765,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate formats date and time for en with the date first",
+          "status": "passed",
+          "title": "formats date and time for en with the date first",
+          "duration": 0.6829999999999927,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate falls back to the vi format for unknown locale \"fr\"",
+          "status": "passed",
+          "title": "falls back to the vi format for unknown locale \"fr\"",
+          "duration": 0.8290999999999258,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate falls back to the vi format for unknown locale \"\"",
+          "status": "passed",
+          "title": "falls back to the vi format for unknown locale \"\"",
+          "duration": 0.75,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate falls back to the vi format for unknown locale \"toString\"",
+          "status": "passed",
+          "title": "falls back to the vi format for unknown locale \"toString\"",
+          "duration": 0.8279999999995198,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate shows 24h time without seconds or AM/PM for vi",
+          "status": "passed",
+          "title": "shows 24h time without seconds or AM/PM for vi",
+          "duration": 0.903599999999642,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate shows 24h time without seconds or AM/PM for en",
+          "status": "passed",
+          "title": "shows 24h time without seconds or AM/PM for en",
+          "duration": 1.0201999999999316,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate returns an empty string for invalid ISO \"not-a-date\"",
+          "status": "passed",
+          "title": "returns an empty string for invalid ISO \"not-a-date\"",
+          "duration": 0.5694000000003143,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["formatOrderDate"],
+          "fullName": "formatOrderDate returns an empty string for invalid ISO \"\"",
+          "status": "passed",
+          "title": "returns an empty string for invalid ISO \"\"",
+          "duration": 0.28000000000065484,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082526178,
+      "endTime": 1798082526205.28,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/utils/formatOrderDate.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Reservation (FE-INT, issue #16)"],
+          "fullName": "Reservation (FE-INT, issue #16) reserves stock and reduces what other requests see as available",
+          "status": "passed",
+          "title": "reserves stock and reduces what other requests see as available",
+          "duration": 54.83899999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Reservation (FE-INT, issue #16)"],
+          "fullName": "Reservation (FE-INT, issue #16) refuses a reservation that exceeds available stock",
+          "status": "passed",
+          "title": "refuses a reservation that exceeds available stock",
+          "duration": 14.045799999999872,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Reservation (FE-INT, issue #16)"],
+          "fullName": "Reservation (FE-INT, issue #16) releases stock once the reservation expires, without an explicit release call",
+          "status": "passed",
+          "title": "releases stock once the reservation expires, without an explicit release call",
+          "duration": 15.83389999999963,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Place Order — commit + snapshot (FE-INT, issue #16)"],
+          "fullName": "Place Order — commit + snapshot (FE-INT, issue #16) commits the Reservation permanently on success and snapshots the OrderItem",
+          "status": "passed",
+          "title": "commits the Reservation permanently on success and snapshots the OrderItem",
+          "duration": 24.517899999999827,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Place Order — commit + snapshot (FE-INT, issue #16)"],
+          "fullName": "Place Order — commit + snapshot (FE-INT, issue #16) rejects Place Order against an expired Reservation",
+          "status": "passed",
+          "title": "rejects Place Order against an expired Reservation",
+          "duration": 11.71770000000015,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Place Order — commit + snapshot (FE-INT, issue #16)"],
+          "fullName": "Place Order — commit + snapshot (FE-INT, issue #16) is idempotent: retrying the same requestKey replays the original order instead of creating a duplicate",
+          "status": "passed",
+          "title": "is idempotent: retrying the same requestKey replays the original order instead of creating a duplicate",
+          "duration": 41.850499999999556,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Place Order — commit + snapshot (FE-INT, issue #16)"],
+          "fullName": "Place Order — commit + snapshot (FE-INT, issue #16) rejects Place Order for a signed-out request",
+          "status": "passed",
+          "title": "rejects Place Order for a signed-out request",
+          "duration": 7.495700000000397,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527229,
+      "endTime": 1798082527399.4956,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/checkout/_lib/components/checkout/checkout-flow.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["CheckoutSuccess"],
+          "fullName": "CheckoutSuccess shows the order code, lines and links when the order was readable",
+          "status": "passed",
+          "title": "shows the order code, lines and links when the order was readable",
+          "duration": 209.04870000000028,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["CheckoutSuccess"],
+          "fullName": "CheckoutSuccess falls back to the orderId from the URL when the order could not be read",
+          "status": "passed",
+          "title": "falls back to the orderId from the URL when the order could not be read",
+          "duration": 8.371799999999894,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["CheckoutSuccess"],
+          "fullName": "CheckoutSuccess shows no order reference when there is neither an order nor an orderId",
+          "status": "passed",
+          "title": "shows no order reference when there is neither an order nor an orderId",
+          "duration": 6.908300000000054,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082526579,
+      "endTime": 1798082526802.9082,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/checkout/_lib/components/success/CheckoutSuccess.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["ProfileClient — profile update (FE-INT, issue #15)"],
+          "fullName": "ProfileClient — profile update (FE-INT, issue #15) prefills the form with the current profile",
+          "status": "passed",
+          "title": "prefills the form with the current profile",
+          "duration": 146.13630000000012,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["ProfileClient — profile update (FE-INT, issue #15)"],
+          "fullName": "ProfileClient — profile update (FE-INT, issue #15) saves an update and reflects it back after refetch",
+          "status": "passed",
+          "title": "saves an update and reflects it back after refetch",
+          "duration": 165.96489999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527564,
+      "endTime": 1798082527875.9648,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/components/profile/ProfileClient.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["AddressesClient — address book CRUD (FE-INT, issue #15)"],
+          "fullName": "AddressesClient — address book CRUD (FE-INT, issue #15) lists the seeded default address",
+          "status": "passed",
+          "title": "lists the seeded default address",
+          "duration": 131.42569999999978,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["AddressesClient — address book CRUD (FE-INT, issue #15)"],
+          "fullName": "AddressesClient — address book CRUD (FE-INT, issue #15) creates a new address",
+          "status": "passed",
+          "title": "creates a new address",
+          "duration": 259.90139999999974,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["AddressesClient — address book CRUD (FE-INT, issue #15)"],
+          "fullName": "AddressesClient — address book CRUD (FE-INT, issue #15) edits an existing address",
+          "status": "passed",
+          "title": "edits an existing address",
+          "duration": 107.65390000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["AddressesClient — address book CRUD (FE-INT, issue #15)"],
+          "fullName": "AddressesClient — address book CRUD (FE-INT, issue #15) deletes an address after confirming in the dialog",
+          "status": "passed",
+          "title": "deletes an address after confirming in the dialog",
+          "duration": 109.44869999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["AddressesClient — address book CRUD (FE-INT, issue #15)"],
+          "fullName": "AddressesClient — address book CRUD (FE-INT, issue #15) cancels the delete dialog without deleting the address",
+          "status": "passed",
+          "title": "cancels the delete dialog without deleting the address",
+          "duration": 77.58359999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["AddressesClient — address book CRUD (FE-INT, issue #15)"],
+          "fullName": "AddressesClient — address book CRUD (FE-INT, issue #15) sets a non-default address as default",
+          "status": "passed",
+          "title": "sets a non-default address as default",
+          "duration": 156.39800000000014,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527786,
+      "endTime": 1798082528628.398,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/components/addresses/AddressesClient.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useDeleteAddress in the en locale"],
+          "fullName": "useDeleteAddress in the en locale [TC-I18N-012] toasts the English success message after deleting an address",
+          "status": "passed",
+          "title": "[TC-I18N-012] toasts the English success message after deleting an address",
+          "duration": 96.58309999999983,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useDeleteAddress in the en locale"],
+          "fullName": "useDeleteAddress in the en locale [TC-I18N-013] toasts the English fallback when the request fails without an API error",
+          "status": "passed",
+          "title": "[TC-I18N-013] toasts the English fallback when the request fails without an API error",
+          "duration": 74.54080000000067,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527492,
+      "endTime": 1798082527662.5408,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useDeleteAddress.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useSaveAddress in the en locale"],
+          "fullName": "useSaveAddress in the en locale [TC-I18N-002] toasts the English success message after adding an address",
+          "status": "passed",
+          "title": "[TC-I18N-002] toasts the English success message after adding an address",
+          "duration": 85.18019999999979,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useSaveAddress in the en locale"],
+          "fullName": "useSaveAddress in the en locale [TC-I18N-011] toasts the English success message after editing an address",
+          "status": "passed",
+          "title": "[TC-I18N-011] toasts the English success message after editing an address",
+          "duration": 72.96820000000025,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useSaveAddress in the en locale"],
+          "fullName": "useSaveAddress in the en locale [TC-I18N-003] toasts the English fallback when the response cannot be read",
+          "status": "passed",
+          "title": "[TC-I18N-003] toasts the English fallback when the response cannot be read",
+          "duration": 78.78240000000005,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527426,
+      "endTime": 1798082527662.7825,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSaveAddress.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useSetDefaultAddress in the en locale"],
+          "fullName": "useSetDefaultAddress in the en locale [TC-I18N-014] toasts the English success message after setting the default address",
+          "status": "passed",
+          "title": "[TC-I18N-014] toasts the English success message after setting the default address",
+          "duration": 102.14519999999993,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useSetDefaultAddress in the en locale"],
+          "fullName": "useSetDefaultAddress in the en locale [TC-I18N-015] toasts the English fallback when the request fails without an API error",
+          "status": "passed",
+          "title": "[TC-I18N-015] toasts the English fallback when the request fails without an API error",
+          "duration": 75.43189999999959,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527531,
+      "endTime": 1798082527709.432,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/queries/addresses/useSetDefaultAddress.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useUpdateProfile in the en locale"],
+          "fullName": "useUpdateProfile in the en locale [TC-I18N-004] toasts the English success message after saving the profile",
+          "status": "passed",
+          "title": "[TC-I18N-004] toasts the English success message after saving the profile",
+          "duration": 93.94390000000021,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useUpdateProfile in the en locale"],
+          "fullName": "useUpdateProfile in the en locale [TC-I18N-005] toasts the English fallback when the response cannot be read",
+          "status": "passed",
+          "title": "[TC-I18N-005] toasts the English fallback when the response cannot be read",
+          "duration": 73.46039999999994,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527402,
+      "endTime": 1798082527569.4604,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/queries/profile/useUpdateProfile.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema accepts a complete address",
+          "status": "passed",
+          "title": "accepts a complete address",
+          "duration": 2.7800999999999476,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema rejects an invalid fullName with its message",
+          "status": "passed",
+          "title": "rejects an invalid fullName with its message",
+          "duration": 1.034599999999955,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema rejects an invalid phone with its message",
+          "status": "passed",
+          "title": "rejects an invalid phone with its message",
+          "duration": 0.3669999999997344,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema rejects an invalid province with its message",
+          "status": "passed",
+          "title": "rejects an invalid province with its message",
+          "duration": 0.29149999999981446,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema rejects an invalid district with its message",
+          "status": "passed",
+          "title": "rejects an invalid district with its message",
+          "duration": 0.2235000000000582,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema rejects an invalid ward with its message",
+          "status": "passed",
+          "title": "rejects an invalid ward with its message",
+          "duration": 0.18010000000003856,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["addressFormSchema"],
+          "fullName": "addressFormSchema rejects an invalid detail with its message",
+          "status": "passed",
+          "title": "rejects an invalid detail with its message",
+          "duration": 0.16669999999976426,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082529358,
+      "endTime": 1798082529363.2915,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/account/_lib/schemas/addresses/address.schema.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)"],
+          "fullName": "OrderDetailClient — customer-visible actions per state (FE-INT, issue #17) shows \"Huỷ đơn hàng\" for a PENDING order and hides \"Yêu cầu trả hàng\"",
+          "status": "passed",
+          "title": "shows \"Huỷ đơn hàng\" for a PENDING order and hides \"Yêu cầu trả hàng\"",
+          "duration": 220.6790000000001,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)"],
+          "fullName": "OrderDetailClient — customer-visible actions per state (FE-INT, issue #17) actually cancels the order when clicked, then hides the button",
+          "status": "passed",
+          "title": "actually cancels the order when clicked, then hides the button",
+          "duration": 71.92870000000039,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)"],
+          "fullName": "OrderDetailClient — customer-visible actions per state (FE-INT, issue #17) hides both actions for a PACKED order — cannot cancel, not yet DELIVERED",
+          "status": "passed",
+          "title": "hides both actions for a PACKED order — cannot cancel, not yet DELIVERED",
+          "duration": 30.624000000000706,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)"],
+          "fullName": "OrderDetailClient — customer-visible actions per state (FE-INT, issue #17) shows \"Yêu cầu trả hàng\" for a DELIVERED order within the return window",
+          "status": "passed",
+          "title": "shows \"Yêu cầu trả hàng\" for a DELIVERED order within the return window",
+          "duration": 31.60869999999977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)"],
+          "fullName": "OrderDetailClient — customer-visible actions per state (FE-INT, issue #17) shows the expired message instead of the button once past the 7-day return window",
+          "status": "passed",
+          "title": "shows the expired message instead of the button once past the 7-day return window",
+          "duration": 30.76209999999992,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527666,
+      "endTime": 1798082528051.7622,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for PENDING",
+          "status": "passed",
+          "title": "shows the Vietnamese label for PENDING",
+          "duration": 47.061899999999696,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for PROCESSING",
+          "status": "passed",
+          "title": "shows the Vietnamese label for PROCESSING",
+          "duration": 8.01890000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for PACKED",
+          "status": "passed",
+          "title": "shows the Vietnamese label for PACKED",
+          "duration": 4.571899999999914,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for SHIPPED",
+          "status": "passed",
+          "title": "shows the Vietnamese label for SHIPPED",
+          "duration": 3.9049999999997453,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for DELIVERED",
+          "status": "passed",
+          "title": "shows the Vietnamese label for DELIVERED",
+          "duration": 3.723500000000058,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for CANCELLED",
+          "status": "passed",
+          "title": "shows the Vietnamese label for CANCELLED",
+          "duration": 3.2525000000005093,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for RETURN_REQUESTED",
+          "status": "passed",
+          "title": "shows the Vietnamese label for RETURN_REQUESTED",
+          "duration": 2.9812000000001717,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the Vietnamese label for RETURNED",
+          "status": "passed",
+          "title": "shows the Vietnamese label for RETURNED",
+          "duration": 2.861699999999473,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for PENDING when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for PENDING when the locale is en",
+          "duration": 2.8474999999998545,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for PROCESSING when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for PROCESSING when the locale is en",
+          "duration": 2.8078000000004977,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for PACKED when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for PACKED when the locale is en",
+          "duration": 2.2700999999997293,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for SHIPPED when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for SHIPPED when the locale is en",
+          "duration": 1.9422999999997046,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for DELIVERED when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for DELIVERED when the locale is en",
+          "duration": 1.8503000000000611,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for CANCELLED when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for CANCELLED when the locale is en",
+          "duration": 1.8756000000003041,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for RETURN_REQUESTED when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for RETURN_REQUESTED when the locale is en",
+          "duration": 2.1559000000006563,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge shows the English label for RETURNED when the locale is en",
+          "status": "passed",
+          "title": "shows the English label for RETURNED when the locale is en",
+          "duration": 1.8810000000003129,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrderStatusBadge"],
+          "fullName": "OrderStatusBadge has a label for every status in both locales",
+          "status": "passed",
+          "title": "has a label for every status in both locales",
+          "duration": 1.163100000000668,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082526500,
+      "endTime": 1798082526596.163,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["OrdersClient — fetches client-side (issue #16, closing the #15 SSR-auth gap)"],
+          "fullName": "OrdersClient — fetches client-side (issue #16, closing the #15 SSR-auth gap) shows the signed-in Customer’s own order history",
+          "status": "passed",
+          "title": "shows the signed-in Customer’s own order history",
+          "duration": 145.63860000000022,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["OrdersClient — fetches client-side (issue #16, closing the #15 SSR-auth gap)"],
+          "fullName": "OrdersClient — fetches client-side (issue #16, closing the #15 SSR-auth gap) shows an error state instead of a silent empty list when signed out",
+          "status": "passed",
+          "title": "shows an error state instead of a silent empty list when signed out",
+          "duration": 48.39539999999943,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527485,
+      "endTime": 1798082527679.3955,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/components/orders/OrdersClient.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["Order history — ownership (FE-INT, issue #15)"],
+          "fullName": "Order history — ownership (FE-INT, issue #15) lists only the signed-in Customer’s own orders",
+          "status": "passed",
+          "title": "lists only the signed-in Customer’s own orders",
+          "duration": 160.3761000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Order history — ownership (FE-INT, issue #15)"],
+          "fullName": "Order history — ownership (FE-INT, issue #15) resolves the detail of an order the Customer owns",
+          "status": "passed",
+          "title": "resolves the detail of an order the Customer owns",
+          "duration": 72.45210000000043,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Order history — ownership (FE-INT, issue #15)"],
+          "fullName": "Order history — ownership (FE-INT, issue #15) 404s (not a data leak) for an order id that is not the Customer’s own",
+          "status": "passed",
+          "title": "404s (not a data leak) for an order id that is not the Customer’s own",
+          "duration": 77.77280000000064,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["Order history — ownership (FE-INT, issue #15)"],
+          "fullName": "Order history — ownership (FE-INT, issue #15) rejects order history for a signed-out request",
+          "status": "passed",
+          "title": "rejects order history for a signed-out request",
+          "duration": 76.86779999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527336,
+      "endTime": 1798082527723.868,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/orders/useOrders.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useCancelOrder in the en locale"],
+          "fullName": "useCancelOrder in the en locale [TC-I18N-006] toasts the English success message after cancelling a pending order",
+          "status": "passed",
+          "title": "[TC-I18N-006] toasts the English success message after cancelling a pending order",
+          "duration": 98.5564000000004,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useCancelOrder in the en locale"],
+          "fullName": "useCancelOrder in the en locale [TC-I18N-007] toasts the English fallback when the response cannot be read",
+          "status": "passed",
+          "title": "[TC-I18N-007] toasts the English fallback when the response cannot be read",
+          "duration": 73.84209999999985,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527629,
+      "endTime": 1798082527801.842,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder.test.tsx"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useRequestReturn in the en locale"],
+          "fullName": "useRequestReturn in the en locale [TC-I18N-016] toasts the English success message after requesting a return",
+          "status": "passed",
+          "title": "[TC-I18N-016] toasts the English success message after requesting a return",
+          "duration": 79.64100000000053,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useRequestReturn in the en locale"],
+          "fullName": "useRequestReturn in the en locale [TC-I18N-017] toasts the English fallback when the response cannot be read",
+          "status": "passed",
+          "title": "[TC-I18N-017] toasts the English fallback when the response cannot be read",
+          "duration": 74.0673999999999,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798082527399,
+      "endTime": 1798082527553.0674,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.test.tsx"
+    }
+  ]
+}

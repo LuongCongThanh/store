@@ -42,6 +42,31 @@ function noResponseError(error: unknown, timedOut: boolean): ApiError {
 }
 
 /**
+ * A promise that rejects once the signal aborts: with its reason, or an `AbortError` when the reason is
+ * not an `Error`. `send` races the fetch against it, so a timeout or a cancel ends the request even when
+ * the abort never reaches the fetch: the signal that `new Request(..., { signal })` derives is held only
+ * weakly, and a fetch nothing else references (a stalled mock) can lose it to garbage collection.
+ * `release` removes the listener once the request ends.
+ */
+function rejectOnAbort(signal: AbortSignal): { promise: Promise<never>; release: () => void } {
+  let onAbort = (): void => undefined;
+  const promise = new Promise<never>((_, reject) => {
+    onAbort = () => {
+      // `abort(reason)` nhận giá trị bất kỳ; lý do không phải Error vẫn là người gọi huỷ.
+      reject(signal.reason instanceof Error ? signal.reason : new DOMException('Request aborted', 'AbortError'));
+    };
+    if (signal.aborted) onAbort();
+    else signal.addEventListener('abort', onAbort, { once: true });
+  });
+  return {
+    promise,
+    release: () => {
+      signal.removeEventListener('abort', onAbort);
+    },
+  };
+}
+
+/**
  * Sends a `Request` as `fetch(url, init)`: the same request on the wire, in the shape the repo's fetch
  * mocks and Next's patched `fetch` observe (cache, credentials and signal as init fields).
  */
@@ -80,9 +105,10 @@ export function createBackendClient(options: BackendClientOptions): BackendClien
   async function send(request: Request): Promise<Response> {
     const timeout = timeoutMs === undefined ? null : AbortSignal.timeout(timeoutMs);
     const signal = timeout === null ? request.signal : AbortSignal.any([request.signal, timeout]);
+    const aborted = rejectOnAbort(signal);
     try {
-      const response = await baseFetch(new Request(request, { signal }));
-      const text = await response.text();
+      const response = await Promise.race([baseFetch(new Request(request, { signal })), aborted.promise]);
+      const text = await Promise.race([response.text(), aborted.promise]);
       // openapi-fetch parses every 2xx body as JSON; a body that is not JSON is the Backend's fault, not ours.
       if (response.ok && text !== '') {
         try {
@@ -100,6 +126,8 @@ export function createBackendClient(options: BackendClientOptions): BackendClien
       if (error instanceof ApiError) throw error;
       options.rethrow?.(error);
       throw noResponseError(error, timeout?.aborted === true);
+    } finally {
+      aborted.release();
     }
   }
 

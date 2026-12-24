@@ -1,0 +1,13 @@
+fix: 63-git-tests-ignore-hook-env keep test git calls off the hook GIT_DIR
+
+- git calls of tests on a temporary repository run with gitTestEnv(), a copy of the
+  environment without any GIT_* variable, so the ticket's reproduction command passes and
+  leaves the real repository's config, branches and worktrees unchanged [AC01, AC03]
+- a push from a git worktree goes through pre-commit and pre-push without --no-verify [AC02]
+- root cause: the agent-guard hook test and scripts/agent-run/checkout.test.ts passed no
+  env to git, so they inherited the GIT_DIR that Git sets for a hook in a worktree; confirmed
+  with GIT_DIR pointing at a decoy repository, which received the tests' config, commits,
+  branch and worktree
+- tests: scripts/agent-run/testkit.test.ts runs real git under a decoy GIT_DIR, with and without
+  the helper; lint, typecheck, pnpm test and test:tooling green [AC04]
+- docs: plan, report, spec digest, state, evidence

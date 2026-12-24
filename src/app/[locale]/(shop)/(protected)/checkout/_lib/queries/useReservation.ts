@@ -3,6 +3,7 @@
 import { useMemo } from 'react';
 
 import { useQuery } from '@tanstack/react-query';
+import { useTranslations } from 'next-intl';
 
 import { createReservation } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/api/checkout';
 import type { CartLine } from '@/app/[locale]/(shop)/cart/_lib/hooks/useCart';
@@ -26,6 +27,7 @@ interface ReservationState {
  * stock — a failed attempt shouldn't silently retry behind the customer's back.
  */
 export function useReservation(items: CartLine[]): ReservationState {
+  const t = useTranslations('checkout.reservation');
   const itemsKey = useMemo(() => items.map((i) => `${i.skuId}:${String(i.quantity)}`).join(','), [items]);
 
   const { data, isPending, error } = useQuery({
@@ -41,6 +43,6 @@ export function useReservation(items: CartLine[]): ReservationState {
     // `useQuery` reports `isPending: true` forever while `enabled: false` (v5 behavior) — gate on
     // `itemsKey` so an empty cart doesn't read as "still reserving".
     isPending: itemsKey !== '' && isPending,
-    error: error == null ? null : error instanceof ApiError ? error.message : 'Không thể giữ chỗ sản phẩm. Vui lòng thử lại.',
+    error: error == null ? null : error instanceof ApiError ? error.message : t('failed'),
   };
 }
