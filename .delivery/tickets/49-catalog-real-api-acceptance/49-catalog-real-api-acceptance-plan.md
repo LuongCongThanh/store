@@ -27,7 +27,7 @@ Phạm vi bổ sung của AC08 cho tracker và cấu hình đã duyệt
 - `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/plan.md`
 - `docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/metric.md`
 - `docs/supporting/plan/README.md`
-- `docs/supporting/plan/tasks/todo/83-category-english-names/spec.md`
+- `docs/supporting/plan/tasks/done/83-category-english-names/spec.md`
 - `AGENTS.md`
 - `CLAUDE.md`
 - `.github/copilot-instructions.md`

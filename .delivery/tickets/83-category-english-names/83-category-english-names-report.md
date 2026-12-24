@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                      |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| Ticket  | [83-category-english-names](../../../docs/supporting/plan/tasks/todo/83-category-english-names/spec.md) — Tên danh mục theo ngôn ngữ |
+| Ticket  | [83-category-english-names](../../../docs/supporting/plan/tasks/done/83-category-english-names/spec.md) — Tên danh mục theo ngôn ngữ |
 | Code    | `fix/83-category-english-names` — commits: `git log --oneline --grep "83-category-english-names"`                                    |
 | Date    | 2026-12-24                                                                                                                           |
 | Mode    | full (slices S1, S2)                                                                                                                 |

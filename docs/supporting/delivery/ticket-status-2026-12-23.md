@@ -30,7 +30,7 @@ Ghi chú từ ba ticket:
 | #   | Ticket                                                                             | Module / vùng code                                                                      | Ghi chú                                                           |
 | --- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- | ----------------------------------------------------------------- |
 | 61  | [Thông báo mutation theo i18n](../plan/tasks/done/61-mutation-toast-i18n/spec.md)  | Hook `_lib/queries/` của `account`, `orders`, `checkout`; `src/lang/vi`, `src/lang/en`  | Phần còn lại của Phase 0; 58, 62, 63 đã merge như chỉ mục yêu cầu |
-| 83  | [Tên danh mục theo ngôn ngữ](../plan/tasks/todo/83-category-english-names/spec.md) | `products/_lib/api/catalog.mapper.ts`, breadcrumb và trạng thái không tìm thấy danh mục | Sau Phase 0; nghiệm thu SSR cần be-demo chạy                      |
+| 83  | [Tên danh mục theo ngôn ngữ](../plan/tasks/done/83-category-english-names/spec.md) | `products/_lib/api/catalog.mapper.ts`, breadcrumb và trạng thái không tìm thấy danh mục | Sau Phase 0; nghiệm thu SSR cần be-demo chạy                      |
 
 ## 4. Ticket chưa làm được
 

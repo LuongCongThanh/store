@@ -18,7 +18,7 @@ Cross-repo blocked by: kho ảnh be-demo (presign trả 503 "Image storage is no
 
 ## Problem Statement
 
-[Nghiệm thu 49](../../done/49-catalog-real-api-acceptance/report.md) đóng khi PR đã merge, nhưng AC01, AC03, AC04 và AC06 chưa có bằng chứng. Backend đòi ba ảnh khi kích hoạt Sản phẩm (400), còn presign ảnh trả 503, nên chưa tạo được Sản phẩm `active` riêng để kiểm. AC05 lỗi thật và được sửa ở [83](../83-category-english-names/spec.md).
+[Nghiệm thu 49](../../done/49-catalog-real-api-acceptance/report.md) đóng khi PR đã merge, nhưng AC01, AC03, AC04 và AC06 chưa có bằng chứng. Backend đòi ba ảnh khi kích hoạt Sản phẩm (400), còn presign ảnh trả 503, nên chưa tạo được Sản phẩm `active` riêng để kiểm. AC05 lỗi thật và được sửa ở [83](../../done/83-category-english-names/spec.md).
 
 ## Solution
 
