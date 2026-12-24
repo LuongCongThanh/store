@@ -1,6 +1,6 @@
 # 83-category-english-names: Plan
 
-Spec: [83-category-english-names-spec.md](83-category-english-names-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/83-category-english-names/plan.md`.
+Spec: [83-category-english-names-spec.md](83-category-english-names-spec.md) (decisions and questions: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/83-category-english-names/plan.md`.
 
 ## 0. Slices
 
@@ -21,7 +21,7 @@ Files:
 
 - AC01: src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts, src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.ts, src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts, src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.ts, src/app/[locale]/(shop)/products/_lib/queries/catalogQuery.test.ts, src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.ts
 - AC02: src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.tsx, src/app/[locale]/(shop)/categories/_lib/components/CategoryPageClient.test.tsx, src/lang/vi/product.json, src/lang/en/product.json
-- AC03: src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx, e2e/support/catalog-fixtures.ts, e2e/catalog.spec.ts, docs/supporting/plan/tasks/todo/83-category-english-names/spec.md, docs/supporting/plan/tasks/todo/83-category-english-names/plan.md, docs/supporting/plan/tasks/todo/83-category-english-names/report.md, docs/supporting/plan/README.md
+- AC03: src/app/[locale]/(shop)/products/_lib/queries/useCategoryTree.test.tsx, e2e/support/catalog-fixtures.ts, e2e/catalog.spec.ts, docs/supporting/plan/tasks/done/83-category-english-names/spec.md, docs/supporting/plan/tasks/done/83-category-english-names/plan.md, docs/supporting/plan/tasks/done/83-category-english-names/report.md, docs/supporting/plan/README.md
 
 Shared files (G1 approves each): none. `catalog.api.ts` và `useCategoryTree.ts` là `_lib` của route sở hữu catalog; người đọc khác (`DesktopMegaMenu`, `MobileNav`, `CategoryNav`, `SectionReadyToWear`) không đổi code, test của chúng chạy lại trong gate.
 

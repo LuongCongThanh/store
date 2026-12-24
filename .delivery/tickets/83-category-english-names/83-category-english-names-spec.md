@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                                                                |
 | --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [83-category-english-names](../../../docs/supporting/plan/tasks/todo/83-category-english-names/spec.md) · 7af3431b18ff                                         |
+| Ticket          | [83-category-english-names](../../../docs/supporting/plan/tasks/done/83-category-english-names/spec.md) · 7af3431b18ff                                         |
 | Linked docs     | [Nghiệm thu 49](../../../docs/supporting/plan/tasks/done/49-catalog-real-api-acceptance/report.md) (AC05); `docs/canonical/testing/traceability.md` SF-I18N-01 |
 | API contract    | `src/shared/api/generated/openapi.ts` `CategoryTreeNodeDto` (`name`, `nameVi`, `nameEn: string \| null`)                                                       |
 | External status | —                                                                                                                                                              |
