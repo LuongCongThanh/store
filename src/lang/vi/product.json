@@ -42,5 +42,11 @@
   "noProductsDescription": "Hãy xóa một bộ lọc hoặc mở rộng lựa chọn của bạn.",
   "previousPage": "Trang trước",
   "nextPage": "Trang sau",
-  "pagination": "Phân trang"
+  "pagination": "Phân trang",
+  "categoryPage": {
+    "breadcrumbLabel": "Đường dẫn",
+    "home": "Trang chủ",
+    "notFoundTitle": "Không tìm thấy danh mục",
+    "notFoundDescription": "Danh mục bạn tìm không tồn tại."
+  }
 }

@@ -55,3 +55,46 @@ test.describe('Catalog browse (PLP + Category + Gender filter)', () => {
     await expect(page).not.toHaveURL(/[?&]page=2/);
   });
 });
+
+test.describe('Category names by locale (SF-I18N-01, BR-CAT-10)', () => {
+  const cases = [
+    { path: '/en/categories/khan-quang', name: 'Scarves', otherLocaleName: 'Khăn quàng' },
+    { path: '/en/categories/that-lung', name: 'Thắt lưng', otherLocaleName: undefined },
+    { path: '/vi/categories/khan-quang', name: 'Khăn quàng', otherLocaleName: 'Scarves' },
+  ] as const;
+
+  for (const { path, name, otherLocaleName } of cases) {
+    test(`[TC-CAT-009] ${path}: the server HTML shows no name of the other locale and hydration keeps "${name}"`, async ({ page }) => {
+      const hydrationErrors: string[] = [];
+      page.on('console', (message) => {
+        if (message.type() === 'error' && /hydrat/i.test(message.text())) hydrationErrors.push(message.text());
+      });
+
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(200);
+      // Bỏ <script> (payload dehydrate giữ cả hai tên trong cache); phần còn lại là markup server render.
+      const markup = (await response?.text())?.replace(/<script[\s\S]*?<\/script>/g, '') ?? '';
+      if (otherLocaleName !== undefined) expect(markup).not.toContain(otherLocaleName);
+
+      await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+      expect(hydrationErrors).toEqual([]);
+    });
+  }
+
+  test('[TC-CAT-010] after hydration en shows English names, falls back to Vietnamese and keeps slug and filters', async ({ page }) => {
+    await page.goto('/en/categories/khan-quang?gender=women');
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Scarves' })).toBeVisible();
+    await expect(page.getByRole('navigation', { name: 'Breadcrumb' })).toHaveText(/HomeCategoriesAccessoriesScarves/);
+    const categoryNav = page.getByRole('complementary').getByRole('navigation', { name: 'Categories' });
+    // Nhánh chứa danh mục đang xem mở sẵn.
+    await expect(categoryNav.getByRole('button', { name: 'Accessories' })).toHaveAttribute('aria-expanded', 'true');
+    await expect(categoryNav.getByRole('link', { name: 'Scarves' })).toBeVisible();
+    await expect(page).toHaveURL(/\/en\/categories\/khan-quang\?gender=women$/);
+    await expect(page.getByRole('combobox', { name: 'Gender' })).toHaveText('Women');
+
+    await categoryNav.getByRole('link', { name: 'Thắt lưng' }).click();
+    await expect(page).toHaveURL(/\/en\/categories\/that-lung/);
+    await expect(page.getByRole('heading', { level: 1, name: 'Thắt lưng' })).toBeVisible();
+  });
+});

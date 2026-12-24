@@ -42,5 +42,11 @@
   "noProductsDescription": "Try clearing a filter or broadening your selection.",
   "previousPage": "Previous page",
   "nextPage": "Next page",
-  "pagination": "Pagination"
+  "pagination": "Pagination",
+  "categoryPage": {
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "notFoundTitle": "Category not found",
+    "notFoundDescription": "The category you're looking for doesn't exist."
+  }
 }

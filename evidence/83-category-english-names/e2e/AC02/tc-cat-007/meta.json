@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-CAT-007",
+  "title": "[TC-CAT-007] reports an unknown category in English",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T07:50:18.446Z"
+}

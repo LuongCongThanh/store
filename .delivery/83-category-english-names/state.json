@@ -1,0 +1,151 @@
+{
+  "key": "83-category-english-names",
+  "url": "docs/supporting/plan/tasks/todo/83-category-english-names/spec.md",
+  "title": "Tên danh mục theo ngôn ngữ storefront",
+  "type": "story",
+  "phase": "publish",
+  "mode": "full",
+  "branch": "fix/83-category-english-names",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC03"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "handoff": {
+        "exports": [
+          "localizeCategoryData(data, locale) in catalogQuery.ts",
+          "CategoryNode.nameEn?"
+        ],
+        "decisions": [
+          "useCategoryTree selects names by useLocale(); cache keeps both names"
+        ],
+        "forNext": [
+          "every reader of useCategoryTree gets localized names; CategoryPageClient only needs its fixed strings"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC02",
+        "AC03"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "handoff": {
+        "decisions": [
+          "CategoryPageClient uses product.categoryPage.* and product.categories; breadcrumb nav has an aria-label"
+        ],
+        "forNext": [
+          "final gate; MobileNav \"Tất cả {name}\" stays out of scope (risk)"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/83-category-english-names/spec.md",
+      "version": "7af3431b18ff",
+      "snapshot": ".delivery/83-category-english-names/sources/ticket-7af3431b18ff.md",
+      "sha256": "7af3431b18ff5d6c35176924474141a122aea1e2a237ad164d936cd0ad97cd3b",
+      "fetchedAt": "2026-12-24T03:36:04.686Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "edf5d400bd3b7f5441641bb4c4571188f81aa600",
+      "date": "2026-12-24T14:55:19+07:00",
+      "note": "fix: show category names in the page locale"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "467cb4b9-1f14-44c9-81c7-eb2219459f8c",
+      "agent": "claude",
+      "since": "2026-12-24T03:36:54.159Z"
+    }
+  ],
+  "next": "finish saved delivery target",
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T07:55:39.587Z",
+    "reason": "current ticket commit created"
+  },
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T03:36:54.159Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T03:38:17.190Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T03:38:23.173Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-24T04:33:45.640Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T07:21:56.385Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T07:53:36.854Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T07:54:07.638Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T07:55:39.587Z"
+    }
+  ],
+  "currentSlice": "S2",
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 8,
+    "fixRounds": 1,
+    "firstPass": false
+  },
+  "shipStart": 0,
+  "shipBase": "228ddb9ff62385e7206bb942681f9e61f801c555",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-24-83-category-english-names.md"
+}

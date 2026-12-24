@@ -1,1 +1,2 @@
 - 61-mutation-toast-i18n (2026-12-24, full, 1 slices): plan/test-design cap và e2e-required conflict; review thiếu test 3 hook → docs/supporting/delivery/retro/tickets/2026-12-24-61-mutation-toast-i18n.md
+- 83-category-english-names (2026-12-24, full, 2 slices): E2E biên dịch nguội với nhiều worker; docs:check quét test-results → docs/supporting/delivery/retro/tickets/2026-12-24-83-category-english-names.md
