@@ -56,14 +56,49 @@ describe('useVariantSelection', () => {
     expect(result.current.selectedVariant).toBeNull();
   });
 
-  it('follows the chosen color for images, primary first, and falls back to all images', () => {
-    const { result } = renderHook(() => useVariantSelection(product()));
-    expect(result.current.images).toEqual(['/w2.jpg', '/b1.jpg', '/w1.jpg']);
+  describe('gallery images by chosen color (BR-CAT-05)', () => {
+    const shared = { id: 'i-s', url: '/shared.jpg', colorId: null, isPrimary: false, altText: null };
+    const sharedPrimary = { id: 'i-sp', url: '/shared-primary.jpg', colorId: null, isPrimary: true, altText: null };
+    const white1 = { id: 'i-w1', url: '/w1.jpg', colorId: 'c-w', isPrimary: false, altText: null };
+    const white2 = { id: 'i-w2', url: '/w2.jpg', colorId: 'c-w', isPrimary: true, altText: null };
+    const black1 = { id: 'i-b1', url: '/b1.jpg', colorId: 'c-b', isPrimary: true, altText: null };
 
-    act(() => {
-      result.current.selectColor('WHT');
+    it('[TC-IMG-002] a chosen color shows its own images with the shared ones, primary first', () => {
+      const { result } = renderHook(() => useVariantSelection(product({ images: [shared, white1, black1, white2] })));
+
+      act(() => {
+        result.current.selectColor('WHT');
+      });
+
+      expect(result.current.images).toEqual(['/w2.jpg', '/shared.jpg', '/w1.jpg']);
     });
-    expect(result.current.images).toEqual(['/w2.jpg', '/w1.jpg']);
+
+    it('[TC-IMG-003] no chosen color shows every image, primary first', () => {
+      const { result } = renderHook(() => useVariantSelection(product({ images: [white1, shared, white2, black1] })));
+
+      expect(result.current.colorCode).toBeUndefined();
+      expect(result.current.images).toEqual(['/w2.jpg', '/b1.jpg', '/w1.jpg', '/shared.jpg']);
+    });
+
+    it('[TC-IMG-004] a chosen color without its own images shows only the shared images', () => {
+      const { result } = renderHook(() => useVariantSelection(product({ images: [white1, shared, sharedPrimary] })));
+
+      act(() => {
+        result.current.selectColor('BLK');
+      });
+
+      expect(result.current.images).toEqual(['/shared-primary.jpg', '/shared.jpg']);
+    });
+
+    it('[TC-IMG-005] a chosen color without its own images and no shared image falls back to every image', () => {
+      const { result } = renderHook(() => useVariantSelection(product({ images: [white1, white2] })));
+
+      act(() => {
+        result.current.selectColor('BLK');
+      });
+
+      expect(result.current.images).toEqual(['/w2.jpg', '/w1.jpg']);
+    });
   });
 
   it('pre-selects an axis with a single value and reports the price range', () => {

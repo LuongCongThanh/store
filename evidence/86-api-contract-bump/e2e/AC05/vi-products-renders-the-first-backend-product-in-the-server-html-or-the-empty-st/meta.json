@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "/vi/products renders the first Backend product in the server HTML, or the empty state",
+  "title": "/vi/products renders the first Backend product in the server HTML, or the empty state",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-24T11:02:53.723Z"
+}

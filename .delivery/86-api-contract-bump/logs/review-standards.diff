@@ -1,0 +1,269 @@
+diff --git a/docs/supporting/plan/tasks/todo/86-api-contract-bump/plan.md b/docs/supporting/plan/tasks/todo/86-api-contract-bump/plan.md
+new file mode 100644
+index 0000000..2cff64f
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/86-api-contract-bump/plan.md
+@@ -0,0 +1,33 @@
++# Plan 86: Nâng API Contract lên `openapi-v0.24.0`
++
++Branch: `chore/86-api-contract-bump` (từ `dev`). Một PR, không breaking change cho người dùng. Plan chi tiết: `.delivery/tickets/86-api-contract-bump/86-api-contract-bump-plan.md`.
++
++Người dùng chốt pin `openapi-v0.24.0` (bản mới nhất lúc bắt đầu, 2026-12-24) thay vì `openapi-v0.22.2`. So với `v0.22.2`, `v0.23.0` và `v0.24.0` chỉ thêm giá trị enum `code` của response lỗi và thêm path (`/api/v1/provinces*`, `/api/v1/admin/orders/{id}/hand-over`), không đổi 6 operation trong `ENDPOINTS.contract`.
++
++## Phạm vi
++
++- `scripts/gen-api.mjs`: pin `openapi-v0.24.0`; `pnpm gen:api` sinh lại `src/shared/api/generated/openapi.ts`.
++- `products/_lib/api/catalog.api.ts`: `ProductImage.colorId: string | null` (`null` = ảnh chung, BR-CAT-05); `catalog.mapper.ts` giữ nguyên giá trị.
++- `products/_lib/hooks/useVariantSelection.ts`: khi đã chọn màu, gallery là ảnh của màu đó cùng ảnh chung; chưa chọn màu thì mọi ảnh; tập rỗng thì mọi ảnh; ảnh chính đứng đầu.
++- `e2e/support/catalog-fixtures.ts`: thêm `readyToWear`, `bespoke`, `garmentType`, `fit` và `suitComponents` cho Sản phẩm Hàng có sẵn.
++- `src/shared/api/backend-client.test.ts`: login gửi header bắt buộc `X-Client-Surface`; test retry POST dùng `/api/v1/cart/me/items` (path cũ `/api/v1/cart/items` đã bị bỏ, body giống hệt). Assertion giữ nguyên.
++- Ngoài phạm vi: ánh xạ trường May đo, giá Sản phẩm chỉ May đo, endpoint auth/giỏ/checkout/đơn hàng, secret `CONTRACT_BUMP_TOKEN`.
++
++## Seams kiểm thử
++
++- Unit: `catalog.mapper.test.ts` (TC-IMG-001).
++- Hook: `useVariantSelection.test.ts` (TC-IMG-002..005, bảng quyết định chọn màu × ảnh riêng × ảnh chung).
++- Typecheck: `satisfies Record<string, ContractPath>` trong `endpoints.ts` (AC02).
++- E2E: spec `catalog`, `pdp`, `search`, `home` với fixture mới.
++- SSR: build theo env CI với be-demo local tại tag `openapi-v0.24.0`, đọc HTML server của listing và chi tiết ở `vi` và `en`.
++
++## Các bước
++
++1. [ ] S1: pin, sinh type, `ProductImage.colorId`, test mapper, fixture E2E, test transport.
++2. [ ] S2: gallery theo màu cùng ảnh chung, test hook.
++3. [ ] Gate final, SSR với be-demo local, review, report.
++
++## Rủi ro
++
++- Sản phẩm chỉ May đo (không có Biến thể) vẫn hiện giá 0: lỗi có trước, ngoài phạm vi (ticket riêng).
++- be-demo local trong checkout của người dùng có thay đổi chưa commit: AC05 chạy từ worktree riêng tại tag.
+diff --git a/e2e/pdp.spec.ts b/e2e/pdp.spec.ts
+index a7857ae..906be5c 100644
+--- a/e2e/pdp.spec.ts
++++ b/e2e/pdp.spec.ts
+@@ -45,2 +45,15 @@ test.describe('PDP (variant selection and unavailable purchase)', () => {
+ 
++  test('[TC-IMG-006] a chosen Color shows its own image first, then the shared image (BR-CAT-05)', async ({ page }) => {
++    await page.goto('/vi/products/running-shoe-alpha');
++    const thumbnails = page.getByRole('button', { name: /^Xem ảnh \d+$/ });
++    // No Color chosen yet: every image of the fixture (e2e/support/catalog-fixtures.ts).
++    await expect(thumbnails).toHaveCount(3);
++
++    await page.getByRole('button', { name: 'black', exact: true }).click();
++
++    await expect(thumbnails).toHaveCount(2);
++    await expect(thumbnails.nth(0).getByRole('img')).toHaveAttribute('src', /alpha-black\.jpg/);
++    await expect(thumbnails.nth(1).getByRole('img')).toHaveAttribute('src', /alpha-sole\.jpg/);
++  });
++
+   test('an unknown product slug shows a not-found state instead of crashing', async ({ page }) => {
+diff --git a/e2e/support/catalog-fixtures.ts b/e2e/support/catalog-fixtures.ts
+index 3962485..90dbc7e 100644
+--- a/e2e/support/catalog-fixtures.ts
++++ b/e2e/support/catalog-fixtures.ts
+@@ -15,2 +15,21 @@ const publishedAt = '2026-01-01T00:00:00.000Z';
+ 
++/** A Ready-to-Wear Product (ADR 0019 of be-demo): Bespoke off, no garment type or fit. The Storefront does not read these fields yet. */
++function readyToWearFields(price: number) {
++  return {
++    readyToWear: { enabled: true, inStock: true, minPrice: price, maxPrice: price },
++    bespoke: { enabled: false, priceFrom: null },
++    garmentType: null,
++    fit: null,
++  } satisfies Pick<ProductListItem, 'readyToWear' | 'bespoke' | 'garmentType' | 'fit'>;
++}
++
++/** The detail counterpart of `readyToWearFields`, with no Suit components. */
++function readyToWearDetailFields(price: number) {
++  return {
++    ...readyToWearFields(price),
++    bespoke: { enabled: false, options: null, priceFrom: null },
++    suitComponents: [],
++  } satisfies Pick<ProductDetail, 'readyToWear' | 'bespoke' | 'garmentType' | 'fit' | 'suitComponents'>;
++}
++
+ interface ProductSeed {
+@@ -79,2 +98,3 @@ export const catalogProducts: CatalogProductFixture[] = productSeeds.map(({ id,
+     weightGrams: 500,
++    ...readyToWearFields(price),
+   },
+@@ -140,2 +160,17 @@ const detailVariants: ProductDetail['variants'] = [
+ 
++/** An image of Product `p-1` at a local path; `colorId: null` is a shared image (BR-CAT-05). */
++function productImage(name: string, colorId: string | null, isPrimary: boolean, sortOrder: number): ProductDetail['images'][number] {
++  return {
++    id: `img-${name}`,
++    productId: 'p-1',
++    url: `/images/products/e2e/${name}.jpg`,
++    storageKey: `products/p-1/${name}.jpg`,
++    colorId,
++    isPrimary,
++    sortOrder,
++    altText: null,
++    createdAt: publishedAt,
++  };
++}
++
+ export const productDetails: ProductDetail[] = [
+@@ -153,4 +188,10 @@ export const productDetails: ProductDetail[] = [
+     weightGrams: 500,
++    ...readyToWearDetailFields(1_200_000),
+     variants: detailVariants,
+-    images: [],
++    // One image per Color and one shared image (`colorId: null`, BR-CAT-05). Local paths: the files do not exist; the gallery only lists them.
++    images: [
++      productImage('alpha-black', 'color-black', true, 0),
++      productImage('alpha-white', 'color-white', true, 1),
++      productImage('alpha-sole', null, false, 2),
++    ],
+   },
+@@ -168,2 +209,3 @@ export const productDetails: ProductDetail[] = [
+     weightGrams: 700,
++    ...readyToWearDetailFields(950_000),
+     variants: [],
+diff --git a/scripts/gen-api.mjs b/scripts/gen-api.mjs
+index a06c394..4d9df9d 100644
+--- a/scripts/gen-api.mjs
++++ b/scripts/gen-api.mjs
+@@ -8,3 +8,3 @@ import openapiTS, { astToString } from 'openapi-typescript';
+ 
+-const PINNED = 'https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.9.0/openapi.json';
++const PINNED = 'https://github.com/LuongCongThanh/be-demo/releases/download/openapi-v0.24.0/openapi.json';
+ const OUTPUT = fileURLToPath(new URL('../src/shared/api/generated/openapi.ts', import.meta.url));
+diff --git a/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts b/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts
+index 0a1f669..f342347 100644
+--- a/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts
++++ b/src/app/[locale]/(shop)/products/_lib/api/catalog.api.ts
+@@ -88,3 +88,3 @@ export interface ProductVariant {
+ 
+-/** Images belong to a Color (BR-CAT-05); only images with a public URL are kept. */
++/** Images belong to a Color or to the whole Product (BR-CAT-05); only images with a public URL are kept. */
+ export interface ProductImage {
+@@ -92,3 +92,4 @@ export interface ProductImage {
+   readonly url: string;
+-  readonly colorId: string;
++  /** The Color the image shows; `null` is a shared image, shown with every Color. */
++  readonly colorId: string | null;
+   readonly isPrimary: boolean;
+diff --git a/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts b/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
+index 0f2dfd7..16d48fe 100644
+--- a/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
++++ b/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
+@@ -59,2 +59,23 @@ describe('catalog mappers', () => {
+ 
++  it('[TC-IMG-001] keeps an image with a null colorId as a shared image of the Product (BR-CAT-05)', () => {
++    const detail = toDetail({
++      id: 'p',
++      slug: 's',
++      name: 'N',
++      description: 'd',
++      categoryId: 'c',
++      gender: 'UNISEX',
++      variants: [],
++      images: [
++        { id: 'i1', url: 'https://x/black.png', colorId: 'c-black', isPrimary: true, altText: null },
++        { id: 'i2', url: 'https://x/shared.png', colorId: null, isPrimary: false, altText: 'detail' },
++      ],
++    } as unknown as Schemas['StorefrontProductDetailResponseDto']);
++
++    expect(detail.images).toEqual([
++      { id: 'i1', url: 'https://x/black.png', colorId: 'c-black', isPrimary: true, altText: null },
++      { id: 'i2', url: 'https://x/shared.png', colorId: null, isPrimary: false, altText: 'detail' },
++    ]);
++  });
++
+   it('a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)', () => {
+diff --git a/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.test.ts b/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.test.ts
+index 59c191e..3c46948 100644
+--- a/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.test.ts
++++ b/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.test.ts
+@@ -58,10 +58,45 @@ describe('useVariantSelection', () => {
+ 
+-  it('follows the chosen color for images, primary first, and falls back to all images', () => {
+-    const { result } = renderHook(() => useVariantSelection(product()));
+-    expect(result.current.images).toEqual(['/w2.jpg', '/b1.jpg', '/w1.jpg']);
++  describe('gallery images by chosen color (BR-CAT-05)', () => {
++    const shared = { id: 'i-s', url: '/shared.jpg', colorId: null, isPrimary: false, altText: null };
++    const sharedPrimary = { id: 'i-sp', url: '/shared-primary.jpg', colorId: null, isPrimary: true, altText: null };
++    const white1 = { id: 'i-w1', url: '/w1.jpg', colorId: 'c-w', isPrimary: false, altText: null };
++    const white2 = { id: 'i-w2', url: '/w2.jpg', colorId: 'c-w', isPrimary: true, altText: null };
++    const black1 = { id: 'i-b1', url: '/b1.jpg', colorId: 'c-b', isPrimary: true, altText: null };
+ 
+-    act(() => {
+-      result.current.selectColor('WHT');
++    it('[TC-IMG-002] a chosen color shows its own images with the shared ones, primary first', () => {
++      const { result } = renderHook(() => useVariantSelection(product({ images: [shared, white1, black1, white2] })));
++
++      act(() => {
++        result.current.selectColor('WHT');
++      });
++
++      expect(result.current.images).toEqual(['/w2.jpg', '/shared.jpg', '/w1.jpg']);
++    });
++
++    it('[TC-IMG-003] no chosen color shows every image, primary first', () => {
++      const { result } = renderHook(() => useVariantSelection(product({ images: [white1, shared, white2, black1] })));
++
++      expect(result.current.colorCode).toBeUndefined();
++      expect(result.current.images).toEqual(['/w2.jpg', '/b1.jpg', '/w1.jpg', '/shared.jpg']);
++    });
++
++    it('[TC-IMG-004] a chosen color without its own images shows only the shared images', () => {
++      const { result } = renderHook(() => useVariantSelection(product({ images: [white1, shared, sharedPrimary] })));
++
++      act(() => {
++        result.current.selectColor('BLK');
++      });
++
++      expect(result.current.images).toEqual(['/shared-primary.jpg', '/shared.jpg']);
++    });
++
++    it('[TC-IMG-005] a chosen color without its own images and no shared image falls back to every image', () => {
++      const { result } = renderHook(() => useVariantSelection(product({ images: [white1, white2] })));
++
++      act(() => {
++        result.current.selectColor('BLK');
++      });
++
++      expect(result.current.images).toEqual(['/w2.jpg', '/w1.jpg']);
+     });
+-    expect(result.current.images).toEqual(['/w2.jpg', '/w1.jpg']);
+   });
+diff --git a/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.ts b/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.ts
+index bcf13c8..7088917 100644
+--- a/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.ts
++++ b/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.ts
+@@ -20,3 +20,4 @@ function distinctById<T extends { id: string }>(items: readonly T[]): T[] {
+  * both axes are picked. An axis with a single value is pre-selected. Images follow the chosen color
+- * (BR-CAT-05); a color without images falls back to all of the Product's images.
++ * (BR-CAT-05): its own images with the shared ones (`colorId: null`), primary first. No chosen color,
++ * or a color with neither, shows all of the Product's images.
+  */
+@@ -31,3 +32,4 @@ export function useVariantSelection(product: ProductDetail) {
+ 
+-  const colorImages = selectedColor === undefined ? [] : product.images.filter((image) => image.colorId === selectedColor.id);
++  const colorImages =
++    selectedColor === undefined ? [] : product.images.filter((image) => image.colorId === selectedColor.id || image.colorId === null);
+   const shown = colorImages.length > 0 ? colorImages : product.images;
+diff --git a/src/shared/api/backend-client.test.ts b/src/shared/api/backend-client.test.ts
+index b690bd1..1adfe24 100644
+--- a/src/shared/api/backend-client.test.ts
++++ b/src/shared/api/backend-client.test.ts
+@@ -153,3 +153,6 @@ describe('backend client: refresh on 401', () => {
+ 
+-    const result = await api.POST('/api/v1/auth/login', { body: { email: 'a@b.c', password: 'wrong' } });
++    const result = await api.POST('/api/v1/auth/login', {
++      params: { header: { 'X-Client-Surface': 'storefront' } },
++      body: { email: 'a@b.c', password: 'wrong' },
++    });
+ 
+@@ -174,3 +177,3 @@ describe('backend client: refresh on 401', () => {
+     server.use(
+-      http.post(`${ORIGIN}/api/v1/cart/items`, async ({ request }) => {
++      http.post(`${ORIGIN}/api/v1/cart/me/items`, async ({ request }) => {
+         bodies.push(await request.json());
+@@ -182,3 +185,3 @@ describe('backend client: refresh on 401', () => {
+ 
+-    const result = await client().api.POST('/api/v1/cart/items', { body });
++    const result = await client().api.POST('/api/v1/cart/me/items', { body });
+ 

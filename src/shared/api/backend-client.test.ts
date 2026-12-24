@@ -151,7 +151,10 @@ describe('backend client: refresh on 401', () => {
     server.use(http.post(`${ORIGIN}/api/v1/auth/login`, unauthorized), refreshEndpoint(refreshes));
     const { api } = client();
 
-    const result = await api.POST('/api/v1/auth/login', { body: { email: 'a@b.c', password: 'wrong' } });
+    const result = await api.POST('/api/v1/auth/login', {
+      params: { header: { 'X-Client-Surface': 'storefront' } },
+      body: { email: 'a@b.c', password: 'wrong' },
+    });
 
     expect(result.response.status).toBe(401);
     expect(refreshes).toHaveLength(0);
@@ -172,7 +175,7 @@ describe('backend client: refresh on 401', () => {
   it('resends the same body when it retries a POST', async () => {
     const bodies: unknown[] = [];
     server.use(
-      http.post(`${ORIGIN}/api/v1/cart/items`, async ({ request }) => {
+      http.post(`${ORIGIN}/api/v1/cart/me/items`, async ({ request }) => {
         bodies.push(await request.json());
         return request.headers.get('Authorization') === 'Bearer token-new' ? HttpResponse.json({ id: 'cart' }, { status: 201 }) : unauthorized();
       }),
@@ -180,7 +183,7 @@ describe('backend client: refresh on 401', () => {
     );
     const body = { variantId: '7f9c24e8-3b1a-4c55-9f0e-2d6b7a8c9e10', quantity: 2 };
 
-    const result = await client().api.POST('/api/v1/cart/items', { body });
+    const result = await client().api.POST('/api/v1/cart/me/items', { body });
 
     expect(result.response.status).toBe(201);
     expect(bodies).toEqual([body, body]);

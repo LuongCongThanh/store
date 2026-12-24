@@ -1,0 +1,235 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "E:\\my-doc\\project\\FT\\test\\store-86\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "--config=playwright.real-backend.config.ts",
+      "--reporter=list,json"
+    ],
+    "configFile": "E:\\my-doc\\project\\FT\\test\\store-86\\playwright.real-backend.config.ts",
+    "rootDir": "E:/my-doc/project/FT/test/store-86/e2e/real-backend",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": "E:\\my-doc\\project\\FT\\test\\store-86\\e2e\\real-backend\\global-setup.ts",
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 3
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "E:/my-doc/project/FT/test/store-86/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "id": "real-backend",
+        "name": "real-backend",
+        "testDir": "E:/my-doc/project/FT/test/store-86/e2e/real-backend",
+        "testIgnore": [],
+        "testMatch": ["**/*.spec.ts"],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "E:\\my-doc\\project\\FT\\test\\store-86\\test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 3
+        },
+        "name": "real-backend",
+        "testDir": "E:\\my-doc\\project\\FT\\test\\store-86\\e2e\\real-backend",
+        "snapshotDir": "E:\\my-doc\\project\\FT\\test\\store-86\\e2e\\real-backend",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "baseURL": "http://localhost:3102",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "real-backend"
+      }
+    ],
+    "quiet": false,
+    "reporter": [["list"], ["json"]],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 10,
+    "webServer": {
+      "command": "pnpm start --port 3102",
+      "url": "http://localhost:3102",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "API_ORIGIN": "http://localhost:8080",
+        "NEXT_PUBLIC_API_MOCKING": "false",
+        "NEXT_PUBLIC_SITE_URL": "http://localhost:3102"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "catalog-smoke.spec.ts",
+      "file": "catalog-smoke.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Storefront on the real Backend",
+          "file": "catalog-smoke.spec.ts",
+          "line": 21,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the /api/v1 proxy reaches the Backend product list",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "real-backend",
+                  "projectName": "real-backend",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 128,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T10:54:30.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42e42edbbf9b997043a8-5197c0bfd616226e0805",
+              "file": "catalog-smoke.spec.ts",
+              "line": 22,
+              "column": 3
+            },
+            {
+              "title": "/vi/products renders the first Backend product in the server HTML, or the empty state",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "real-backend",
+                  "projectName": "real-backend",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 1,
+                      "status": "passed",
+                      "duration": 221,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T10:54:30.128Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42e42edbbf9b997043a8-f1b20e1b5786c72d8cf3",
+              "file": "catalog-smoke.spec.ts",
+              "line": 30,
+              "column": 3
+            },
+            {
+              "title": "refresh without a cookie is a 401 error body",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "real-backend",
+                  "projectName": "real-backend",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 2,
+                      "status": "passed",
+                      "duration": 47,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-24T10:54:30.120Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "42e42edbbf9b997043a8-e81662f8939ff9b39920",
+              "file": "catalog-smoke.spec.ts",
+              "line": 42,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T10:54:27.997Z",
+    "duration": 2825.237,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

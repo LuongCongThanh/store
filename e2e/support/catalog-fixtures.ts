@@ -13,6 +13,25 @@ export interface CatalogProductFixture {
 
 const publishedAt = '2026-01-01T00:00:00.000Z';
 
+/** A Ready-to-Wear Product (ADR 0019 of be-demo): Bespoke off, no garment type or fit. The Storefront does not read these fields yet. */
+function readyToWearFields(price: number) {
+  return {
+    readyToWear: { enabled: true, inStock: true, minPrice: price, maxPrice: price },
+    bespoke: { enabled: false, priceFrom: null },
+    garmentType: null,
+    fit: null,
+  } satisfies Pick<ProductListItem, 'readyToWear' | 'bespoke' | 'garmentType' | 'fit'>;
+}
+
+/** The detail counterpart of `readyToWearFields`, with no Suit components. */
+function readyToWearDetailFields(price: number) {
+  return {
+    ...readyToWearFields(price),
+    bespoke: { enabled: false, options: null, priceFrom: null },
+    suitComponents: [],
+  } satisfies Pick<ProductDetail, 'readyToWear' | 'bespoke' | 'garmentType' | 'fit' | 'suitComponents'>;
+}
+
 interface ProductSeed {
   readonly id: string;
   readonly slug: string;
@@ -77,6 +96,7 @@ export const catalogProducts: CatalogProductFixture[] = productSeeds.map(({ id, 
     status: 'ACTIVE',
     updatedAt: publishedAt,
     weightGrams: 500,
+    ...readyToWearFields(price),
   },
   searchTerms: [...searchTerms],
 }));
@@ -138,6 +158,21 @@ const detailVariants: ProductDetail['variants'] = [
   ),
 ];
 
+/** An image of Product `p-1` at a local path; `colorId: null` is a shared image (BR-CAT-05). */
+function productImage(name: string, colorId: string | null, isPrimary: boolean, sortOrder: number): ProductDetail['images'][number] {
+  return {
+    id: `img-${name}`,
+    productId: 'p-1',
+    url: `/images/products/e2e/${name}.jpg`,
+    storageKey: `products/p-1/${name}.jpg`,
+    colorId,
+    isPrimary,
+    sortOrder,
+    altText: null,
+    createdAt: publishedAt,
+  };
+}
+
 export const productDetails: ProductDetail[] = [
   {
     id: 'p-1',
@@ -151,8 +186,14 @@ export const productDetails: ProductDetail[] = [
     createdAt: publishedAt,
     updatedAt: publishedAt,
     weightGrams: 500,
+    ...readyToWearDetailFields(1_200_000),
     variants: detailVariants,
-    images: [],
+    // One image per Color and one shared image (`colorId: null`, BR-CAT-05). Local paths: the files do not exist; the gallery only lists them.
+    images: [
+      productImage('alpha-black', 'color-black', true, 0),
+      productImage('alpha-white', 'color-white', true, 1),
+      productImage('alpha-sole', null, false, 2),
+    ],
   },
   {
     id: 'p-17',
@@ -166,6 +207,7 @@ export const productDetails: ProductDetail[] = [
     createdAt: publishedAt,
     updatedAt: publishedAt,
     weightGrams: 700,
+    ...readyToWearDetailFields(950_000),
     variants: [],
     images: [],
   },

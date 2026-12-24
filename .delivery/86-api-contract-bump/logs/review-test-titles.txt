@@ -1,0 +1,12 @@
+## e2e/pdp.spec.ts
+test('[TC-IMG-006] a chosen Color shows its own image first, then the shared image (BR-CAT-05)', async ({ page }) => {
+
+## src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts
+it('[TC-IMG-001] keeps an image with a null colorId as a shared image of the Product (BR-CAT-05)', () => {
+
+## src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.test.ts
+describe('gallery images by chosen color (BR-CAT-05)', () => {
+it('[TC-IMG-002] a chosen color shows its own images with the shared ones, primary first', () => {
+it('[TC-IMG-003] no chosen color shows every image, primary first', () => {
+it('[TC-IMG-004] a chosen color without its own images shows only the shared images', () => {
+it('[TC-IMG-005] a chosen color without its own images and no shared image falls back to every image', () => {

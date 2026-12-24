@@ -43,6 +43,19 @@ test.describe('PDP (variant selection and unavailable purchase)', () => {
     await expect(page.getByRole('button', { name: 'Sắp mở bán' })).toBeDisabled();
   });
 
+  test('[TC-IMG-006] a chosen Color shows its own image first, then the shared image (BR-CAT-05)', async ({ page }) => {
+    await page.goto('/vi/products/running-shoe-alpha');
+    const thumbnails = page.getByRole('button', { name: /^Xem ảnh \d+$/ });
+    // No Color chosen yet: every image of the fixture (e2e/support/catalog-fixtures.ts).
+    await expect(thumbnails).toHaveCount(3);
+
+    await page.getByRole('button', { name: 'black', exact: true }).click();
+
+    await expect(thumbnails).toHaveCount(2);
+    await expect(thumbnails.nth(0).getByRole('img')).toHaveAttribute('src', /alpha-black\.jpg/);
+    await expect(thumbnails.nth(1).getByRole('img')).toHaveAttribute('src', /alpha-sole\.jpg/);
+  });
+
   test('an unknown product slug shows a not-found state instead of crashing', async ({ page }) => {
     await page.goto('/vi/products/does-not-exist');
     await expect(page.getByRole('heading', { name: 'Không tìm thấy sản phẩm' })).toBeVisible();
