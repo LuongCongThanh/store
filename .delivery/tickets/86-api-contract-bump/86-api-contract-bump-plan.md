@@ -1,6 +1,6 @@
 # 86-api-contract-bump: Plan
 
-Spec: [86-api-contract-bump-spec.md](86-api-contract-bump-spec.md) (decisions and questions: spec section 5). Mode: full. Repository plan: [plan.md](../../../docs/supporting/plan/tasks/todo/86-api-contract-bump/plan.md).
+Spec: [86-api-contract-bump-spec.md](86-api-contract-bump-spec.md) (decisions and questions: spec section 5). Mode: full. Repository plan: [plan.md](../../../docs/supporting/plan/tasks/done/86-api-contract-bump/plan.md).
 
 ## 0. Slices
 
@@ -21,7 +21,7 @@ AC05 kiểm ở verify (build + be-demo local), không có slice code.
 | AC04 | `products/_lib/hooks/useVariantSelection.ts`                 | Ảnh màu ∪ ảnh chung, rỗng → mọi ảnh, ảnh chính đầu         | —                     | Placeholder giữ         |
 | AC06 | `e2e/support/catalog-fixtures.ts`, `e2e/pdp.spec.ts`         | Trường bắt buộc mới (Hàng có sẵn); ảnh `p-1`               | —                     | —                       |
 
-Tracker và tài liệu: `docs/supporting/plan/tasks/todo/86-api-contract-bump/plan.md`, `report.md`, `spec.md`, `docs/supporting/plan/README.md`, `docs/supporting/delivery/gotchas/e2e.md`.
+Tracker và tài liệu: `docs/supporting/plan/tasks/done/86-api-contract-bump/plan.md`, `report.md`, `spec.md`, `docs/supporting/plan/README.md`, `docs/supporting/delivery/gotchas/e2e.md`.
 
 Shared files (G1 approves each):
 

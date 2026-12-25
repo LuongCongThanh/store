@@ -2,7 +2,7 @@
 
 |                 |                                                                                                              |
 | --------------- | ------------------------------------------------------------------------------------------------------------ |
-| Ticket          | [86-api-contract-bump](../../../docs/supporting/plan/tasks/todo/86-api-contract-bump/spec.md) · e16fafe969be |
+| Ticket          | [86-api-contract-bump](../../../docs/supporting/plan/tasks/done/86-api-contract-bump/spec.md) · e16fafe969be |
 | Linked docs     | be-demo release `openapi-v0.24.0` (`openapi.json`, 2026-12-24); BR-CAT-05 trong `GLOSSARY.md` của be-demo    |
 | API contract    | `scripts/gen-api.mjs` (pin) → `src/shared/api/generated/openapi.ts`                                          |
 | External status | be-demo đã phát hành `openapi-v0.22.2`, `v0.23.0`, `v0.24.0` (Latest)                                        |
