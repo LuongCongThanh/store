@@ -1,13 +1,15 @@
-// Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
 'use client';
 
 import { Check } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
 import { isMockContentEnabled } from '@/app/[locale]/(shop)/products/_lib/utils/mock-content';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/shared/components/Accordion';
 
 interface ProductDetailTabsProps {
   readonly description: string;
+  /** SKU of the resolved Variant; `null` until color and size pick one. */
+  readonly sku: string | null;
 }
 
 const FEATURES = [
@@ -24,30 +26,37 @@ const FEATURES = [
  */
 const SHOW_PLACEHOLDER_CONTENT = isMockContentEnabled();
 
-export function ProductDetailTabs({ description }: ProductDetailTabsProps) {
+export function ProductDetailTabs({ description, sku }: ProductDetailTabsProps): React.JSX.Element {
+  const t = useTranslations('product.detail');
+
   return (
     <Accordion type="multiple" defaultValue={['description']} className="w-full">
       <AccordionItem value="description" className="border-b">
-        <AccordionTrigger className="hover:text-foreground/80 py-5 text-base font-semibold hover:no-underline">Mô tả sản phẩm</AccordionTrigger>
+        <AccordionTrigger className="hover:text-foreground/80 py-5 text-base font-semibold hover:no-underline">
+          {t('descriptionHeading')}
+        </AccordionTrigger>
         <AccordionContent className="pb-6">
-          <p className="text-muted-foreground text-base leading-relaxed whitespace-pre-line">{description === '' ? 'Chưa có mô tả.' : description}</p>
+          <p className="text-muted-foreground text-base leading-relaxed whitespace-pre-line">
+            {description === '' ? t('noDescription') : description}
+          </p>
+          {sku === null ? null : <p className="text-muted-foreground mt-4 text-xs tabular-nums">{t('sku', { sku })}</p>}
           {/* Generic selling points, not facts about this Product — demo builds only. */}
           {SHOW_PLACEHOLDER_CONTENT ? (
             <ul className="text-muted-foreground mt-4 space-y-2 text-sm">
               <li className="flex items-center gap-2">
-                <Check className="text-success-700 size-4 shrink-0" />
+                <Check aria-hidden="true" className="text-success-700 size-4 shrink-0" />
                 Chất liệu cao cấp, bền đẹp theo thời gian
               </li>
               <li className="flex items-center gap-2">
-                <Check className="text-success-700 size-4 shrink-0" />
+                <Check aria-hidden="true" className="text-success-700 size-4 shrink-0" />
                 Thiết kế thời thượng, phù hợp mọi dịp
               </li>
               <li className="flex items-center gap-2">
-                <Check className="text-success-700 size-4 shrink-0" />
+                <Check aria-hidden="true" className="text-success-700 size-4 shrink-0" />
                 Thoáng mát, thoải mái khi mặc suốt ngày dài
               </li>
               <li className="flex items-center gap-2">
-                <Check className="text-success-700 size-4 shrink-0" />
+                <Check aria-hidden="true" className="text-success-700 size-4 shrink-0" />
                 Form chuẩn, đa dạng size từ S đến XL
               </li>
             </ul>
@@ -57,7 +66,9 @@ export function ProductDetailTabs({ description }: ProductDetailTabsProps) {
 
       {SHOW_PLACEHOLDER_CONTENT ? (
         <AccordionItem value="specs" className="border-b">
-          <AccordionTrigger className="hover:text-foreground/80 py-5 text-base font-semibold hover:no-underline">Thông số</AccordionTrigger>
+          <AccordionTrigger className="hover:text-foreground/80 py-5 text-base font-semibold hover:no-underline">
+            {t('specsHeading')}
+          </AccordionTrigger>
           <AccordionContent className="pb-6">
             <div className="divide-y rounded-xl border">
               {FEATURES.map((f) => (

@@ -23,7 +23,12 @@
   "noSubcategories": "Chưa có danh mục con",
   "gender": "Giới tính",
   "allGenders": "Tất cả",
-  "genderOptions": { "men": "Nam", "women": "Nữ", "kids": "Trẻ em", "unisex": "Unisex" },
+  "genderOptions": {
+    "men": "Nam",
+    "women": "Nữ",
+    "kids": "Trẻ em",
+    "unisex": "Unisex"
+  },
   "size": "Kích thước",
   "color": "Màu sắc",
   "sortBy": "Sắp xếp theo",
@@ -48,5 +53,127 @@
     "home": "Trang chủ",
     "notFoundTitle": "Không tìm thấy danh mục",
     "notFoundDescription": "Danh mục bạn tìm không tồn tại."
+  },
+  "detail": {
+    "breadcrumbLabel": "Đường dẫn",
+    "home": "Trang chủ",
+    "products": "Sản phẩm",
+    "notFoundTitle": "Không tìm thấy sản phẩm",
+    "notFoundDescription": "Sản phẩm này không tồn tại hoặc đã ngừng bán.",
+    "browseProducts": "Xem sản phẩm khác",
+    "pickForExactPrice": "{axes, select, color {Chọn màu để xem giá chính xác.} size {Chọn size để xem giá chính xác.} other {Chọn màu và size để xem giá chính xác.}}",
+    "regularPrice": "Giá gốc",
+    "discount": "Giảm {percent}%",
+    "sku": "Mã sản phẩm: {sku}",
+    "selectedValue": "{axis}: {value}",
+    "colorSwatch": "Màu {name}",
+    "sizeUnavailable": "Size {size} không có màu {color}",
+    "someSizesUnavailable": "Size gạch ngang không có màu {color}.",
+    "comingSoon": "Sắp mở bán",
+    "orderingNotOpen": "Đặt hàng trực tuyến sẽ sớm được mở.{axes, select, none {} color { Bạn vẫn có thể chọn màu để xem giá chính xác.} size { Bạn vẫn có thể chọn size để xem giá chính xác.} other { Bạn vẫn có thể chọn màu và size để xem giá chính xác.}}",
+    "chooseOptions": "{axes, select, color {Chọn màu} size {Chọn size} other {Chọn màu và size}}",
+    "share": "Chia sẻ",
+    "linkCopied": "Đã sao chép liên kết sản phẩm",
+    "shareFailed": "Không thể sao chép liên kết",
+    "descriptionHeading": "Mô tả sản phẩm",
+    "noDescription": "Chưa có mô tả.",
+    "specsHeading": "Thông số",
+    "relatedHeading": "Sản phẩm cùng danh mục",
+    "gallery": {
+      "label": "Ảnh {name}. Dùng phím mũi tên trái, phải để chuyển ảnh.",
+      "imageAlt": "{name}, ảnh {index} trên {total}",
+      "previous": "Ảnh trước",
+      "next": "Ảnh tiếp theo",
+      "goTo": "Xem ảnh {index}",
+      "position": "Ảnh {index} trên {total}",
+      "zoom": "Phóng to ảnh",
+      "zoomTitle": "Ảnh {name}",
+      "close": "Đóng",
+      "view3d": "Xem 3D",
+      "viewPhotos": "Xem ảnh",
+      "viewer3dLabel": "Mô hình áo vest 3D",
+      "rotateModel": "Xoay mô hình áo vest",
+      "angle": "Góc nhìn {degrees} độ",
+      "rotateLeft": "Xoay sang trái",
+      "rotateRight": "Xoay sang phải",
+      "dragToRotate": "Kéo để xoay",
+      "dismissHint": "Ẩn gợi ý",
+      "illustrativeModel": "Mô hình 3D minh họa — màu chưa đối chiếu mẫu vải thật",
+      "viewsLabel": "Góc nhìn",
+      "views": {
+        "front": "Trước",
+        "side": "Cạnh",
+        "back": "Sau"
+      }
+    },
+    "designer": {
+      "title": "Thiết kế áo vest",
+      "note": "Xem trước trên mô hình 3D minh họa. Đây chưa phải tuỳ chọn đặt may và không làm đổi giá.",
+      "showInterior": "Xem lót trong",
+      "tabsLabel": "Phần áo cần thiết kế",
+      "tabs": {
+        "shape": "Dáng áo",
+        "lapel": "Màu ve",
+        "lining": "Lót trong",
+        "buttons": "Cúc áo",
+        "pattern": "Hoạ tiết vải",
+        "monogram": "Thêu tên"
+      },
+      "lapelMatch": "Cùng vải thân",
+      "buttonFinish": {
+        "horn-dark": "Sừng đen",
+        "horn-brown": "Sừng nâu",
+        "gilt": "Mạ vàng",
+        "tonal": "Cùng màu vải"
+      },
+      "patterns": {
+        "plain": "Trơn",
+        "pinstripe": "Sọc chỉ",
+        "windowpane": "Ô cửa sổ",
+        "herringbone": "Xương cá",
+        "glen-check": "Caro",
+        "tweed": "Tweed"
+      },
+      "monogramLabel": "Chữ thêu trên lót",
+      "monogramPlaceholder": "Ví dụ: T.L.C",
+      "monogramHelp": "{count}/{max} ký tự. Chữ thêu nằm trên lót, phía sau gáy.",
+      "reset": "Đặt lại thiết kế",
+      "withShirt": "Kèm sơ mi, cà vạt",
+      "customFabric": {
+        "choose": "Tải ảnh vải lên",
+        "formats": ".jpg, .png hoặc .webp",
+        "active": "Đang dùng ảnh vải của bạn",
+        "remove": "Bỏ ảnh vải",
+        "help": "Ảnh chỉ mở trong trình duyệt của bạn để xem thử trên mô hình, không gửi đi đâu và mất khi tải lại trang.",
+        "overridesPattern": "Ảnh vải của bạn đang thay cho hoạ tiết bên trên.",
+        "error": {
+          "type": "Chỉ nhận ảnh .jpg, .png hoặc .webp.",
+          "size": "Ảnh lớn hơn {maxMb} MB. Hãy chọn ảnh nhỏ hơn."
+        }
+      },
+      "shape": {
+        "style": "Kiểu vest",
+        "lapelStyle": "Kiểu ve",
+        "fit": "Phom",
+        "noLapel": "Cổ trụ là cổ đứng, không có ve.",
+        "styles": {
+          "classic": "Cổ điển",
+          "italian": "Vest Ý",
+          "double-breasted": "Hai hàng khuy",
+          "mandarin": "Cổ trụ",
+          "long": "Vest dài"
+        },
+        "lapelStyles": {
+          "notch": "Ve chữ K",
+          "peak": "Ve nhọn",
+          "shawl": "Ve khăn"
+        },
+        "fits": {
+          "slim": "Ôm",
+          "regular": "Vừa",
+          "wide": "Rộng"
+        }
+      }
+    }
   }
 }

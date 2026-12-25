@@ -6,8 +6,8 @@ Quyết định sản phẩm cho Trình thiết kế 3D, chốt với người d
 
 ## Phạm vi
 
-- Chỉ hiện Trình thiết kế 3D khi có model đúng mẫu; sản phẩm khác dùng ảnh.
-- Desktop đủ mạnh thấy 3D ngay, không cần bấm. Mobile, máy yếu, mạng hạn chế và reduced motion xem ảnh trước, có nút "Xem 3D" (mục [Thời điểm tải](#thời-điểm-tải)).
+- Chỉ hiện Trình thiết kế 3D khi có model đúng mẫu; sản phẩm khác dùng ảnh. Tới khi có model đó, PDP của sản phẩm thuộc danh mục Bộ vest (slug `bo-vest`, kể cả danh mục con) hiện [Mô hình vest minh họa](#mô-hình-vest-minh-họa); túi, giày, sơ mi và sản phẩm khác chỉ có ảnh. Ngày 2026-12-25 người dùng đổi quyết định trước đó (mọi PDP đều hiện mô hình) sau khi thấy catalog thật có túi, giày, thắt lưng. Khi Backend trả `garmentType`, dùng trường đó thay cho slug danh mục.
+- Với sản phẩm vest, 3D là khung mặc định của gallery trên mọi máy có WebGL2, ảnh là phần phụ (nút "Xem ảnh" và thumbnail); máy không có WebGL2 chỉ thấy ảnh (mục [Thời điểm tải](#thời-điểm-tải)).
 - Danh mục, giỏ hàng, checkout, tài khoản và đơn hàng giữ tương tác DOM theo [DESIGN.md](../../../DESIGN.md).
 - Code đặt trong `products/_lib/components/detail/`.
 
@@ -33,11 +33,15 @@ Quyết định sản phẩm cho Trình thiết kế 3D, chốt với người d
 
 ## Thời điểm tải
 
-| Máy                                                                                    | Hành vi                                                                                                     |
-| -------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| Desktop ≥ 1024 px, pointer chính xác, gate `useCanRender3D` sẵn sàng                   | Ảnh hiện trước và là LCP; model tự tải khi trình duyệt rảnh rồi thay ảnh, không cần bấm                     |
-| Có WebGL2 nhưng là mobile/tablet, reduced motion, mạng tiết kiệm/2G hoặc phần cứng yếu | Giữ ảnh; nút "Xem 3D" tải model khi bấm. Tải trước **code** (không tải model) khi rảnh hoặc hover/focus nút |
-| Không có WebGL2                                                                        | Chỉ ảnh, không có nút "Xem 3D"                                                                              |
+Chốt lại với người dùng ngày 2026-12-25: 3D là khung mặc định, ảnh là phần phụ.
+
+| Máy             | Hành vi                                                                                                                                  |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Vest, có WebGL2 | Ảnh đầu render trong HTML và là LCP; sau hydrate, code 3D tải ở client và khung 3D phủ lên ảnh. Nút "Xem ảnh" và thumbnail chuyển về ảnh |
+| Không có WebGL2 | Chỉ ảnh, không có nút "Xem 3D"                                                                                                           |
+| Không phải vest | Chỉ ảnh, không có nút "Xem 3D" và không có bảng thiết kế                                                                                 |
+
+- Reduced motion vẫn mở 3D vì 3D không tự xoay; mobile, mạng tiết kiệm và máy yếu chưa có gate riêng. Khi có model thật nặng vài MB, xét lại hai nhóm này (gate `useCanRender3D` của ticket 75).
 
 - Tự tải không được làm chậm LCP hay chặn thao tác mua.
 - Lần mở đầu có trạng thái chờ; lỗi có thử lại và quay về ảnh.
@@ -64,6 +68,20 @@ Quyết định sản phẩm cho Trình thiết kế 3D, chốt với người d
 ## Prototype kỹ thuật
 
 Prototype Trình xem 3D (tên cũ của Trình thiết kế 3D, [ticket 73](../../supporting/plan/tasks/done/73-pdp-3d-viewer-prototype/spec.md)) đạt mọi tiêu chí cơ chế bằng model mẫu và giữ stack R3F + three, gọi `GLTFLoader` trực tiếp thay cho `useGLTF`. Prototype không chứng minh hình dáng, vải hay hiệu năng của Bộ vest thật.
+
+## Mô hình vest minh họa
+
+Bản hiện tại (`vestGeometry.ts`, `ProductViewer3D.tsx`): áo vest dựng bằng hình khối three.js trong code, không có file model, không cần mạng, không vướng quyền sử dụng. Gồm thân áo vai độn, ve có khuyết và viền, cổ sau, tay áo thon, hai cúc, nắp túi hông và túi ngực. Mặc định chỉ có áo, khoảng chữ V nhìn vào lót; có thể bật sơ mi trắng và cà vạt. Vải đổi theo Màu của Variant đang chọn, mặc định Màu minh họa đen; hoạ tiết và thớ vải là texture sinh trong code (`fabricTexture.ts`).
+
+- Chỉ hiện trên PDP của sản phẩm vest (xem trên), và luôn kèm dòng "Mô hình 3D minh họa — màu chưa đối chiếu mẫu vải thật".
+- Xoay bằng kéo ngang (kéo dọc vẫn cuộn trang trên điện thoại), phím mũi tên trên thanh xoay (`role="slider"`) hoặc hai nút xoay, cùng ba nút góc nhìn Trước / Cạnh / Sau; không tự xoay; gợi ý "Kéo để xoay" tắt sau lần kéo đầu hoặc khi bấm đóng.
+- Bảng "Thiết kế áo vest" (`VestDesigner.tsx`), chỉ hiện với sản phẩm vest trên máy có WebGL2. Desktop đặt bảng ngay dưới mô hình; điện thoại đặt bảng sau tên, giá và nút mua để quyết định mua vẫn ở ngay dưới ảnh. Bảng mở ở tab **Dáng áo**: Kiểu vest, Kiểu ve (chữ K, nhọn, khăn; tắt với Cổ trụ) và Phom (Ôm, Vừa, Rộng) theo [May đo](tailoring.md#kiểu-vest), mỗi lựa chọn kèm hình vẽ nét. Kiểu vest chỉ liệt kê kiểu thợ đã xác nhận (`OFFERED_VEST_STYLES` trong `vestDesign.ts`); chưa kiểu nào được xác nhận nên hiện chỉ có Cổ điển (mặc định) và nhóm Kiểu vest ẩn, URL có kiểu khác quay về Cổ điển. Chọn Hai hàng khuy khi đang ve chữ K thì chuyển sang ve nhọn. Mô hình đã dựng đủ năm kiểu (Vest Ý vai mềm, ve rộng; Hai hàng khuy 6 cúc, nẹp đè; Cổ trụ cổ đứng, 5 cúc, không ve; Vest dài thân tới giữa đùi, thu nhỏ cho vừa khung). Các tab còn lại: ve cùng vải hoặc màu tương phản (cổ trụ nhận màu này), màu lót, bốn kiểu cúc, sáu hoạ tiết (trơn, sọc chỉ, caro, ô cửa sổ, xương cá, tweed), chữ thêu trên lót (tối đa 12 ký tự), xem lót trong (cắt mặt trước) và kèm sơ mi, cà vạt. Màu ve và lót lấy từ Màu minh họa.
+- Thiết kế nằm trên URL (`style`, `lapelStyle`, `fit`, `lapel`, `lining`, `buttons`, `pattern`, `monogram`, `inside`, `shirt`; giá trị mặc định không ghi), nên nút chia sẻ cạnh nút mua (nút chia sẻ duy nhất của PDP) gửi kèm thiết kế. Giá trị lạ trên URL quay về mặc định.
+- Khách có thể tải ảnh vải của mình (.jpg, .png, .webp, tối đa 8 MB) để xem thử: ảnh chỉ đọc trong trình duyệt, không gửi đi, không lưu vào URL và mất khi tải lại trang.
+- Đây chỉ là xem trước: không phải tuỳ chọn đặt may, không gửi kèm đơn và không đổi giá; bảng ghi rõ điều này. Khi có dữ liệu tuỳ chọn may đo thật, bảng phải đọc từ dữ liệu đó thay cho danh sách cố định.
+- Viewer thử nạp model áo vest của Kiểu vest × Phom đang chọn tại `public/models/jacket-<style>-<fit>.glb` (`vestModel.ts`, tên theo brief asset). Có file thì model thay áo dựng bằng code: thiết kế áp lên mesh theo đúng tên trong brief asset (`jacket_body`, `jacket_sleeves`, `jacket_lapel`, `jacket_lining`, `jacket_buttons`, `shirt`); mesh ngoài các tên đó giữ vật liệu của file. Model được co và căn giữa theo chiều cao để vừa khung. Chưa có file, file lỗi hoặc đang tải thì vẫn hiện áo dựng bằng code, khách không thấy lỗi. Chữ thêu trên lót chưa hiện trên model, vì vị trí phụ thuộc model thật.
+- Ánh sáng studio dựng trong code (`Environment` với `Lightformer`), không tải HDR từ mạng.
+- Không phải Người mẫu 3D và không thay brief asset: khi có model thật, model đó thay mô hình này cho sản phẩm có model.
 
 ## Model Người mẫu 3D
 

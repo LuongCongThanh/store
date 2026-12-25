@@ -1,38 +1,46 @@
-// Hallmark redesign · design-system: DESIGN.md · scope: app page (functional, no enrichment)
-// Apple Design pass · §12 translucent chrome floating over content · §7 enters and leaves along the
-// same edge it belongs to · §14 reduced transparency / reduced motion
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
 
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ShoppingCart } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
+import { ProductPrice } from '@/app/[locale]/(shop)/products/_lib/components/detail/ProductPrice';
+import { VARIANT_SELECTOR_ID } from '@/app/[locale]/(shop)/products/_lib/components/detail/VariantSelector';
+import type { PickableAxes, PriceView } from '@/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection';
 import { Button } from '@/shared/components/Button';
 import { SPRING_SHEET } from '@/shared/styles/motion';
-import { formatCurrency } from '@/shared/utils/currency';
 
 interface MobileBuyBarProps {
   readonly productName: string;
-  readonly price: number;
-  readonly isPriceApproximate: boolean;
-  readonly canAdd: boolean;
-  readonly onAdd: () => void;
-  readonly onBuyNow: () => void;
-  /** The in-flow CTA block. The bar only exists while that block is off-screen — never both at once. */
+  readonly priceView: PriceView;
+  /** Every Variant axis has a value. */
+  readonly isComplete: boolean;
+  /** The axes the CTA names, e.g. "Choose a size". */
+  readonly pickableAxes: PickableAxes;
+  /** The in-flow buy block. The bar only exists while that block is off-screen — never both at once. */
   readonly anchorRef: React.RefObject<HTMLDivElement | null>;
 }
 
+/** Moves the reader back to the selector and puts focus on its first control, for keyboard and SR users. */
+function revealVariantSelector(prefersReducedMotion: boolean): void {
+  const selector = document.getElementById(VARIANT_SELECTOR_ID);
+  if (selector === null) return;
+  selector.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+  selector.querySelector<HTMLButtonElement>('button:not(:disabled)')?.focus({ preventScroll: true });
+}
+
 /**
- * On a phone the real buy controls sit a full screen below the fold once the user starts reading.
- * This is the same action re-offered as floating chrome, not a second competing CTA: it materialises
- * only while the in-flow block is out of view, and its labels are deliberately distinct from the
- * primary ones so screen-reader users never hear the same command twice.
+ * On a phone the buy block sits below the fold once the reader scrolls the gallery and description.
+ * The bar re-offers the price and the one useful next step: picking the Variant while one is missing.
+ * Once the Variant resolves there is nothing to do here until ordering opens (ticket 51), so the bar
+ * stays away instead of pinning a disabled button over the page.
  */
-export function MobileBuyBar({ productName, price, isPriceApproximate, canAdd, onAdd, onBuyNow, anchorRef }: MobileBuyBarProps): React.JSX.Element {
+export function MobileBuyBar({ productName, priceView, isComplete, pickableAxes, anchorRef }: MobileBuyBarProps): React.JSX.Element {
+  const t = useTranslations('product.detail');
   const prefersReducedMotion = useReducedMotion() ?? false;
   const [isAnchorVisible, setIsAnchorVisible] = useState(true);
-  // Only arm the bar after the anchor has been seen once, so it can't flash in on first paint.
+  // Chỉ bật thanh sau khi khối mua đã từng được thấy, để nó không loé lên ở lần paint đầu.
   const hasSeenAnchor = useRef(false);
 
   useEffect(() => {
@@ -57,28 +65,30 @@ export function MobileBuyBar({ productName, price, isPriceApproximate, canAdd, o
 
   return (
     <AnimatePresence>
-      {!isAnchorVisible && (
+      {isAnchorVisible || isComplete ? null : (
         <motion.div
           initial={prefersReducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0 }}
           animate={prefersReducedMotion ? { opacity: 1 } : { y: '0%', opacity: 1 }}
           exit={prefersReducedMotion ? { opacity: 0 } : { y: '100%', opacity: 0 }}
           transition={prefersReducedMotion ? { duration: 0.2, ease: 'easeOut' } : SPRING_SHEET}
-          className="bg-background/85 supports-[backdrop-filter]:bg-background/70 fixed inset-x-0 bottom-0 z-(--z-index-drawer) border-t border-white/40 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 lg:hidden"
+          className="bg-background/90 supports-[backdrop-filter]:bg-background/75 fixed inset-x-0 bottom-0 z-(--z-index-drawer) border-t pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 lg:hidden"
         >
           <div className="mx-auto flex max-w-7xl items-center gap-3 px-4 py-3">
             <div className="min-w-0 flex-1">
               <p className="text-muted-foreground line-clamp-1 text-xs font-medium">{productName}</p>
-              <p className="text-brand-600 text-lg font-bold tabular-nums">
-                {isPriceApproximate ? <span className="text-muted-foreground mr-1 text-xs font-normal">Từ</span> : null}
-                {formatCurrency(price)}
-              </p>
+              <ProductPrice view={priceView} size="sm" />
             </div>
 
-            <Button variant="outline" size="lg" className="size-12 shrink-0 p-0" onClick={onAdd} disabled={!canAdd} aria-label="Thêm nhanh vào giỏ">
-              <ShoppingCart className="size-5" />
-            </Button>
-            <Button variant="default" size="lg" className="h-12 shrink-0 px-6 font-semibold" onClick={onBuyNow} disabled={!canAdd}>
-              Mua ngay
+            <Button
+              type="button"
+              variant="default"
+              size="lg"
+              className="h-12 shrink-0 px-5 font-semibold"
+              onClick={() => {
+                revealVariantSelector(prefersReducedMotion);
+              }}
+            >
+              {t('chooseOptions', { axes: pickableAxes })}
             </Button>
           </div>
         </motion.div>
