@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "AC03-SHOT",
+  "title": "AC03-SHOT: footer screenshots before and after are pixel-identical at 768 and 1280 px (vi, en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-25T07:03:39.900Z"
+}

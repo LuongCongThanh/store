@@ -1,0 +1,4 @@
+## e2e/home.spec.ts
+test(`TC-FOOTER-001: every footer link is at least 44 by 44 px below 768 px (${locale})`, async ({ page }) => {
+test(`TC-FOOTER-002: footer links do not overlap and the page does not scroll sideways below 768 px (${locale})`, async ({ page }) => {
+test(`TC-FOOTER-003: Tab shows an uncut focus ring around the whole target of each footer link at 390 px (${locale})`, async ({ page }) => {

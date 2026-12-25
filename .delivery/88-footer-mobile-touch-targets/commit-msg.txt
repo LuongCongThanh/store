@@ -1,0 +1,7 @@
+fix: 88-footer-mobile-touch-targets enlarge footer link targets on phones
+
+- Below 768 px every footer link is at least 44 by 44 px and rows touch without overlapping
+  [AC01, AC02]
+- The focus ring follows the larger target [AC04]; the layout from 768 px up is unchanged [AC03]
+- Add E2E tests for target size, overlap, sideways scroll and the keyboard focus ring [AC05]
+- Add the ticket, its plan, report, delivery state and evidence, and link it in the plan index

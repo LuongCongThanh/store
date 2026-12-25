@@ -1,0 +1,263 @@
+diff --git a/docs/supporting/plan/README.md b/docs/supporting/plan/README.md
+index 2cfa9c0..69e740d 100644
+--- a/docs/supporting/plan/README.md
++++ b/docs/supporting/plan/README.md
+@@ -41,2 +41,3 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
+ | 87  | [Bật lại job CI production-browser](tasks/todo/87-resume-production-browser-ci/spec.md)                             | `todo`            | —                                                                                                                                                                                      |
++| 88  | [Tăng vùng bấm của link ở Footer trên điện thoại](tasks/todo/88-footer-mobile-touch-targets/spec.md)                | `in-progress`     | —                                                                                                                                                                                      |
+ 
+diff --git a/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/plan.md b/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/plan.md
+new file mode 100644
+index 0000000..7aa61e2
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/plan.md
+@@ -0,0 +1,28 @@
++# Plan 88: Tăng vùng bấm của link ở Footer trên điện thoại
++
++Branch: `feature/88-footer-mobile-touch-targets` (từ `dev`). Một PR, không breaking change. Bản cho CLI: `.delivery/tickets/88-footer-mobile-touch-targets/88-footer-mobile-touch-targets-plan.md`.
++
++## Phạm vi
++
++- `src/shared/components/Footer.tsx`: chỉ thêm class `max-md:` cho danh sách và link.
++- `e2e/home.spec.ts`: test đo bounding box, chồng lấn, cuộn ngang và focus ring.
++- `docs/supporting/plan/README.md`: dòng của ticket.
++- Không làm: nội dung, thứ tự, đích của link, message, cỡ chữ, màu, header và navigation; không sửa `Footer.test.tsx`.
++
++## Seams kiểm thử
++
++- E2E `e2e/home.spec.ts` trên trang chủ: TC-FOOTER-001 (kích thước), TC-FOOTER-002 (không chồng, không cuộn ngang), TC-FOOTER-003 (focus ring khi đi bằng Tab). jsdom không tính layout nên không có unit test mới.
++- `Footer.test.tsx` giữ nguyên và chạy lại.
++- Ảnh Footer trước và sau ở 768 px và 1280 px, so từng pixel.
++
++## Các bước
++
++1. [x] Chụp Footer trước khi sửa ở 768 px và 1280 px, `vi` và `en`.
++2. [x] Viết TC-FOOTER-001..003, thấy đỏ, sửa `Footer.tsx`, thấy xanh.
++3. [x] Chụp lại và so ảnh; kiểm trạng thái hai locale theo `fashion-storefront-ui-director` (Footer là nội dung tĩnh, không có loading, empty, error).
++4. [ ] Chạy gate: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm docs:check`, `pnpm build:ci`.
++
++## Rủi ro
++
++- Footer dùng chung cho mọi trang shop: thay đổi chỉ là class và chỉ dưới 768 px.
++- Footer cao thêm trên điện thoại vì mỗi link cao 44 px.
+diff --git a/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/report.md b/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/report.md
+new file mode 100644
+index 0000000..c70d0e2
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/report.md
+@@ -0,0 +1,48 @@
++# Report 88
++
++- **PR:**
++- **Ngày merge:**
++
++## Đã làm
++
++- `src/shared/components/Footer.tsx`: dưới 768 px, mỗi link là hộp `inline-flex` cao và rộng tối thiểu 44 px, chữ căn giữa theo chiều dọc, mép trái giữ nguyên. Các dòng nằm kề nhau, không chồng. Focus ring bao theo hộp mới.
++- `e2e/home.spec.ts`: TC-FOOTER-001 (kích thước), TC-FOOTER-002 (không chồng, không cuộn ngang), TC-FOOTER-003 (focus ring khi đi bằng Tab), mỗi test chạy ở `vi` và `en`.
++- `docs/supporting/plan/README.md`: dòng của ticket.
++
++## Lệch so với spec và rủi ro còn lại
++
++- Branch là `feature/88-footer-mobile-touch-targets`, spec ghi `fix/88-footer-mobile-touch-targets`; giữ branch có sẵn.
++- Footer trên điện thoại cao hơn vì mỗi link cao 44 px.
++- Có sẵn từ trước: trang chủ `en` ở đúng 768 px cuộn ngang 1 px, cả trước và sau khi sửa. Ngoài phạm vi vì AC chỉ xét 390 px và 767 px.
++- Job CI production browser đang tạm tắt ([ticket 87](../87-resume-production-browser-ci/spec.md)), nên CI không chạy test E2E này.
++
++## Test cũ đã chạm
++
++Không có. `src/shared/components/Footer.test.tsx` giữ nguyên.
++
++## Kiểm tra
++
++- E2E `e2e/home.spec.ts` trên Chromium, 1 worker: 10/10. Trước khi sửa code, TC-FOOTER-001 và TC-FOOTER-003 đỏ (link cao 18 px). TC-FOOTER-002 xanh sẵn, và đỏ khi thử cách làm sai là thêm padding trên link inline.
++- `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm docs:check`, `pnpm build:ci`: xanh. Kết quả gate: `.delivery/88-footer-mobile-touch-targets/logs/gate/verify/summary.md`.
++
++## Acceptance criteria: chạy tay
++
++Kích thước nhỏ nhất của link ở Footer (rộng × cao, px):
++
++| Viewport | Trước `vi` | Sau `vi` | Trước `en` | Sau `en` |
++| -------- | ---------- | -------- | ---------- | -------- |
++| 390 px   | 47 × 18    | 47 × 44  | 39 × 18    | 44 × 44  |
++| 767 px   | 47 × 18    | 47 × 44  | 39 × 18    | 44 × 44  |
++
++Ảnh Footer trước và sau ở 768 px và 1280 px giống nhau từng pixel (0 pixel khác, số liệu ở `evidence/88-footer-mobile-touch-targets/screenshots/pixel-diff.json`). Phần nội dung trên Footer và nút devtools được ẩn khi chụp để ảnh ổn định.
++
++| Viewport      | Trước                                                                                                     | Sau                                                                                                    |
++| ------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
++| 768 px, `vi`  | ![Trước](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/before-footer-vi-768.png)  | ![Sau](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/after-footer-vi-768.png)  |
++| 768 px, `en`  | ![Trước](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/before-footer-en-768.png)  | ![Sau](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/after-footer-en-768.png)  |
++| 1280 px, `vi` | ![Trước](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/before-footer-vi-1280.png) | ![Sau](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/after-footer-vi-1280.png) |
++| 1280 px, `en` | ![Trước](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/before-footer-en-1280.png) | ![Sau](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/after-footer-en-1280.png) |
++
++Focus ring ở 390 px sau khi bấm Tab: [`vi`](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/after-footer-vi-390-focus.png), [`en`](../../../../../../evidence/88-footer-mobile-touch-targets/screenshots/after-footer-en-390-focus.png).
++
++Bằng chứng: `evidence/88-footer-mobile-touch-targets/INDEX.md`.
+diff --git a/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md b/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md
+new file mode 100644
+index 0000000..e6bf293
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md
+@@ -0,0 +1,51 @@
++---
++status: in-progress
++blocked-by: []
++pr:
++kind: ui
++approved:
++  files: []
++  commands: []
++retro-turns:
++allow-test-changes: false
++---
++
++# Spec 88: Tăng vùng bấm của link ở Footer trên điện thoại
++
++Branch: `fix/88-footer-mobile-touch-targets`
++
++Cross-repo blocked by: —
++
++## Problem Statement
++
++Trên điện thoại, các link ở Footer quá nhỏ và khó bấm. Trong [`Footer.tsx`](../../../../../../src/shared/components/Footer.tsx), mỗi link là một phần tử inline cỡ `text-sm`, không có padding hay chiều cao tối thiểu, nên vùng bấm chỉ bằng dòng chữ. [`DESIGN.md`](../../../../../../DESIGN.md) yêu cầu mobile ưu tiên target size.
++
++## Solution
++
++Sửa class trong `src/shared/components/Footer.tsx`, chỉ cho viewport dưới `md` (< 768 px, ví dụ bằng `max-md:`):
++
++- Mỗi link có vùng bấm tối thiểu 44 × 44 px (CSS px). Vùng bấm thuộc chính thẻ `a`, chữ căn giữa theo chiều dọc, mép trái của chữ giữ nguyên.
++- Vùng bấm của hai link không chồng lên nhau. Được chỉnh khoảng cách giữa các dòng ở viewport này.
++- Focus ring bao theo vùng bấm mới.
++
++Từ 768 px trở lên giữ nguyên giao diện.
++
++Ngoài phạm vi:
++
++- Nội dung, thứ tự, đích đến của link và message `vi`/`en`.
++- Cỡ chữ, màu, phần statement và dòng copyright.
++- Vùng bấm của link ở header, navigation hay nơi khác.
++
++Thêm test E2E trong `e2e/home.spec.ts`: ở viewport 390 px, đo bounding box của mọi link trong `footer nav`. jsdom không tính layout, nên unit test không đo được kích thước.
++
++## Acceptance criteria
++
++- [ ] Ở viewport rộng 390 px và 767 px, cả `vi` và `en`, mọi link trong Footer có bounding box rộng ≥ 44 px và cao ≥ 44 px.
++- [ ] Ở cùng các viewport đó, không có hai bounding box nào chồng lên nhau và trang không cuộn ngang.
++- [ ] Ở 768 px và 1280 px, ảnh chụp Footer trước và sau giống nhau; ảnh ghi trong report.
++- [ ] Điều hướng bằng bàn phím ở 390 px: focus ring hiện đầy đủ quanh từng link.
++- [ ] Test E2E mới xanh; `src/shared/components/Footer.test.tsx` xanh mà không sửa.
++- [ ] Ticket có link trong `docs/supporting/plan/README.md`.
++- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm docs:check`, `pnpm build` xanh.
++
++## Comments
+diff --git a/e2e/home.spec.ts b/e2e/home.spec.ts
+index 2ea5f35..b92fd36 100644
+--- a/e2e/home.spec.ts
++++ b/e2e/home.spec.ts
+@@ -1,2 +1,3 @@
+ import { expect, test } from '@playwright/test';
++import type { Locator, Page } from '@playwright/test';
+ 
+@@ -36 +37,87 @@ test.describe('Homepage smoke', () => {
+ });
++
++test.describe('Footer on a phone', () => {
++  const MIN_TARGET_PX = 44;
++  const RING_PX = 2;
++  const MOBILE_WIDTHS = [390, 767] as const;
++
++  const footerLinks = (page: Page) => page.getByRole('contentinfo').getByRole('navigation').getByRole('link');
++
++  async function linkBoxes(page: Page) {
++    const links = footerLinks(page);
++    await expect(links.first()).toBeVisible();
++
++    return links.evaluateAll((elements) =>
++      elements.map((element) => {
++        const { left, right, top, bottom, width, height } = element.getBoundingClientRect();
++        return { name: element.textContent, left, right, top, bottom, width, height };
++      }),
++    );
++  }
++
++  /** The sides on which the viewport or a clipping ancestor cuts off the `ring` px drawn around the element. */
++  function clippedRingSides(link: Locator, ring: number) {
++    return link.evaluate((element, ringWidth) => {
++      const box = element.getBoundingClientRect();
++      const clips = [{ left: 0, top: 0, right: document.documentElement.clientWidth, bottom: window.innerHeight }];
++      for (let parent = element.parentElement; parent && parent !== document.body; parent = parent.parentElement) {
++        if (getComputedStyle(parent).overflow !== 'visible') clips.push(parent.getBoundingClientRect());
++      }
++
++      return clips.flatMap((clip) => [
++        ...(box.left - ringWidth < clip.left ? ['left'] : []),
++        ...(box.top - ringWidth < clip.top ? ['top'] : []),
++        ...(box.right + ringWidth > clip.right ? ['right'] : []),
++        ...(box.bottom + ringWidth > clip.bottom ? ['bottom'] : []),
++      ]);
++    }, ring);
++  }
++
++  for (const locale of ['vi', 'en'] as const) {
++    test(`TC-FOOTER-001: every footer link is at least 44 by 44 px below 768 px (${locale})`, async ({ page }) => {
++      await page.goto(`/${locale}/home`);
++
++      for (const width of MOBILE_WIDTHS) {
++        await page.setViewportSize({ width, height: 844 });
++        const boxes = await linkBoxes(page);
++        const tooSmall = boxes.filter((box) => box.width < MIN_TARGET_PX || box.height < MIN_TARGET_PX);
++        expect(tooSmall, `links under 44 px at ${String(width)} px`).toEqual([]);
++      }
++    });
++
++    test(`TC-FOOTER-002: footer links do not overlap and the page does not scroll sideways below 768 px (${locale})`, async ({ page }) => {
++      await page.goto(`/${locale}/home`);
++
++      for (const width of MOBILE_WIDTHS) {
++        await page.setViewportSize({ width, height: 844 });
++        const boxes = await linkBoxes(page);
++        const overlaps = boxes.flatMap((a, index) =>
++          boxes
++            .slice(index + 1)
++            .filter((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
++            .map((b) => `${a.name} / ${b.name}`),
++        );
++        expect(overlaps, `overlapping links at ${String(width)} px`).toEqual([]);
++
++        const sideways = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
++        expect(sideways, `horizontal overflow at ${String(width)} px`).toBe(0);
++      }
++    });
++
++    test(`TC-FOOTER-003: Tab shows an uncut focus ring around the whole target of each footer link at 390 px (${locale})`, async ({ page }) => {
++      await page.setViewportSize({ width: 390, height: 844 });
++      await page.goto(`/${locale}/home`);
++      const links = footerLinks(page);
++      await links.first().focus();
++      await page.keyboard.press('Shift+Tab');
++
++      for (const link of await links.all()) {
++        await page.keyboard.press('Tab');
++        await expect(link).toBeFocused();
++        await expect(link).toHaveCSS('box-shadow', new RegExp(`0px 0px 0px ${String(RING_PX)}px`));
++        expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
++        expect(await clippedRingSides(link, RING_PX)).toEqual([]);
++      }
++    });
++  }
++});
+diff --git a/src/shared/components/Footer.tsx b/src/shared/components/Footer.tsx
+index ff261cc..6c8b824 100644
+--- a/src/shared/components/Footer.tsx
++++ b/src/shared/components/Footer.tsx
+@@ -60,3 +60,3 @@ export function Footer() {
+               <h3 className="text-xs font-semibold tracking-wide text-white/50 uppercase">{group.heading}</h3>
+-              <ul className="mt-3 space-y-2 text-sm">
++              <ul className="mt-3 space-y-2 text-sm max-md:mt-1 max-md:space-y-0">
+                 {group.links.map((link) => (
+@@ -65,3 +65,3 @@ export function Footer() {
+                       href={link.href}
+-                      className="rounded text-white/80 transition-colors duration-(--duration-fast) outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70"
++                      className="rounded text-white/80 transition-colors duration-(--duration-fast) outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center"
+                     >

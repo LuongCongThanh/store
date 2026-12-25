@@ -1,0 +1,122 @@
+[
+  {
+    "locale": "en",
+    "width": 320,
+    "minWidth": 44,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 68
+  },
+  {
+    "locale": "en",
+    "width": 375,
+    "minWidth": 44,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 13
+  },
+  {
+    "locale": "en",
+    "width": 390,
+    "minWidth": 44,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "en",
+    "width": 414,
+    "minWidth": 44,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "en",
+    "width": 767,
+    "minWidth": 44,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "en",
+    "width": 1440,
+    "minWidth": 39,
+    "minHeight": 18,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "vi",
+    "width": 320,
+    "minWidth": 47,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 68
+  },
+  {
+    "locale": "vi",
+    "width": 375,
+    "minWidth": 47,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 13
+  },
+  {
+    "locale": "vi",
+    "width": 390,
+    "minWidth": 47,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "vi",
+    "width": 414,
+    "minWidth": 47,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "vi",
+    "width": 767,
+    "minWidth": 47,
+    "minHeight": 44,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  },
+  {
+    "locale": "vi",
+    "width": 1440,
+    "minWidth": 47,
+    "minHeight": 18,
+    "overlaps": 0,
+    "textLeftOffset": 0,
+    "textCenterOffset": 0,
+    "horizontalOverflow": 0
+  }
+]

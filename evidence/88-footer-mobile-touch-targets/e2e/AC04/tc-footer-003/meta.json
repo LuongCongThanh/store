@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-FOOTER-003",
+  "title": "TC-FOOTER-003: Tab shows an uncut focus ring around the whole target of each footer link at 390 px (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1,
+  "files": [],
+  "collectedAt": "2026-12-25T07:03:39.900Z"
+}

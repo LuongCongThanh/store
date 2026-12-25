@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-FOOTER-001",
+  "title": "TC-FOOTER-001: every footer link is at least 44 by 44 px below 768 px (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.7,
+  "files": [],
+  "collectedAt": "2026-12-25T07:03:39.900Z"
+}

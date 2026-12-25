@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {
+      "title": "AC03-SHOT: footer screenshots before and after are pixel-identical at 768 and 1280 px (vi, en)",
+      "status": "passed"
+    }
+  ]
+}

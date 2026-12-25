@@ -1,0 +1,500 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node/bin/node",
+      "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/node_modules/@playwright/test/cli.js",
+      "test",
+      "e2e/home.spec.ts",
+      "--project=chromium",
+      "--reporter=list,json"
+    ],
+    "configFile": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/playwright.config.ts",
+    "rootDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": true,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/e2e",
+        "testIgnore": ["**/production/**", "**/real-backend/**"],
+        "testMatch": ["**/*.spec.ts"],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "firefox",
+        "name": "firefox",
+        "testDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/e2e",
+        "testIgnore": ["**/production/**", "**/real-backend/**"],
+        "testMatch": ["**/*.spec.ts"],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/e2e",
+        "testIgnore": ["**/production/**", "**/real-backend/**"],
+        "testMatch": ["**/*.spec.ts"],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/test-results",
+        "repeatEach": 1,
+        "retries": 2,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/e2e",
+        "snapshotDir": "/home/thanhluongcong/.local/share/auto-dev/worker/worktrees/fe-ecommerce-nike-style-39025c/88-footer-mobile-touch-targets/e2e",
+        "testIgnore": ["**/production/**", "**/real-backend/**"],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 30000,
+        "use": {
+          "trace": "on-first-retry",
+          "screenshot": "only-on-failure",
+          "video": "retain-on-failure",
+          "baseURL": "http://127.0.0.1:21000",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [["list"], ["json"]],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "home.spec.ts",
+      "file": "home.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Homepage smoke",
+          "file": "home.spec.ts",
+          "line": 4,
+          "column": 6,
+          "specs": [
+            {
+              "title": "renders the opening, both ways in, and the footer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1251,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:34.732Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-3196357dcd8dfdce7458",
+              "file": "home.spec.ts",
+              "line": 5,
+              "column": 3
+            },
+            {
+              "title": "\"Khám phá may đo\" scrolls to the tailoring process with the keyboard",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1308,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:36.077Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-089b81744dbad3be7b02",
+              "file": "home.spec.ts",
+              "line": 14,
+              "column": 3
+            },
+            {
+              "title": "\"Mua hàng có sẵn\" navigates to the product listing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3549,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:37.400Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-b270e4d7937484901749",
+              "file": "home.spec.ts",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "header navigation reaches the product listing",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1283,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:40.960Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-3378c61765fa5360b6e9",
+              "file": "home.spec.ts",
+              "line": 31,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Footer on a phone",
+          "file": "home.spec.ts",
+          "line": 39,
+          "column": 6,
+          "specs": [
+            {
+              "title": "TC-FOOTER-001: every footer link is at least 44 by 44 px below 768 px (vi)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 681,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:42.251Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-7649c01b3eb741e97925",
+              "file": "home.spec.ts",
+              "line": 77,
+              "column": 5
+            },
+            {
+              "title": "TC-FOOTER-002: footer links do not overlap and the page does not scroll sideways below 768 px (vi)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 799,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:42.939Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-b0d686bbcf6881e1912e",
+              "file": "home.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "TC-FOOTER-003: Tab shows an uncut focus ring around the whole target of each footer link at 390 px (vi)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1032,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:43.746Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-62e9dc4fcf3ecb06b641",
+              "file": "home.spec.ts",
+              "line": 107,
+              "column": 5
+            },
+            {
+              "title": "TC-FOOTER-001: every footer link is at least 44 by 44 px below 768 px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 667,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:44.786Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-7ddcf7c2fc7a28d56d52",
+              "file": "home.spec.ts",
+              "line": 77,
+              "column": 5
+            },
+            {
+              "title": "TC-FOOTER-002: footer links do not overlap and the page does not scroll sideways below 768 px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 687,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:45.463Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-5a69b4fa109e3072463c",
+              "file": "home.spec.ts",
+              "line": 88,
+              "column": 5
+            },
+            {
+              "title": "TC-FOOTER-003: Tab shows an uncut focus ring around the whole target of each footer link at 390 px (en)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 30000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1041,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-25T06:53:46.159Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "d318381359a9b96acb1e-afa70841b0b6ddbbaeb9",
+              "file": "home.spec.ts",
+              "line": 107,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-25T06:53:30.173Z",
+    "duration": 17165.403000000002,
+    "expected": 10,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,19 @@
+diff --git a/src/shared/components/Footer.tsx b/src/shared/components/Footer.tsx
+index ff261cc..6c8b824 100644
+--- a/src/shared/components/Footer.tsx
++++ b/src/shared/components/Footer.tsx
+@@ -58,12 +58,12 @@ export function Footer() {
+           {groups.map((group) => (
+             <div key={group.heading}>
+               <h3 className="text-xs font-semibold tracking-wide text-white/50 uppercase">{group.heading}</h3>
+-              <ul className="mt-3 space-y-2 text-sm">
++              <ul className="mt-3 space-y-2 text-sm max-md:mt-1 max-md:space-y-0">
+                 {group.links.map((link) => (
+                   <li key={link.href}>
+                     <Link
+                       href={link.href}
+-                      className="rounded text-white/80 transition-colors duration-(--duration-fast) outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70"
++                      className="rounded text-white/80 transition-colors duration-(--duration-fast) outline-none hover:text-white focus-visible:ring-2 focus-visible:ring-white/70 max-md:inline-flex max-md:min-h-11 max-md:min-w-11 max-md:items-center"
+                     >
+                       {link.label}
+                     </Link>

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "footer-vi-768.png",
+    "change": {
+      "before": "768x574",
+      "after": "768x574",
+      "count": 0,
+      "max": 0
+    },
+    "control": {
+      "before": "768x574",
+      "after": "768x574",
+      "count": 0,
+      "max": 0
+    }
+  },
+  {
+    "file": "footer-en-768.png",
+    "change": {
+      "before": "768x574",
+      "after": "768x574",
+      "count": 0,
+      "max": 0
+    },
+    "control": {
+      "before": "768x574",
+      "after": "768x574",
+      "count": 0,
+      "max": 0
+    }
+  },
+  {
+    "file": "footer-vi-1280.png",
+    "change": {
+      "before": "1280x574",
+      "after": "1280x574",
+      "count": 0,
+      "max": 0
+    },
+    "control": {
+      "before": "1280x574",
+      "after": "1280x574",
+      "count": 0,
+      "max": 0
+    }
+  },
+  {
+    "file": "footer-en-1280.png",
+    "change": {
+      "before": "1280x574",
+      "after": "1280x574",
+      "count": 0,
+      "max": 0
+    },
+    "control": {
+      "before": "1280x574",
+      "after": "1280x574",
+      "count": 0,
+      "max": 0
+    }
+  }
+]
