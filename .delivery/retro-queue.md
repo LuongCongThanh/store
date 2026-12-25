@@ -1,3 +1,4 @@
 - 61-mutation-toast-i18n (2026-12-24, full, 1 slices): plan/test-design cap và e2e-required conflict; review thiếu test 3 hook → docs/supporting/delivery/retro/tickets/2026-12-24-61-mutation-toast-i18n.md
 - 83-category-english-names (2026-12-24, full, 2 slices): E2E biên dịch nguội với nhiều worker; docs:check quét test-results → docs/supporting/delivery/retro/tickets/2026-12-24-83-category-english-names.md
 - 86-api-contract-bump (2026-12-24, full, 2 slices): E2E flaky với 4 worker; gate thiếu format:check → docs/supporting/delivery/retro/tickets/2026-12-24-86-api-contract-bump.md
+- 88-footer-mobile-touch-targets (2026-12-25, full, 1 slices): ảnh so sánh lệch do trang còn tải; report vượt cap; pnpm dev ghim cổng 3000 → docs/supporting/delivery/retro/tickets/2026-12-25-88-footer-mobile-touch-targets.md

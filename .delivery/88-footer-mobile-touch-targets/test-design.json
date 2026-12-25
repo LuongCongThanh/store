@@ -1,0 +1,65 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": ["boundary-value"],
+    "techniqueChecks": {
+      "boundary-value": [
+        {
+          "variable": "viewport width",
+          "points": ["390", "767 (max)", "768 (max+1, AC03)"]
+        }
+      ]
+    },
+    "cases": ["Mọi link trong Footer rộng và cao ít nhất 44 px ở 390 và 767 px, vi và en"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Không cặp link nào chồng nhau và trang không cuộn ngang ở 390 và 767 px"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Ảnh Footer trước và sau giống nhau ở 768 và 1280 px"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Tab qua từng link ở 390 px: ring bao trọn vùng bấm và không bị cắt"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Test E2E mới xanh, Footer.test.tsx xanh và không đổi"]
+  },
+  {
+    "id": "AC06",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["docs:check thấy link của ticket trong chỉ mục"]
+  },
+  {
+    "id": "AC07",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Các lệnh của gate xanh"]
+  }
+]

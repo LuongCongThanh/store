@@ -1,0 +1,12 @@
+{
+  "TC-FOOTER-001": "AC01",
+  "TC-FOOTER-002": "AC02",
+  "AC03-SHOT": "AC03",
+  "TC-FOOTER-003": "AC04",
+  "step:tests": "AC05",
+  "step:e2e": "AC05",
+  "step:script:docs": "AC06",
+  "step:lint": "AC07",
+  "step:typecheck": "AC07",
+  "step:script:build": "AC07"
+}

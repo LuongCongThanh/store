@@ -1,0 +1,133 @@
+{
+  "key": "88-footer-mobile-touch-targets",
+  "url": "docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md",
+  "title": "Tăng vùng bấm của link ở Footer trên điện thoại",
+  "type": "story",
+  "phase": "publish",
+  "mode": "full",
+  "branch": "feature/88-footer-mobile-touch-targets",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "gates": {
+    "g1": "2026-12-25",
+    "g2": "2026-12-25"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-25T06:48:39Z",
+      "handoff": {
+        "decisions": [
+          "Chỉ biến thể max-md: trên danh sách và link"
+        ],
+        "forNext": [
+          "không có"
+        ]
+      }
+    }
+  ],
+  "currentSlice": "S1",
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md",
+      "version": "cccf434791db",
+      "snapshot": ".delivery/88-footer-mobile-touch-targets/sources/ticket-cccf434791db.md",
+      "sha256": "cccf434791db551ed5487a120f304de5b41cc13a31328789fb9fc3704c96b1fd",
+      "fetchedAt": "2026-12-25T06:48:13.000Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "8ce010c1866d03602b11ef112f3322e71f585c39",
+      "date": "2026-12-25T13:59:03+07:00"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "01a2abf2-9199-7560-b303-bd90135ee5c0",
+      "agent": "claude",
+      "since": "2026-12-25T06:48:39.370Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-25T06:48:39.370Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-25T06:48:39.373Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-25T06:48:39.380Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-25T06:53:18.425Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-25T06:58:06.813Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-25T06:58:06.987Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-25T06:58:07.029Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-25T06:59:03.559Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-25T06:59:03.559Z",
+    "reason": "current ticket commit created"
+  },
+  "next": "finish saved delivery target",
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 8,
+    "fixRounds": 0,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "6af613945992148379be1e038173cc4c1fcb1e90",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-25-88-footer-mobile-touch-targets.md"
+}

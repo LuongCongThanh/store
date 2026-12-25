@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-FOOTER-002",
+  "title": "TC-FOOTER-002: footer links do not overlap and the page does not scroll sideways below 768 px (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.7,
+  "files": [],
+  "collectedAt": "2026-12-25T06:58:05.964Z"
+}
