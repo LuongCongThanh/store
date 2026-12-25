@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                       |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [86-api-contract-bump](../../../docs/supporting/plan/tasks/todo/86-api-contract-bump/spec.md) — Nâng API Contract lên openapi-v0.24.0 |
+| Ticket  | [86-api-contract-bump](../../../docs/supporting/plan/tasks/done/86-api-contract-bump/spec.md) — Nâng API Contract lên openapi-v0.24.0 |
 | Code    | `chore/86-api-contract-bump` — commits: `git log --oneline --grep "86-api-contract-bump"`                                             |
 | Date    | 2026-12-24                                                                                                                            |
 | Mode    | full (slices S1, S2)                                                                                                                  |

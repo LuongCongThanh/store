@@ -1,7 +1,7 @@
 # Report 86
 
 - **PR:** #280
-- **Ngày merge:**
+- **Ngày merge:** 2026-12-25
 
 ## Đã làm
 

@@ -14,7 +14,7 @@ allow-test-changes: false
 
 Branch: `feature/53-order-history-cancel`
 
-Cross-repo blocked by: — (be-demo task 30 đã `done`; pin Contract Version từ `openapi-v0.19.0` trở lên, [86](../86-api-contract-bump/spec.md) pin `openapi-v0.22.2`)
+Cross-repo blocked by: — (be-demo task 30 đã `done`; pin Contract Version từ `openapi-v0.19.0` trở lên, [86](../../done/86-api-contract-bump/spec.md) pin `openapi-v0.24.0`)
 
 Work Item: `P2-ORD-SF` trong Phase 2 (workspace `docs/business-implementation/phases/phase-2.md`). Hành trình: J7 trong critical journeys (workspace `docs/testing/critical-journeys.md`).
 
