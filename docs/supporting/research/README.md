@@ -23,6 +23,16 @@ Mỗi file mở đầu bằng ba dòng: **Ngày khảo sát**, **Trạng thái**
 | [threejs-learning-guide.md](3d/threejs-learning-guide.md) | Học Three.js và R3F từ đầu, nối tới scene trang chủ                                                | 2026-12-04 |
 | [agent-skills.md](3d/agent-skills.md)                     | Skill hỗ trợ agent khi làm giao diện 3D                                                            | 2026-12-03 |
 
+## Bộ vest 3D và Ảnh 360° (`suit-3d/`)
+
+| File                                                     | Nội dung                                                                  | Ngày       |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- | ---------- |
+| [README.md](suit-3d/README.md)                           | Kết luận, vai trò của khung 3D và Ảnh 360°, phạm vi thử đầu và các bước   | 2026-12-25 |
+| [photo-360-capture.md](suit-3d/photo-360-capture.md)     | Chụp Bộ vest đen: số khung hình, thiết bị, ánh sáng, checklist, xử lý ảnh | 2026-12-25 |
+| [photo-360-web.md](suit-3d/photo-360-web.md)             | Đưa Ảnh 360° lên trang chi tiết: dung lượng, cách tải, thao tác, lưu trữ  | 2026-12-25 |
+| [real-suit-model.md](suit-3d/real-suit-model.md)         | So các cách có model 3D giống Bộ vest thật                                | 2026-12-25 |
+| [trial-image-sources.md](suit-3d/trial-image-sources.md) | Hình tạm có giấy phép để thử trình xem Ảnh 360°                           | 2026-12-25 |
+
 ## Atelier và May đo (`atelier/`)
 
 | File                                               | Nội dung                                                                                         | Ngày       |
