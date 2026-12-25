@@ -61,6 +61,11 @@ _Tránh_: ma-nơ-canh, avatar (trong văn bản tiếng Việt)
 Khung 3D trên trang chi tiết sản phẩm, nơi người mua chọn lựa chọn của Bộ vest và thấy Người mẫu 3D mặc bộ đó đổi theo, cho xoay và zoom để xem tổng thể trước khi yêu cầu tư vấn. Khác scene vải theo scroll ở trang chủ và các trang nội dung.
 _Tránh_: Trình xem 3D (tên cũ), viewer, configurator (khi nói về khung 3D của cửa hàng)
 
+**Ảnh 360°**
+
+Bộ ảnh chụp một mẫu thật từ nhiều góc cách đều quanh một vòng, cho người mua kéo để xem mẫu từ mọi phía. Là ảnh của đúng mẫu đã chụp nên không đổi theo lựa chọn, khác Trình thiết kế 3D.
+_Tránh_: ảnh 3D, spin, video xoay
+
 **Màu minh họa**
 
 Màu dùng để người mua tham khảo thiết kế khi chưa có mẫu vải thật được đối chiếu. Không đại diện cho một vải cửa hàng xác nhận có thể cung cấp.

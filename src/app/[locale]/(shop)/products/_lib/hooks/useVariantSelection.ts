@@ -55,8 +55,9 @@ function toPriceView(variant: ProductVariant | undefined, isFrom: boolean): Pric
 /**
  * PDP Variant choice: every Variant is one size × one color (BR-CAT-02), so a Variant resolves once
  * both axes are picked. An axis with a single value is pre-selected. Images follow the chosen color
- * (BR-CAT-05); a color without images falls back to all of the Product's images. Sizes that have no
- * Variant in the chosen color are reported so the selector can disable them and say why.
+ * (BR-CAT-05): its own images with the shared ones (`colorId: null`), primary first. No chosen color,
+ * or a color with neither, shows all of the Product's images. Sizes that have no Variant in the chosen
+ * color are reported so the selector can disable them and say why.
  */
 export function useVariantSelection(product: ProductDetail) {
   const colors: ColorOption[] = distinctById(product.variants.map((v) => v.color));
@@ -71,7 +72,8 @@ export function useVariantSelection(product: ProductDetail) {
   const variantsInColor = colorCode === undefined ? product.variants : product.variants.filter((v) => v.color.code === colorCode);
   const availableSizeCodes: ReadonlySet<string> = new Set(variantsInColor.map((v) => v.size.code));
 
-  const colorImages = selectedColor === undefined ? [] : product.images.filter((image) => image.colorId === selectedColor.id);
+  const colorImages =
+    selectedColor === undefined ? [] : product.images.filter((image) => image.colorId === selectedColor.id || image.colorId === null);
   const shown = colorImages.length > 0 ? colorImages : product.images;
   const images: GalleryImage[] =
     shown.length > 0

@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-IMG-005",
+  "title": "[TC-IMG-005] a chosen color without its own images and no shared image falls back to every image",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-24T11:02:53.723Z"
+}

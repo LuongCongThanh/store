@@ -86,11 +86,12 @@ export interface ProductVariant {
   readonly color: ColorOption;
 }
 
-/** Images belong to a Color (BR-CAT-05); only images with a public URL are kept. */
+/** Images belong to a Color or to the whole Product (BR-CAT-05); only images with a public URL are kept. */
 export interface ProductImage {
   readonly id: string;
   readonly url: string;
-  readonly colorId: string;
+  /** The Color the image shows; `null` is a shared image, shown with every Color. */
+  readonly colorId: string | null;
   readonly isPrimary: boolean;
   readonly altText: string | null;
 }

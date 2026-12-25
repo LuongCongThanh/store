@@ -1,0 +1,368 @@
+{
+  "numTotalTestSuites": 10,
+  "numPassedTestSuites": 10,
+  "numFailedTestSuites": 0,
+  "numPendingTestSuites": 0,
+  "numTotalTests": 31,
+  "numPassedTests": 31,
+  "numFailedTests": 0,
+  "numPendingTests": 0,
+  "numTodoTests": 0,
+  "snapshot": {
+    "added": 0,
+    "failure": false,
+    "filesAdded": 0,
+    "filesRemoved": 0,
+    "filesRemovedList": [],
+    "filesUnmatched": 0,
+    "filesUpdated": 0,
+    "matched": 0,
+    "total": 0,
+    "unchecked": 0,
+    "uncheckedKeysByFile": [],
+    "unmatched": 0,
+    "updated": 0,
+    "didUpdate": false
+  },
+  "startTime": 1798110060607,
+  "success": true,
+  "testResults": [
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["backend client: auth header"],
+          "fullName": "backend client: auth header sends a Bearer token when the session has one, and no header when it has none",
+          "status": "passed",
+          "title": "sends a Bearer token when the session has one, and no header when it has none",
+          "duration": 18.130499999999984,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 refreshes once and retries once with the new token",
+          "status": "passed",
+          "title": "refreshes once and retries once with the new token",
+          "duration": 4.946700000000078,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 shares one refresh between three concurrent 401s and retries all three",
+          "status": "passed",
+          "title": "shares one refresh between three concurrent 401s and retries all three",
+          "duration": 6.024699999999939,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 throws UNAUTHENTICATED when the retry is still 401, without a second refresh",
+          "status": "passed",
+          "title": "throws UNAUTHENTICATED when the retry is still 401, without a second refresh",
+          "duration": 3.901100000000042,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 clears the session and calls onSessionExpired once when the refresh is 401",
+          "status": "passed",
+          "title": "clears the session and calls onSessionExpired once when the refresh is 401",
+          "duration": 2.3367000000000644,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 keeps the session when the refresh is rate limited, and throws that error",
+          "status": "passed",
+          "title": "keeps the session when the refresh is rate limited, and throws that error",
+          "duration": 2.5364999999999327,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 does not refresh for a 401 on an /api/v1/auth/* path",
+          "status": "passed",
+          "title": "does not refresh for a 401 on an /api/v1/auth/* path",
+          "duration": 3.8618999999999915,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 sends the refresh without a body and with same-origin credentials",
+          "status": "passed",
+          "title": "sends the refresh without a body and with same-origin credentials",
+          "duration": 2.4361999999999853,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 resends the same body when it retries a POST",
+          "status": "passed",
+          "title": "resends the same body when it retries a POST",
+          "duration": 3.030599999999936,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: refresh on 401"],
+          "fullName": "backend client: refresh on 401 never refreshes when refresh is disabled",
+          "status": "passed",
+          "title": "never refreshes when refresh is disabled",
+          "duration": 1.3496000000000095,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: failures without a response"],
+          "fullName": "backend client: failures without a response maps a network failure to NETWORK_ERROR and a malformed 2xx body to INVALID_RESPONSE",
+          "status": "passed",
+          "title": "maps a network failure to NETWORK_ERROR and a malformed 2xx body to INVALID_RESPONSE",
+          "duration": 1.8252999999999702,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: failures without a response"],
+          "fullName": "backend client: failures without a response maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED",
+          "status": "passed",
+          "title": "maps its own timeout to REQUEST_TIMEOUT and a caller abort to REQUEST_CANCELED",
+          "duration": 25.24879999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: failures without a response"],
+          "fullName": "backend client: failures without a response maps a signal aborted before the request starts to REQUEST_CANCELED, with 'the default reason'",
+          "status": "passed",
+          "title": "maps a signal aborted before the request starts to REQUEST_CANCELED, with 'the default reason'",
+          "duration": 0.6032999999999902,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: failures without a response"],
+          "fullName": "backend client: failures without a response maps a signal aborted before the request starts to REQUEST_CANCELED, with 'a reason that is not an Error'",
+          "status": "passed",
+          "title": "maps a signal aborted before the request starts to REQUEST_CANCELED, with 'a reason that is not an Error'",
+          "duration": 0.44690000000002783,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["backend client: failures without a response"],
+          "fullName": "backend client: failures without a response ends on its timeout or a caller abort even when the fetch never sees the abort",
+          "status": "passed",
+          "title": "ends on its timeout or a caller abort even when the fetch never sees the abort",
+          "duration": 29.478700000000003,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798110061517,
+      "endTime": 1798110061623.4788,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store-86/src/shared/api/backend-client.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers maps a paginated list to summaries and meta only",
+          "status": "passed",
+          "title": "maps a paginated list to summaries and meta only",
+          "duration": 1.5353999999999814,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers maps the category tree recursively",
+          "status": "passed",
+          "title": "maps the category tree recursively",
+          "duration": 0.38049999999998363,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers keeps only code/name/hex fields of sizes and colors",
+          "status": "passed",
+          "title": "keeps only code/name/hex fields of sizes and colors",
+          "duration": 0.3395999999997912,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers defaults a null description and drops images without a url",
+          "status": "passed",
+          "title": "defaults a null description and drops images without a url",
+          "duration": 0.24880000000007385,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers [TC-IMG-001] keeps an image with a null colorId as a shared image of the Product (BR-CAT-05)",
+          "status": "passed",
+          "title": "[TC-IMG-001] keeps an image with a null colorId as a shared image of the Product (BR-CAT-05)",
+          "duration": 0.23060000000009495,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)",
+          "status": "passed",
+          "title": "a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)",
+          "duration": 0.2039999999999509,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["catalog mappers"],
+          "fullName": "catalog mappers builds list params from a ProductQuery",
+          "status": "passed",
+          "title": "builds list params from a ProductQuery",
+          "duration": 0.4854000000000269,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["category mapper names (BR-CAT-10)"],
+          "fullName": "category mapper names (BR-CAT-10) [TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one",
+          "status": "passed",
+          "title": "[TC-CAT-001] keeps the Vietnamese name and the English translation only when there is one",
+          "duration": 0.21630000000004657,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798110062449,
+      "endTime": 1798110062453.2163,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store-86/src/app/[locale]/(shop)/products/_lib/api/catalog.mapper.test.ts"
+    },
+    {
+      "assertionResults": [
+        {
+          "ancestorTitles": ["useVariantSelection"],
+          "fullName": "useVariantSelection resolves a Variant only once both axes are chosen",
+          "status": "passed",
+          "title": "resolves a Variant only once both axes are chosen",
+          "duration": 10.175899999999956,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection"],
+          "fullName": "useVariantSelection yields no Variant for a color and size pair that does not exist",
+          "status": "passed",
+          "title": "yields no Variant for a color and size pair that does not exist",
+          "duration": 1.3987999999999374,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection", "gallery images by chosen color (BR-CAT-05)"],
+          "fullName": "useVariantSelection gallery images by chosen color (BR-CAT-05) [TC-IMG-002] a chosen color shows its own images with the shared ones, primary first",
+          "status": "passed",
+          "title": "[TC-IMG-002] a chosen color shows its own images with the shared ones, primary first",
+          "duration": 1.7089000000000851,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection", "gallery images by chosen color (BR-CAT-05)"],
+          "fullName": "useVariantSelection gallery images by chosen color (BR-CAT-05) [TC-IMG-003] no chosen color shows every image, primary first",
+          "status": "passed",
+          "title": "[TC-IMG-003] no chosen color shows every image, primary first",
+          "duration": 1.042699999999968,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection", "gallery images by chosen color (BR-CAT-05)"],
+          "fullName": "useVariantSelection gallery images by chosen color (BR-CAT-05) [TC-IMG-004] a chosen color without its own images shows only the shared images",
+          "status": "passed",
+          "title": "[TC-IMG-004] a chosen color without its own images shows only the shared images",
+          "duration": 1.1459999999999582,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection", "gallery images by chosen color (BR-CAT-05)"],
+          "fullName": "useVariantSelection gallery images by chosen color (BR-CAT-05) [TC-IMG-005] a chosen color without its own images and no shared image falls back to every image",
+          "status": "passed",
+          "title": "[TC-IMG-005] a chosen color without its own images and no shared image falls back to every image",
+          "duration": 0.856899999999996,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection"],
+          "fullName": "useVariantSelection pre-selects an axis with a single value and reports the price range",
+          "status": "passed",
+          "title": "pre-selects an axis with a single value and reports the price range",
+          "duration": 1.1270999999999276,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        },
+        {
+          "ancestorTitles": ["useVariantSelection"],
+          "fullName": "useVariantSelection shows the placeholder when the Product has no images",
+          "status": "passed",
+          "title": "shows the placeholder when the Product has no images",
+          "duration": 0.738800000000083,
+          "failureMessages": [],
+          "meta": {},
+          "tags": []
+        }
+      ],
+      "startTime": 1798110062455,
+      "endTime": 1798110062472.7388,
+      "status": "passed",
+      "message": "",
+      "name": "E:/my-doc/project/FT/test/store-86/src/app/[locale]/(shop)/products/_lib/hooks/useVariantSelection.test.ts"
+    }
+  ]
+}

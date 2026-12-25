@@ -1,0 +1,93 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["endpoint-change"],
+    "layers": ["service-contract", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Pin openapi-v0.24.0; chạy lại pnpm gen:api không tạo diff; spec catalog chạy trên fixture theo DTO mới"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["endpoint-change"],
+    "layers": ["service-contract", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Mọi path ENDPOINTS.contract có trong contract mới: pnpm typecheck xanh"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["endpoint-change"],
+    "layers": ["service-contract", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["colorId là id màu → giữ id", "colorId null → ảnh chung (null)"],
+        "invalid": ["url null → bỏ ảnh"]
+      }
+    },
+    "cases": ["Mapper giữ ảnh colorId null thành ảnh chung"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["business-rule", "multi-condition"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": ["decision-table"],
+    "techniqueChecks": {
+      "decision-table": {
+        "conditions": ["colorSelected", "colorHasOwnImages", "productHasSharedImages"],
+        "rules": [
+          {
+            "when": {
+              "colorSelected": false,
+              "colorHasOwnImages": true,
+              "productHasSharedImages": true
+            },
+            "outcome": "Mọi ảnh, ảnh chính đầu"
+          },
+          {
+            "when": {
+              "colorSelected": true,
+              "colorHasOwnImages": true,
+              "productHasSharedImages": true
+            },
+            "outcome": "Ảnh màu + ảnh chung, ảnh chính đầu"
+          },
+          {
+            "when": {
+              "colorSelected": true,
+              "colorHasOwnImages": false,
+              "productHasSharedImages": true
+            },
+            "outcome": "Chỉ ảnh chung"
+          },
+          {
+            "when": {
+              "colorSelected": true,
+              "colorHasOwnImages": false,
+              "productHasSharedImages": false
+            },
+            "outcome": "Mọi ảnh của Sản phẩm"
+          }
+        ]
+      }
+    },
+    "cases": ["Chọn màu thì gallery hiện ảnh màu đó cùng ảnh chung, ảnh chính đứng đầu"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["backend-dependent"],
+    "layers": ["unit"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["HTML server của listing và chi tiết ở vi và en có dữ liệu từ be-demo local openapi-v0.24.0"]
+  },
+  {
+    "id": "AC06",
+    "traits": ["endpoint-change"],
+    "layers": ["service-contract", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Gate root xanh; spec E2E catalog xanh với fixture có trường bắt buộc mới"]
+  }
+]

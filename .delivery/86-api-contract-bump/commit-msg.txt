@@ -1,0 +1,10 @@
+chore: 86-api-contract-bump bump the API contract to openapi-v0.24.0
+
+- Pin openapi-v0.24.0 in scripts/gen-api.mjs and regenerate the contract types [AC01, AC02]
+- ProductImage.colorId is nullable: null is an image shared by every Color (BR-CAT-05) [AC03]
+- The gallery shows the chosen Color's images with the shared images, primary image first [AC04]
+- E2E fixtures carry the new required Ready-to-Wear fields; backend-client test requests follow
+  the contract (X-Client-Surface header, /cart/me/items), assertions unchanged [AC06]
+- SSR of listing and detail pages checked against local be-demo in vi and en [AC05]
+- Tests: mapper unit TC-IMG-001, hook TC-IMG-002..005, e2e TC-IMG-006
+- Docs: ticket spec, plan, report, evidence, e2e gotcha

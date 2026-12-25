@@ -4,6 +4,39 @@ import { toCategory, toColors, toDetail, toProductListParams, toProductPage, toS
 import type { components } from '@/shared/api/generated/openapi';
 
 type Schemas = components['schemas'];
+type DetailDto = Schemas['StorefrontProductDetailResponseDto'];
+type ImageDto = Schemas['ImageResponseDto'];
+
+const at = '2026-01-01T00:00:00.000Z';
+
+/** A valid detail DTO of a Ready-to-Wear Product with no Variant or image; override what a test reads. */
+function detailDto(overrides: Partial<DetailDto> = {}): DetailDto {
+  return {
+    id: 'p',
+    slug: 's',
+    name: 'N',
+    description: 'd',
+    categoryId: 'c',
+    gender: 'UNISEX',
+    status: 'ACTIVE',
+    publishedAt: at,
+    createdAt: at,
+    updatedAt: at,
+    weightGrams: null,
+    readyToWear: { enabled: true, inStock: false, minPrice: null, maxPrice: null },
+    bespoke: { enabled: false, options: null, priceFrom: null },
+    garmentType: null,
+    fit: null,
+    suitComponents: [],
+    variants: [],
+    images: [],
+    ...overrides,
+  };
+}
+
+function imageDto(fields: Pick<ImageDto, 'id' | 'url' | 'colorId' | 'isPrimary' | 'altText'>): ImageDto {
+  return { productId: 'p', storageKey: `products/p/${fields.id}`, sortOrder: 0, createdAt: at, ...fields };
+}
 
 describe('catalog mappers', () => {
   it('maps a paginated list to summaries and meta only', () => {
@@ -55,6 +88,22 @@ describe('catalog mappers', () => {
 
     expect(detail.description).toBe('');
     expect(detail.images.map((image) => image.id)).toEqual(['i2']);
+  });
+
+  it('[TC-IMG-001] keeps an image with a null colorId as a shared image of the Product (BR-CAT-05)', () => {
+    const detail = toDetail(
+      detailDto({
+        images: [
+          imageDto({ id: 'i1', url: 'https://x/black.png', colorId: 'c-black', isPrimary: true, altText: null }),
+          imageDto({ id: 'i2', url: 'https://x/shared.png', colorId: null, isPrimary: false, altText: 'detail' }),
+        ],
+      }),
+    );
+
+    expect(detail.images).toEqual([
+      { id: 'i1', url: 'https://x/black.png', colorId: 'c-black', isPrimary: true, altText: null },
+      { id: 'i2', url: 'https://x/shared.png', colorId: null, isPrimary: false, altText: 'detail' },
+    ]);
   });
 
   it('a Variant costs its effective price (Sale Price when one runs) and keeps the regular price (BR-PRC-03)', () => {
