@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                                                     |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [88-footer-mobile-touch-targets](../../../docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md) — Tăng vùng bấm của link ở Footer trên điện thoại |
+| Ticket  | [88-footer-mobile-touch-targets](../../../docs/supporting/plan/tasks/done/88-footer-mobile-touch-targets/spec.md) — Tăng vùng bấm của link ở Footer trên điện thoại |
 | Code    | `feature/88-footer-mobile-touch-targets` — commits: `git log --oneline --grep "88-footer-mobile-touch-targets"`                                                     |
 | Date    | 2026-12-25                                                                                                                                                          |
 | Mode    | full (slice S1)                                                                                                                                                     |
