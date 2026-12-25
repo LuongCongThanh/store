@@ -40,6 +40,7 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 85  | [E2E tìm kiếm ổn định khi dev server biên dịch nguội](tasks/todo/85-search-e2e-cold-start-flake/spec.md)            | `ready-for-agent` | —                                                                                                                                                                                      |
 | 87  | [Bật lại job CI production-browser](tasks/todo/87-resume-production-browser-ci/spec.md)                             | `todo`            | —                                                                                                                                                                                      |
 | 88  | [Tăng vùng bấm của link ở Footer trên điện thoại](tasks/todo/88-footer-mobile-touch-targets/spec.md)                | `review`          | —                                                                                                                                                                                      |
+| 89  | [Header không làm trang cuộn ngang trên điện thoại](tasks/todo/89-header-mobile-horizontal-scroll/spec.md)          | `review`          | —                                                                                                                                                                                      |
 
 ## done: đã hoàn tất
 

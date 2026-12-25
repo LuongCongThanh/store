@@ -1,0 +1,11 @@
+{
+  "ac": "AC05",
+  "test": "TC-HEADER-005",
+  "title": "TC-HEADER-005: the open search box is usable and does not make the page scroll sideways (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.6,
+  "files": [],
+  "collectedAt": "2026-12-25T11:28:47.236Z"
+}

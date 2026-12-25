@@ -1,0 +1,135 @@
+{
+  "key": "89-header-mobile-horizontal-scroll",
+  "url": "docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md",
+  "title": "Header không làm trang cuộn ngang trên điện thoại",
+  "type": "story",
+  "phase": "publish",
+  "mode": "full",
+  "branch": "feature/89-header-mobile-horizontal-scroll",
+  "next": "finish saved delivery target",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "gates": {
+    "g1": "2026-12-25",
+    "g2": "2026-12-25"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05",
+        "AC06",
+        "AC07",
+        "AC08",
+        "AC09"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-25T11:13:47Z",
+      "handoff": {
+        "decisions": [
+          "Từ 1024 px không đổi, kể cả khi ô tìm kiếm mở"
+        ],
+        "forNext": [
+          "không có"
+        ]
+      }
+    }
+  ],
+  "currentSlice": "S1",
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md",
+      "version": "482de4893ed3",
+      "snapshot": ".delivery/89-header-mobile-horizontal-scroll/sources/ticket-482de4893ed3.md",
+      "sha256": "482de4893ed3558f3091f592ca95b9384b939bfe80a99a27277cb1840f4e72c8",
+      "fetchedAt": "2026-12-25T11:13:18Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "39fda644d9b7b9c18297b70a125162a36c379433",
+      "date": "2026-12-25T18:29:14+07:00"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "01a2ace3-fe08-7153-b198-664502361525",
+      "agent": "claude",
+      "since": "2026-12-25T11:13:47.241Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-25T11:13:47.241Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-25T11:13:47.245Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-25T11:13:47.252Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-25T11:20:10.477Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-25T11:29:13.775Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-25T11:29:13.961Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-25T11:29:14.005Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-25T11:29:25.430Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-25T11:29:25.430Z",
+    "reason": "current ticket commit created"
+  },
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 10,
+    "fixRounds": 1,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "cc6d8d6d721a2ec2953ca3e978b584e49c53653e",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-25-89-header-mobile-horizontal-scroll.md"
+}

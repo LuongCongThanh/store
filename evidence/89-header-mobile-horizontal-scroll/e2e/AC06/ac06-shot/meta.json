@@ -1,0 +1,11 @@
+{
+  "ac": "AC06",
+  "test": "AC06-SHOT",
+  "title": "AC06-SHOT: header screenshots before and after are identical at 390, 1024, 1280 and 1440 px (vi, en, guest, customer)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-25T11:28:47.286Z"
+}
