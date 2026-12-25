@@ -1,0 +1,105 @@
+{
+  "fingerprint": "9428d240e42c08b8c97b97258982b7f00cae800326f38cfba7740bcd3f249d2e",
+  "checks": [
+    {
+      "name": "lint",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 12517,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "typecheck",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 5165,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "tests",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 6862,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "e2e",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 27028,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "cap:boundaries",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 1891,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:docs",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 3150,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "scope",
+      "status": "PASS",
+      "required": true,
+      "exitCode": null,
+      "durationMs": 148,
+      "reason": "ok",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "ac-trace",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 190,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:build",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 25732,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:tooling-lint",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 10651,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    },
+    {
+      "name": "script:tooling-tests",
+      "status": "PASS",
+      "required": true,
+      "exitCode": 0,
+      "durationMs": 10879,
+      "reason": "",
+      "evidence": "logs/gate/verify/summary.md"
+    }
+  ],
+  "summaryHash": "b27bd12f741f7c296bd3478bd366c7bfd1a8e494e57bb5867d2ab411f3e387e0"
+}

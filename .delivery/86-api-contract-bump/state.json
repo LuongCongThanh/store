@@ -1,0 +1,156 @@
+{
+  "key": "86-api-contract-bump",
+  "url": "docs/supporting/plan/tasks/todo/86-api-contract-bump/spec.md",
+  "title": "Nâng API Contract lên openapi-v0.22.2",
+  "type": "story",
+  "phase": "publish",
+  "branch": "chore/86-api-contract-bump",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "gates": {
+    "g1": "2026-12-24",
+    "g2": "2026-12-24"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC06"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-24T10:19:11Z",
+      "handoff": {
+        "exports": [
+          "ProductImage.colorId: string | null (null = shared image)"
+        ],
+        "decisions": [
+          "pin openapi-v0.24.0; fixtures via readyToWearFields/readyToWearDetailFields"
+        ],
+        "forNext": [
+          "S2 adds p-1 images (black, white, shared) to productDetails; E2E parallel flake pre-existing, see logs/e2e-parallel-flake.md"
+        ]
+      }
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC04"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-24T10:26:41Z",
+      "handoff": {
+        "decisions": [
+          "gallery = color images + shared (colorId null), else all; primary first"
+        ],
+        "forNext": [
+          "final gate; AC05 SSR with be-demo local worktree at openapi-v0.24.0"
+        ]
+      }
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/86-api-contract-bump/spec.md",
+      "version": "e16fafe969be",
+      "snapshot": ".delivery/86-api-contract-bump/sources/ticket.md",
+      "sha256": "e16fafe969bedd56a26dff7aa8f3859315efd7acd4b0976175b739d8eaae3f68",
+      "fetchedAt": "2026-12-24T10:00:44.547Z"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {
+    "Q7": "4-worker flake red on dev HEAD 3/3 runs, different test each run; branch --workers=1 green 19/19 twice; logs/e2e-parallel-flake.md",
+    "Q6": "running be-demo :8080 serves dist of user checkout; /docs-json path set equals openapi-v0.22.2; v0.22.2->v0.24.0 differs only in error code enum for ENDPOINTS.contract"
+  },
+  "commits": [
+    {
+      "sha": "87e643b57bb6e066e44a98e39e7ad7b2b5152a62",
+      "date": "2026-12-24T18:50:17+07:00",
+      "note": "chore: bump the API contract to openapi-v0.24.0"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "948270c4-9443-4d98-83f5-d6cf7a4d489e",
+      "agent": "claude",
+      "since": "2026-12-24T10:18:56.336Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-24T10:18:56.336Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-24T10:18:56.368Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-24T10:19:05.630Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-24T10:48:51.235Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-24T10:54:02.351Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-24T11:04:19.282Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-24T11:50:06.772Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-24T11:50:46.102Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-24T11:50:46.102Z",
+    "reason": "current ticket commit created"
+  },
+  "mode": "full",
+  "next": "finish saved delivery target",
+  "currentSlice": "S2",
+  "deliveryMetrics": {
+    "workers": 2,
+    "unnecessaryDelegations": 0,
+    "reviewFindings": 7,
+    "fixRounds": 1,
+    "firstPass": false
+  },
+  "shipStart": 0,
+  "shipBase": "b15244ff977975fb7244942a736a434882da7b47",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-24-86-api-contract-bump.md"
+}
