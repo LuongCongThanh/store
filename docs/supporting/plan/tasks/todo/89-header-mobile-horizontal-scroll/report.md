@@ -1,6 +1,6 @@
 # Report 89
 
-- **PR:**
+- **PR:** [#286](https://github.com/LuongCongThanh/store/pull/286)
 - **Ngày merge:**
 
 ## Đã làm
