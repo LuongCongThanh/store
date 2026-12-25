@@ -1,0 +1,6 @@
+## e2e/home.spec.ts
+test(`TC-HEADER-001: the home page does not scroll sideways and header controls fit for a guest (${locale})`, async ({ page }) => {
+test(`TC-HEADER-002: the home page does not scroll sideways and header controls fit for a customer (${locale})`, async ({ page }) => {
+test(`TC-HEADER-003: header buttons stay 44 by 44 px and the logo link keeps its name on small phones (${locale})`, async ({ page }) => {
+test(`TC-HEADER-005: the open search box is usable and does not make the page scroll sideways (${locale})`, async ({ page }) => {
+test('TC-HEADER-004: the 99+ cart and wishlist badges show in full at 320 px', async ({ page }) => {

@@ -1,0 +1,11 @@
+fix: 89-header-mobile-horizontal-scroll keep the header inside small screens
+
+- Below 390 px the wordmark is hidden visually and stays the name of the logo link, so the home
+  page no longer scrolls sideways [AC01, AC02, AC03]
+- From 768 to 1023 px the navigation is tighter, which removes the sideways scroll in English
+  [AC01, AC02]
+- The open search box can shrink and takes the room of the wordmark below 1024 px [AC05]
+- Below 390 px the 99+ badge widens to show its whole text [AC04]
+- The header at 390, 1024, 1280 and 1440 px looks the same as before [AC06]
+- Add E2E tests for overflow, overlap, target size, badges and the search box [AC07]
+- Add the ticket, its plan, report, delivery state and evidence, and link it in the plan index

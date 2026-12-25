@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-HEADER-004",
+  "title": "TC-HEADER-004: the 99+ cart and wishlist badges show in full at 320 px",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1,
+  "files": [],
+  "collectedAt": "2026-12-25T11:28:47.236Z"
+}

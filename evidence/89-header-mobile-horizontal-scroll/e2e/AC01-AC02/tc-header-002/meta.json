@@ -1,0 +1,11 @@
+{
+  "ac": "AC01-AC02",
+  "test": "TC-HEADER-002",
+  "title": "TC-HEADER-002: the home page does not scroll sideways and header controls fit for a customer (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 2.5,
+  "files": [],
+  "collectedAt": "2026-12-25T11:28:47.236Z"
+}

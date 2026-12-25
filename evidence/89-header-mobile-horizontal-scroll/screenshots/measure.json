@@ -1,0 +1,730 @@
+{
+  "vi-guest-320": {
+    "scrollBefore": 68,
+    "scrollAfter": 0,
+    "outsideBefore": ["Giỏ hàng", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-375": {
+    "scrollBefore": 13,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-389": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-390": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-414": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-640": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-767": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-768": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-1024": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-1440": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-360": {
+    "scrollBefore": 28,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-639": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-700": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-800": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-900": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-1023": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-640": {
+    "scrollBefore": 143,
+    "scrollAfter": 0,
+    "outsideBefore": ["Yêu thích", "Giỏ hàng", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-700": {
+    "scrollBefore": 83,
+    "scrollAfter": 0,
+    "outsideBefore": ["Giỏ hàng", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-767": {
+    "scrollBefore": 16,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-768": {
+    "scrollBefore": 203,
+    "scrollAfter": 0,
+    "outsideBefore": ["Tìm kiếm", "Đóng tìm kiếm", "Đăng nhập", "Yêu thích", "Giỏ hàng"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-800": {
+    "scrollBefore": 171,
+    "scrollAfter": 0,
+    "outsideBefore": ["Đóng tìm kiếm", "Đăng nhập", "Yêu thích", "Giỏ hàng"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-900": {
+    "scrollBefore": 71,
+    "scrollAfter": 0,
+    "outsideBefore": ["Yêu thích", "Giỏ hàng"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-1023": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-1024": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-guest-search-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-320": {
+    "scrollBefore": 68,
+    "scrollAfter": 0,
+    "outsideBefore": ["Giỏ hàng", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-375": {
+    "scrollBefore": 13,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-389": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-390": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-414": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-640": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-767": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-768": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-1024": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-1440": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-360": {
+    "scrollBefore": 28,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-639": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-700": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-800": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-900": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-1023": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-640": {
+    "scrollBefore": 143,
+    "scrollAfter": 0,
+    "outsideBefore": ["Yêu thích", "Giỏ hàng", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-700": {
+    "scrollBefore": 83,
+    "scrollAfter": 0,
+    "outsideBefore": ["Giỏ hàng", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-767": {
+    "scrollBefore": 16,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-768": {
+    "scrollBefore": 205,
+    "scrollAfter": 0,
+    "outsideBefore": ["Tìm kiếm", "Đóng tìm kiếm", "Tài khoản", "Yêu thích", "Giỏ hàng"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-800": {
+    "scrollBefore": 173,
+    "scrollAfter": 0,
+    "outsideBefore": ["Đóng tìm kiếm", "Tài khoản", "Yêu thích", "Giỏ hàng"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-900": {
+    "scrollBefore": 73,
+    "scrollAfter": 0,
+    "outsideBefore": ["Yêu thích", "Giỏ hàng"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-1023": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-1024": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "vi-user-search-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-320": {
+    "scrollBefore": 68,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-375": {
+    "scrollBefore": 13,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-389": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-390": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-414": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-640": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-767": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-768": {
+    "scrollBefore": 1,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-1024": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-1440": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-360": {
+    "scrollBefore": 28,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-639": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-700": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-800": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-900": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-1023": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-640": {
+    "scrollBefore": 151,
+    "scrollAfter": 0,
+    "outsideBefore": ["Log in", "Wishlist", "Cart", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-700": {
+    "scrollBefore": 83,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-767": {
+    "scrollBefore": 16,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-768": {
+    "scrollBefore": 265,
+    "scrollAfter": 0,
+    "outsideBefore": ["Search", "Close search", "Log in", "Wishlist", "Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-800": {
+    "scrollBefore": 233,
+    "scrollAfter": 0,
+    "outsideBefore": ["Search", "Close search", "Log in", "Wishlist", "Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-900": {
+    "scrollBefore": 133,
+    "scrollAfter": 0,
+    "outsideBefore": ["Log in", "Wishlist", "Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-1023": {
+    "scrollBefore": 10,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-guest-search-1024": {
+    "scrollBefore": 17,
+    "scrollAfter": 17,
+    "outsideBefore": ["Cart"],
+    "outsideAfter": ["Cart"],
+    "overlapsAfter": []
+  },
+  "en-guest-search-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-320": {
+    "scrollBefore": 68,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-375": {
+    "scrollBefore": 13,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-389": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-390": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-414": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-640": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-767": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-768": {
+    "scrollBefore": 3,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-1024": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-1440": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-360": {
+    "scrollBefore": 28,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-639": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-700": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-800": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-900": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-1023": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-640": {
+    "scrollBefore": 143,
+    "scrollAfter": 0,
+    "outsideBefore": ["Wishlist", "Cart", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-700": {
+    "scrollBefore": 83,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart", "Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-767": {
+    "scrollBefore": 16,
+    "scrollAfter": 0,
+    "outsideBefore": ["Menu"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-768": {
+    "scrollBefore": 267,
+    "scrollAfter": 0,
+    "outsideBefore": ["Search", "Close search", "Account", "Wishlist", "Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-800": {
+    "scrollBefore": 235,
+    "scrollAfter": 0,
+    "outsideBefore": ["Search", "Close search", "Account", "Wishlist", "Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-900": {
+    "scrollBefore": 135,
+    "scrollAfter": 0,
+    "outsideBefore": ["Account", "Wishlist", "Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-1023": {
+    "scrollBefore": 12,
+    "scrollAfter": 0,
+    "outsideBefore": ["Cart"],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  },
+  "en-user-search-1024": {
+    "scrollBefore": 19,
+    "scrollAfter": 19,
+    "outsideBefore": ["Cart"],
+    "outsideAfter": ["Cart"],
+    "overlapsAfter": []
+  },
+  "en-user-search-1280": {
+    "scrollBefore": 0,
+    "scrollAfter": 0,
+    "outsideBefore": [],
+    "outsideAfter": [],
+    "overlapsAfter": []
+  }
+}

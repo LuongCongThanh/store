@@ -1,0 +1,103 @@
+diff --git a/src/shared/components/Header.tsx b/src/shared/components/Header.tsx
+index aaf85ad..bb0797a 100644
+--- a/src/shared/components/Header.tsx
++++ b/src/shared/components/Header.tsx
+@@ -66,6 +66,28 @@ function LogoMark() {
+   );
+ }
+ 
++interface CountBadgeProps {
++  readonly count: number;
++}
++
++/** Item count on the wishlist and cart buttons. On small phones the circle widens to hold the whole "99+". */
++function CountBadge({ count }: CountBadgeProps) {
++  if (count === 0) return null;
++
++  const isCapped = count > 99;
++
++  return (
++    <span
++      className={cn(
++        'bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full text-xs font-bold',
++        isCapped && 'max-[390px]:w-auto max-[390px]:px-1',
++      )}
++    >
++      {isCapped ? '99+' : count}
++    </span>
++  );
++}
++
+ export function Header() {
+   const t = useTranslations('common');
+   const locale = useLocale();
+@@ -105,10 +127,11 @@ export function Header() {
+     >
+       <div className="mx-auto flex h-(--header-height) max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+         {/* Logo */}
+-        <div className="flex items-center gap-4 md:gap-8">
+-          <Link href={`/${locale}/home`} className="group flex items-center gap-2.5">
++        <div className={cn('flex items-center gap-4 lg:gap-8', search.isOpen && 'max-lg:shrink-0')}>
++          <Link href={`/${locale}/home`} className="group flex min-h-11 min-w-11 shrink-0 items-center gap-2.5">
+             <LogoMark />
+-            <span className="font-display text-xl font-black tracking-tighter">
++            {/* Hidden visually where the row has no room for it: small phones, and the open search box below lg. It stays the link's name. */}
++            <span className={cn('font-display text-xl font-black tracking-tighter max-[390px]:sr-only', search.isOpen && 'max-lg:sr-only')}>
+               ANTIGRAVITY<span className="text-muted-foreground hidden sm:inline">.STORE</span>
+             </span>
+           </Link>
+@@ -122,7 +145,7 @@ export function Header() {
+               <Link
+                 key={link.href}
+                 href={link.href}
+-                className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
++                className="text-muted-foreground hover:text-foreground relative rounded-lg p-2 text-sm font-medium transition-colors lg:px-3"
+               >
+                 {link.label}
+               </Link>
+@@ -134,9 +157,9 @@ export function Header() {
+         </div>
+ 
+         {/* Actions */}
+-        <div className="flex items-center gap-1">
++        <div className={cn('flex items-center gap-1', search.isOpen && 'max-lg:min-w-0')}>
+           {search.isOpen ? (
+-            <form onSubmit={search.submit} className="flex items-center gap-2">
++            <form onSubmit={search.submit} className="flex min-w-0 items-center gap-2">
+               <Input
+                 autoFocus
+                 type="text"
+@@ -146,7 +169,7 @@ export function Header() {
+                   search.setQuery(e.target.value);
+                 }}
+                 placeholder={t('searchPlaceholder')}
+-                className="h-11 w-48 rounded-lg sm:w-64"
++                className="h-11 w-48 min-w-0 rounded-lg sm:w-64"
+               />
+               <Button type="button" variant="ghost" size="icon" aria-label={t('closeSearch')} onClick={search.close} className={ICON_BUTTON_3D}>
+                 <X className="size-4" />
+@@ -194,22 +217,14 @@ export function Header() {
+           <Button variant="ghost" size="icon" aria-label={t('wishlist')} className={cn('relative', ICON_BUTTON_3D)} asChild>
+             <Link href={`/${locale}/wishlist`} aria-label={t('wishlist')}>
+               <Heart className="size-5" />
+-              {wishlistCount > 0 && (
+-                <span className="bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full text-xs font-bold">
+-                  {wishlistCount > 99 ? '99+' : wishlistCount}
+-                </span>
+-              )}
++              <CountBadge count={wishlistCount} />
+             </Link>
+           </Button>
+ 
+           <CartDrawer>
+             <Button variant="ghost" size="icon" aria-label={t('cart')} className={cn('relative', ICON_BUTTON_3D)}>
+               <ShoppingCart className="size-5" />
+-              {itemCount > 0 && (
+-                <span className="bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full text-xs font-bold">
+-                  {itemCount > 99 ? '99+' : itemCount}
+-                </span>
+-              )}
++              <CountBadge count={itemCount} />
+             </Button>
+           </CartDrawer>
+ 

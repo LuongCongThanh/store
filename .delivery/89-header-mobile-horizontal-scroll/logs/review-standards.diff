@@ -1,0 +1,452 @@
+diff --git a/docs/supporting/plan/README.md b/docs/supporting/plan/README.md
+index 6a21851..48d6495 100644
+--- a/docs/supporting/plan/README.md
++++ b/docs/supporting/plan/README.md
+@@ -42,2 +42,3 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
+ | 88  | [Tăng vùng bấm của link ở Footer trên điện thoại](tasks/todo/88-footer-mobile-touch-targets/spec.md)                | `review`          | —                                                                                                                                                                                      |
++| 89  | [Header không làm trang cuộn ngang trên điện thoại](tasks/todo/89-header-mobile-horizontal-scroll/spec.md)          | `in-progress`     | —                                                                                                                                                                                      |
+ 
+diff --git a/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/plan.md b/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/plan.md
+new file mode 100644
+index 0000000..3786f43
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/plan.md
+@@ -0,0 +1,35 @@
++# Plan 89: Header không làm trang cuộn ngang trên điện thoại
++
++Branch: `feature/89-header-mobile-horizontal-scroll` (từ `dev`). Một PR, không breaking change. Bản cho CLI: `.delivery/tickets/89-header-mobile-horizontal-scroll/89-header-mobile-horizontal-scroll-plan.md`.
++
++## Nguyên nhân đã đo
++
++- 320 và 375 px: logo kèm chữ rộng 184 px, bốn nút rộng 188 px, cộng lề 32 px là 404 px.
++- 768 px, `en`: logo, link điều hướng và bốn nút cần tối thiểu 745 px dù nhãn đã xuống dòng, trong khi chỗ trống là 720 px. Nút giỏ hàng vượt mép 1 px; khi có badge là 3 px.
++- Ô tìm kiếm mở: ô nhập cố định 256 px làm trang cuộn ngang 16–267 px ở 640–900 px, và 10–12 px ở 1023 px (`en`).
++- Badge `99+`: chữ rộng 25 px nằm trong hình tròn 16 px, phần thừa là chữ sáng trên nền sáng nên không đọc được.
++
++## Phạm vi
++
++- `src/shared/components/Header.tsx`: class của link logo, hàng điều hướng, ô tìm kiếm; gộp hai badge đếm thành `CountBadge` trong cùng file.
++- `e2e/home.spec.ts`: test đo header.
++- `docs/supporting/plan/README.md`: dòng của ticket.
++- Không làm: nút tìm kiếm dưới 640 px, nội dung menu, mega menu, ngăn giỏ hàng, Footer; không sửa `Header.test.tsx`; không dùng `overflow-x`.
++
++## Seams kiểm thử
++
++- E2E `e2e/home.spec.ts` trên trang chủ: TC-HEADER-001 (chưa đăng nhập), TC-HEADER-002 (đã đăng nhập), TC-HEADER-003 (44 px và tên link logo), TC-HEADER-004 (badge `99+`), TC-HEADER-005 (ô tìm kiếm mở). jsdom không tính layout nên không có unit test mới.
++- `src/shared/components/Header.test.tsx` giữ nguyên và chạy lại.
++- Ảnh header trước và sau ở 390, 1024, 1280 và 1440 px, so từng byte.
++
++## Các bước
++
++1. [x] Đo và chụp header trước khi sửa, `vi` và `en`, chưa và đã đăng nhập.
++2. [x] Viết TC-HEADER-001..005, thấy đỏ, sửa `Header.tsx`, thấy xanh.
++3. [x] Đo và chụp lại, so ảnh; kiểm trạng thái theo `fashion-storefront-ui-director` (header không có loading, empty, error riêng).
++4. [x] Chạy gate: `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm docs:check`, `pnpm build:ci`.
++
++## Rủi ro
++
++- Header dùng chung cho mọi trang shop: thay đổi chỉ có tác dụng dưới 390 px và ở 640–1023 px.
++- Khi ô tìm kiếm mở ở 640–1023 px, chữ "ANTIGRAVITY.STORE" ẩn về mặt nhìn để nhường chỗ cho ô nhập.
+diff --git a/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/report.md b/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/report.md
+new file mode 100644
+index 0000000..0781b27
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/report.md
+@@ -0,0 +1,90 @@
++# Report 89
++
++- **PR:**
++- **Ngày merge:**
++
++## Đã làm
++
++- `src/shared/components/Header.tsx`:
++  - Dưới 390 px, chữ "ANTIGRAVITY" ẩn về mặt nhìn (`max-[390px]:sr-only`) và vẫn là tên của link trang chủ. Link logo có vùng bấm tối thiểu 44 × 44 px.
++  - Từ 768 đến 1023 px, khoảng cách giữa logo và điều hướng còn 16 px, padding ngang của hai link điều hướng còn 8 px.
++  - Khi ô tìm kiếm mở ở 640–1023 px, ô nhập co lại được và chữ logo ẩn về mặt nhìn để nhường chỗ. Ô nhập rộng 256 px, hẹp nhất 145 px ở 768 px (`vi`).
++  - Dưới 390 px, badge `99+` giãn theo chữ. Badge từ 1 đến 99 giữ nguyên. Hai badge dùng chung `CountBadge` trong cùng file.
++- `e2e/home.spec.ts`: TC-HEADER-001 đến TC-HEADER-005.
++- `docs/supporting/plan/README.md`: dòng của ticket.
++
++## Nguyên nhân cuộn ngang ở 768 px
++
++Ở 768 px, điều hướng desktop bắt đầu hiện. Bản `en` cần tối thiểu 745 px cho logo, điều hướng và bốn nút, kể cả khi nhãn đã xuống dòng, trong khi hàng chỉ có 720 px. Nút giỏ hàng vượt mép màn hình 1 px; khi có badge là 3 px. Bản `vi` có nhãn ngắn hơn nên vừa đủ.
++
++## Lệch so với spec và rủi ro còn lại
++
++- **Còn lỗi ở 1024 px:** bản `en` với ô tìm kiếm đang mở vẫn cuộn ngang 17 px (19 px khi đã đăng nhập), như trước khi sửa. Spec giữ nguyên giao diện từ 1024 px và chỉ xét ô tìm kiếm mở ở 640–1023 px, nên lỗi này để lại, chưa có ticket.
++- **Còn lỗi từ 390 px:** badge `99+` vẫn bị cắt chữ như trước. Spec giữ nguyên giao diện ở 390–639 px và từ 1024 px, nên bản sửa chỉ có tác dụng dưới 390 px. Muốn sửa ở mọi viewport thì bỏ tiền tố `max-[390px]:` trong `CountBadge`.
++- Nhãn điều hướng ở 768 px vẫn xuống hai dòng như trước.
++- Branch là `feature/89-header-mobile-horizontal-scroll`, spec ghi `fix/89-header-mobile-horizontal-scroll`; giữ branch có sẵn.
++- E2E chỉ chạy trên Chromium: máy này không cài Firefox và WebKit.
++- Job CI production browser đang tạm tắt ([ticket 87](../87-resume-production-browser-ci/spec.md)), nên CI không chạy test E2E này.
++
++## Test cũ đã chạm
++
++Không có. `src/shared/components/Header.test.tsx` giữ nguyên.
++
++## Kiểm tra
++
++- E2E `e2e/home.spec.ts` trên Chromium, 1 worker: 19/19. Trước khi sửa code, cả 9 test TC-HEADER đỏ. TC-HEADER-002 (`en`) khi đó đỏ vì test tìm sai nhãn của form đăng nhập; phần tràn của trạng thái này đã đo riêng, xem bảng dưới.
++- `pnpm lint`, `pnpm lint:tooling`, `pnpm typecheck`, `pnpm test` (842/842), `pnpm format:check`, `pnpm docs:check`, `pnpm build:ci`: xanh. Kết quả gate: `.delivery/89-header-mobile-horizontal-scroll/logs/gate/verify/summary.md`.
++
++## Acceptance criteria: chạy tay
++
++Số px trang cuộn ngang, chưa đăng nhập / đã đăng nhập. Cột "Sau" là số lớn nhất của cả hai locale và hai trạng thái:
++
++| Viewport | Trước `vi` | Trước `en` | Sau |
++| -------- | ---------- | ---------- | --- |
++| 320 px   | 68 / 68    | 68 / 68    | 0   |
++| 375 px   | 13 / 13    | 13 / 13    | 0   |
++| 389 px   | 0 / 0      | 0 / 0      | 0   |
++| 390 px   | 0 / 0      | 0 / 0      | 0   |
++| 414 px   | 0 / 0      | 0 / 0      | 0   |
++| 640 px   | 0 / 0      | 0 / 0      | 0   |
++| 767 px   | 0 / 0      | 0 / 0      | 0   |
++| 768 px   | 0 / 0      | 1 / 3      | 0   |
++| 1024 px  | 0 / 0      | 0 / 0      | 0   |
++| 1280 px  | 0 / 0      | 0 / 0      | 0   |
++| 1440 px  | 0 / 0      | 0 / 0      | 0   |
++
++Khi ô tìm kiếm mở:
++
++| Viewport | Trước `vi` | Trước `en` | Sau |
++| -------- | ---------- | ---------- | --- |
++| 640 px   | 143 / 143  | 151 / 143  | 0   |
++| 767 px   | 16 / 16    | 16 / 16    | 0   |
++| 768 px   | 203 / 205  | 265 / 267  | 0   |
++| 1023 px  | 0 / 0      | 10 / 12    | 0   |
++
++Sau khi sửa, ở các viewport trong hai bảng không nút nào ra ngoài màn hình hay chồng lên nút khác hoặc link logo. Số liệu ở `evidence/89-header-mobile-horizontal-scroll/screenshots/measure.json`.
++
++Ảnh header trước và sau ở 390, 1024, 1280 và 1440 px giống hệt nhau (16 cặp, cùng SHA-256, xem `evidence/89-header-mobile-horizontal-scroll/screenshots/screenshot-compare.json`). Phần nội dung dưới header và nút devtools được ẩn khi chụp để ảnh ổn định.
++
++| Trạng thái                    | Trước                                                                                                       | Sau                                                                                                      |
++| ----------------------------- | ----------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
++| 390 px, `vi`, chưa đăng nhập  | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-guest-390.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-guest-390.png)  |
++| 390 px, `vi`, đã đăng nhập    | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-user-390.png)   | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-user-390.png)   |
++| 390 px, `en`, chưa đăng nhập  | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-guest-390.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-guest-390.png)  |
++| 390 px, `en`, đã đăng nhập    | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-user-390.png)   | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-user-390.png)   |
++| 1024 px, `vi`, chưa đăng nhập | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-guest-1024.png) | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-guest-1024.png) |
++| 1024 px, `vi`, đã đăng nhập   | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-user-1024.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-user-1024.png)  |
++| 1024 px, `en`, chưa đăng nhập | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-guest-1024.png) | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-guest-1024.png) |
++| 1024 px, `en`, đã đăng nhập   | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-user-1024.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-user-1024.png)  |
++| 1280 px, `vi`, chưa đăng nhập | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-guest-1280.png) | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-guest-1280.png) |
++| 1280 px, `vi`, đã đăng nhập   | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-user-1280.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-user-1280.png)  |
++| 1280 px, `en`, chưa đăng nhập | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-guest-1280.png) | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-guest-1280.png) |
++| 1280 px, `en`, đã đăng nhập   | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-user-1280.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-user-1280.png)  |
++| 1440 px, `vi`, chưa đăng nhập | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-guest-1440.png) | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-guest-1440.png) |
++| 1440 px, `vi`, đã đăng nhập   | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-vi-user-1440.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-vi-user-1440.png)  |
++| 1440 px, `en`, chưa đăng nhập | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-guest-1440.png) | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-guest-1440.png) |
++| 1440 px, `en`, đã đăng nhập   | [Trước](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/before-en-user-1440.png)  | [Sau](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-en-user-1440.png)  |
++
++Badge `99+` ở 320 px: [`vi`](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-badge99-vi-320.png), [`en`](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-badge99-en-320.png). Ô tìm kiếm mở ở 768 px: [`vi`](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-search-vi-768.png), [`en`](../../../../../../evidence/89-header-mobile-horizontal-scroll/screenshots/after-search-en-768.png).
++
++Bằng chứng: `evidence/89-header-mobile-horizontal-scroll/INDEX.md`.
+diff --git a/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md b/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md
+new file mode 100644
+index 0000000..edde0b2
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md
+@@ -0,0 +1,58 @@
++---
++status: in-progress
++blocked-by: []
++pr:
++kind: ui
++approved:
++  files: []
++  commands: []
++retro-turns:
++allow-test-changes: false
++---
++
++# Spec 89: Header không làm trang cuộn ngang trên điện thoại
++
++Branch: `fix/89-header-mobile-horizontal-scroll`
++
++Cross-repo blocked by: —
++
++## Problem Statement
++
++Trang chủ cuộn ngang 68 px ở viewport 320 px và 13 px ở 375 px do header (số đo trong [report 88](../88-footer-mobile-touch-targets/report.md)). Trong [`Header.tsx`](../../../../../../src/shared/components/Header.tsx), ở các viewport này hàng header gồm logo, chữ "ANTIGRAVITY" và bốn nút 44 px (tài khoản, yêu thích, giỏ hàng, menu); tổng bề rộng lớn hơn màn hình.
++
++Cùng report ghi thêm: trang chủ `en` ở đúng 768 px cuộn ngang 1 px. Nguyên nhân chưa được xác định.
++
++## Solution
++
++Sửa class trong `src/shared/components/Header.tsx`:
++
++- Dưới 390 px, chữ "ANTIGRAVITY" ẩn về mặt nhìn nhưng vẫn là tên của link trang chủ (ví dụ `max-[390px]:sr-only`). Logo "A" vẫn hiện và vẫn dẫn về trang chủ.
++- Giữ đủ bốn nút, mỗi nút vẫn 44 × 44 px.
++- Từ 390 px đến dưới 640 px giữ nguyên giao diện.
++- Xác định nguyên nhân cuộn ngang 1 px ở 768 px (`en`) và sửa.
++- Ô tìm kiếm trên header đang mở ở 640–1023 px cũng không được làm trang cuộn ngang, ví dụ cho ô nhập co lại được. Việc tràn ở trạng thái này mới suy ra từ class, chưa đo: đo trước, chỉ sửa nếu có tràn.
++- Từ 1024 px trở lên giữ nguyên giao diện.
++
++Không dùng `overflow-x: hidden` hay `clip` để che phần tràn.
++
++Ngoài phạm vi:
++
++- Thêm nút tìm kiếm cho viewport dưới 640 px.
++- Nội dung menu trên điện thoại, mega menu, ngăn giỏ hàng.
++- Footer.
++
++Thêm test E2E trong `e2e/home.spec.ts` đo `scrollWidth - clientWidth` của trang và bounding box của các nút trong header. jsdom không tính layout, nên unit test không đo được.
++
++## Acceptance criteria
++
++- [ ] Trang chủ, cả `vi` và `en`, không cuộn ngang ở 320, 375, 389, 390, 414, 640, 767, 768, 1024, 1280 và 1440 px, khi chưa đăng nhập và khi đã đăng nhập.
++- [ ] Ở cùng các viewport và trạng thái đó, mọi nút đang hiện trong header nằm trọn trong màn hình và không chồng lên nhau hay lên link logo.
++- [ ] Ở 320 và 375 px, các nút tài khoản, yêu thích, giỏ hàng và menu vẫn từ 44 × 44 px; link logo vẫn có tên chứa "ANTIGRAVITY".
++- [ ] Giỏ hàng và yêu thích có badge `99+` ở 320 px: badge hiện đầy đủ và trang không cuộn ngang.
++- [ ] Mở ô tìm kiếm ở 640, 767, 768 và 1023 px: trang không cuộn ngang, ô nhập và nút đóng dùng được.
++- [ ] Ở 390, 1024, 1280 và 1440 px, ảnh chụp header trước và sau giống nhau; ảnh ghi trong report.
++- [ ] Test E2E mới xanh; `src/shared/components/Header.test.tsx` xanh mà không sửa.
++- [ ] Ticket có link trong `docs/supporting/plan/README.md`.
++- [ ] `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm format:check`, `pnpm docs:check`, `pnpm build` xanh.
++
++## Comments
+diff --git a/e2e/home.spec.ts b/e2e/home.spec.ts
+index b92fd36..7b5e724 100644
+--- a/e2e/home.spec.ts
++++ b/e2e/home.spec.ts
+@@ -3,2 +3,4 @@ import type { Locator, Page } from '@playwright/test';
+ 
++import { DEMO_CUSTOMER, seedGuestCart, submitLogin } from '@/../e2e/support/session';
++
+ test.describe('Homepage smoke', () => {
+@@ -123 +125,157 @@ test.describe('Footer on a phone', () => {
+ });
++
++test.describe('Header fits the screen', () => {
++  const WIDTHS = [320, 375, 389, 390, 414, 640, 767, 768, 1024, 1280, 1440] as const;
++  const SEARCH_WIDTHS = [640, 767, 768, 1023] as const;
++  const MIN_TARGET_PX = 44;
++  const LABELS = {
++    vi: { login: 'Đăng nhập', account: 'Tài khoản', wishlist: 'Yêu thích', cart: 'Giỏ hàng', search: 'Tìm kiếm', closeSearch: 'Đóng tìm kiếm' },
++    en: { login: 'Log in', account: 'Account', wishlist: 'Wishlist', cart: 'Cart', search: 'Search', closeSearch: 'Close search' },
++  } as const;
++
++  const header = (page: Page) => page.getByRole('banner');
++
++  const sidewaysScroll = (page: Page) => page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
++
++  /** The header row is only complete once the category tree has added its menu to the desktop navigation. */
++  async function openHome(page: Page, locale: 'vi' | 'en') {
++    await page.goto(`/${locale}/home`);
++    await expect(header(page).getByRole('button', { name: 'Danh mục' })).toBeVisible();
++  }
++
++  /** Header controls that stick out of the screen, and pairs that cover each other (the logo link included). */
++  function misplacedControls(page: Page) {
++    return header(page)
++      .locator('a, button, input')
++      .evaluateAll((elements) => {
++        /** The control with its children: a squeezed logo link lets its wordmark run over the next control, and a badge sticks out of its button. */
++        const paintedBox = (element: Element) => {
++          const boxes = [element, ...element.children].map((part) => part.getBoundingClientRect());
++          const left = Math.min(...boxes.map((box) => box.left));
++          const top = Math.min(...boxes.map((box) => box.top));
++          return new DOMRect(left, top, Math.max(...boxes.map((box) => box.right)) - left, Math.max(...boxes.map((box) => box.bottom)) - top);
++        };
++        const controls = elements
++          .map((element) => ({ name: element.getAttribute('aria-label') ?? element.textContent, box: paintedBox(element) }))
++          .filter(({ box }) => box.width > 0 && box.height > 0);
++        const { clientWidth, clientHeight } = document.documentElement;
++        const outside = controls
++          .filter(({ box }) => box.left < 0 || box.top < 0 || box.right > clientWidth || box.bottom > clientHeight)
++          .map(({ name }) => `${name} outside`);
++        const overlapping = controls.flatMap(({ name, box: a }, index) =>
++          controls
++            .slice(index + 1)
++            .filter(({ box: b }) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
++            .map((other) => `${name} / ${other.name}`),
++        );
++        return [...outside, ...overlapping];
++      });
++  }
++
++  async function expectHeaderFits(page: Page, width: number) {
++    expect.soft(await sidewaysScroll(page), `horizontal overflow at ${String(width)} px`).toBe(0);
++    expect.soft(await misplacedControls(page), `misplaced controls at ${String(width)} px`).toEqual([]);
++  }
++
++  async function expectTouchTarget(control: Locator) {
++    await expect(control).toBeVisible();
++    const box = await control.boundingBox();
++    expect(box?.width).toBeGreaterThanOrEqual(MIN_TARGET_PX);
++    expect(box?.height).toBeGreaterThanOrEqual(MIN_TARGET_PX);
++  }
++
++  for (const locale of ['vi', 'en'] as const) {
++    const labels = LABELS[locale];
++
++    test(`TC-HEADER-001: the home page does not scroll sideways and header controls fit for a guest (${locale})`, async ({ page }) => {
++      await openHome(page, locale);
++      await expect(header(page).getByRole('link', { name: labels.login })).toBeVisible();
++
++      for (const width of WIDTHS) {
++        await page.setViewportSize({ width, height: 844 });
++        await expectHeaderFits(page, width);
++      }
++    });
++
++    test(`TC-HEADER-002: the home page does not scroll sideways and header controls fit for a customer (${locale})`, async ({ page }) => {
++      await openHome(page, locale);
++      await header(page).getByRole('link', { name: labels.login }).click();
++      await page.waitForURL(/\/login$/);
++      await submitLogin(page, DEMO_CUSTOMER);
++      await expect(page).toHaveURL(/\/home$/);
++      const account = header(page).getByRole('button', { name: labels.account });
++      await expect(account).toBeVisible();
++      await expect(header(page).getByRole('button', { name: 'Danh mục' })).toBeVisible();
++
++      for (const width of WIDTHS) {
++        await page.setViewportSize({ width, height: 844 });
++        await expectHeaderFits(page, width);
++        await expectTouchTarget(account);
++      }
++    });
++
++    test(`TC-HEADER-003: header buttons stay 44 by 44 px and the logo link keeps its name on small phones (${locale})`, async ({ page }) => {
++      await openHome(page, locale);
++      const controls = [
++        header(page).getByRole('link', { name: labels.login }),
++        header(page).getByRole('link', { name: labels.wishlist }),
++        header(page).getByRole('button', { name: labels.cart }),
++        header(page).getByRole('button', { name: 'Menu' }),
++        header(page).getByRole('link', { name: /ANTIGRAVITY/ }),
++      ];
++
++      for (const width of [320, 375]) {
++        await page.setViewportSize({ width, height: 844 });
++        for (const control of controls) {
++          await expectTouchTarget(control);
++        }
++      }
++    });
++
++    test(`TC-HEADER-005: the open search box is usable and does not make the page scroll sideways (${locale})`, async ({ page }) => {
++      const query = 'áo khoác dài';
++      await openHome(page, locale);
++      const input = header(page).getByRole('textbox', { name: labels.search });
++
++      for (const width of SEARCH_WIDTHS) {
++        await page.setViewportSize({ width, height: 844 });
++        await header(page).getByRole('button', { name: labels.search, exact: true }).click();
++        await input.fill(query);
++        await expectHeaderFits(page, width);
++        const hiddenText = await input.evaluate((element) => element.scrollWidth - element.clientWidth);
++        expect(hiddenText, `query cut off at ${String(width)} px`).toBe(0);
++
++        await header(page).getByRole('button', { name: labels.closeSearch }).click();
++        await expect(input).toBeHidden();
++      }
++    });
++  }
++
++  test('TC-HEADER-004: the 99+ cart and wishlist badges show in full at 320 px', async ({ page }) => {
++    await page.setViewportSize({ width: 320, height: 844 });
++    await page.goto('/vi/home');
++    await seedGuestCart(page, [{ skuId: 'p-1-0-0', quantity: 100 }]);
++    await page.evaluate(() => {
++      const items = Array.from({ length: 100 }, (_, index) => ({ productId: `p-${String(index)}` }));
++      localStorage.setItem('wishlist-storage-v1', JSON.stringify({ version: 1, items }));
++    });
++    await page.reload();
++
++    for (const control of [
++      header(page).getByRole('link', { name: LABELS.vi.wishlist }),
++      header(page).getByRole('button', { name: LABELS.vi.cart }),
++    ]) {
++      const cutOff = await control.getByText('99+').evaluate((badge) => {
++        const text = document.createRange();
++        text.selectNodeContents(badge);
++        const inner = text.getBoundingClientRect();
++        const outer = badge.getBoundingClientRect();
++        const { clientWidth } = document.documentElement;
++        const isTextCut = inner.left < outer.left || inner.right > outer.right || inner.top < outer.top || inner.bottom > outer.bottom;
++        return isTextCut || outer.left < 0 || outer.top < 0 || outer.right > clientWidth;
++      });
++      expect(cutOff).toBe(false);
++    }
++    expect(await sidewaysScroll(page)).toBe(0);
++  });
++});
+diff --git a/src/shared/components/Header.tsx b/src/shared/components/Header.tsx
+index aaf85ad..bb0797a 100644
+--- a/src/shared/components/Header.tsx
++++ b/src/shared/components/Header.tsx
+@@ -68,2 +68,24 @@ function LogoMark() {
+ 
++interface CountBadgeProps {
++  readonly count: number;
++}
++
++/** Item count on the wishlist and cart buttons. On small phones the circle widens to hold the whole "99+". */
++function CountBadge({ count }: CountBadgeProps) {
++  if (count === 0) return null;
++
++  const isCapped = count > 99;
++
++  return (
++    <span
++      className={cn(
++        'bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full text-xs font-bold',
++        isCapped && 'max-[390px]:w-auto max-[390px]:px-1',
++      )}
++    >
++      {isCapped ? '99+' : count}
++    </span>
++  );
++}
++
+ export function Header() {
+@@ -107,6 +129,7 @@ export function Header() {
+         {/* Logo */}
+-        <div className="flex items-center gap-4 md:gap-8">
+-          <Link href={`/${locale}/home`} className="group flex items-center gap-2.5">
++        <div className={cn('flex items-center gap-4 lg:gap-8', search.isOpen && 'max-lg:shrink-0')}>
++          <Link href={`/${locale}/home`} className="group flex min-h-11 min-w-11 shrink-0 items-center gap-2.5">
+             <LogoMark />
+-            <span className="font-display text-xl font-black tracking-tighter">
++            {/* Hidden visually where the row has no room for it: small phones, and the open search box below lg. It stays the link's name. */}
++            <span className={cn('font-display text-xl font-black tracking-tighter max-[390px]:sr-only', search.isOpen && 'max-lg:sr-only')}>
+               ANTIGRAVITY<span className="text-muted-foreground hidden sm:inline">.STORE</span>
+@@ -124,3 +147,3 @@ export function Header() {
+                 href={link.href}
+-                className="text-muted-foreground hover:text-foreground relative rounded-lg px-3 py-2 text-sm font-medium transition-colors"
++                className="text-muted-foreground hover:text-foreground relative rounded-lg p-2 text-sm font-medium transition-colors lg:px-3"
+               >
+@@ -136,5 +159,5 @@ export function Header() {
+         {/* Actions */}
+-        <div className="flex items-center gap-1">
++        <div className={cn('flex items-center gap-1', search.isOpen && 'max-lg:min-w-0')}>
+           {search.isOpen ? (
+-            <form onSubmit={search.submit} className="flex items-center gap-2">
++            <form onSubmit={search.submit} className="flex min-w-0 items-center gap-2">
+               <Input
+@@ -148,3 +171,3 @@ export function Header() {
+                 placeholder={t('searchPlaceholder')}
+-                className="h-11 w-48 rounded-lg sm:w-64"
++                className="h-11 w-48 min-w-0 rounded-lg sm:w-64"
+               />
+@@ -196,7 +219,3 @@ export function Header() {
+               <Heart className="size-5" />
+-              {wishlistCount > 0 && (
+-                <span className="bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full text-xs font-bold">
+-                  {wishlistCount > 99 ? '99+' : wishlistCount}
+-                </span>
+-              )}
++              <CountBadge count={wishlistCount} />
+             </Link>
+@@ -207,7 +226,3 @@ export function Header() {
+               <ShoppingCart className="size-5" />
+-              {itemCount > 0 && (
+-                <span className="bg-primary text-primary-foreground absolute -top-0.5 -right-0.5 flex size-4 items-center justify-center rounded-full text-xs font-bold">
+-                  {itemCount > 99 ? '99+' : itemCount}
+-                </span>
+-              )}
++              <CountBadge count={itemCount} />
+             </Button>
