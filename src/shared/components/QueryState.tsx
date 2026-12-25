@@ -27,6 +27,8 @@ interface QueryStateProps {
   /** Used when `errorDescription` is omitted and `error` has no usable message. */
   readonly errorFallbackDescription: string;
   readonly retryLabel: string;
+  /** Extra way out shown beside the retry on the error state. */
+  readonly errorAction?: ReactNode;
   readonly children: ReactNode;
 }
 
@@ -51,6 +53,7 @@ export function QueryState({
   errorDescription,
   errorFallbackDescription,
   retryLabel,
+  errorAction,
   children,
 }: QueryStateProps): React.JSX.Element {
   if (isLoading) {
@@ -72,6 +75,7 @@ export function QueryState({
         description={errorDescription ?? getErrorMessage(error, errorFallbackDescription)}
         retryLabel={retryLabel}
         onRetry={onRetry}
+        action={errorAction}
       />
     );
   }

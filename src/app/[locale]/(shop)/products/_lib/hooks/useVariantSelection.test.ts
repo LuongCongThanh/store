@@ -58,12 +58,12 @@ describe('useVariantSelection', () => {
 
   it('follows the chosen color for images, primary first, and falls back to all images', () => {
     const { result } = renderHook(() => useVariantSelection(product()));
-    expect(result.current.images).toEqual(['/w2.jpg', '/b1.jpg', '/w1.jpg']);
+    expect(result.current.images.map((image) => image.url)).toEqual(['/w2.jpg', '/b1.jpg', '/w1.jpg']);
 
     act(() => {
       result.current.selectColor('WHT');
     });
-    expect(result.current.images).toEqual(['/w2.jpg', '/w1.jpg']);
+    expect(result.current.images.map((image) => image.url)).toEqual(['/w2.jpg', '/w1.jpg']);
   });
 
   it('pre-selects an axis with a single value and reports the price range', () => {
@@ -77,8 +77,99 @@ describe('useVariantSelection', () => {
     expect(range.result.current.isRange).toBe(true);
   });
 
+  it.each([
+    { name: 'two colors and two sizes', variants: product().variants, expected: 'both' },
+    {
+      name: 'one color and two sizes',
+      variants: [
+        { id: 'v1', sku: 'a', price: 100, regularPrice: 100, size: sizeM, color: white },
+        { id: 'v2', sku: 'b', price: 100, regularPrice: 100, size: sizeL, color: white },
+      ],
+      expected: 'size',
+    },
+    {
+      name: 'two colors and one size',
+      variants: [
+        { id: 'v1', sku: 'a', price: 100, regularPrice: 100, size: sizeM, color: white },
+        { id: 'v3', sku: 'c', price: 100, regularPrice: 100, size: sizeM, color: black },
+      ],
+      expected: 'color',
+    },
+    { name: 'no Variant', variants: [], expected: 'none' },
+  ])('asks only for the axes that have a choice: $name -> $expected', ({ variants, expected }) => {
+    const { result } = renderHook(() => useVariantSelection(product({ variants })));
+    expect(result.current.pickableAxes).toBe(expected);
+  });
+
   it('shows the placeholder when the Product has no images', () => {
     const { result } = renderHook(() => useVariantSelection(product({ images: [] })));
-    expect(result.current.images).toEqual(['/images/products/placeholder.jpg']);
+    expect(result.current.images).toEqual([{ url: '/images/products/placeholder.jpg', alt: null }]);
+  });
+
+  it('keeps the API alt text with each image', () => {
+    const withAlt = product({ images: [{ id: 'i1', url: '/w1.jpg', colorId: 'c-w', isPrimary: true, altText: 'Front view' }] });
+    const { result } = renderHook(() => useVariantSelection(withAlt));
+    expect(result.current.images).toEqual([{ url: '/w1.jpg', alt: 'Front view' }]);
+  });
+
+  it('reports only the sizes that exist in the chosen color', () => {
+    const { result } = renderHook(() => useVariantSelection(product()));
+    expect([...result.current.availableSizeCodes]).toEqual(['M', 'L']);
+
+    act(() => {
+      result.current.selectColor('BLK');
+    });
+    expect([...result.current.availableSizeCodes]).toEqual(['M']);
+  });
+
+  it('clears the size when the new color has no Variant in it, and keeps it otherwise', () => {
+    const { result } = renderHook(() => useVariantSelection(product()));
+    act(() => {
+      result.current.selectColor('WHT');
+      result.current.selectSize('L');
+    });
+    act(() => {
+      result.current.selectColor('BLK');
+    });
+    expect(result.current.sizeCode).toBeUndefined();
+
+    act(() => {
+      result.current.selectSize('M');
+    });
+    act(() => {
+      result.current.selectColor('WHT');
+    });
+    expect(result.current.sizeCode).toBe('M');
+    expect(result.current.selectedVariant?.id).toBe('v1');
+  });
+
+  it.each([
+    {
+      name: 'a "from" price range never shows a regular price',
+      variants: undefined,
+      select: false,
+      expected: { price: 100, regularPrice: null, isFrom: true },
+    },
+    {
+      name: 'a resolved Variant on sale shows its regular price',
+      variants: [{ id: 'v1', sku: 'a', price: 80, regularPrice: 100, size: sizeM, color: white }],
+      select: false,
+      expected: { price: 80, regularPrice: 100, isFrom: false },
+    },
+    {
+      name: 'a resolved Variant at its regular price shows none',
+      variants: undefined,
+      select: true,
+      expected: { price: 120, regularPrice: null, isFrom: false },
+    },
+  ])('$name', ({ variants, select, expected }) => {
+    const { result } = renderHook(() => useVariantSelection(product(variants === undefined ? {} : { variants })));
+    if (select) {
+      act(() => {
+        result.current.selectColor('WHT');
+        result.current.selectSize('L');
+      });
+    }
+    expect(result.current.priceView).toEqual(expected);
   });
 });

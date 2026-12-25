@@ -1,5 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import { AlertCircle } from 'lucide-react';
+import type { ReactNode } from 'react';
 
 import { Button } from '@/shared/components/Button';
 import { cn } from '@/shared/styles/cn';
@@ -10,6 +11,8 @@ interface ErrorStateProps {
   readonly retryLabel?: string;
   readonly icon?: LucideIcon;
   readonly onRetry?: () => void;
+  /** A way out beside the retry, such as a link back to a listing. */
+  readonly action?: ReactNode;
   readonly className?: string;
 }
 
@@ -19,6 +22,7 @@ export function ErrorState({
   retryLabel = 'Retry',
   icon: Icon = AlertCircle,
   onRetry,
+  action,
   className,
 }: ErrorStateProps): React.JSX.Element {
   return (
@@ -32,10 +36,15 @@ export function ErrorState({
       </div>
       <h3 className="text-foreground text-lg font-semibold">{title}</h3>
       <p className="text-muted-foreground mt-2 max-w-md text-sm">{description}</p>
-      {onRetry != null ? (
-        <Button className="mt-6 min-w-30" onClick={onRetry}>
-          {retryLabel}
-        </Button>
+      {onRetry != null || action != null ? (
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {onRetry != null ? (
+            <Button className="min-w-30" onClick={onRetry}>
+              {retryLabel}
+            </Button>
+          ) : null}
+          {action}
+        </div>
       ) : null}
     </div>
   );

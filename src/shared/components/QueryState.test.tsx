@@ -64,4 +64,18 @@ describe('QueryState', () => {
 
     expect(screen.getByText('Product results')).toBeVisible();
   });
+
+  it('offers the caller-provided way out beside retry on the error state', () => {
+    renderQueryState({
+      error: new Error('Request timed out'),
+      errorDescription: 'We could not load this right now.',
+      onRetry: vi.fn(),
+      errorAction: <button type="button">Browse products</button>,
+    });
+
+    expect(screen.getByRole('alert')).toHaveTextContent('We could not load this right now.');
+    expect(screen.getByRole('alert')).not.toHaveTextContent('Request timed out');
+    expect(screen.getByRole('button', { name: 'Browse products' })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeVisible();
+  });
 });

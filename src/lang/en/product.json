@@ -23,7 +23,12 @@
   "noSubcategories": "No subcategories yet",
   "gender": "Gender",
   "allGenders": "All genders",
-  "genderOptions": { "men": "Men", "women": "Women", "kids": "Kids", "unisex": "Unisex" },
+  "genderOptions": {
+    "men": "Men",
+    "women": "Women",
+    "kids": "Kids",
+    "unisex": "Unisex"
+  },
   "size": "Size",
   "color": "Colour",
   "sortBy": "Sort by",
@@ -48,5 +53,127 @@
     "home": "Home",
     "notFoundTitle": "Category not found",
     "notFoundDescription": "The category you're looking for doesn't exist."
+  },
+  "detail": {
+    "breadcrumbLabel": "Breadcrumb",
+    "home": "Home",
+    "products": "Products",
+    "notFoundTitle": "Product not found",
+    "notFoundDescription": "This product doesn't exist or is no longer sold.",
+    "browseProducts": "Browse other products",
+    "pickForExactPrice": "{axes, select, color {Choose a color to see the exact price.} size {Choose a size to see the exact price.} other {Choose a color and size to see the exact price.}}",
+    "regularPrice": "Regular price",
+    "discount": "{percent}% off",
+    "sku": "SKU: {sku}",
+    "selectedValue": "{axis}: {value}",
+    "colorSwatch": "Color {name}",
+    "sizeUnavailable": "Size {size} isn't available in {color}",
+    "someSizesUnavailable": "Crossed-out sizes aren't available in {color}.",
+    "comingSoon": "Coming soon",
+    "orderingNotOpen": "Online ordering opens soon.{axes, select, none {} color { You can still choose a color to see the exact price.} size { You can still choose a size to see the exact price.} other { You can still choose a color and size to see the exact price.}}",
+    "chooseOptions": "{axes, select, color {Choose a color} size {Choose a size} other {Choose color and size}}",
+    "share": "Share",
+    "linkCopied": "Product link copied",
+    "shareFailed": "Couldn't copy the link",
+    "descriptionHeading": "Description",
+    "noDescription": "No description yet.",
+    "specsHeading": "Specifications",
+    "relatedHeading": "More from this category",
+    "gallery": {
+      "label": "Photos of {name}. Use the left and right arrow keys to change photo.",
+      "imageAlt": "{name}, photo {index} of {total}",
+      "previous": "Previous photo",
+      "next": "Next photo",
+      "goTo": "Show photo {index}",
+      "position": "Photo {index} of {total}",
+      "zoom": "Enlarge photo",
+      "zoomTitle": "Photo of {name}",
+      "close": "Close",
+      "view3d": "View in 3D",
+      "viewPhotos": "View photos",
+      "viewer3dLabel": "3D jacket model",
+      "rotateModel": "Rotate the jacket model",
+      "angle": "Viewing angle {degrees} degrees",
+      "rotateLeft": "Rotate left",
+      "rotateRight": "Rotate right",
+      "dragToRotate": "Drag to rotate",
+      "dismissHint": "Hide tip",
+      "illustrativeModel": "Illustrative 3D model — colour not matched to real fabric",
+      "viewsLabel": "View",
+      "views": {
+        "front": "Front",
+        "side": "Side",
+        "back": "Back"
+      }
+    },
+    "designer": {
+      "title": "Design your jacket",
+      "note": "A preview on the illustrative 3D model. These are not tailoring options yet and do not change the price.",
+      "showInterior": "Show lining",
+      "tabsLabel": "Jacket part to design",
+      "tabs": {
+        "shape": "Shape",
+        "lapel": "Lapel colour",
+        "lining": "Lining",
+        "buttons": "Buttons",
+        "pattern": "Cloth pattern",
+        "monogram": "Monogram"
+      },
+      "lapelMatch": "Same as body",
+      "buttonFinish": {
+        "horn-dark": "Dark horn",
+        "horn-brown": "Brown horn",
+        "gilt": "Gilt",
+        "tonal": "Matching cloth"
+      },
+      "patterns": {
+        "plain": "Plain",
+        "pinstripe": "Pinstripe",
+        "windowpane": "Windowpane",
+        "herringbone": "Herringbone",
+        "glen-check": "Glen check",
+        "tweed": "Tweed"
+      },
+      "monogramLabel": "Monogram on the lining",
+      "monogramPlaceholder": "For example: T.L.C",
+      "monogramHelp": "{count}/{max} characters. The monogram sits on the lining, below the collar.",
+      "reset": "Reset design",
+      "withShirt": "Add shirt and tie",
+      "customFabric": {
+        "choose": "Upload a fabric photo",
+        "formats": ".jpg, .png or .webp",
+        "active": "Using your fabric photo",
+        "remove": "Remove fabric photo",
+        "help": "The photo opens only in your browser to try on the model. It is not sent anywhere and is gone when you reload the page.",
+        "overridesPattern": "Your fabric photo replaces the pattern above.",
+        "error": {
+          "type": "Only .jpg, .png or .webp images are accepted.",
+          "size": "The image is larger than {maxMb} MB. Please pick a smaller one."
+        }
+      },
+      "shape": {
+        "style": "Suit style",
+        "lapelStyle": "Lapel style",
+        "fit": "Fit",
+        "noLapel": "A mandarin jacket has a standing collar and no lapels.",
+        "styles": {
+          "classic": "Classic",
+          "italian": "Italian",
+          "double-breasted": "Double-breasted",
+          "mandarin": "Mandarin collar",
+          "long": "Long jacket"
+        },
+        "lapelStyles": {
+          "notch": "Notch",
+          "peak": "Peak",
+          "shawl": "Shawl"
+        },
+        "fits": {
+          "slim": "Slim",
+          "regular": "Regular",
+          "wide": "Relaxed"
+        }
+      }
+    }
   }
 }
