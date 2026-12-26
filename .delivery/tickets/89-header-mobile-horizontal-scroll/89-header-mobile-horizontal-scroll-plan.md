@@ -1,6 +1,6 @@
 # 89-header-mobile-horizontal-scroll: Plan
 
-Spec: [89-header-mobile-horizontal-scroll-spec.md](89-header-mobile-horizontal-scroll-spec.md) (quyết định: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/plan.md`.
+Spec: [89-header-mobile-horizontal-scroll-spec.md](89-header-mobile-horizontal-scroll-spec.md) (quyết định: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/89-header-mobile-horizontal-scroll/plan.md`.
 
 ## 0. Slices
 
@@ -28,7 +28,7 @@ Shared files (G1 approves each):
 | ---------------------------------- | --------------------------------- | --------------------------------------------------- | ----------- |
 | `src/shared/components/Header.tsx` | AC nói thẳng về header dùng chung | Giao diện 390–639 px và từ 1024 px; hành vi mọi nút | Layout shop |
 
-Ticket docs: `docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md`, `docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/plan.md`, `docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/report.md`.
+Ticket docs: `docs/supporting/plan/tasks/done/89-header-mobile-horizontal-scroll/spec.md`, `docs/supporting/plan/tasks/done/89-header-mobile-horizontal-scroll/plan.md`, `docs/supporting/plan/tasks/done/89-header-mobile-horizontal-scroll/report.md`.
 
 ## 2. Tests per AC
 

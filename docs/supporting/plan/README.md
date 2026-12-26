@@ -40,7 +40,6 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 85  | [E2E tìm kiếm ổn định khi dev server biên dịch nguội](tasks/todo/85-search-e2e-cold-start-flake/spec.md)            | `ready-for-agent` | —                                                                                                                                                                                      |
 | 87  | [Bật lại job CI production-browser](tasks/todo/87-resume-production-browser-ci/spec.md)                             | `todo`            | —                                                                                                                                                                                      |
 | 88  | [Tăng vùng bấm của link ở Footer trên điện thoại](tasks/todo/88-footer-mobile-touch-targets/spec.md)                | `review`          | —                                                                                                                                                                                      |
-| 89  | [Header không làm trang cuộn ngang trên điện thoại](tasks/todo/89-header-mobile-horizontal-scroll/spec.md)          | `review`          | —                                                                                                                                                                                      |
 
 ## done: đã hoàn tất
 
@@ -106,6 +105,7 @@ Với ticket triển khai, `done` nghĩa là PR đã merge. Giữ nguyên artifa
 | 80  | [`agent-run` đọc và ghi Ticket một file](tasks/done/80-agent-run-one-file-ticket/spec.md)                                     |
 | 83  | [Tên danh mục theo ngôn ngữ storefront](tasks/done/83-category-english-names/spec.md)                                         |
 | 86  | [Nâng API Contract lên `openapi-v0.24.0`](tasks/done/86-api-contract-bump/spec.md)                                            |
+| 89  | [Header không làm trang cuộn ngang trên điện thoại](tasks/done/89-header-mobile-horizontal-scroll/spec.md)                    |
 
 ### Hồ sơ Wayfinder
 

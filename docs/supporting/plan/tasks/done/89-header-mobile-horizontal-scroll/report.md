@@ -1,7 +1,7 @@
 # Report 89
 
 - **PR:** [#286](https://github.com/LuongCongThanh/store/pull/286)
-- **Ngày merge:**
+- **Ngày merge:** 2026-12-25
 
 ## Đã làm
 
@@ -24,7 +24,7 @@
 - Nhãn điều hướng ở 768 px vẫn xuống hai dòng như trước.
 - Branch là `feature/89-header-mobile-horizontal-scroll`, spec ghi `fix/89-header-mobile-horizontal-scroll`; giữ branch có sẵn.
 - E2E chỉ chạy trên Chromium: máy này không cài Firefox và WebKit.
-- Job CI production browser đang tạm tắt ([ticket 87](../87-resume-production-browser-ci/spec.md)), nên CI không chạy test E2E này.
+- Job CI production browser đang tạm tắt ([ticket 87](../../todo/87-resume-production-browser-ci/spec.md)), nên CI không chạy test E2E này.
 
 ## Test cũ đã chạm
 
