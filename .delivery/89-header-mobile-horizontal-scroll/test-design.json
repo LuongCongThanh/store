@@ -1,0 +1,88 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": ["boundary-value"],
+    "techniqueChecks": {
+      "boundary-value": [
+        {
+          "variable": "viewport width",
+          "points": ["320", "375", "389 (max)", "390 (max+1)", "414", "640", "767 (max)", "768 (max+1)", "1024", "1280", "1440"]
+        }
+      ]
+    },
+    "cases": ["Trang chủ không cuộn ngang ở mọi viewport của AC, vi và en, chưa và đã đăng nhập"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Mọi nút của header nằm trọn trong màn hình, không chồng nhau hay lên link logo"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Bốn nút từ 44 x 44 px và link logo có tên chứa ANTIGRAVITY ở 320 và 375 px"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Chữ 99+ nằm trọn trong badge, badge nằm trong màn hình ở 320 px, trang không cuộn ngang"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": ["boundary-value"],
+    "techniqueChecks": {
+      "boundary-value": [
+        {
+          "variable": "viewport width",
+          "points": ["640 (min)", "767", "768", "1023 (max)"]
+        }
+      ]
+    },
+    "cases": ["Ô tìm kiếm mở: gõ thấy đủ chữ, đóng được, trang không cuộn ngang"]
+  },
+  {
+    "id": "AC06",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Ảnh header trước và sau giống nhau ở 390, 1024, 1280 và 1440 px"]
+  },
+  {
+    "id": "AC07",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Test E2E mới xanh, Header.test.tsx xanh và không đổi"]
+  },
+  {
+    "id": "AC08",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["docs:check thấy link của ticket trong chỉ mục"]
+  },
+  {
+    "id": "AC09",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Các lệnh của gate xanh"]
+  }
+]

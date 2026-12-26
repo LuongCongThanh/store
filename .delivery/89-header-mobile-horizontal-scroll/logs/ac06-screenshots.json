@@ -1,0 +1,8 @@
+{
+  "tests": [
+    {
+      "title": "AC06-SHOT: header screenshots before and after are identical at 390, 1024, 1280 and 1440 px (vi, en, guest, customer)",
+      "status": "passed"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-HEADER-003",
+  "title": "TC-HEADER-003: header buttons stay 44 by 44 px and the logo link keeps its name on small phones (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1,
+  "files": [],
+  "collectedAt": "2026-12-25T11:28:47.236Z"
+}

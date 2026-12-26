@@ -1,0 +1,14 @@
+{
+  "TC-HEADER-001": "AC01-AC02",
+  "TC-HEADER-002": "AC01-AC02",
+  "TC-HEADER-003": "AC03",
+  "TC-HEADER-004": "AC04",
+  "TC-HEADER-005": "AC05",
+  "AC06-SHOT": "AC06",
+  "step:tests": "AC07",
+  "step:e2e": "AC07",
+  "step:script:docs": "AC08",
+  "step:lint": "AC09",
+  "step:typecheck": "AC09",
+  "step:script:build": "AC09"
+}

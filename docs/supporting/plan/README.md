@@ -105,6 +105,7 @@ Với ticket triển khai, `done` nghĩa là PR đã merge. Giữ nguyên artifa
 | 83  | [Tên danh mục theo ngôn ngữ storefront](tasks/done/83-category-english-names/spec.md)                                         |
 | 86  | [Nâng API Contract lên `openapi-v0.24.0`](tasks/done/86-api-contract-bump/spec.md)                                            |
 | 88  | [Tăng vùng bấm của link ở Footer trên điện thoại](tasks/done/88-footer-mobile-touch-targets/spec.md)                          |
+| 89  | [Header không làm trang cuộn ngang trên điện thoại](tasks/done/89-header-mobile-horizontal-scroll/spec.md)                    |
 
 ### Hồ sơ Wayfinder
 
