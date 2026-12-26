@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                           |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [89-header-mobile-horizontal-scroll](../../../docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md) |
+| Ticket          | [89-header-mobile-horizontal-scroll](../../../docs/supporting/plan/tasks/done/89-header-mobile-horizontal-scroll/spec.md) |
 | Linked docs     | [report 88](../../../docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/report.md), `DESIGN.md`               |
 | API contract    | —                                                                                                                         |
 | External status | —                                                                                                                         |

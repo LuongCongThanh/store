@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                                                               |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [89-header-mobile-horizontal-scroll](../../../docs/supporting/plan/tasks/todo/89-header-mobile-horizontal-scroll/spec.md) — Header không làm trang cuộn ngang trên điện thoại |
+| Ticket  | [89-header-mobile-horizontal-scroll](../../../docs/supporting/plan/tasks/done/89-header-mobile-horizontal-scroll/spec.md) — Header không làm trang cuộn ngang trên điện thoại |
 | Code    | `feature/89-header-mobile-horizontal-scroll` — commits: `git log --oneline --grep "89-header-mobile-horizontal-scroll"`                                                       |
 | Date    | 2026-12-25                                                                                                                                                                    |
 | Mode    | full (slice S1)                                                                                                                                                               |
