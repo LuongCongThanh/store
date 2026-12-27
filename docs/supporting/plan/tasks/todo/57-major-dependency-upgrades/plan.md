@@ -21,7 +21,7 @@ Branch: `feature/57-major-dependency-upgrades` (từ `dev`). Một PR, mỗi nh�
 1. [x] S1: đổi version action, chuyển tiêu chí artifact sang ticket 87.
 2. [x] S2: Vitest 5, setup, so sánh test và coverage.
 3. [x] S3: test bảy form trên resolvers 5, nâng lên 7, chạy lại nguyên vẹn.
-4. [ ] Gate, review, report, PR.
+4. [x] Gate, review, report, PR.
 
 ## Rủi ro
 
