@@ -3,12 +3,12 @@
   "url": "docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md",
   "title": "Nâng các dependency major",
   "type": "story",
-  "phase": "ship",
+  "phase": "publish",
   "mode": "full",
   "branch": "feature/57-major-dependency-upgrades",
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
-  "next": "phase 6: source check, commit từng nhóm",
+  "next": "push, mở PR vào dev, đặt status review và số PR; không merge",
   "gates": {
     "g1": "2026-12-27",
     "g2": "2026-12-27"
@@ -87,7 +87,24 @@
     "baseline": "vitest 4.1.12: src 842 xanh; test:tooling 800/801; coverage chạy cả bộ 1642/1643, chưa có số coverage vì test ở Q3 đỏ.",
     "publish": "Ba commit theo nhóm (ci, test, chore) và một commit docs. Không merge: auto-dev theo dõi CI. Mở: upload-artifact v7 kiểm ở ticket 87; skill vitest còn ghi 4.x; hai lỗi form có từ trước (checkout báo lỗi tiếng Anh thô, login đặt aria-invalid sai chỗ)."
   },
-  "commits": [],
+  "commits": [
+    {
+      "sha": "d551ca64e0d981b24133d7efc2cfc7322e5b5816",
+      "date": "2026-12-28T02:34:54+07:00"
+    },
+    {
+      "sha": "365f4c0bed87b8b3fd704bca08ff4ac601211b8f",
+      "date": "2026-12-28T02:34:54+07:00"
+    },
+    {
+      "sha": "201e61056f804374c6704cf7296482073e6d27b2",
+      "date": "2026-12-28T02:34:54+07:00"
+    },
+    {
+      "sha": "f48e05fccb96a138ccfe3f0ae1967b25aa75cc97",
+      "date": "2026-12-28T02:35:05+07:00"
+    }
+  ],
   "sessions": [
     {
       "id": "01a2b8ce-6d66-7706-a233-7f278911ec76",
@@ -140,13 +157,18 @@
       "from": "g2",
       "to": "ship",
       "at": "2026-12-27T19:34:41.351Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-27T19:37:48.331Z"
     }
   ],
   "lastTransition": {
-    "from": "g2",
-    "to": "ship",
-    "at": "2026-12-27T19:34:41.351Z",
-    "reason": "G2: automatic, chủ dự án duyệt ticket, Q1–Q3 đã trả lời, mọi check xanh"
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-27T19:37:48.331Z",
+    "reason": "current ticket commit created"
   },
   "currentSlice": "S2",
   "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-28-57-major-dependency-upgrades.md",

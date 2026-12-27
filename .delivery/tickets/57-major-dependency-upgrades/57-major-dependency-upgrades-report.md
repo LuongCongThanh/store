@@ -26,7 +26,7 @@ Evidence index: `evidence/57-major-dependency-upgrades/INDEX.md`. Look first: TC
 ### Verification
 
 - Gate `verify`: mọi bước GREEN, gồm `build:ci`; `.delivery/57-major-dependency-upgrades/verification.json`. Test Q3 được loại qua `testExclude` (Q9).
-- `pnpm test:tooling` chạy riêng: chỉ `scripts/agent-run/checkout.test.ts` đỏ, đỏ cả trên commit gốc. `pnpm lint:tooling` và `pnpm format:check` xanh.
+- `pnpm test:tooling` chạy riêng: chỉ `scripts/agent-run/checkout.test.ts` đỏ, đỏ cả trên commit gốc. Chạy qua `full-check` thì `exec.test.ts` cũng đỏ: công cụ đó để lại zombie. `pnpm lint:tooling` và `pnpm format:check` xanh.
 - TC-DEP-002 so từng file: số test xanh và đỏ, bốn chỉ số coverage. 13 tiêu đề test khác cách in tham số (bỏ dấu nháy, giới hạn độ dài), đúng như migration guide.
 - Bỏ `zodResolver` khỏi bảy form: 8/8 TC-FORM đỏ.
 - E2E lần đầu đỏ 2/2 vì dev server biên dịch nguội (`/vi/home` 8,5 s, assertion chờ 5 s); sau khi mở trước các route thì xanh 2/2 lượt.

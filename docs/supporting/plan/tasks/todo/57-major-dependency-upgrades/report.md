@@ -28,7 +28,7 @@ Không có. `src/testing/setup.ts` chỉ đổi một dòng import.
 
 - Gate `verify`: lint, typecheck, test, boundaries, `docs:check`, `build:ci` xanh. Summary: `.delivery/57-major-dependency-upgrades/logs/gate/verify/summary.md`.
 - Vitest 4.1.12 và 5.1.2 trên cùng code: 1651 test, 1650 xanh ở cả hai; 33 file coverage có cùng số liệu (lines 98,51%).
-- `pnpm test:tooling`: chỉ `scripts/agent-run/checkout.test.ts` đỏ. Test này đỏ cả khi chưa sửa gì, vì lệnh git của máy chạy tự động không tạo `origin/dev` trong repo tạm. Người dùng chấp nhận và lấy CI làm chuẩn.
+- `pnpm test:tooling`: chỉ `scripts/agent-run/checkout.test.ts` đỏ. Test này đỏ cả khi chưa sửa gì, vì lệnh git của máy chạy tự động không tạo `origin/dev` trong repo tạm. Người dùng chấp nhận và lấy CI làm chuẩn. Khi chạy qua công cụ `full-check` của máy đó, `scripts/agent-run/exec.test.ts` cũng đỏ vì công cụ không thu dọn tiến trình con đã bị giết; chạy trực tiếp thì xanh.
 - `pnpm lint:tooling` và `pnpm format:check` xanh.
 - `e2e/auth.spec.ts` và `e2e/checkout.spec.ts` (Chromium) xanh 2/2 lượt trên dev server đã ấm; lượt đầu đỏ vì biên dịch nguội.
 
