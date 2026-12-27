@@ -86,7 +86,8 @@
     "rules": "Commit và PR không được có tên công cụ AI hay dòng ghi công (AGENTS.md, commitlint). Ticket spec.md chưa sửa: status còn ready-for-agent; đặt in-progress và cập nhật docs/supporting/plan/README.md khi làm tiếp.",
     "baseline": "vitest 4.1.12: src 842 xanh; test:tooling 800/801; coverage chạy cả bộ 1642/1643, chưa có số coverage vì test ở Q3 đỏ.",
     "publish": "Ba commit theo nhóm (ci, test, chore) và một commit docs. Không merge: auto-dev theo dõi CI. Mở: upload-artifact v7 kiểm ở ticket 87; skill vitest còn ghi 4.x; hai lỗi form có từ trước (checkout báo lỗi tiếng Anh thô, login đặt aria-invalid sai chỗ).",
-    "fullCheck": "full-check để lại zombie nên scripts/agent-run/exec.test.ts đỏ khi chạy qua nó; chạy pnpm test:tooling trực tiếp thì chỉ checkout.test.ts đỏ (chủ dự án đã chấp nhận)."
+    "fullCheck": "full-check để lại zombie nên scripts/agent-run/exec.test.ts đỏ khi chạy qua nó; chạy pnpm test:tooling trực tiếp thì chỉ checkout.test.ts đỏ (chủ dự án đã chấp nhận).",
+    "verify": "README.md, plan.md, report.md của ticket là input của verify. Sửa chúng thì phải ghi commit vào state.commits và chạy lại slice-gate --label verify --trace trước khi kết thúc."
   },
   "commits": [
     {
@@ -108,6 +109,10 @@
     {
       "sha": "b72fa652acb6168395f68cb93f73b065accccd16",
       "date": "2026-12-28T02:41:03+07:00"
+    },
+    {
+      "sha": "ce54fab42f0623b4f3e8c4172bd83bc00853414a",
+      "date": "2026-12-28T02:42:13+07:00"
     }
   ],
   "sessions": [
