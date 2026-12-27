@@ -8,7 +8,7 @@
   "branch": "feature/57-major-dependency-upgrades",
   "deliveryTarget": "pr",
   "pushMode": "one-commit",
-  "next": "PR #289 đang chờ CI; CI đỏ hoặc xung đột với dev thì sửa theo reference/pr-ci.md; không merge",
+  "next": "PR #289 chờ CI sau khi sửa lời nhắn commit; CI đỏ hoặc xung đột với dev thì sửa theo reference/pr-ci.md; không merge",
   "gates": {
     "g1": "2026-12-27",
     "g2": "2026-12-27"
@@ -87,31 +87,32 @@
     "baseline": "vitest 4.1.12: src 842 xanh; test:tooling 800/801; coverage chạy cả bộ 1642/1643, chưa có số coverage vì test ở Q3 đỏ.",
     "publish": "Ba commit theo nhóm (ci, test, chore) và một commit docs. Không merge: auto-dev theo dõi CI. Mở: upload-artifact v7 kiểm ở ticket 87; skill vitest còn ghi 4.x; hai lỗi form có từ trước (checkout báo lỗi tiếng Anh thô, login đặt aria-invalid sai chỗ).",
     "fullCheck": "full-check để lại zombie nên scripts/agent-run/exec.test.ts đỏ khi chạy qua nó; chạy pnpm test:tooling trực tiếp thì chỉ checkout.test.ts đỏ (chủ dự án đã chấp nhận).",
-    "verify": "README.md, plan.md, report.md của ticket là input của verify. Sửa chúng thì phải ghi commit vào state.commits và chạy lại slice-gate --label verify --trace trước khi kết thúc."
+    "verify": "README.md, plan.md, report.md của ticket là input của verify. Sửa chúng thì phải ghi commit vào state.commits và chạy lại slice-gate --label verify --trace trước khi kết thúc.",
+    "ci289": "CI đỏ ở f098135 vì thân bốn commit có dòng quá 100 ký tự. Chủ dự án cho phép force-with-lease đúng một lần (2026-12-28) để ngắt dòng; nội dung file giữ nguyên, SHA trong commits đã cập nhật. Lần cho phép này chỉ dùng cho việc đó: lần sau cần ghi đè lịch sử thì hỏi lại. Hook commit-msg không chạy trong worktree này vì thiếu .husky/_: chạy pnpm exec commitlint --from origin/dev --to HEAD trước mỗi lần push."
   },
   "commits": [
     {
-      "sha": "d551ca64e0d981b24133d7efc2cfc7322e5b5816",
+      "sha": "d970f70e65a2e9a06026bcc1519a8cbfd7b6d315",
       "date": "2026-12-28T02:34:54+07:00"
     },
     {
-      "sha": "365f4c0bed87b8b3fd704bca08ff4ac601211b8f",
+      "sha": "c74e9b7757f6daa049a83e7cacbd408135c62ca7",
       "date": "2026-12-28T02:34:54+07:00"
     },
     {
-      "sha": "201e61056f804374c6704cf7296482073e6d27b2",
+      "sha": "5aa3af76dd3b9b63a2f80f2b03629005f69e431c",
       "date": "2026-12-28T02:34:54+07:00"
     },
     {
-      "sha": "f48e05fccb96a138ccfe3f0ae1967b25aa75cc97",
+      "sha": "a278ba64e841c3830a3ba6e638808948463e4afc",
       "date": "2026-12-28T02:35:05+07:00"
     },
     {
-      "sha": "b72fa652acb6168395f68cb93f73b065accccd16",
+      "sha": "5d23106871b4d85df4cdb7554b5dd9b9f7cabf29",
       "date": "2026-12-28T02:41:03+07:00"
     },
     {
-      "sha": "ce54fab42f0623b4f3e8c4172bd83bc00853414a",
+      "sha": "b592d9433e5a41badd54b03fb474078e586c5910",
       "date": "2026-12-28T02:42:13+07:00"
     }
   ],
