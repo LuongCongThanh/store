@@ -1,0 +1,15 @@
+{
+  "TC-DEP-001": "AC01",
+  "TC-DEP-002": "AC02",
+  "TC-DEP-003": "AC04",
+  "TC-FORM-001": "AC03",
+  "TC-FORM-002": "AC03",
+  "TC-FORM-003": "AC03",
+  "TC-FORM-004": "AC03",
+  "TC-FORM-005": "AC03",
+  "TC-FORM-006": "AC03",
+  "TC-FORM-007": "AC03",
+  "TC-FORM-008": "AC03",
+  "register → login → forgot password → reset → login again with the new password": "AC03",
+  "seeded guest cart → checkout COD → order success": "AC03"
+}

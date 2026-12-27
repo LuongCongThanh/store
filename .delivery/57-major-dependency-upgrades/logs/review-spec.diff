@@ -1,0 +1,249 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 3e45174..7838d8e 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -18,11 +18,11 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 10
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -43,9 +43,9 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -57,9 +57,9 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -73,9 +73,9 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -89,9 +89,9 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -103,9 +103,9 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 15
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -120,9 +120,9 @@ jobs:
+     runs-on: windows-latest
+     timeout-minutes: 20
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -134,9 +134,9 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 20
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -153,9 +153,9 @@ jobs:
+       NEXT_PUBLIC_API_MOCKING: 'false'
+       API_ORIGIN: http://127.0.0.1:8080
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -175,9 +175,9 @@ jobs:
+       NEXT_PUBLIC_API_MOCKING: 'false'
+       NEXT_PUBLIC_SITE_URL: http://127.0.0.1:3101
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+           node-version-file: .nvmrc
+           cache: pnpm
+@@ -186,7 +186,7 @@ jobs:
+       - run: pnpm run build
+       - run: pnpm run check:no-msw
+       - run: pnpm run test:e2e:production
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@v7
+         if: always()
+         with:
+           name: production-playwright-results
+diff --git a/.github/workflows/contract-bump.yml b/.github/workflows/contract-bump.yml
+index 0b9c80b..ca33e09 100644
+--- a/.github/workflows/contract-bump.yml
++++ b/.github/workflows/contract-bump.yml
+@@ -36,16 +36,16 @@ jobs:
+         if: env.BUMP_TOKEN == ''
+         run: echo "::notice::CONTRACT_BUMP_TOKEN is not set, skipping."
+ 
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         if: env.BUMP_TOKEN != ''
+         with:
+           ref: dev
+           token: ${{ secrets.CONTRACT_BUMP_TOKEN }}
+ 
+-      - uses: pnpm/action-setup@v4
++      - uses: pnpm/action-setup@v6
+         if: env.BUMP_TOKEN != ''
+ 
+-      - uses: actions/setup-node@v4
++      - uses: actions/setup-node@v7
+         if: env.BUMP_TOKEN != ''
+         with:
+           node-version-file: .nvmrc
+diff --git a/.github/workflows/publish-image.yml b/.github/workflows/publish-image.yml
+index 47bb26a..22bd4a9 100644
+--- a/.github/workflows/publish-image.yml
++++ b/.github/workflows/publish-image.yml
+@@ -26,7 +26,7 @@ jobs:
+     runs-on: ubuntu-latest
+     timeout-minutes: 30
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         with:
+           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+       - id: rev
+diff --git a/delivery.config.json b/delivery.config.json
+index c250b7c..7c78133 100644
+--- a/delivery.config.json
++++ b/delivery.config.json
+@@ -20,6 +20,7 @@
+     "typecheck": "pnpm typecheck",
+     "test": "pnpm test",
+     "testFiles": "pnpm exec vitest run {files}",
++    "testExclude": "-t \"^(?!.*({pattern}))\"",
+     "e2eSpecs": "pnpm exec playwright test {specs} --project=chromium",
+     "dev": "pnpm dev"
+   },
+diff --git a/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md b/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md
+index 1a04720..2d3b97d 100644
+--- a/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md
++++ b/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md
+@@ -33,7 +33,10 @@ Người dùng chọn thời điểm bật lại và chuyển ticket sang `ready
+ ## Acceptance criteria
+ 
+ - [ ] Job `production-browser` chạy trên PR và xanh.
++- [ ] Artifact `production-playwright-results` do `actions/upload-artifact@v7` tạo tải về và mở được.
+ - [ ] `README.md` không còn nói job đang tạm tắt.
+ - [ ] `pnpm test` (gồm `scripts/ci-env.test.ts`) và `pnpm docs:check` pass.
+ 
+ ## Comments
++
++- 2026-12-28: Thêm tiêu chí kiểm artifact, chuyển từ [ticket 57](../57-major-dependency-upgrades/spec.md) theo quyết định của người dùng: ticket đó đổi `upload-artifact` từ v4 lên v7 trong lúc job này tắt, nên CI chưa chạy bước upload với v7.
+diff --git a/package.json b/package.json
+index 532adbe..2225b6b 100644
+--- a/package.json
++++ b/package.json
+@@ -44,7 +44,7 @@
+   },
+   "dependencies": {
+     "@gsap/react": "2.1.2",
+-    "@hookform/resolvers": "5.9.2",
++    "@hookform/resolvers": "7.0.9",
+     "@radix-ui/react-accordion": "1.3.1",
+     "@radix-ui/react-checkbox": "1.4.1",
+     "@radix-ui/react-dialog": "1.3.1",
+@@ -106,7 +106,7 @@
+     "@types/react-dom": "19.3.0",
+     "@types/three": "0.187.0",
+     "@vitejs/plugin-react": "6.3.0",
+-    "@vitest/coverage-v8": "4.1.12",
++    "@vitest/coverage-v8": "5.1.2",
+     "@vitest/eslint-plugin": "1.6.28",
+     "eslint": "9.39.5",
+     "eslint-config-next": "16.4.6",
+@@ -135,6 +135,6 @@
+     "typescript": "5.9.3",
+     "typescript-eslint": "8.74.0",
+     "vite-tsconfig-paths": "6.1.1",
+-    "vitest": "4.1.12"
++    "vitest": "5.1.2"
+   }
+ }
+diff --git a/src/testing/setup.ts b/src/testing/setup.ts
+index e26778f..33483ca 100644
+--- a/src/testing/setup.ts
++++ b/src/testing/setup.ts
+@@ -1,4 +1,4 @@
+-import '@testing-library/jest-dom';
++import '@testing-library/jest-dom/vitest';
+ import { cleanup } from '@testing-library/react';
+ import { afterEach, beforeEach, vi } from 'vitest';
+ 

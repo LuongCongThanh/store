@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-FORM-006",
+  "title": "SF-ACC-01: shows an error on an empty first and last name [TC-FORM-006]",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-27T19:34:27.149Z"
+}

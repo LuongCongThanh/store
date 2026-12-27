@@ -1,0 +1,39 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Mọi uses: của bốn action trong .github/workflows ở đúng major đích"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Cùng số file, số test và cùng bảng coverage theo file trên Vitest 4.1.12 và 5.1.2"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["validation"],
+    "layers": ["unit", "component", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["mọi field hợp lệ thì form gửi đi (test sẵn có của địa chỉ, hồ sơ)"],
+        "invalid": ["field bắt buộc trống", "mật khẩu xác nhận không khớp", "số điện thoại sai định dạng"]
+      }
+    },
+    "cases": ["Submit form sai: từng lỗi hiện đúng câu chữ, field được đánh dấu sai, không gửi request"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["business-rule"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": [".github/dependabot.yml giống hệt dev, vẫn bỏ qua semver-major"]
+  }
+]

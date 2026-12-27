@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "seeded guest cart → checkout COD → order success",
+  "title": "seeded guest cart → checkout COD → order success",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 6.8,
+  "files": [],
+  "collectedAt": "2026-12-27T19:34:27.149Z"
+}

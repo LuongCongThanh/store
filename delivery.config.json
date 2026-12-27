@@ -20,6 +20,7 @@
     "typecheck": "pnpm typecheck",
     "test": "pnpm test",
     "testFiles": "pnpm exec vitest run {files}",
+    "testExclude": "-t \"^(?!.*({pattern}))\"",
     "e2eSpecs": "pnpm exec playwright test {specs} --project=chromium",
     "dev": "pnpm dev"
   },

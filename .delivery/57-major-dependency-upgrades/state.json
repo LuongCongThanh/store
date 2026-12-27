@@ -1,0 +1,161 @@
+{
+  "key": "57-major-dependency-upgrades",
+  "url": "docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md",
+  "title": "Nâng các dependency major",
+  "type": "story",
+  "phase": "ship",
+  "mode": "full",
+  "branch": "feature/57-major-dependency-upgrades",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "next": "phase 6: source check, commit từng nhóm",
+  "gates": {
+    "g1": "2026-12-27",
+    "g2": "2026-12-27"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC04"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-27T19:12:28Z",
+      "handoff": "Bốn action đã đổi; upload-artifact@v7 chưa chạy trên CI (ticket 87)"
+    },
+    {
+      "id": "S2",
+      "acs": [
+        "AC02"
+      ],
+      "dependsOn": [
+        "S1"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-27T19:22:42Z",
+      "handoff": "setup import jest-dom/vitest; 1651 test và coverage giống bản 4; bản package.json và lockfile sau S2 lưu ở ~/t57 để tách commit"
+    },
+    {
+      "id": "S3",
+      "acs": [
+        "AC03"
+      ],
+      "dependsOn": [
+        "S2"
+      ],
+      "status": "done",
+      "startedAt": "2026-12-27T19:23:45Z",
+      "handoff": "8 test form xanh trên resolvers 5 và 7"
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md",
+      "url": "docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md",
+      "version": "0c3d4c26957a",
+      "snapshot": ".delivery/57-major-dependency-upgrades/sources/ticket.md",
+      "sha256": "0c3d4c26957a290e8ef0b7d47f6597475e094998e9f00b4885926f97594a0d1f"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [
+    {
+      "id": "switches two task branches in one Git checkout",
+      "reason": "scripts/agent-run/checkout.test.ts đỏ trên HEAD vì git của máy chạy tự động không tạo origin/dev trong repo tạm; chủ dự án chấp nhận",
+      "since": "2026-12-28"
+    }
+  ],
+  "notes": {
+    "Q1": "Ticket (Solution + comment 2026-12-23) chốt ba PR. auto-dev và broker chỉ cho một branch, một PR. Khuyến nghị: PR này gồm cả ba nhóm, mỗi nhóm một commit.",
+    "Q2": "production-browser là job duy nhất dùng upload-artifact; if: false từ 2026-12-24 (ticket 87, todo). Khuyến nghị: đổi version, không bật job, chuyển phần kiểm tải artifact sang ticket 87.",
+    "Q3": "scripts/agent-run/checkout.test.ts đỏ trên 5b51b88 chưa sửa: git fetch origin dev trong repo tạm trả 0 nhưng broker không tạo origin/dev. Đã ghi bằng incident cause. Không sửa test.",
+    "vitest5": "Bản sao thử: vitest và @vitest/coverage-v8 5.1.2 cho 842/842 test src xanh như 4.1.12. Typecheck lỗi 284 chỗ cho tới khi src/testing/setup.ts import @testing-library/jest-dom/vitest; sau đó 0 lỗi, giữ jest-dom 6.10.0. Chưa thử: coverage, test:tooling, lint trên vitest 5.",
+    "resolvers7": "Bản sao thử: @hookform/resolvers 7.0.9 typecheck sạch, test auth/account/checkout xanh (84/85; test đỏ duy nhất là checkout.test.ts ở Q3). Chưa đọc migration guide, chưa chạy build.",
+    "actions": "checkout, setup-node, pnpm/action-setup ở ci.yml, contract-bump.yml, publish-image.yml; upload-artifact chỉ ở ci.yml. Các action docker/* ngoài phạm vi. Chưa đọc changelog.",
+    "dt": "Pin v0.7.0; máy có 0.6.3. Bản 0.7.0 đã kiểm checksum ở ~/dt-0.7.0/dt, chạy với DT_SKILL_ROOT=<repo>/.agents/skills/delivering-tickets.",
+    "rules": "Commit và PR không được có tên công cụ AI hay dòng ghi công (AGENTS.md, commitlint). Ticket spec.md chưa sửa: status còn ready-for-agent; đặt in-progress và cập nhật docs/supporting/plan/README.md khi làm tiếp.",
+    "baseline": "vitest 4.1.12: src 842 xanh; test:tooling 800/801; coverage chạy cả bộ 1642/1643, chưa có số coverage vì test ở Q3 đỏ.",
+    "publish": "Ba commit theo nhóm (ci, test, chore) và một commit docs. Không merge: auto-dev theo dõi CI. Mở: upload-artifact v7 kiểm ở ticket 87; skill vitest còn ghi 4.x; hai lỗi form có từ trước (checkout báo lỗi tiếng Anh thô, login đặt aria-invalid sai chỗ)."
+  },
+  "commits": [],
+  "sessions": [
+    {
+      "id": "01a2b8ce-6d66-7706-a233-7f278911ec76",
+      "agent": "claude",
+      "since": "2026-12-27T18:49:04.577Z"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "blocked",
+      "at": "2026-12-27T18:49:04.577Z"
+    },
+    {
+      "from": "blocked",
+      "to": "spec",
+      "at": "2026-12-27T19:11:17.878Z"
+    },
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-27T19:11:17.897Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-27T19:12:05.485Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-27T19:12:28.263Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-27T19:29:26.925Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-27T19:34:29.100Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-27T19:34:41.126Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-27T19:34:41.351Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "g2",
+    "to": "ship",
+    "at": "2026-12-27T19:34:41.351Z",
+    "reason": "G2: automatic, chủ dự án duyệt ticket, Q1–Q3 đã trả lời, mọi check xanh"
+  },
+  "currentSlice": "S2",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-28-57-major-dependency-upgrades.md",
+  "deliveryMetrics": {
+    "workers": 0,
+    "reviewFindings": 5,
+    "fixRounds": 1,
+    "firstPass": true
+  },
+  "shipStart": 0,
+  "shipBase": "5b51b881ae42baeaf66af3def765cd6b723dbcc9"
+}

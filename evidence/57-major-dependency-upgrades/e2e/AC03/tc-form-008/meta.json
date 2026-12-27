@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-FORM-008",
+  "title": "SF-AUTH-01: rejects a confirmation that differs from the password [TC-FORM-008]",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-27T19:34:27.149Z"
+}

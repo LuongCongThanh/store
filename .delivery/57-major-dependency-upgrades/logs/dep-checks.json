@@ -1,0 +1,16 @@
+{
+  "tests": [
+    {
+      "title": "[TC-DEP-001] every workflow uses the target major (actions/checkout@v7 x12, actions/setup-node@v7 x11, actions/upload-artifact@v7 x1, pnpm/action-setup@v6 x11)",
+      "status": "passed"
+    },
+    {
+      "title": "[TC-DEP-002] Vitest 5.1.2 gives the same result as 4.1.12: 1651 tests, 1 red in both, 33 covered files, lines 98.51%",
+      "status": "passed"
+    },
+    {
+      "title": "[TC-DEP-003] dependabot.yml equals dev and ignores semver-major in 2 ecosystems",
+      "status": "passed"
+    }
+  ]
+}

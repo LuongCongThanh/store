@@ -33,7 +33,10 @@ Người dùng chọn thời điểm bật lại và chuyển ticket sang `ready
 ## Acceptance criteria
 
 - [ ] Job `production-browser` chạy trên PR và xanh.
+- [ ] Artifact `production-playwright-results` do `actions/upload-artifact@v7` tạo tải về và mở được.
 - [ ] `README.md` không còn nói job đang tạm tắt.
 - [ ] `pnpm test` (gồm `scripts/ci-env.test.ts`) và `pnpm docs:check` pass.
 
 ## Comments
+
+- 2026-12-28: Thêm tiêu chí kiểm artifact, chuyển từ [ticket 57](../57-major-dependency-upgrades/spec.md) theo quyết định của người dùng: ticket đó đổi `upload-artifact` từ v4 lên v7 trong lúc job này tắt, nên CI chưa chạy bước upload với v7.
