@@ -14,9 +14,9 @@ Two slices run at once only when neither slice's files select the other's tests 
 
 Work only on `state.currentSlice` (unset → the first slice not `done` whose `dependsOn` are all `done`). The main session sets the slice `status: "code"` and `startedAt` before it hands the slice off, so a cleared context right after still shows `SLICE OPEN`.
 
-When the slice check is green: write its `handoff` (≤ 5 lines: exports, decisions, notes for later slices), set `status: "done"`, update `next`. A slice sub-agent returns here.
+Give the slice check its `--handoff` (≤ 5 lines: exports, decisions, notes for later slices): when green it stores the handoff, sets the slice `done`, names the slices that can start and makes the first one `currentSlice`. A slice sub-agent returns here and passes `CLEAR NOW` on: only the main session acts on it.
 
-Then the main session evaluates *Needs user* items under SKILL.md → *Gates*, picks the next ready slice as `currentSlice`, prints the clear point and starts it. After the last slice it runs the `final` check.
+Then the main session evaluates *Needs user* items under SKILL.md → *Gates*, reaches the clear point and starts `currentSlice`. After the last slice it runs the `final` check.
 
 ## Inside a slice
 
@@ -31,7 +31,7 @@ Then the main session evaluates *Needs user* items under SKILL.md → *Gates*, p
 One command, one call. It runs the config's commands (lint, typecheck when fast, the selected tests, the slice's E2E specs) plus every enabled capability check, writes full logs to `.delivery/<key>/logs/gate/<label>/` and prints a short table. Green is claimed only from its `GATE GREEN` line:
 
 ```bash
-<dt> slice-gate --key <KEY> --label <slice> --files <the slice's files, comma-separated> [--specs <the slice's E2E specs>]
+<dt> slice-gate --key <KEY> --label <slice> --files <the slice's files, comma-separated> --handoff "<text>" [--specs <the slice's E2E specs>]
 ```
 
 `--specs` runs through `commands.e2eSpecs`, whatever the runner (Playwright, or an API suite on Vitest) and whether or not capability `e2e` is on. `RED tests — test files not found` → correct the path in `--files`.

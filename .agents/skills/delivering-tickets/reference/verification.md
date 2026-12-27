@@ -30,7 +30,7 @@ Each matching Rust regex on a repository-relative path requires the named gate s
 
 ## Read the result
 
-1. Preview `<dt> verification-plan --key <KEY>` with the same `--specs` as verification. The preview lists steps without running them. Resolve missing required commands before relying on the plan.
+1. For a long gate, preview `<dt> verification-plan --key <KEY>` with the same `--specs`. It lists the steps without running them. Otherwise the gate itself names a missing required command as `NOT_RUN`.
 2. Run [phase 4](../phases/4-verify.md) without `--files`. Full verify always runs AC trace, including real API coverage where configured. With `--files` the summary goes to `logs/gate/verify-partial/` and leaves the full record intact.
 3. Inspect `verification.json` beside state and `logs/gate/verify/summary.md`. For each check the record includes its name, status, `required` flag, exit code when available, duration, reason and summary path. Link the summary in the report. Keep credentials and raw commands out of the record.
 
@@ -43,7 +43,7 @@ Each matching Rust regex on a repository-relative path requires the named gate s
 
 ## Freshness and recovery
 
-Run `<dt> check-verification --key <KEY>` before advancing. For tickets with slices or a verification record, `dt` checks this automatically at `verify → review`, `review → g2` and `g2 → ship`. A docs-only bug without slices or a record can use short G2.
+For tickets with slices or a verification record, `transition-state` checks this at `verify → review`, `review → g2`, `g2 → ship` and `ship → publish`. Run `<dt> check-verification --key <KEY>` yourself only after an edit in between. A docs-only bug without slices or a record can use short G2.
 
 The check requires a passing AC trace, acceptable step results and a matching summary hash. It compares the config and changed inputs outside the ticket’s docs, state and evidence directories, its own ticket file, the retro queue and the ticket retros. Check ticket source versions separately per [source checks](source-check.md).
 

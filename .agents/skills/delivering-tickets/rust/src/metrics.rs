@@ -38,7 +38,7 @@ fn measure(file: &Path) -> Result<Value, String> {
         "observedSeconds":history.first().and_then(time).zip(history.last().and_then(time)).filter(|(a,b)|b>=a && history.len()>1).map(|(a,b)|(b-a).num_seconds()),
         "reopenedGates": history.iter().filter(|t|matches!(t["from"].as_str(),Some("g1"|"g2")) && matches!(t["to"].as_str(),Some("plan"|"respec")) || t["from"]=="g2" && t["to"]=="code").count(),
         "returnsToCode":history.iter().filter(|t|t["to"]=="code" && t["from"]!="g1").count(),
-        "passed":passed,"applicable":total,"passRate":(total>0).then(||passed as f64/total as f64),
+        "passed":passed,"applicable":total,"passRate":(total>0).then_some(passed as f64/total as f64),
         "tokens": fields["tokens"], "workers":fields["workers"], "unnecessaryDelegations":fields["unnecessaryDelegations"],
         "reviewFindings":fields["reviewFindings"],"fixRounds":fields["fixRounds"],"firstPass":fields["firstPass"]
     }))

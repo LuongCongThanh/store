@@ -11,14 +11,9 @@ Apply [delivery target](../SKILL.md#delivery-target) first. Both push modes requ
 
 A guard bypass is a command the user runs, never the agent.
 
-0. For tickets with slices, run `<dt> check-verification --key <KEY>` before committing. A stale or incomplete result → [Repair](../reference/pr-ci.md#repair). **Source check** (SKILL.md → *Source check*). A change since G2 → respec.
+0. The move to ship checked verification, trace and report. On a resume, or after any later edit, run `<dt> check-verification --key <KEY>`; a stale or incomplete result → [Repair](../reference/pr-ci.md#repair). **Source check** (SKILL.md → *Source check*). A change since G2 → respec.
 1. **State and branch.** `<dt> check-state --key <KEY> --expect-phase ship` is green and `git branch --show-current` is `state.branch`; otherwise stop and fix the state or ask about the branch.
-2. **Finalise the report** before staging (later changes reach it only by amending in phase 7): summary, per-AC results, evidence, open external requests, shared-environment data left behind (`state.devRecords`). The sha lives in `state.commits`, not the report. Then:
-
-   ```bash
-   <dt> check-ac-trace --key <KEY>
-   <dt> check-report --key <KEY>
-   ```
+2. **Finalise the report** before staging (later changes reach it only by amending in phase 7): summary, per-AC results, evidence, open external requests, shared-environment data left behind (`state.devRecords`). The sha lives in `state.commits`, not the report. Changed the report or plan here → `<dt> check-report --key <KEY>` and `<dt> check-ac-trace --key <KEY>`.
 3. **Stage** the ticket's code, tests, E2E files, visual baselines, locale files, the docs `docs/tickets/<KEY>/`, the state `.delivery/<key>/` and the evidence `evidence/<KEY>/`, by explicit path:
 
    ```bash
@@ -30,7 +25,7 @@ A guard bypass is a command the user runs, never the agent.
 4. **Commit** with the message from `templates/commit-msg.md`: `git commit -F .delivery/<key>/commit-msg.txt` (a long pre-commit hook → run it in the background when the agent can, and wait). Inspect the actual committed diff after successful hooks. For a failed hook:
    - for code, test or configuration changes, including hook edits, preserve the diff and enter [Repair](../reference/pr-ci.md#repair) before retrying. For a message-only failure correct the message and rerun staging checks. Retry only after the checks pass.
    - only on files outside the ticket (the case G2 decided) → the bypass is the user's own command: print it alone in a fenced block and wait until the user has run it; record `"note": "hook bypassed by the user: <reason>"` on that commit.
-5. Verify the commit at HEAD on `state.branch` against the reviewed diff and `shipBase`. Append its full SHA and author date (`git log -1 --format=%aI`) to `state.commits` once. Run `<dt> transition-state --key <KEY> --to publish --next "finish saved delivery target" --reason "current ticket commit created"`. A stale verification result requires [Repair](../reference/pr-ci.md#repair). Follow phase 7 for both push modes.
+5. Verify the commit at HEAD on `state.branch` against the reviewed diff and `shipBase`. Append its full SHA and author date (`git log -1 --format=%aI`) to `state.commits` once, in the same call: `<dt> transition-state --key <KEY> --to publish --push 'commits={"sha":"<sha>","date":"<date>"}' --next "finish saved delivery target" --reason "current ticket commit created"`. A stale verification result requires [Repair](../reference/pr-ci.md#repair). Follow phase 7 for both push modes.
 
 ## Done when
 

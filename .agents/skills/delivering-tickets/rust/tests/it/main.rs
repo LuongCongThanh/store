@@ -4,6 +4,7 @@ mod checks;
 mod common;
 mod docs;
 mod edges;
+mod flow;
 mod hooks;
 mod install;
 mod install_hooks;
