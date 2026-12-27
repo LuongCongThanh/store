@@ -4,10 +4,9 @@ Follow SKILL.md → *Sub-agents* for delegation. If test-real ran, continue in t
 
 ## Steps
 
-1. **Final checks.** Read [verification rules](../reference/verification.md). Preview the full check list and resolve missing requirements before collecting evidence.
+1. **Final checks.** Read [verification rules](../reference/verification.md). A missing requirement shows as `NOT_RUN`; resolve it before collecting evidence. Preview a long gate with `verification-plan`.
 
    ```bash
-   <dt> verification-plan --key <KEY> [--specs <ticket specs>]
    <dt> slice-gate --key <KEY> --label verify --trace [--specs <the ticket's E2E specs, comma-separated>]
    ```
 
@@ -21,10 +20,10 @@ Follow SKILL.md → *Sub-agents* for delegation. If test-real ran, continue in t
 
    It writes `evidence/<KEY>/INDEX.md` (one row per test: AC, test, kind, PASS / FAIL + first error line, files), prints `WARN test file failed` for a Vitest or Jest file that broke outside its tests (those tests count as FAIL: fix and record again), copies the short verify logs, and, when `evidence.media` is on, the screenshots / video of each mapped E2E test, named after what they show. Each test keeps only its latest run (`evidence-prune`); a removed AC's folders are deleted. A file over `evidence.maxFileMB` (default 5) is listed under `LARGE` and asked about before the commit.
 4. **Check evidence coverage.** Read `evidence/<KEY>/INDEX.md`. Match each AC to its passing result. Phase 5 checks the actual assertion. Point the user to media that needs visual judgment and mark anything still unverified. Fix gaps: an unblocked AC with no PASS row → its test is missing from `evidence-map.json` or failed; a test title that does not state its outcome → rename it and re-collect. A blocked AC needs its complete blocker (`reference/state.md`) and request instead of a PASS row.
-5. **Report section 2** from the index: every unblocked AC points to its evidence; every blocked AC points to its request and says why no PASS exists. Put what the user should look at first on the *Look first* line. Run `<dt> check-verification --key <KEY>`. A verifier returns the outcomes, evidence paths and gaps here. The main session runs `<dt> transition-state --key <KEY> --to review --next "phase 5: mechanical checks and review" --reason "verify and evidence complete"` and prints the clear point.
+5. **Report section 2** from the index: every unblocked AC points to its evidence; every blocked AC points to its request and says why no PASS exists. Put what the user should look at first on the *Look first* line. A verifier returns the outcomes, evidence paths and gaps here. The main session runs `<dt> transition-state --key <KEY> --to review --next "phase 5: mechanical checks and review" --reason "verify and evidence complete"`. It runs `check-verification` and the mechanical checks of phase 5. This is a clear point.
 
 ## Done when
 
-- The full verify gate printed `GATE GREEN` and `check-verification` printed `VERIFICATION OK`. Disclose every optional skip and accepted exception.
+- The full verify gate printed `GATE GREEN` and the move to review printed `CHECKS OK`. Disclose every optional skip and accepted exception.
 - Every AC has a PASS row in `INDEX.md`, or a complete blocker with `decision` `continue` or `wip-commit` and a request.
 - Report section 2 links every AC to its evidence or request. Phase 5 runs `check-report` after completing all seven sections.

@@ -2,6 +2,17 @@
 
 All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
 
+## 0.7.0 (2026-12-27)
+
+Fewer tokens per ticket: shorter sessions and fewer calls.
+
+- At a clear point (G1 closed, a slice done, evidence complete) `dt` prints `CLEAR NOW` when the context of a Claude Code session is over 120k tokens, and the skill then asks the user to `/clear` and run the ticket again. `DT_CLEAR_ABOVE` changes the limit, `0` switches it off. Other hosts, sessions without a person and unreadable transcripts go on as before.
+- `transition-state` runs the checks of the phase it leaves and prints only what is red: `check-state`, `check-test-design` and `check-ac-trace` before G1; these with `check-scope` and `check-verification` before review; all of them with `check-report` before G2. The phase files no longer ask for separate calls. Tickets without slices are checked as before.
+- `transition-state --set` / `--push` saves fields in the same write. `slice-gate --handoff "<text>"` closes the slice when its checks are green, names the slices that can start and makes the first one `currentSlice`, so a session cleared at that point starts with it. A handoff over 5 lines is refused.
+- `start-run` prints `ROUTINE auto-dev-routine` when that command is on the machine. `reference/routine.md` then uses it to start and close markdown tickets and to open and follow PRs. Without it nothing changes.
+- Eval cases 42–45.
+- Upgrading: a ticket with slices that reached review under 0.6.3 with a red mechanical check is now refused at the move to G2.
+
 ## 0.6.3 (2026-12-23)
 
 Lessons from be-demo retro 7 (15 tickets).

@@ -1843,6 +1843,9 @@ fn code_review(gaps: &str) -> String {
 fn reviewed(p: &Project) {
     p.write(".delivery/proj-1/logs/review-standards.md", "standards");
     p.write(".delivery/proj-1/logs/review-spec.md", "spec");
+    let acs = ["AC01", "AC02"]
+        .map(|id| json!({"id":id,"traits":["business-rule"],"layers":["unit"],"cases":["total"]}));
+    p.write(DESIGN, pretty(&json!({"acs":acs})));
     p.write(
         REPORT_FILE,
         REPORT
@@ -1945,11 +1948,11 @@ fn publication_rechecks_the_actual_commit_after_hooks() {
     step("verify", &[]).code(0);
     full_verify(&p).code(0);
     step("review", &[]).code(0);
-    step("g2", &[]).code(0);
-    step("ship", &["--gate", "g2"])
+    step("g2", &[])
         .code(1)
         .has("predates the last return to code");
     reviewed(&p);
+    step("g2", &[]).code(0);
     step("ship", &["--gate", "g2"]).code(0);
     let sha = p.commit("PROJ-1: refresh evidence");
     p.dt(&args(

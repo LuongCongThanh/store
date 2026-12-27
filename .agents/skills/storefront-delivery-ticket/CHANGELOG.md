@@ -2,6 +2,16 @@
 
 All changes to this skill. Versions follow semver; the `version` in `SKILL.md` frontmatter matches the latest entry.
 
+## 0.4.0
+
+### Changed: delivering-tickets 0.7.0
+
+- Runs on the vendored `delivering-tickets` 0.7.0. No storefront rule changes: the overlay neither repeats nor contradicts the new text.
+- _Every phase_: at a clear point `dt` prints `CLEAR NOW` when a Claude Code session is over 120k tokens; the agent then asks the user to `/clear` and run the ticket again.
+- _Plan, verify, review_: `transition-state` runs the checks of the phase it leaves, so they are no longer separate calls; a red one refuses the move.
+- _Code_: `slice-gate --handoff` closes the slice when its checks are green and makes the next ready one `currentSlice`.
+- _Ship and publish_: with `auto-dev-routine` on `PATH`, the base uses it to start tickets and to open and follow PRs. It never merges here.
+
 ## 0.3.0
 
 ### Changed: delivering-tickets 0.6.3

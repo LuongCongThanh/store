@@ -1,6 +1,7 @@
 mod agent;
 mod capabilities;
 mod config;
+mod context;
 mod decision;
 mod design;
 mod docs;
@@ -45,7 +46,7 @@ const COMMANDS: &[(&str, &str, &[&str])] = &[
     ("check-state", "--key <KEY> [--expect-phase <phase>]", &["key", "expect-phase"]),
     ("set-state", r#"--key <KEY> (--set <field.path>=<value> | --push <field.path>=<value>)... [--restore-gate g1|g2=<YYYY-MM-DD> --evidence "<source>"]"#, &["key", "set", "push", "restore-gate", "evidence"]),
     ("publication", "--key <KEY> [--snapshot <file> [--decision hold|resume]]", &["key","snapshot","decision"]),
-    ("transition-state", "--key <KEY> --to <phase> --next <action> --reason <reason> [--gate g1|g2] [--resolve-blocker <AC>] [--repair <slice>]...", &["key", "to", "next", "reason", "gate", "resolve-blocker","repair"]),
+    ("transition-state", "--key <KEY> --to <phase> --next <action> --reason <reason> [--gate g1|g2] [--resolve-blocker <AC>] [--repair <slice>]... [--set <field.path>=<value> | --push <field.path>=<value>]...", &["key", "to", "next", "reason", "gate", "resolve-blocker","repair", "set", "push"]),
     ("check-source-fingerprint", "--key <KEY> (--update | --check)", &["key", "check", "update"]),
     ("spec-decision", r#"--key <KEY> (--q <Qn> --decision <text> --source <text> | --add "<row>")"#, &["key", "q", "decision", "source", "add"]),
     ("check-test-design", "--key <KEY>", &["key"]),
@@ -53,7 +54,7 @@ const COMMANDS: &[(&str, &str, &[&str])] = &[
     ("metrics", "--key <KEY> | --last <N>", &["key","last"]),
     ("verification-plan", "--key <KEY> [--specs a,b]", &["key","specs"]),
     ("check-verification", "--key <KEY>", &["key"]),
-    ("slice-gate", "--key <KEY> --label <slice|final|verify|review-rN> [--files a,b] [--specs a,b] [--trace | --trace-no-real]", &["key", "label", "files", "specs", "trace", "trace-no-real"]),
+    ("slice-gate", "--key <KEY> --label <slice|final|verify|review-rN> [--files a,b] [--specs a,b] [--trace | --trace-no-real] [--handoff <text for the next slice>]", &["key", "label", "files", "specs", "trace", "trace-no-real", "handoff"]),
     ("check-ac-trace", "--key <KEY> [--since <ref>] [--no-real]", &["key", "since", "no-real"]),
     ("collect-evidence", "--key <KEY> [--results <playwright, vitest or jest json>]... [--kind e2e|real]", &["key", "results", "kind"]),
     ("check-report", "--key <KEY>", &["key"]),
@@ -304,33 +305,25 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
         }
         "verification-plan" => return gate::plan(&config, state, key, &a),
         "check-verification" => return verification::check(&config, state, key),
-        "slice-gate" => return gate::run(&config, state, key, &a),
+        "slice-gate" => {
+            if a.has("handoff") {
+                workflow::known_slice(state, a.get("label"), a.get("handoff"))?;
+            }
+            let (code, mut out) = gate::run(&config, state, key, &a)?;
+            if code == 0 && a.has("handoff") {
+                // The checks can take minutes; another writer may have saved in between.
+                let mut ticket = Ticket::load(key, &config)?;
+                out.push_str(&workflow::finish_slice(&mut ticket, &a, key)?);
+            }
+            return Ok((code, out));
+        }
         _ => {}
     }
-    if command == "transition-state"
-        && matches!(
-            (state["phase"].as_str(), a.get("to")),
-            (Some("verify"), "review")
-                | (Some("review"), "g2")
-                | (Some("g2"), "ship")
-                | (Some("ship"), "publish")
-        )
-        && (!state::items(&state["slices"]).is_empty() || verification::path(&config, key).exists())
-    {
-        let result = verification::check(&config, state, key)?;
-        if result.0 != 0 {
-            return Ok(result);
-        }
-    }
-    // Code ships only with its two-axis review reported in section 4.
-    if command == "transition-state"
-        && state["phase"] == "g2"
-        && a.get("to") == "ship"
-        && !state::items(&state["slices"]).is_empty()
-    {
-        let result = report::run(&config, state, key)?;
-        if result.0 != 0 {
-            return Ok(result);
+    let mut checked = vec![];
+    if command == "transition-state" {
+        match leaving(&config, state, key, a.get("to"), real_api)? {
+            Ok(names) => checked = names,
+            Err(refused) => return Ok(refused),
         }
     }
     if state.is_null() {
@@ -341,20 +334,104 @@ pub fn run(mut args: impl Iterator<Item = String>) -> Output {
         });
     }
     match command.as_str() {
-        "check-state" => {
-            let mut problems = state::problems(state, a.get("expect-phase"), real_api);
-            problems.extend(state::retro_file(state, &config));
-            if problems.is_empty() {
-                Ok((0, format!("STATE OK ({})", state::text(&state["phase"]))))
-            } else {
-                Ok(red("state", problems, "STATE RED"))
-            }
-        }
+        "check-state" => check_state(&config, state, a.get("expect-phase"), real_api),
         "publication" => publication::run(&config, state, key, &a),
         "set-state" => workflow::set(&mut ticket, &a, &config, real_api),
-        "transition-state" => workflow::transition(&mut ticket, &a, real_api),
+        "transition-state" => {
+            let (code, mut out) = workflow::transition(&mut ticket, &a, &config, real_api)?;
+            if code == 0 {
+                if !checked.is_empty() {
+                    out.push_str(&format!("\nCHECKS OK ({})", checked.join(", ")));
+                }
+                if workflow::clear_point(&ticket.data) {
+                    out.extend(context::clear_line(key).map(|line| format!("\n{line}")));
+                }
+            }
+            Ok((code, out))
+        }
         "check-source-fingerprint" => fingerprint::run(&ticket, a.has("update")),
         _ => unreachable!("{command} is in COMMANDS but not dispatched"),
+    }
+}
+/// The checks a phase must have passed, run when it is left: their names, or what is red.
+fn leaving(
+    cfg: &Value,
+    s: &Value,
+    key: &str,
+    to: &str,
+    real_api: bool,
+) -> Result<Result<Vec<&'static str>, (u8, String)>, String> {
+    let sliced = !state::items(&s["slices"]).is_empty();
+    let from = s["phase"].as_str().unwrap_or_default();
+    let names: &[&str] = match (from, to) {
+        ("plan", "g1") if sliced => &["check-state", "check-test-design", "check-ac-trace"],
+        ("verify", "review") if sliced => &[
+            "check-verification",
+            "check-state",
+            "check-test-design",
+            "check-ac-trace",
+            "check-scope",
+        ],
+        ("review", "g2") if sliced => &[
+            "check-verification",
+            "check-state",
+            "check-test-design",
+            "check-ac-trace",
+            "check-scope",
+            "check-report",
+        ],
+        // Code ships only with its two-axis review reported in section 4.
+        ("g2", "ship") if sliced => &["check-verification", "check-ac-trace", "check-report"],
+        ("ship", "publish") if sliced => &["check-verification"],
+        ("verify", "review") | ("review", "g2") | ("g2", "ship") | ("ship", "publish")
+            if verification::path(cfg, key).exists() =>
+        {
+            &["check-verification"]
+        }
+        _ => &[],
+    };
+    let mut failed = vec![];
+    let mut worst = 0;
+    for name in names {
+        let result = match *name {
+            "check-state" => check_state(cfg, s, "", real_api),
+            "check-test-design" => design::run(cfg, key),
+            "check-ac-trace" => trace::run(cfg, s, key, "", false),
+            "check-scope" => scope::run(cfg, s, key, ""),
+            "check-report" => report::run(cfg, s, key),
+            _ => verification::check(cfg, s, key),
+        };
+        let (code, out) = result.unwrap_or_else(|error| (2, error));
+        if code != 0 {
+            let red = out.lines().filter(|l| !l.starts_with("WARN"));
+            // why: the tests of the plan are written after G1.
+            let unwritten = |l: &str| {
+                to == "g1"
+                    && (l.ends_with(" does not exist")
+                        || l.ends_with(" not found in the ticket's E2E files"))
+            };
+            let red: Vec<_> = red.filter(|l| !unwritten(l)).collect();
+            if to == "g1" && code == 1 && !red.iter().any(|l| l.starts_with("FAIL")) {
+                continue;
+            }
+            worst = worst.max(code);
+            failed.push(format!("{name}:"));
+            failed.extend(red.iter().map(|l| format!("  {l}")));
+        }
+    }
+    if failed.is_empty() {
+        return Ok(Ok(names.to_vec()));
+    }
+    failed.push(format!("TRANSITION RED: {from} stays open"));
+    Ok(Err((worst, failed.join("\n"))))
+}
+fn check_state(cfg: &Value, s: &Value, expected: &str, real_api: bool) -> Output {
+    let mut problems = state::problems(s, expected, real_api);
+    problems.extend(state::retro_file(s, cfg));
+    if problems.is_empty() {
+        Ok((0, format!("STATE OK ({})", state::text(&s["phase"]))))
+    } else {
+        Ok(red("state", problems, "STATE RED"))
     }
 }
 fn red(kind: &str, problems: Vec<String>, last: &str) -> (u8, String) {

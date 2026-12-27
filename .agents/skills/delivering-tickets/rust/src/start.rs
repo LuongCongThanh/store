@@ -526,6 +526,10 @@ pub fn run(key: &str, a: &Args, config: Option<Value>) -> Output {
     {
         out.push(read(file))
     }
+    if crate::shell::on_path("auto-dev-routine") {
+        out.push("ROUTINE auto-dev-routine".into());
+        out.push(read("reference/routine.md"));
+    }
     out.extend(phase_docs(&cfg, phase));
     if matches!(phase, "code" | "verify" | "review") {
         out.extend(gotchas(&cfg))

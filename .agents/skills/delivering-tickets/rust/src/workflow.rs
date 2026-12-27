@@ -318,8 +318,86 @@ fn guards(s: &Value, to: &str, real_api: bool, resolve: &str, repair: bool) -> V
     }
     p
 }
-pub fn transition(t: &mut Ticket, a: &Args, real_api: bool) -> Output {
+/// Whether `label` is a slice, before its checks take their time.
+pub fn known_slice(s: &Value, label: &str, handoff: &str) -> Result<(), String> {
+    if handoff.trim().lines().count() > 5 {
+        return Err("--handoff holds at most 5 lines: only what later slices reuse".into());
+    }
+    let known = items(&s["slices"]).iter().any(|x| x["id"] == label);
+    known
+        .then_some(())
+        .ok_or_else(|| format!("--handoff needs the id of a slice as --label, got {label}"))
+}
+/// Closes the slice whose checks are green, and names the slices that can start.
+pub fn finish_slice(t: &mut Ticket, a: &Args, key: &str) -> Result<String, String> {
+    let id = a.get("label");
+    let slices = t.data["slices"].as_array_mut();
+    let slice = slices.and_then(|all| all.iter_mut().find(|x| x["id"] == id));
+    let slice = slice.ok_or_else(|| format!("no slice {id} any more"))?;
+    slice["status"] = json!("done");
+    slice["handoff"] = json!(a.get("handoff"));
+    let slices = items(&t.data["slices"]);
+    let done = |id: &Value| {
+        slices
+            .iter()
+            .any(|x| x["id"] == *id && x["status"] == "done")
+    };
+    let ready: Vec<_> = slices
+        .iter()
+        .filter(|x| x["status"] == "todo" && items(&x["dependsOn"]).iter().all(done))
+        .map(|x| text(&x["id"]).to_string())
+        .collect();
+    let next: String = match ready[..] {
+        [] if slices.iter().all(|x| x["status"] == "done") => "run the final check".into(),
+        [] => "wait for the open slices".into(),
+        _ => format!("ready: {}", ready.join(", ")),
+    };
+    // A cleared session starts from these two. While a parallel slice is the current one, it stays so.
+    if t.data["currentSlice"] == id || t.data["currentSlice"].is_null() {
+        t.data["next"] = match ready.first() {
+            Some(first) => {
+                t.data["currentSlice"] = json!(first);
+                json!(format!("phase 3: start {first}"))
+            }
+            None => json!(format!("phase 3: {next}")),
+        };
+    }
+    t.save()?;
+    let clear = crate::context::clear_line(key).map(|line| format!("\n{line}"));
+    Ok(format!(
+        "\nSLICE DONE {id}, {next}{}",
+        clear.unwrap_or_default()
+    ))
+}
+/// Whether the move just made is a clear point: G1 closed, or the evidence complete.
+pub fn clear_point(s: &Value) -> bool {
+    let last = &s["lastTransition"];
+    last["from"] == "g1" && last["to"] == "code"
+        || last["from"] == "verify" && last["to"] == "review"
+}
+pub fn transition(t: &mut Ticket, a: &Args, cfg: &Value, real_api: bool) -> Output {
     let s = &mut t.data;
+    let problems = |s: &Value| {
+        let mut problems = state::problems(s, "", real_api);
+        problems.extend(state::retro_file(s, cfg));
+        problems
+    };
+    let sets = a.has("set") || a.has("push");
+    let green = sets && problems(s).is_empty();
+    for op in ["set", "push"] {
+        for raw in a.all(op) {
+            if let Err(error) = apply(s, op, raw) {
+                return Ok((1, format!("TRANSITION RED: {error}")));
+            }
+        }
+    }
+    if sets {
+        state::validate_shape(s)?;
+        let problems = problems(s);
+        if green && !problems.is_empty() {
+            return Ok(red("state", problems, "TRANSITION RED"));
+        }
+    }
     let at = now();
     let to = a.get("to");
     let repair = a.has("repair");

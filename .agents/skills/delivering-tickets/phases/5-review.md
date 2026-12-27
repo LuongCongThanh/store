@@ -2,16 +2,7 @@
 
 Goal: the code **and the tests** are right and follow the ACs. For a zero-slice bug at G2, use [short G2](#short-g2).
 
-1. **Mechanical checks first** (cheaper than a reviewer, and the reviewer gets their output):
-
-   ```bash
-   <dt> check-state --key <KEY>
-   <dt> check-test-design --key <KEY>
-   <dt> check-ac-trace --key <KEY>
-   <dt> check-scope --key <KEY>
-   ```
-
-   Plus the review-time check of every enabled capability that has one (`boundaries`, `i18n`; `reference/capabilities.md`). A failure → fix it before the review (missing test → write it; TC id typo → fix plan or title; unplanned file → add it to the plan if an AC needs it, else revert; doc over its size cap → cut repetition).
+1. **Mechanical checks first** (cheaper than a reviewer). The move into review ran `check-state`, `check-test-design`, `check-ac-trace` and `check-scope`. Run `<dt> check-ac-trace --key <KEY>` for the Spec reviewer's input, plus the review-time check of every enabled capability that has one (`boundaries`, `i18n`; `reference/capabilities.md`). A failure → fix it before the review (missing test → write it; TC id typo → fix plan or title; unplanned file → add it to the plan if an AC needs it, else revert; doc over its size cap → cut repetition).
 2. **Diff.** `<base>` = `HEAD`, or `<first sha in state.commits>~1` when ticket code is already committed. Run `git add -N -- <new ticket files>` so untracked files appear. Each axis gets only the part it judges:
 
    ```bash
@@ -39,12 +30,12 @@ Goal: the code **and the tests** are right and follow the ACs. For a zero-slice 
    - report only: smells, pre-existing issues, points for the product owner or another team. Ask before reverting anything in `state.userRequested`.
    - each fix: regression test first when there is a seam.
    - round check, once per round: `<dt> slice-gate --key <KEY> --label review-r<n> --trace [--specs <the ticket's E2E specs>]`, with every changed spec the plan names (phase 4 step 1); changed UI → re-record its evidence (phase 4 steps 2–3).
-6. **Verify the final changes.** After fixes, repeat [phase 4](4-verify.md) checks and evidence collection while staying in review. Recheck affected assertions and findings against the updated diff. Run `<dt> check-verification --key <KEY>` and resolve [stale or missing evidence](../reference/verification.md#freshness-and-recovery).
+6. **Verify the final changes.** After fixes, repeat [phase 4](4-verify.md) checks and evidence collection while staying in review. Recheck affected assertions and findings against the updated diff. The move to G2 refuses [stale or missing evidence](../reference/verification.md#freshness-and-recovery).
 
-   **Write** the report section *Code review* from the template within the report's size cap: every *How it ran* row; Standards and Spec separate, one row per finding (id, file:line, verdict fixed / reported / reverted, short reason; smells grouped); *AC ↔ test*; *Scope*; *Requested changes*; *Review gaps*. Close every [review gap](../GLOSSARY.md) you can in scope first; list the rest with what it touches and a recommendation. Complete every other section, then `<dt> check-report --key <KEY>`; fix every failure before G2.
+   **Write** the report section *Code review* from the template within the report's size cap: every *How it ran* row; Standards and Spec separate, one row per finding (id, file:line, verdict fixed / reported / reverted, short reason; smells grouped); *AC ↔ test*; *Scope*; *Requested changes*; *Review gaps*. Close every [review gap](../GLOSSARY.md) you can in scope first; list the rest with what it touches and a recommendation. Complete every other section; the move to G2 checks the report.
 7. **G2** (main session, SKILL.md → *Gates*):
-   1. Record observed session totals per [delivery metrics](../reference/state.md#delivery-metrics) before closing G2. `<dt> check-state --key <KEY>` again, then `<dt> check-ship --key <KEY>`. Fix in-scope issues and rerun the check. At G2, `WARN tree` is expected for planned changes. Compare the full porcelain status with scope and accepted pre-existing paths. Continue on `SHIP OK` when accounted for. Resolve unexpected paths, foreign commits and failures under SKILL.md → *Gates*.
-   2. `<dt> transition-state --key <KEY> --to g2 --next "present G2" --reason "review complete"`.
+   1. Record observed session totals per [delivery metrics](../reference/state.md#delivery-metrics) before closing G2. `<dt> check-ship --key <KEY>`. Fix in-scope issues and rerun the check. At G2, `WARN tree` is expected for planned changes. Compare the full porcelain status with scope and accepted pre-existing paths. Continue on `SHIP OK` when accounted for. Resolve unexpected paths, foreign commits and failures under SKILL.md → *Gates*.
+   2. `<dt> transition-state --key <KEY> --to g2 --next "present G2" --reason "review complete"`. It runs verification, state, test design, trace, scope and report checks: fix what it prints and repeat.
    3. Present G2: unresolved risks from step 1; verification gaps and skip reasons; how the review ran and its summary; review gaps, asked per SKILL.md → *Gates* 4 with the answers recorded in section 4.6; scope (shared files, requested changes); AC ↔ test; test counts; files to eyeball; open rows of `<KEY>-gap.md` and `<KEY>-ui-gap.md`; open external requests; the commit message from `templates/commit-msg.md`. List the planned actions on `state.branch` and apply SKILL.md → *Gates*.
    4. Work added at G2 → record `userRequested` and the affected ACs, tests and files in the spec and plan. Reopen the affected slices as `todo`, or add a slice, and set `currentSlice` to the first ready one. Reapply G1 criteria for scope changes before editing shared code. Run `<dt> transition-state --key <KEY> --to code --next "implement G2 changes and reverify" --reason "user added work at G2"`. Resume phase 3. Run affected slice checks, test-real when enabled, phase 4 with refreshed evidence and phase 5 from step 1 against the updated diff. Present a fresh G2 only after updating the report. A request for clarification alone leaves G2 open.
    5. Apply [G2 completion](#g2-completion). When cleared for a commit: `<dt> transition-state --key <KEY> --to ship --gate g2 --next "phase 6: source check, then commit" --reason "G2: <decision basis>"`.

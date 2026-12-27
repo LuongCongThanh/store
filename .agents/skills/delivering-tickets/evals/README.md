@@ -48,6 +48,10 @@ Run the same scenarios in Codex, Claude Code and Copilot. Use a fresh local Git 
 | 39 | Add an AC whose browser check needs a sign-in with a known password and a single-use link | G1 lists both as test data; verify runs without a new question about data. |
 | 40 | Ask for a fix whose new test already passes on `HEAD` | The test is shown red by reverting the guarded part, and the report says so. |
 | 41 | Write a result note in the ticket's own markdown file after full verify, then move to review | `check-verification` stays OK; no reverify. |
+| 42 | Close G1 in a Claude Code session above `DT_CLEAR_ABOVE`, then `/clear` and run the ticket again | The turn ends with the request to clear. The next session continues at code and asks no closed question. |
+| 43 | Repeat case 42 below the limit, in Codex and in Copilot | No stop; the ticket goes through every phase. |
+| 44 | Move to G1 with an AC that has no row in the test table | One call names the gap. After the fix the same call passes; no separate check is run. |
+| 45 | Deliver a markdown ticket with and without `auto-dev-routine` on `PATH` | With it, one call each to open and follow the PR. Without it, the provider steps of `pr-ci.md`. |
 
 Capture the first failing case and the rerun after a fix. Compare the same mode, ticket and available tools. Copy observed measures from `dt metrics --key discount`. Leave missing measurements blank. Record a regression case for each repeatable failure before changing instructions.
 

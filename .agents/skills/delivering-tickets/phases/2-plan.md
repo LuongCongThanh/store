@@ -12,7 +12,7 @@ Before selecting tests consult [verification by change](../reference/verificatio
    - **Shared files** (config `sharedPaths`): their own table, why the feature is not enough, old behaviour kept as the default. List their consumers (search the import); their tests run in the slice check. G1 approves each.
 2. **Tests per AC.** Pick the layers each AC needs from the matrix below and write the case, not just the layer. Name every test file and TC id in the test table: `check-ac-trace` matches each row's AC cell verbatim against spec section 2, one AC id per row. TC ids: `TC-<SHORT>-NNN` (`<SHORT>` in capitals, e.g. `TC-LOGIN-001`). The test table is the list of **seams** `tdd` tests at: once G1 approves it, those seams are agreed for phase 3. Bug: the first row of its AC is the regression test at the seam from spec section 1, red before the fix.
 
-   Read the project gotchas on test design (config `paths.gotchas`), if any, then write `.delivery/<key>/test-design.json` for every AC to deliver (`reference/test-design.md`), then run `<dt> check-test-design --key <KEY>` until green. G1 approves the traits, techniques and cases.
+   Read the project gotchas on test design (config `paths.gotchas`), if any, then write `.delivery/<key>/test-design.json` for every AC to deliver (`reference/test-design.md`), checked on the move to G1. G1 approves the traits, techniques and cases.
 
    | Layer | Required when the AC… | Capability |
    | --- | --- | --- |
@@ -39,7 +39,7 @@ Before selecting tests consult [verification by change](../reference/verificatio
    - Each slice lists its ACs, files, unit tests and E2E TC ids; real-API TCs stay global.
 
    Write the slice table into plan section 0 and `state.slices` (`status: "todo"`), `currentSlice` = the first ready slice.
-8. `<dt> transition-state --key <KEY> --to g1 --next "present G1" --reason "plan and slices complete"`, then `<dt> check-state --key <KEY>` (rejects missing dependencies, duplicate ids, cycles), then **G1** (SKILL.md → *Gates*).
+8. `<dt> transition-state --key <KEY> --to g1 --next "present G1" --reason "plan and slices complete"`. It runs `check-state` (missing dependencies, duplicate ids, cycles), `check-test-design` and `check-ac-trace` (a test row per AC, size limits): fix what it prints and repeat. Then **G1** (SKILL.md → *Gates*).
 
    Always covered: mode and slices; AC owners; the test table (layer and case per AC; bug: regression seam and root cause with ranked hypotheses); shared files; proposed ADRs; open questions from phase 1, each tied to an AC (rows settled by `default:` go in the summary table only); every choice the plan already shows (an export, a counting rule, a style value), summarized with its basis; `pushMode` (`one-commit`, or `each` when the user wants every commit pushed).
 
@@ -47,7 +47,7 @@ Before selecting tests consult [verification by change](../reference/verificatio
 
 ## G1 routing
 
-Store approved mutations and push mode. Close G1 with exactly one transition, then print the clear point.
+Close G1 with exactly one transition, which also stores approved mutations and push mode (`--set pushMode=<mode> --push approvedMutations=<row>`). This is a clear point.
 
 - Bug with zero slices → `<dt> transition-state --key <KEY> --to g2 --gate g1 --next "present short G2" --reason "G1: <decision basis>, no regression work"`. Continue at [short G2](5-review.md#short-g2).
 - Otherwise → `<dt> transition-state --key <KEY> --to code --gate g1 --next "phase 3: start currentSlice" --reason "G1: <decision basis>"`. For an external request with a recorded `continue` decision, build against fixtures and keep the AC in `blocked`.
@@ -55,6 +55,5 @@ Store approved mutations and push mode. Close G1 with exactly one transition, th
 ## Done when
 
 - Every AC to code has its files, test files and TC ids in the plan (lite: spec section 6).
-- Every AC to deliver has a test-design entry; `check-test-design` is green.
-- `<dt> check-ac-trace --key <KEY>` prints spec and plan within their size limits.
+- Every AC to deliver has a test-design entry; the move to G1 printed `CHECKS OK`.
 - Every slice is in plan section 0 and `state.slices`; G1 is answered and stored.

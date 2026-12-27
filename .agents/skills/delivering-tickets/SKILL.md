@@ -2,7 +2,7 @@
 name: delivering-tickets
 description: Deliver or resume Jira tickets, GitHub issues or Markdown tickets by key, URL or file (“làm PROJ-260”, “làm tiếp #45”). Also use for delivering-tickets onboarding and updates.
 argument-hint: <ticket-url-or-key-or-file> [spec|plan|code|test-real|verify|review|ship|publish|done] [--lite|--full] [--onboard] | --onboard | --update
-version: 0.6.3
+version: 0.7.0
 ---
 
 # delivering-tickets
@@ -74,9 +74,9 @@ Optional modules listed in `reference/capabilities.md`, switched on in `delivery
 
 `.delivery/<key>/state.json`, committed with the ticket (schema: `reference/state.md`; read it in phase 1 and whenever you write a field for the first time).
 
-After phase 1 creates the state, every phase change goes through `<dt> transition-state --key <KEY> --to <phase> --next "<one action>" --reason "<criterion met / gate>"`. Use `set-state` for other editable fields. The CLI checks allowed transitions, approvals and slice completion. A new commit for this review cycle is required to enter `publish`. [Publication status](reference/pr-ci.md) lives in Git metadata so polling never changes the tested commit. Treat legacy `done` as `publish` pending provider reconciliation.
+After phase 1 creates the state, every phase change goes through `<dt> transition-state --key <KEY> --to <phase> --next "<one action>" --reason "<criterion met / gate>"`. It checks the phase it leaves and prints what is red. `--set` / `--push` save fields in the same call; `set-state` does between transitions. A new commit for this review cycle is required to enter `publish`. [Publication status](reference/pr-ci.md) lives in Git metadata so polling never changes the tested commit. Treat legacy `done` as `publish` pending provider reconciliation.
 
-**Clear points** (the phase files say where): make sure state and docs hold every decision, then print the clear-point line in the user's language, e.g. `Đã lưu state (<phase>/<slice>). Có thể clear context rồi chạy lại delivering-tickets <KEY> để tiếp tục.` Keep working unless the user interrupts.
+**Clear points** (the phase files say where): state and docs hold every decision. After `CLEAR NOW` from `dt`, end the turn with that request in the user's language, e.g. `Đã lưu state (<phase>/<slice>). Hãy /clear rồi chạy lại delivering-tickets <KEY>.` Otherwise keep working.
 
 ## Source check
 
