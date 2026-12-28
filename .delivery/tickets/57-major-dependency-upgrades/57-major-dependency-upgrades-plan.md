@@ -1,6 +1,6 @@
 # 57-major-dependency-upgrades: Plan
 
-Spec: [57-major-dependency-upgrades-spec.md](57-major-dependency-upgrades-spec.md) (decisions and questions: spec section 5). Mode: full. Repository plan: [plan.md](../../../docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/plan.md).
+Spec: [57-major-dependency-upgrades-spec.md](57-major-dependency-upgrades-spec.md) (decisions and questions: spec section 5). Mode: full. Repository plan: [plan.md](../../../docs/supporting/plan/tasks/done/57-major-dependency-upgrades/plan.md).
 
 ## 0. Slices
 
@@ -19,7 +19,7 @@ Spec: [57-major-dependency-upgrades-spec.md](57-major-dependency-upgrades-spec.m
 | AC03 | `package.json`, `pnpm-lock.yaml`, `register/RegisterForm.test.tsx`, `forgot-password/ForgotPasswordForm.test.tsx`, `login/LoginForm.test.tsx`, `reset-password/ResetPasswordForm.test.tsx`, `addresses/AddressForm.validation.test.tsx`, `profile/ProfileForm.validation.test.tsx`, `checkout/CheckoutScreen.test.tsx` | Resolvers 7.0.9; test lỗi cho mỗi form                                      | —                     | Lỗi validation giữ nguyên |
 | AC04 | —                                                                                                                                                                                                                                                                                                                      | `.github/dependabot.yml` không đổi                                          | —                     | —                         |
 
-Tracker: `docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md`, `docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/plan.md`, `docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/report.md`, `docs/supporting/plan/README.md`.
+Tracker: `docs/supporting/plan/tasks/done/57-major-dependency-upgrades/spec.md`, `docs/supporting/plan/tasks/done/57-major-dependency-upgrades/plan.md`, `docs/supporting/plan/tasks/done/57-major-dependency-upgrades/report.md`, `docs/supporting/plan/README.md`.
 
 Shared files (G1 approves each):
 

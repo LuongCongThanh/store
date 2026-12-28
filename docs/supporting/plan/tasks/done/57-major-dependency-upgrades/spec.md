@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: []
 pr: 289
 kind: refactor
@@ -52,4 +52,4 @@ Nâng cả ba nhóm trong một PR, mỗi nhóm một commit riêng, đọc chan
 ## Comments
 
 - 2026-12-23: Người dùng chuyển sang `ready-for-agent`. Giao sau 85. Ba PR theo ba nhóm trong Solution; ticket giữ `review` đến khi PR cuối merge.
-- 2026-12-28: Người dùng chốt ba điểm. (1) Một PR gồm cả ba nhóm, mỗi nhóm một commit, thay cho ba PR. (2) Đổi `actions/upload-artifact` lên v7 nhưng giữ job `production-browser` tắt; kiểm artifact tải được thuộc [ticket 87](../87-resume-production-browser-ci/spec.md). (3) Chấp nhận riêng `scripts/agent-run/checkout.test.ts` đỏ trên máy chạy tự động (lệnh git ở đó không tạo `origin/dev` trong repo tạm); kết quả CI là chuẩn.
+- 2026-12-28: Người dùng chốt ba điểm. (1) Một PR gồm cả ba nhóm, mỗi nhóm một commit, thay cho ba PR. (2) Đổi `actions/upload-artifact` lên v7 nhưng giữ job `production-browser` tắt; kiểm artifact tải được thuộc [ticket 87](../../todo/87-resume-production-browser-ci/spec.md). (3) Chấp nhận riêng `scripts/agent-run/checkout.test.ts` đỏ trên máy chạy tự động (lệnh git ở đó không tạo `origin/dev` trong repo tạm); kết quả CI là chuẩn.
