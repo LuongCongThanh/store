@@ -39,4 +39,4 @@ Người dùng chọn thời điểm bật lại và chuyển ticket sang `ready
 
 ## Comments
 
-- 2026-12-28: Thêm tiêu chí kiểm artifact, chuyển từ [ticket 57](../57-major-dependency-upgrades/spec.md) theo quyết định của người dùng: ticket đó đổi `upload-artifact` từ v4 lên v7 trong lúc job này tắt, nên CI chưa chạy bước upload với v7.
+- 2026-12-28: Thêm tiêu chí kiểm artifact, chuyển từ [ticket 57](../../done/57-major-dependency-upgrades/spec.md) theo quyết định của người dùng: ticket đó đổi `upload-artifact` từ v4 lên v7 trong lúc job này tắt, nên CI chưa chạy bước upload với v7.

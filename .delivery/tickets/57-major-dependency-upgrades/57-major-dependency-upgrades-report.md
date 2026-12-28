@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                           |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [57-major-dependency-upgrades](../../../docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md) — Nâng các dependency major |
+| Ticket  | [57-major-dependency-upgrades](../../../docs/supporting/plan/tasks/done/57-major-dependency-upgrades/spec.md) — Nâng các dependency major |
 | Code    | `feature/57-major-dependency-upgrades` — commits: `git log --oneline --grep "57-major-dependency-upgrades"`                               |
 | Date    | 2026-12-28                                                                                                                                |
 | Mode    | full (slices S1, S2, S3)                                                                                                                  |

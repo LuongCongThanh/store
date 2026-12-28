@@ -2,7 +2,7 @@
 
 |                 |                                                                                                               |
 | --------------- | ------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [57-major-dependency-upgrades](../../../docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md) |
+| Ticket          | [57-major-dependency-upgrades](../../../docs/supporting/plan/tasks/done/57-major-dependency-upgrades/spec.md) |
 | Linked docs     | Release notes của bốn action, `@hookform/resolvers` 6 và 7; migration guide Vitest 5                          |
 | API contract    | —                                                                                                             |
 | External status | Mọi phiên bản đích đã phát hành                                                                               |

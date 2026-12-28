@@ -52,7 +52,7 @@ Thứ tự đề xuất: 62 và 58 (nhỏ, rủi ro thấp) → 63 → 61 → 83
 | 71, 75 | Người mẫu 3D trang chủ, Trình thiết kế 3D đợt 1                                     | `home`, `products` (3D) | Model vest                                        |
 | 78     | [Ngân sách KTX2](../plan/tasks/todo/78-ktx2-size-budget/spec.md)                    | Asset 3D                | KTX-Software                                      |
 | 06     | [Vòng đời trả hàng](../plan/tasks/todo/06-order-return-lifecycle/spec.md)           | `orders`                | Phase 4; spec viết lại trước khi Phase bắt đầu    |
-| 57     | [Nâng dependency major](../plan/tasks/todo/57-major-dependency-upgrades/spec.md)    | Toàn repo               | Không xếp phase                                   |
+| 57     | [Nâng dependency major](../plan/tasks/done/57-major-dependency-upgrades/spec.md)    | Toàn repo               | Không xếp phase                                   |
 | 77     | [Scene vải đầu trang danh sách](../plan/tasks/todo/77-listing-scroll-scene/spec.md) | `products` (3D)         | Không blocker; làm độc lập trong nhánh 3D atelier |
 
 ## 5. Việc tiếp theo
