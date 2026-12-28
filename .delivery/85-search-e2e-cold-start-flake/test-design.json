@@ -1,0 +1,42 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["user-flow"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Ba route của luồng tìm kiếm được mở trước test đầu tiên; 5 lượt sau build xanh"]
+  },
+  {
+    "id": "AC02",
+    "traits": ["user-flow"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Mỗi lúc chỉ một route được mở; 5 lượt với số worker mặc định xanh, log không có lỗi JSON"]
+  },
+  {
+    "id": "AC03",
+    "traits": ["user-flow"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Diff không có timeout mới và không có waitForTimeout"]
+  },
+  {
+    "id": "AC04",
+    "traits": ["user-flow"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Report nêu nguyên nhân của từng triệu chứng cùng log trước và sau"]
+  },
+  {
+    "id": "AC05",
+    "traits": ["user-flow"],
+    "layers": ["unit", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["lint, typecheck, test, format:check xanh"]
+  }
+]

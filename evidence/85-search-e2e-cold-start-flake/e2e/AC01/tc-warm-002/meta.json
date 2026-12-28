@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-WARM-002",
+  "title": "[TC-WARM-002] stops the run and names the route that does not open",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-28T02:08:03.604Z"
+}

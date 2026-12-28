@@ -4,3 +4,4 @@
 - 88-footer-mobile-touch-targets (2026-12-25, full, 1 slices): ảnh so sánh lệch do trang còn tải; report vượt cap; pnpm dev ghim cổng 3000 → docs/supporting/delivery/retro/tickets/2026-12-25-88-footer-mobile-touch-targets.md
 - 89-header-mobile-horizontal-scroll (2026-12-25, full, 1 slices): test xanh khi link logo bị co; badge vượt phạm vi spec; bằng chứng chưa format → docs/supporting/delivery/retro/tickets/2026-12-25-89-header-mobile-horizontal-scroll.md
 - 57-major-dependency-upgrades (2026-12-28, full, 3 slices): E2E đỏ vì biên dịch nguội; gate thiếu testExclude → docs/supporting/delivery/retro/tickets/2026-12-28-57-major-dependency-upgrades.md
+- 85-search-e2e-cold-start-flake (2026-12-28, full, 1 slices): lặp E2E trước khi đọc mã Next; build thiếu env của CI → docs/supporting/delivery/retro/tickets/2026-12-28-85-search-e2e-cold-start-flake.md

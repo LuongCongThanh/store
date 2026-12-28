@@ -1,0 +1,116 @@
+{
+  "key": "85-search-e2e-cold-start-flake",
+  "url": "docs/supporting/plan/tasks/todo/85-search-e2e-cold-start-flake/spec.md",
+  "title": "E2E tìm kiếm ổn định khi dev server biên dịch nguội",
+  "type": "story",
+  "phase": "publish",
+  "branch": "fix/85-search-e2e-cold-start-flake",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "mode": "full",
+  "next": "finish saved delivery target",
+  "gates": {
+    "g1": "2026-12-28",
+    "g2": "2026-12-28"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02",
+        "AC03",
+        "AC04",
+        "AC05"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "startedAt": "2026-12-28T01:16:00Z",
+      "handoff": "warmRoutes opens the three search routes one at a time in globalSetup"
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "url": "docs/supporting/plan/tasks/todo/85-search-e2e-cold-start-flake/spec.md",
+      "version": "0b5cff6acef6",
+      "snapshot": ".delivery/85-search-e2e-cold-start-flake/sources/ticket.md",
+      "sha256": "0b5cff6acef6e89f5fd5a00a1110c15f4a726c4617fedd36eff172ddaa5ed054"
+    },
+    "apiContract": null
+  },
+  "sinceRef": null,
+  "respecFrom": null,
+  "delta": null,
+  "userRequested": [],
+  "acceptedPreexisting": [],
+  "acceptedRedTests": [],
+  "notes": {},
+  "commits": [
+    {
+      "sha": "03986d3504f129061d0255dcafb7a4f559833bc4",
+      "date": "2026-12-28T09:09:28+07:00"
+    }
+  ],
+  "currentSlice": "S1",
+  "sessions": [
+    {
+      "id": "0b179fb4-0b36-4d78-8d5c-79367d8d6ed7",
+      "agent": "claude",
+      "since": "2026-12-28T01:37:50.981Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2026-12-28T02:10:51.399Z",
+    "reason": "current ticket commit created"
+  },
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2026-12-28T01:37:50.981Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2026-12-28T01:38:14.374Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2026-12-28T01:38:14.379Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2026-12-28T02:05:49.198Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2026-12-28T02:08:44.439Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2026-12-28T02:08:44.584Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2026-12-28T02:09:00.219Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2026-12-28T02:10:51.399Z"
+    }
+  ],
+  "shipStart": 0,
+  "shipBase": "dd05a8578576d62e3ab6f07558d1b5320352cf77",
+  "retroFile": "docs/supporting/delivery/retro/tickets/2026-12-28-85-search-e2e-cold-start-flake.md"
+}
