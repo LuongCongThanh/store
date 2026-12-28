@@ -1,0 +1,8 @@
+fix: 85-search-e2e-cold-start-flake warm the search routes before the E2E tests
+
+- Open /vi/home, /vi/products and /vi/search one after another in Playwright's globalSetup.
+  next dev compiled /vi/search for longer than toHaveURL waits, and routes that compile at the
+  same time read prerender-manifest.json while it is empty [AC01, AC02, AC03]
+- The search spec passes 5/5 cold runs with one worker right after a build and 5/5 with four
+- Tests: unit TC-WARM-001, TC-WARM-002
+- Docs: root cause with measurements, ticket plan and report, e2e gotcha [AC04]

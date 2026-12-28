@@ -1,0 +1,9 @@
+{
+  "TC-WARM-001": "AC01-AC02",
+  "TC-WARM-002": "AC01",
+  "header search input navigates to results and lists matching products": "AC01-AC03",
+  "step:script:docs": "AC04",
+  "step:lint": "AC05",
+  "step:typecheck": "AC05",
+  "step:tests": "AC05"
+}

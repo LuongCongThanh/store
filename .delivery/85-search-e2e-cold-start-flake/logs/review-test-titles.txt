@@ -1,0 +1,4 @@
+## e2e/support/warm-routes.test.ts
+describe('warmRoutes', () => {
+it('[TC-WARM-001] opens every route of the search flow, one at a time', async () => {
+it('[TC-WARM-002] stops the run and names the route that does not open', async () => {
