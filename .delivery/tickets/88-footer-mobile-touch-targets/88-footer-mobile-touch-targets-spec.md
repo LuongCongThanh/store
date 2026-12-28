@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                   |
 | --------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [88-footer-mobile-touch-targets](../../../docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md) |
+| Ticket          | [88-footer-mobile-touch-targets](../../../docs/supporting/plan/tasks/done/88-footer-mobile-touch-targets/spec.md) |
 | Linked docs     | `DESIGN.md` (mobile ưu tiên target size)                                                                          |
 | API contract    | —                                                                                                                 |
 | External status | —                                                                                                                 |

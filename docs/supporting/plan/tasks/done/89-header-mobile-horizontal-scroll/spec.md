@@ -18,7 +18,7 @@ Cross-repo blocked by: —
 
 ## Problem Statement
 
-Trang chủ cuộn ngang 68 px ở viewport 320 px và 13 px ở 375 px do header (số đo trong [report 88](../../todo/88-footer-mobile-touch-targets/report.md)). Trong [`Header.tsx`](../../../../../../src/shared/components/Header.tsx), ở các viewport này hàng header gồm logo, chữ "ANTIGRAVITY" và bốn nút 44 px (tài khoản, yêu thích, giỏ hàng, menu); tổng bề rộng lớn hơn màn hình.
+Trang chủ cuộn ngang 68 px ở viewport 320 px và 13 px ở 375 px do header (số đo trong [report 88](../88-footer-mobile-touch-targets/report.md)). Trong [`Header.tsx`](../../../../../../src/shared/components/Header.tsx), ở các viewport này hàng header gồm logo, chữ "ANTIGRAVITY" và bốn nút 44 px (tài khoản, yêu thích, giỏ hàng, menu); tổng bề rộng lớn hơn màn hình.
 
 Cùng report ghi thêm: trang chủ `en` ở đúng 768 px cuộn ngang 1 px. Nguyên nhân chưa được xác định.
 

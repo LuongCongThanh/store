@@ -1,6 +1,6 @@
 # 88-footer-mobile-touch-targets: Plan
 
-Spec: [88-footer-mobile-touch-targets-spec.md](88-footer-mobile-touch-targets-spec.md) (quyết định: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/plan.md`.
+Spec: [88-footer-mobile-touch-targets-spec.md](88-footer-mobile-touch-targets-spec.md) (quyết định: spec section 5). Mode: full. Plan repo: `docs/supporting/plan/tasks/done/88-footer-mobile-touch-targets/plan.md`.
 
 ## 0. Slices
 
@@ -26,7 +26,7 @@ Shared files (G1 approves each):
 | ---------------------------------- | --------------------------------- | ---------------------------------------------- | ---------------------------- |
 | `src/shared/components/Footer.tsx` | AC nói thẳng về Footer dùng chung | Giao diện từ 768 px; nội dung và đích của link | Layout shop, import `Footer` |
 
-Ticket docs: `docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/spec.md`, `docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/plan.md`, `docs/supporting/plan/tasks/todo/88-footer-mobile-touch-targets/report.md`.
+Ticket docs: `docs/supporting/plan/tasks/done/88-footer-mobile-touch-targets/spec.md`, `docs/supporting/plan/tasks/done/88-footer-mobile-touch-targets/plan.md`, `docs/supporting/plan/tasks/done/88-footer-mobile-touch-targets/report.md`.
 
 ## 2. Tests per AC
 

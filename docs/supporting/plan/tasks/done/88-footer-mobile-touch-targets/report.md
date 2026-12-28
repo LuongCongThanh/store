@@ -1,7 +1,7 @@
 # Report 88
 
 - **PR:** [#282](https://github.com/LuongCongThanh/store/pull/282)
-- **Ngày merge:**
+- **Ngày merge:** 2026-12-25
 
 ## Đã làm
 
@@ -16,7 +16,7 @@
 - Có sẵn từ trước: trang chủ `en` ở đúng 768 px cuộn ngang 1 px, cả trước và sau khi sửa. Ngoài phạm vi vì AC chỉ xét 390 px và 767 px.
 - Có sẵn từ trước, do header: trang chủ cuộn ngang 68 px ở 320 px và 13 px ở 375 px. Đo với Footer cũ và Footer mới cho cùng kết quả; Footer không vượt mép màn hình.
 - E2E chỉ chạy trên Chromium: máy này không cài Firefox và WebKit.
-- Job CI production browser đang tạm tắt ([ticket 87](../87-resume-production-browser-ci/spec.md)), nên CI không chạy test E2E này.
+- Job CI production browser đang tạm tắt ([ticket 87](../../todo/87-resume-production-browser-ci/spec.md)), nên CI không chạy test E2E này.
 
 ## Test cũ đã chạm
 
