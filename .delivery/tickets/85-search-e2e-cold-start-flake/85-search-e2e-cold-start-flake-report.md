@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                                                         |
 | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket  | [85-search-e2e-cold-start-flake](../../../docs/supporting/plan/tasks/todo/85-search-e2e-cold-start-flake/spec.md) — E2E tìm kiếm ổn định khi dev server biên dịch nguội |
+| Ticket  | [85-search-e2e-cold-start-flake](../../../docs/supporting/plan/tasks/done/85-search-e2e-cold-start-flake/spec.md) — E2E tìm kiếm ổn định khi dev server biên dịch nguội |
 | Code    | `fix/85-search-e2e-cold-start-flake` — commits: `git log --oneline --grep "85-search-e2e-cold-start-flake"`                                                             |
 | Date    | 2026-12-28                                                                                                                                                              |
 | Mode    | full (slice S1)                                                                                                                                                         |

@@ -2,7 +2,7 @@
 
 |                 |                                                                                                                                                               |
 | --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Ticket          | [85-search-e2e-cold-start-flake](../../../docs/supporting/plan/tasks/todo/85-search-e2e-cold-start-flake/spec.md)                                             |
+| Ticket          | [85-search-e2e-cold-start-flake](../../../docs/supporting/plan/tasks/done/85-search-e2e-cold-start-flake/spec.md)                                             |
 | Linked docs     | [Bằng chứng ở ticket 62](../../../evidence/62-json-ld-search-target/logs/e2e-search-flake.md); [gotcha E2E](../../../docs/supporting/delivery/gotchas/e2e.md) |
 | API contract    | —                                                                                                                                                             |
 | External status | —                                                                                                                                                             |

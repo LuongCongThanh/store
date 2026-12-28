@@ -36,7 +36,6 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 | 81  | [Đăng ký bằng Link kích hoạt và một trang đặt mật khẩu](tasks/todo/81-register-activation-link.md)                  | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md)                                                                                                                                      |
 | 82  | [Đổi mật khẩu trong trang tài khoản](tasks/todo/82-change-password.md)                                              | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md)                                                                                                                                      |
 | 84  | [Nghiệm thu lại catalog SSR khi kho ảnh hoạt động](tasks/todo/84-catalog-real-api-reacceptance/spec.md)             | `todo`            | kho ảnh be-demo (presign 503)                                                                                                                                                          |
-| 85  | [E2E tìm kiếm ổn định khi dev server biên dịch nguội](tasks/todo/85-search-e2e-cold-start-flake/spec.md)            | `review`          | —                                                                                                                                                                                      |
 | 87  | [Bật lại job CI production-browser](tasks/todo/87-resume-production-browser-ci/spec.md)                             | `todo`            | —                                                                                                                                                                                      |
 
 ## done: đã hoàn tất
@@ -103,6 +102,7 @@ Với ticket triển khai, `done` nghĩa là PR đã merge. Giữ nguyên artifa
 | 79  | [Chuẩn hoá ADR và sửa tài liệu chính thống lệch với code](tasks/done/79-docs-normalization/spec.md)                           |
 | 80  | [`agent-run` đọc và ghi Ticket một file](tasks/done/80-agent-run-one-file-ticket/spec.md)                                     |
 | 83  | [Tên danh mục theo ngôn ngữ storefront](tasks/done/83-category-english-names/spec.md)                                         |
+| 85  | [E2E tìm kiếm ổn định khi dev server biên dịch nguội](tasks/done/85-search-e2e-cold-start-flake/spec.md)                      |
 | 86  | [Nâng API Contract lên `openapi-v0.24.0`](tasks/done/86-api-contract-bump/spec.md)                                            |
 | 88  | [Tăng vùng bấm của link ở Footer trên điện thoại](tasks/done/88-footer-mobile-touch-targets/spec.md)                          |
 | 89  | [Header không làm trang cuộn ngang trên điện thoại](tasks/done/89-header-mobile-horizontal-scroll/spec.md)                    |
@@ -143,7 +143,7 @@ Cập nhật ngày 2026-12-24 (Phase 0 xong); chỉ liệt kê việc chưa xong
 2. **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [81 Đăng ký bằng Link kích hoạt](tasks/todo/81-register-activation-link.md) và [82 Đổi mật khẩu](tasks/todo/82-change-password.md), song song. Cũng sau 50: [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) (chờ thêm endpoint tỉnh/phường của be-demo); [53 Lịch sử và huỷ đơn](tasks/todo/53-order-history-cancel/spec.md) làm song song với 51. Theo ADR 0027 của be-demo, giỏ, đặt đơn và xem đơn chỉ dành cho Khách hàng đã đăng nhập. Mỗi spec ghi Contract Version tối thiểu phải pin trước khi chạy `pnpm gen:api`.
 3. **Phase 4:** [06 Vòng đời trả hàng](tasks/todo/06-order-return-lifecycle/spec.md); ticket mới viết trước khi Phase bắt đầu.
 4. **3D atelier:** model vest → [75 Trình thiết kế 3D đợt 1](tasks/todo/75-pdp-3d-designer-fabric/spec.md) và [71 Người mẫu 3D trang chủ](tasks/todo/71-home-3d-model-figure/spec.md); [77 Scene vải đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md) và [78 Ngân sách KTX2](tasks/todo/78-ktx2-size-budget/spec.md) làm độc lập; [70 Form tư vấn may đo](tasks/todo/70-tailoring-consultation-form/spec.md) chờ endpoint be-demo. Chi tiết ở [bản đồ 3D atelier](initiatives/atelier-home-3d/map.md).
-5. **Không xếp phase:** [57 Nâng dependency major](tasks/done/57-major-dependency-upgrades/spec.md); [85 E2E tìm kiếm khi biên dịch nguội](tasks/todo/85-search-e2e-cold-start-flake/spec.md).
+5. **Không xếp phase:** [57 Nâng dependency major](tasks/done/57-major-dependency-upgrades/spec.md); [85 E2E tìm kiếm khi biên dịch nguội](tasks/done/85-search-e2e-cold-start-flake/spec.md).
 
 ## Quy tắc cập nhật
 
