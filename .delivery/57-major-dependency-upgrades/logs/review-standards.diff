@@ -1,0 +1,647 @@
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 3e45174..7838d8e 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -20,7 +20,7 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         with:
+           fetch-depth: 0
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -45,5 +45,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -59,5 +59,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -75,5 +75,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -91,5 +91,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -105,5 +105,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -122,5 +122,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -136,5 +136,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -155,5 +155,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -177,5 +177,5 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
+-      - uses: pnpm/action-setup@v4
+-      - uses: actions/setup-node@v4
++      - uses: actions/checkout@v7
++      - uses: pnpm/action-setup@v6
++      - uses: actions/setup-node@v7
+         with:
+@@ -188,3 +188,3 @@ jobs:
+       - run: pnpm run test:e2e:production
+-      - uses: actions/upload-artifact@v4
++      - uses: actions/upload-artifact@v7
+         if: always()
+diff --git a/.github/workflows/contract-bump.yml b/.github/workflows/contract-bump.yml
+index 0b9c80b..ca33e09 100644
+--- a/.github/workflows/contract-bump.yml
++++ b/.github/workflows/contract-bump.yml
+@@ -38,3 +38,3 @@ jobs:
+ 
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         if: env.BUMP_TOKEN != ''
+@@ -44,6 +44,6 @@ jobs:
+ 
+-      - uses: pnpm/action-setup@v4
++      - uses: pnpm/action-setup@v6
+         if: env.BUMP_TOKEN != ''
+ 
+-      - uses: actions/setup-node@v4
++      - uses: actions/setup-node@v7
+         if: env.BUMP_TOKEN != ''
+diff --git a/.github/workflows/publish-image.yml b/.github/workflows/publish-image.yml
+index 47bb26a..22bd4a9 100644
+--- a/.github/workflows/publish-image.yml
++++ b/.github/workflows/publish-image.yml
+@@ -28,3 +28,3 @@ jobs:
+     steps:
+-      - uses: actions/checkout@v4
++      - uses: actions/checkout@v7
+         with:
+diff --git a/delivery.config.json b/delivery.config.json
+index c250b7c..7c78133 100644
+--- a/delivery.config.json
++++ b/delivery.config.json
+@@ -22,2 +22,3 @@
+     "testFiles": "pnpm exec vitest run {files}",
++    "testExclude": "-t \"^(?!.*({pattern}))\"",
+     "e2eSpecs": "pnpm exec playwright test {specs} --project=chromium",
+diff --git a/docs/supporting/plan/README.md b/docs/supporting/plan/README.md
+index 7b15962..42f8911 100644
+--- a/docs/supporting/plan/README.md
++++ b/docs/supporting/plan/README.md
+@@ -30,3 +30,3 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
+ | 53  | [Lịch sử đơn và huỷ đơn của Khách hàng](tasks/todo/53-order-history-cancel/spec.md)                                 | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md), [86](tasks/done/86-api-contract-bump/spec.md)                                                                                       |
+-| 57  | [Nâng các dependency major](tasks/todo/57-major-dependency-upgrades/spec.md)                                        | `ready-for-agent` | —                                                                                                                                                                                      |
++| 57  | [Nâng các dependency major](tasks/todo/57-major-dependency-upgrades/spec.md)                                        | `in-progress`     | —                                                                                                                                                                                      |
+ | 70  | [Form "Yêu cầu tư vấn may đo" trên trang chủ](tasks/todo/70-tailoring-consultation-form/spec.md)                    | `todo`            | [67](tasks/done/67-atelier-home-dom/spec.md), endpoint be-demo                                                                                                                         |
+diff --git a/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/plan.md b/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/plan.md
+new file mode 100644
+index 0000000..95d6416
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/plan.md
+@@ -0,0 +1,30 @@
++# Plan 57: Nâng các dependency major
++
++Branch: `feature/57-major-dependency-upgrades` (từ `dev`). Một PR, mỗi nhóm một commit. Plan chi tiết: `.delivery/tickets/57-major-dependency-upgrades/57-major-dependency-upgrades-plan.md`.
++
++## Phạm vi
++
++- **GitHub Action:** `ci.yml`, `contract-bump.yml`, `publish-image.yml` dùng `checkout@v7`, `setup-node@v7`, `pnpm/action-setup@v6`, `upload-artifact@v7`. Job `production-browser` vẫn tắt.
++- **Vitest:** `vitest` và `@vitest/coverage-v8` lên `5.1.2`; `src/testing/setup.ts` import `@testing-library/jest-dom/vitest`.
++- **Resolvers:** `@hookform/resolvers` lên `7.0.9`; thêm test lỗi validation cho bảy form dùng `zodResolver`, viết và chạy xanh trên bản 5 trước khi nâng.
++- **Ngoài phạm vi:** skill `vitest` còn ghi "Vitest 4.x" (sửa nó buộc gate chạy `test:tooling`, vốn đỏ ở máy này; ghi vào report để làm sau), action `docker/*`, `@vitest/eslint-plugin` (đánh số riêng, chưa có major 5), `.github/dependabot.yml`, bật lại job `production-browser` (ticket 87).
++
++## Seams kiểm thử
++
++- Component: submit form thiếu hoặc sai dữ liệu, đọc lỗi người dùng thấy và field được đánh dấu sai (TC-FORM-001..008).
++- E2E: `e2e/auth.spec.ts` và `e2e/checkout.spec.ts` hiện có, chạy với resolvers 7.
++- So sánh trước/sau: số file, số test và bảng coverage giữa Vitest 4.1.12 và 5.1.2.
++- Workflow: script đọc mọi `uses:` trong `.github/workflows/`; CI trên PR chạy thật các action mới.
++
++## Các bước
++
++1. [x] S1: đổi version action, chuyển tiêu chí artifact sang ticket 87.
++2. [x] S2: Vitest 5, setup, so sánh test và coverage.
++3. [x] S3: test bảy form trên resolvers 5, nâng lên 7, chạy lại nguyên vẹn.
++4. [ ] Gate, review, report, PR.
++
++## Rủi ro
++
++- `upload-artifact@v7` chưa chạy trên CI vì job dùng nó đang tắt; `contract-bump.yml` và `publish-image.yml` chỉ chạy sau khi merge.
++- `coverage.include` của Vitest 5 khớp chính xác hơn, nên tập file trong báo cáo có thể đổi; so sánh hai báo cáo.
++- `scripts/agent-run/checkout.test.ts` đỏ trên máy chạy tự động; CI là chuẩn.
+diff --git a/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/report.md b/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/report.md
+new file mode 100644
+index 0000000..7c7c171
+--- /dev/null
++++ b/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/report.md
+@@ -0,0 +1,41 @@
++# Report 57
++
++- **PR:**
++- **Ngày merge:**
++
++## Đã làm
++
++- `ci.yml`, `contract-bump.yml` và `publish-image.yml` dùng `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`. Job `production-browser` vẫn tắt.
++- `vitest` và `@vitest/coverage-v8` lên `5.1.2`. `src/testing/setup.ts` import `@testing-library/jest-dom/vitest`, vì entry cũ không mở rộng kiểu `Assertion` của Vitest 5 (284 lỗi `tsc`).
++- `@hookform/resolvers` lên `7.0.9`. Thay đổi phá vỡ của bản 6 và 7 chỉ thuộc effect-ts và typebox, repo không dùng.
++- Thêm test lỗi validation cho bảy form dùng `zodResolver` (TC-FORM-001..008); trước đó chưa form nào có.
++- `delivery.config.json` có `testExclude`, để gate bỏ qua đúng test người dùng đã chấp nhận.
++- Ticket 87 nhận tiêu chí kiểm artifact Playwright.
++
++## Lệch so với spec và rủi ro còn lại
++
++- Một PR thay cho ba PR, mỗi nhóm một commit (người dùng chốt ngày 2026-12-28).
++- `upload-artifact@v7` chưa chạy trên CI vì job dùng nó đang tắt; ticket 87 kiểm.
++- `contract-bump.yml` và `publish-image.yml` chỉ chạy sau khi merge vào `dev`.
++- Skill `vitest` còn ghi "Vitest 4.x"; cần một thay đổi nhỏ riêng.
++- Hai lỗi có từ trước, ngoài phạm vi: field checkout chưa chạm hiện lỗi tiếng Anh thô của Zod; form đăng nhập gắn `aria-invalid` vào thẻ bọc thay vì ô nhập.
++
++## Test cũ đã chạm
++
++Không có. `src/testing/setup.ts` chỉ đổi một dòng import.
++
++## Kiểm tra
++
++- Gate `verify`: lint, typecheck, test, boundaries, `docs:check`, `build:ci` xanh. Summary: `.delivery/57-major-dependency-upgrades/logs/gate/verify/summary.md`.
++- Vitest 4.1.12 và 5.1.2 trên cùng code: 1651 test, 1650 xanh ở cả hai; 33 file coverage có cùng số liệu (lines 98,51%).
++- `pnpm test:tooling`: chỉ `scripts/agent-run/checkout.test.ts` đỏ. Test này đỏ cả khi chưa sửa gì, vì lệnh git của máy chạy tự động không tạo `origin/dev` trong repo tạm. Người dùng chấp nhận và lấy CI làm chuẩn.
++- `pnpm lint:tooling` và `pnpm format:check` xanh.
++- `e2e/auth.spec.ts` và `e2e/checkout.spec.ts` (Chromium) xanh 2/2 lượt trên dev server đã ấm; lượt đầu đỏ vì biên dịch nguội.
++
++Bằng chứng: `evidence/57-major-dependency-upgrades/INDEX.md`.
++
++## Acceptance criteria: chạy tay
++
++- Bỏ `zodResolver` khỏi bảy form thì cả tám TC-FORM đỏ; trả lại thì xanh.
++
++## Đề xuất cho môi trường
+diff --git a/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md b/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md
+index 0148b95..f0ad41f 100644
+--- a/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md
++++ b/docs/supporting/plan/tasks/todo/57-major-dependency-upgrades/spec.md
+@@ -1,3 +1,3 @@
+ ---
+-status: ready-for-agent
++status: in-progress
+ blocked-by: []
+@@ -14,3 +14,3 @@ allow-test-changes: false
+ 
+-Branch: `chore/57-major-dependency-upgrades`
++Branch: `feature/57-major-dependency-upgrades`
+ 
+@@ -33,3 +33,3 @@ Theo workspace ADR 0006, Dependabot không mở PR nâng major nữa; mỗi lầ
+ 
+-Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trước:
++Nâng cả ba nhóm trong một PR, mỗi nhóm một commit riêng, đọc changelog/migration guide trước:
+ 
+@@ -41,3 +41,3 @@ Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trư
+ 
+-- [ ] Workflow trong `.github/workflows/` dùng `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`; CI xanh, artifact Playwright vẫn tải được.
++- [ ] Workflow trong `.github/workflows/` dùng `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`; CI xanh. Việc kiểm artifact Playwright tải được chuyển sang ticket 87.
+ - [ ] `vitest` và `@vitest/*` ở major 5; `pnpm test` và coverage cho cùng kết quả như trước khi nâng.
+@@ -54 +54,2 @@ Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trư
+ - 2026-12-23: Người dùng chuyển sang `ready-for-agent`. Giao sau 85. Ba PR theo ba nhóm trong Solution; ticket giữ `review` đến khi PR cuối merge.
++- 2026-12-28: Người dùng chốt ba điểm. (1) Một PR gồm cả ba nhóm, mỗi nhóm một commit, thay cho ba PR. (2) Đổi `actions/upload-artifact` lên v7 nhưng giữ job `production-browser` tắt; kiểm artifact tải được thuộc [ticket 87](../87-resume-production-browser-ci/spec.md). (3) Chấp nhận riêng `scripts/agent-run/checkout.test.ts` đỏ trên máy chạy tự động (lệnh git ở đó không tạo `origin/dev` trong repo tạm); kết quả CI là chuẩn.
+diff --git a/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md b/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md
+index 1a04720..2d3b97d 100644
+--- a/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md
++++ b/docs/supporting/plan/tasks/todo/87-resume-production-browser-ci/spec.md
+@@ -35,2 +35,3 @@ Người dùng chọn thời điểm bật lại và chuyển ticket sang `ready
+ - [ ] Job `production-browser` chạy trên PR và xanh.
++- [ ] Artifact `production-playwright-results` do `actions/upload-artifact@v7` tạo tải về và mở được.
+ - [ ] `README.md` không còn nói job đang tạm tắt.
+@@ -39 +40,3 @@ Người dùng chọn thời điểm bật lại và chuyển ticket sang `ready
+ ## Comments
++
++- 2026-12-28: Thêm tiêu chí kiểm artifact, chuyển từ [ticket 57](../57-major-dependency-upgrades/spec.md) theo quyết định của người dùng: ticket đó đổi `upload-artifact` từ v4 lên v7 trong lúc job này tắt, nên CI chưa chạy bước upload với v7.
+diff --git a/package.json b/package.json
+index 532adbe..2225b6b 100644
+--- a/package.json
++++ b/package.json
+@@ -46,3 +46,3 @@
+     "@gsap/react": "2.1.2",
+-    "@hookform/resolvers": "5.9.2",
++    "@hookform/resolvers": "7.0.9",
+     "@radix-ui/react-accordion": "1.3.1",
+@@ -108,3 +108,3 @@
+     "@vitejs/plugin-react": "6.3.0",
+-    "@vitest/coverage-v8": "4.1.12",
++    "@vitest/coverage-v8": "5.1.2",
+     "@vitest/eslint-plugin": "1.6.28",
+@@ -137,3 +137,3 @@
+     "vite-tsconfig-paths": "6.1.1",
+-    "vitest": "4.1.12"
++    "vitest": "5.1.2"
+   }
+diff --git a/src/app/[locale]/(auth)/_lib/components/forgot-password/ForgotPasswordForm.test.tsx b/src/app/[locale]/(auth)/_lib/components/forgot-password/ForgotPasswordForm.test.tsx
+new file mode 100644
+index 0000000..9b9f572
+--- /dev/null
++++ b/src/app/[locale]/(auth)/_lib/components/forgot-password/ForgotPasswordForm.test.tsx
+@@ -0,0 +1,25 @@
++import { screen, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { describe, expect, it, vi } from 'vitest';
++
++import { ForgotPasswordForm } from '@/app/[locale]/(auth)/_lib/components/forgot-password/ForgotPasswordForm';
++import { forgotPasswordAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
++import { renderWithProviders } from '@/testing/render';
++
++vi.mock('@/app/[locale]/(auth)/_lib/services/auth.service', () => ({ forgotPasswordAction: vi.fn() }));
++
++describe('ForgotPasswordForm validation', () => {
++  it('SF-AUTH-03: shows an error on an empty email and sends nothing [TC-FORM-002]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<ForgotPasswordForm />);
++
++    await user.click(screen.getByRole('button', { name: 'Gửi link đặt lại mật khẩu' }));
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Email')).toBeInvalid();
++    });
++    expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Email không hợp lệ');
++    expect(screen.getByLabelText('Email')).toBeInvalid();
++    expect(forgotPasswordAction).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/app/[locale]/(auth)/_lib/components/login/LoginForm.test.tsx b/src/app/[locale]/(auth)/_lib/components/login/LoginForm.test.tsx
+new file mode 100644
+index 0000000..f8e6e5b
+--- /dev/null
++++ b/src/app/[locale]/(auth)/_lib/components/login/LoginForm.test.tsx
+@@ -0,0 +1,23 @@
++import { screen } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { describe, expect, it, vi } from 'vitest';
++
++import { LoginForm } from '@/app/[locale]/(auth)/_lib/components/login/LoginForm';
++import { loginAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
++import { renderWithProviders } from '@/testing/render';
++
++vi.mock('@/app/[locale]/(auth)/_lib/services/auth.service', () => ({ loginAction: vi.fn() }));
++vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }), useSearchParams: () => new URLSearchParams() }));
++
++describe('LoginForm validation', () => {
++  it('SF-AUTH-01: shows an error on empty email and password and sends nothing [TC-FORM-003]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<LoginForm />);
++
++    await user.click(screen.getByRole('button', { name: 'Đăng nhập' }));
++
++    expect(await screen.findByText('Email không hợp lệ')).toBeVisible();
++    expect(screen.getByText('Vui lòng nhập mật khẩu')).toBeVisible();
++    expect(loginAction).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/app/[locale]/(auth)/_lib/components/register/RegisterForm.test.tsx b/src/app/[locale]/(auth)/_lib/components/register/RegisterForm.test.tsx
+new file mode 100644
+index 0000000..8ee69e5
+--- /dev/null
++++ b/src/app/[locale]/(auth)/_lib/components/register/RegisterForm.test.tsx
+@@ -0,0 +1,34 @@
++import { screen, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { describe, expect, it, vi } from 'vitest';
++
++import { RegisterForm } from '@/app/[locale]/(auth)/_lib/components/register/RegisterForm';
++import { registerAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
++import { renderWithProviders } from '@/testing/render';
++
++vi.mock('@/app/[locale]/(auth)/_lib/services/auth.service', () => ({ registerAction: vi.fn() }));
++vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
++
++describe('RegisterForm validation', () => {
++  it('SF-AUTH-01: shows an error on every empty field and sends nothing [TC-FORM-001]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<RegisterForm />);
++
++    await user.click(screen.getByRole('button', { name: 'Tạo tài khoản' }));
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Họ')).toBeInvalid();
++    });
++    expect(screen.getByLabelText('Họ')).toHaveAccessibleDescription('Vui lòng nhập họ');
++    expect(screen.getByLabelText('Họ')).toBeInvalid();
++    expect(screen.getByLabelText('Tên')).toHaveAccessibleDescription('Vui lòng nhập tên');
++    expect(screen.getByLabelText('Tên')).toBeInvalid();
++    expect(screen.getByLabelText('Email')).toHaveAccessibleDescription('Email không hợp lệ');
++    expect(screen.getByLabelText('Email')).toBeInvalid();
++    expect(screen.getByLabelText('Mật khẩu')).toHaveAccessibleDescription('Mật khẩu tối thiểu 8 ký tự');
++    expect(screen.getByLabelText('Mật khẩu')).toBeInvalid();
++    expect(screen.getByLabelText('Xác nhận mật khẩu')).toHaveAccessibleDescription('Vui lòng xác nhận mật khẩu');
++    expect(screen.getByLabelText('Xác nhận mật khẩu')).toBeInvalid();
++    expect(registerAction).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/app/[locale]/(auth)/_lib/components/reset-password/ResetPasswordForm.test.tsx b/src/app/[locale]/(auth)/_lib/components/reset-password/ResetPasswordForm.test.tsx
+new file mode 100644
+index 0000000..4b8ffa9
+--- /dev/null
++++ b/src/app/[locale]/(auth)/_lib/components/reset-password/ResetPasswordForm.test.tsx
+@@ -0,0 +1,43 @@
++import { screen, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { describe, expect, it, vi } from 'vitest';
++
++import { ResetPasswordForm } from '@/app/[locale]/(auth)/_lib/components/reset-password/ResetPasswordForm';
++import { resetPasswordAction } from '@/app/[locale]/(auth)/_lib/services/auth.service';
++import { renderWithProviders } from '@/testing/render';
++
++vi.mock('@/app/[locale]/(auth)/_lib/services/auth.service', () => ({ resetPasswordAction: vi.fn() }));
++vi.mock('next/navigation', () => ({ useRouter: () => ({ push: vi.fn() }) }));
++
++describe('ResetPasswordForm validation', () => {
++  it('SF-AUTH-01: shows an error on both empty password fields and sends nothing [TC-FORM-004]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<ResetPasswordForm token="token-1" uid="uid-1" />);
++
++    await user.click(screen.getByRole('button', { name: 'Đặt lại mật khẩu' }));
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Mật khẩu mới')).toBeInvalid();
++    });
++    expect(screen.getByLabelText('Mật khẩu mới')).toHaveAccessibleDescription('Mật khẩu tối thiểu 8 ký tự');
++    expect(screen.getByLabelText('Mật khẩu mới')).toBeInvalid();
++    expect(screen.getByLabelText('Xác nhận mật khẩu mới')).toHaveAccessibleDescription('Vui lòng xác nhận mật khẩu');
++    expect(screen.getByLabelText('Xác nhận mật khẩu mới')).toBeInvalid();
++    expect(resetPasswordAction).not.toHaveBeenCalled();
++  });
++
++  it('SF-AUTH-01: rejects a confirmation that differs from the password [TC-FORM-008]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<ResetPasswordForm token="token-1" uid="uid-1" />);
++
++    await user.type(screen.getByLabelText('Mật khẩu mới'), 'matkhau-dai-1');
++    await user.type(screen.getByLabelText('Xác nhận mật khẩu mới'), 'matkhau-dai-2');
++    await user.click(screen.getByRole('button', { name: 'Đặt lại mật khẩu' }));
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Xác nhận mật khẩu mới')).toHaveAccessibleDescription('Mật khẩu không khớp');
++    });
++    expect(screen.getByLabelText('Mật khẩu mới')).toBeValid();
++    expect(resetPasswordAction).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/app/[locale]/(shop)/(protected)/account/_lib/components/addresses/AddressForm.validation.test.tsx b/src/app/[locale]/(shop)/(protected)/account/_lib/components/addresses/AddressForm.validation.test.tsx
+new file mode 100644
+index 0000000..ff07277
+--- /dev/null
++++ b/src/app/[locale]/(shop)/(protected)/account/_lib/components/addresses/AddressForm.validation.test.tsx
+@@ -0,0 +1,58 @@
++import { screen, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
++
++import { AddressesClient } from '@/app/[locale]/(shop)/(protected)/account/_lib/components/addresses/AddressesClient';
++import { registerAuthRuntimeAdapter, resetAuthRuntime } from '@/shared/api/legacy/http';
++import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
++import { resetMockAddressDbForTesting } from '@/testing/msw/mocks/address-fixtures';
++import { server } from '@/testing/msw/msw-server';
++import { renderWithProviders } from '@/testing/render';
++
++const ACCOUNT_USER_ID = 1;
++
++beforeAll(() => {
++  server.listen({ onUnhandledRequest: 'error' });
++});
++beforeEach(() => {
++  resetMockAddressDbForTesting();
++  registerAuthRuntimeAdapter({
++    getAccessToken: () => encodeAccessToken({ sub: ACCOUNT_USER_ID, exp: Date.now() + 60_000 }),
++    refreshSession: () => Promise.reject(new Error('not used in this test')),
++  });
++});
++afterEach(() => {
++  server.resetHandlers();
++  resetAuthRuntime();
++});
++afterAll(() => {
++  server.close();
++});
++
++describe('Address form validation', () => {
++  it('SF-ACC-01: shows an error on every invalid field and keeps the form open [TC-FORM-005]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<AddressesClient />);
++    await screen.findByText('Nguyễn Văn A');
++
++    await user.click(screen.getByRole('button', { name: 'Thêm địa chỉ mới' }));
++    await user.type(screen.getByLabelText('Số điện thoại'), '12345');
++    await user.click(screen.getByRole('button', { name: 'Lưu địa chỉ' }));
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Họ tên người nhận')).toBeInvalid();
++    });
++    expect(screen.getByLabelText('Họ tên người nhận')).toHaveAccessibleDescription('Họ tên phải có ít nhất 2 ký tự');
++    expect(screen.getByLabelText('Họ tên người nhận')).toBeInvalid();
++    expect(screen.getByLabelText('Số điện thoại')).toHaveAccessibleDescription('Số điện thoại không hợp lệ (VD: 0912345678)');
++    expect(screen.getByLabelText('Số điện thoại')).toBeInvalid();
++    expect(screen.getByLabelText('Tỉnh/Thành phố')).toHaveAccessibleDescription('Vui lòng nhập tỉnh/thành phố');
++    expect(screen.getByLabelText('Tỉnh/Thành phố')).toBeInvalid();
++    expect(screen.getByLabelText('Quận/Huyện')).toHaveAccessibleDescription('Vui lòng nhập quận/huyện');
++    expect(screen.getByLabelText('Quận/Huyện')).toBeInvalid();
++    expect(screen.getByLabelText('Phường/Xã')).toHaveAccessibleDescription('Vui lòng nhập phường/xã');
++    expect(screen.getByLabelText('Phường/Xã')).toBeInvalid();
++    expect(screen.getByLabelText('Địa chỉ chi tiết')).toHaveAccessibleDescription('Địa chỉ chi tiết phải có ít nhất 5 ký tự');
++    expect(screen.getByLabelText('Địa chỉ chi tiết')).toBeInvalid();
++  });
++});
+diff --git a/src/app/[locale]/(shop)/(protected)/account/_lib/components/profile/ProfileForm.validation.test.tsx b/src/app/[locale]/(shop)/(protected)/account/_lib/components/profile/ProfileForm.validation.test.tsx
+new file mode 100644
+index 0000000..fb4c46d
+--- /dev/null
++++ b/src/app/[locale]/(shop)/(protected)/account/_lib/components/profile/ProfileForm.validation.test.tsx
+@@ -0,0 +1,50 @@
++import { screen, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
++
++import { ProfileClient } from '@/app/[locale]/(shop)/(protected)/account/_lib/components/profile/ProfileClient';
++import { registerAuthRuntimeAdapter, resetAuthRuntime } from '@/shared/api/legacy/http';
++import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
++import { server } from '@/testing/msw/msw-server';
++import { renderWithProviders } from '@/testing/render';
++
++const ACCOUNT_USER_ID = 1;
++
++beforeAll(() => {
++  server.listen({ onUnhandledRequest: 'error' });
++});
++beforeEach(() => {
++  registerAuthRuntimeAdapter({
++    getAccessToken: () => encodeAccessToken({ sub: ACCOUNT_USER_ID, exp: Date.now() + 60_000 }),
++    refreshSession: () => Promise.reject(new Error('not used in this test')),
++  });
++});
++afterEach(() => {
++  server.resetHandlers();
++  resetAuthRuntime();
++});
++afterAll(() => {
++  server.close();
++});
++
++describe('Profile form validation', () => {
++  it('SF-ACC-01: shows an error on an empty first and last name [TC-FORM-006]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<ProfileClient />);
++    await waitFor(() => {
++      expect(screen.getByLabelText('Tên')).toHaveValue('Khách');
++    });
++
++    await user.clear(screen.getByLabelText('Họ'));
++    await user.clear(screen.getByLabelText('Tên'));
++    await user.click(screen.getByRole('button', { name: 'Lưu thay đổi' }));
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Họ')).toBeInvalid();
++    });
++    expect(screen.getByLabelText('Họ')).toHaveAccessibleDescription('Vui lòng nhập họ');
++    expect(screen.getByLabelText('Họ')).toBeInvalid();
++    expect(screen.getByLabelText('Tên')).toHaveAccessibleDescription('Vui lòng nhập tên');
++    expect(screen.getByLabelText('Tên')).toBeInvalid();
++  });
++});
+diff --git a/src/app/[locale]/(shop)/(protected)/checkout/_lib/components/checkout/CheckoutScreen.test.tsx b/src/app/[locale]/(shop)/(protected)/checkout/_lib/components/checkout/CheckoutScreen.test.tsx
+new file mode 100644
+index 0000000..b8bcc1f
+--- /dev/null
++++ b/src/app/[locale]/(shop)/(protected)/checkout/_lib/components/checkout/CheckoutScreen.test.tsx
+@@ -0,0 +1,78 @@
++import { cleanup, screen, waitFor } from '@testing-library/react';
++import userEvent from '@testing-library/user-event';
++import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
++
++import { CheckoutScreen } from '@/app/[locale]/(shop)/(protected)/checkout/_lib/components/checkout/CheckoutScreen';
++import { replaceCartItems } from '@/app/[locale]/(shop)/cart/_lib/stores/cart.store';
++import { registerAuthRuntimeAdapter, resetAuthRuntime } from '@/shared/api/legacy/http';
++import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
++import { resetMockReservationsForTesting } from '@/testing/msw/mocks/reservation-fixtures';
++import { server } from '@/testing/msw/msw-server';
++import { renderWithProviders } from '@/testing/render';
++
++const { push } = vi.hoisted(() => ({ push: vi.fn() }));
++vi.mock('next/navigation', () => ({ useRouter: () => ({ push, replace: vi.fn() }) }));
++
++// Seeded in `src/testing/msw/mocks/catalog-fixtures.ts`.
++const SKU = 'p-1-0-0';
++
++// Typed, then cleared: the field holds an empty string.
++const CLEARED = 'x';
++const INVALID_FIELDS = [
++  { label: 'Họ và tên', typed: CLEARED, message: 'Vui lòng nhập họ tên' },
++  { label: 'Số điện thoại', typed: '12345', message: 'Số điện thoại không hợp lệ (VD: 0912345678 hoặc +84912345678)' },
++  { label: 'Địa chỉ cụ thể', typed: 'abc', message: 'Vui lòng nhập địa chỉ' },
++  { label: 'Tỉnh / Thành phố', typed: CLEARED, message: 'Vui lòng chọn tỉnh/thành' },
++  { label: 'Quận / Huyện', typed: CLEARED, message: 'Vui lòng nhập quận/huyện' },
++  { label: 'Phường / Xã', typed: CLEARED, message: 'Vui lòng nhập phường/xã' },
++] as const;
++const ACCOUNT_USER_ID = 1;
++
++beforeAll(() => {
++  server.listen({ onUnhandledRequest: 'error' });
++});
++beforeEach(() => {
++  resetMockReservationsForTesting();
++  replaceCartItems([{ skuId: SKU, quantity: 1 }]);
++  registerAuthRuntimeAdapter({
++    getAccessToken: () => encodeAccessToken({ sub: ACCOUNT_USER_ID, exp: Date.now() + 60_000 }),
++    refreshSession: () => Promise.reject(new Error('not used in this test')),
++  });
++});
++afterEach(() => {
++  // Unmount first: emptying the cart re-renders a mounted checkout.
++  cleanup();
++  replaceCartItems([]);
++  server.resetHandlers();
++  resetAuthRuntime();
++});
++afterAll(() => {
++  server.close();
++});
++
++describe('Checkout form validation', () => {
++  it('SF-CHK-01: shows an error on every invalid shipping field and places no order [TC-FORM-007]', async () => {
++    const user = userEvent.setup();
++    renderWithProviders(<CheckoutScreen locale="vi" />);
++    const submit = await screen.findByRole('button', { name: 'Đặt hàng ngay' });
++    await waitFor(() => {
++      expect(submit).toBeEnabled();
++    });
++
++    for (const { label, typed } of INVALID_FIELDS) {
++      const input = screen.getByLabelText(label);
++      await user.type(input, typed);
++      if (typed === CLEARED) await user.clear(input);
++    }
++    await user.click(submit);
++
++    await waitFor(() => {
++      expect(screen.getByLabelText('Họ và tên')).toBeInvalid();
++    });
++    for (const { label, message } of INVALID_FIELDS) {
++      expect(screen.getByLabelText(label)).toHaveAccessibleDescription(message);
++      expect(screen.getByLabelText(label)).toBeInvalid();
++    }
++    expect(push).not.toHaveBeenCalled();
++  });
++});
+diff --git a/src/testing/setup.ts b/src/testing/setup.ts
+index e26778f..33483ca 100644
+--- a/src/testing/setup.ts
++++ b/src/testing/setup.ts
+@@ -1,2 +1,2 @@
+-import '@testing-library/jest-dom';
++import '@testing-library/jest-dom/vitest';
+ import { cleanup } from '@testing-library/react';

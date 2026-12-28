@@ -36,16 +36,16 @@ jobs:
         if: env.BUMP_TOKEN == ''
         run: echo "::notice::CONTRACT_BUMP_TOKEN is not set, skipping."
 
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.BUMP_TOKEN != ''
         with:
           ref: dev
           token: ${{ secrets.CONTRACT_BUMP_TOKEN }}
 
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         if: env.BUMP_TOKEN != ''
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.BUMP_TOKEN != ''
         with:
           node-version-file: .nvmrc

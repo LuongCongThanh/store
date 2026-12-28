@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-DEP-001",
+  "title": "[TC-DEP-001] every workflow uses the target major (actions/checkout@v7 x12, actions/setup-node@v7 x11, actions/upload-artifact@v7 x1, pnpm/action-setup@v6 x11)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-27T19:44:34.197Z"
+}

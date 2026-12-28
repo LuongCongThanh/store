@@ -1,0 +1,11 @@
+{
+  "ac": "AC04",
+  "test": "TC-DEP-003",
+  "title": "[TC-DEP-003] dependabot.yml equals dev and ignores semver-major in 2 ecosystems",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-27T19:44:34.197Z"
+}

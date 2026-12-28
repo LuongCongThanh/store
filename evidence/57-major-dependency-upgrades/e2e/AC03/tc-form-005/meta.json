@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-FORM-005",
+  "title": "SF-ACC-01: shows an error on every invalid field and keeps the form open [TC-FORM-005]",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.4,
+  "files": [],
+  "collectedAt": "2026-12-27T19:44:34.197Z"
+}

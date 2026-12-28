@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "register → login → forgot password → reset → login again with the new password",
+  "title": "register → login → forgot password → reset → login again with the new password",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 10.3,
+  "files": [],
+  "collectedAt": "2026-12-27T19:44:34.197Z"
+}

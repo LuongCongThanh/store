@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-DEP-002",
+  "title": "[TC-DEP-002] Vitest 5.1.2 gives the same result as 4.1.12: 1651 tests, 1 red in both, 33 covered files, lines 98.51%",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2026-12-27T19:44:34.197Z"
+}

@@ -1,0 +1,11 @@
+{
+  "ac": "AC03",
+  "test": "TC-FORM-003",
+  "title": "SF-AUTH-01: shows an error on empty email and password and sends nothing [TC-FORM-003]",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0.2,
+  "files": [],
+  "collectedAt": "2026-12-27T19:44:34.197Z"
+}

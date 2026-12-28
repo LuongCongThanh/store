@@ -1,7 +1,7 @@
 ---
-status: ready-for-agent
+status: review
 blocked-by: []
-pr:
+pr: 289
 kind: refactor
 approved:
   files: []
@@ -12,7 +12,7 @@ allow-test-changes: false
 
 # Spec 57: Nâng các dependency major
 
-Branch: `chore/57-major-dependency-upgrades`
+Branch: `feature/57-major-dependency-upgrades`
 
 Work Item: `P5-DEPS-SF` trong Phase 5 (workspace `docs/business-implementation/phases/phase-5.md`). Quyết định: workspace ADR 0006 (`docs/adr/0006-dependabot-security-first.md`).
 
@@ -31,7 +31,7 @@ Theo workspace ADR 0006, Dependabot không mở PR nâng major nữa; mỗi lầ
 
 ## Solution
 
-Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trước:
+Nâng cả ba nhóm trong một PR, mỗi nhóm một commit riêng, đọc changelog/migration guide trước:
 
 1. Bốn GitHub Action (workspace đã chạy `checkout@v7` và `setup-node@v7`). Kéo lên sớm hơn Phase 5 nếu GitHub ngừng hỗ trợ bản v4.
 2. `vitest` 5, kèm các gói `@vitest/*` cùng major.
@@ -39,7 +39,7 @@ Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trư�
 
 ## Acceptance criteria
 
-- [ ] Workflow trong `.github/workflows/` dùng `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`; CI xanh, artifact Playwright vẫn tải được.
+- [ ] Workflow trong `.github/workflows/` dùng `actions/checkout@v7`, `actions/setup-node@v7`, `pnpm/action-setup@v6`, `actions/upload-artifact@v7`; CI xanh. Việc kiểm artifact Playwright tải được chuyển sang ticket 87.
 - [ ] `vitest` và `@vitest/*` ở major 5; `pnpm test` và coverage cho cùng kết quả như trước khi nâng.
 - [ ] `@hookform/resolvers` ở major 7; validation của mọi form hiển thị lỗi như trước.
 - [ ] Không bật lại PR major tự động trong `.github/dependabot.yml` (file sync từ workspace).
@@ -52,3 +52,4 @@ Nâng từng nhóm trong một PR riêng, đọc changelog/migration guide trư�
 ## Comments
 
 - 2026-12-23: Người dùng chuyển sang `ready-for-agent`. Giao sau 85. Ba PR theo ba nhóm trong Solution; ticket giữ `review` đến khi PR cuối merge.
+- 2026-12-28: Người dùng chốt ba điểm. (1) Một PR gồm cả ba nhóm, mỗi nhóm một commit, thay cho ba PR. (2) Đổi `actions/upload-artifact` lên v7 nhưng giữ job `production-browser` tắt; kiểm artifact tải được thuộc [ticket 87](../87-resume-production-browser-ci/spec.md). (3) Chấp nhận riêng `scripts/agent-run/checkout.test.ts` đỏ trên máy chạy tự động (lệnh git ở đó không tạo `origin/dev` trong repo tạm); kết quả CI là chuẩn.
