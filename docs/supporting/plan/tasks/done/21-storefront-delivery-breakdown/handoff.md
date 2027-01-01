@@ -26,26 +26,26 @@ Ngày 25/11/2026. Người dùng yêu cầu viết specs từ backlog đã chố
 
 Đây là coordination check trước triển khai, không thêm blocker tùy ý vào các quyết định đã duyệt và không tự đổi trạng thái task cũ. Nếu một thay đổi là prerequisite thật sau reconcile, chỉ người dùng chốt cập nhật scope/blocker. Không triển khai hai task đang xung đột cùng lúc.
 
-| Task đang có                                                           | Đợt cần đối chiếu / lý do                                                                      |
-| ---------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
-| [category-breadcrumb-trail](../01-category-breadcrumb-trail/spec.md)   | Catalog: giữ breadcrumb và test, không dựa vào index cũ để kết luận merge.                     |
-| [order-date-locale](../02-order-date-locale/spec.md)                   | Orders: giữ date locale helper/consumer.                                                       |
-| [pagination-window](../03-pagination-window/spec.md)                   | Shared/catalog: pagination component và test.                                                  |
-| [order-status-badge-i18n](../04-order-status-badge-i18n/spec.md)       | Orders: status label i18n, không ghi đè task đang ready.                                       |
-| [remove-dead-app-config](../05-remove-dead-app-config/spec.md)         | Shared/cleanup: không di chuyển hoặc tạo lại config đã xóa.                                    |
-| [order-return-lifecycle](../06-order-return-lifecycle/spec.md) | Orders: migration không triển khai thêm return lifecycle.                                      |
-| [env-contract](../22-env-contract/spec.md)                             | Nền harness/SDK/SSR: env naming và API origin; dùng source mới nếu task đã hoàn thành.         |
-| [remove-sentry](../23-remove-sentry/spec.md)                           | Shared/home route: nếu monitoring đã gỡ không tạo lại sentry helper.                           |
-| [remove-tailwind-config](../24-remove-tailwind-config/spec.md)         | Shared/config: giữ CSS/build setup thực tế, không phục hồi Tailwind legacy.                    |
-| [git-hook-scope](../25-git-hook-scope/spec.md)                         | Foundation: hook config và required gates, không sửa workflow ngoài slice.                     |
-| [pin-node-version](../26-pin-node-version/spec.md)                     | Foundation/CI: toolchain/version phải theo pin thực tế lúc chạy.                               |
-| [eslint-single-config](../27-eslint-single-config/spec.md)             | Rule/shared/SDK: không tái tạo eslint.base nếu task đã gộp config; giữ bằng chứng lint parity. |
-| [next-config-hardening](../28-next-config-hardening/spec.md)           | Foundation/SSR/PWA: origin, rewrite, headers; không revert hardening.                          |
-| [pnpm-settings-and-pinning](../29-pnpm-settings-and-pinning/spec.md)   | Foundation/CI: package manager, install/pinning; không nâng pin ngoài scope.                   |
-| [format-scope](../30-format-scope/spec.md)                             | Foundation/root gates: format phạm vi theo config thật.                                        |
-| [skills-lock-integrity](../31-skills-lock-integrity/spec.md)           | Rule/convention: sync skill mirrors chỉ nếu sửa skill, không ghi đè lock.                      |
-| [middleware-to-proxy](../32-middleware-to-proxy/spec.md)               | Auth/shared/thin routes: dùng entry hiện tại, không phục hồi middleware nếu đã chuyển proxy.   |
-| [remove-admin-route-guard](../33-remove-admin-route-guard/spec.md)     | Auth/shared: giữ guard scope mới nếu task đã hoàn thành, không khôi phục admin legacy.         |
+| Task đang có                                                         | Đợt cần đối chiếu / lý do                                                                      |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------- |
+| [category-breadcrumb-trail](../01-category-breadcrumb-trail/spec.md) | Catalog: giữ breadcrumb và test, không dựa vào index cũ để kết luận merge.                     |
+| [order-date-locale](../02-order-date-locale/spec.md)                 | Orders: giữ date locale helper/consumer.                                                       |
+| [pagination-window](../03-pagination-window/spec.md)                 | Shared/catalog: pagination component và test.                                                  |
+| [order-status-badge-i18n](../04-order-status-badge-i18n/spec.md)     | Orders: status label i18n, không ghi đè task đang ready.                                       |
+| [remove-dead-app-config](../05-remove-dead-app-config/spec.md)       | Shared/cleanup: không di chuyển hoặc tạo lại config đã xóa.                                    |
+| [order-return-lifecycle](../06-order-return-lifecycle/spec.md)       | Orders: migration không triển khai thêm return lifecycle.                                      |
+| [env-contract](../22-env-contract/spec.md)                           | Nền harness/SDK/SSR: env naming và API origin; dùng source mới nếu task đã hoàn thành.         |
+| [remove-sentry](../23-remove-sentry/spec.md)                         | Shared/home route: nếu monitoring đã gỡ không tạo lại sentry helper.                           |
+| [remove-tailwind-config](../24-remove-tailwind-config/spec.md)       | Shared/config: giữ CSS/build setup thực tế, không phục hồi Tailwind legacy.                    |
+| [git-hook-scope](../25-git-hook-scope/spec.md)                       | Foundation: hook config và required gates, không sửa workflow ngoài slice.                     |
+| [pin-node-version](../26-pin-node-version/spec.md)                   | Foundation/CI: toolchain/version phải theo pin thực tế lúc chạy.                               |
+| [eslint-single-config](../27-eslint-single-config/spec.md)           | Rule/shared/SDK: không tái tạo eslint.base nếu task đã gộp config; giữ bằng chứng lint parity. |
+| [next-config-hardening](../28-next-config-hardening/spec.md)         | Foundation/SSR/PWA: origin, rewrite, headers; không revert hardening.                          |
+| [pnpm-settings-and-pinning](../29-pnpm-settings-and-pinning/spec.md) | Foundation/CI: package manager, install/pinning; không nâng pin ngoài scope.                   |
+| [format-scope](../30-format-scope/spec.md)                           | Foundation/root gates: format phạm vi theo config thật.                                        |
+| [skills-lock-integrity](../31-skills-lock-integrity/spec.md)         | Rule/convention: sync skill mirrors chỉ nếu sửa skill, không ghi đè lock.                      |
+| [middleware-to-proxy](../32-middleware-to-proxy/spec.md)             | Auth/shared/thin routes: dùng entry hiện tại, không phục hồi middleware nếu đã chuyển proxy.   |
+| [remove-admin-route-guard](../33-remove-admin-route-guard/spec.md)   | Auth/shared: giữ guard scope mới nếu task đã hoàn thành, không khôi phục admin legacy.         |
 
 ## Ranh giới handoff
 
