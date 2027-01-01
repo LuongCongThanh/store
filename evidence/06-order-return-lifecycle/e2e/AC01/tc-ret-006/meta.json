@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-RET-006",
+  "title": "TC-RET-006 (SF-RET-01): a delivered order tells the customer how to return it, with no self-service action (en)",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 1.9,
+  "files": [],
+  "collectedAt": "2027-01-01T05:42:31.833Z"
+}

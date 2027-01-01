@@ -30,11 +30,6 @@ export async function cancelOrder(id: string): Promise<StorefrontOrder> {
   return apiClient.post<StorefrontOrder>(`${API_BASE_URL}${ENDPOINTS.orders.cancel(id)}`, undefined, { schema: OrderSchema });
 }
 
-/** Return request (issue #17, glossary.md) — only valid from DELIVERED within the 7-day return window; rejected server-side otherwise. */
-export async function requestReturn(id: string): Promise<StorefrontOrder> {
-  return apiClient.post<StorefrontOrder>(`${API_BASE_URL}${ENDPOINTS.orders.returnRequest(id)}`, undefined, { schema: OrderSchema });
-}
-
 export async function createOrder(data: CreateOrderPayload): Promise<StorefrontOrder> {
   const parsed = CreateOrderPayloadSchema.parse(data);
   return apiClient.post<StorefrontOrder>(`${API_BASE_URL}${ENDPOINTS.orders.list}`, parsed, { schema: OrderSchema });

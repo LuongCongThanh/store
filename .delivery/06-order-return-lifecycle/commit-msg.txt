@@ -1,0 +1,9 @@
+feat: 06-order-return-lifecycle show return guidance on delivered orders
+
+- Delivered orders tell the customer to contact the store by hotline or Zalo within 7 days,
+  in vi and en; the site states the policy and computes no deadline (AC01)
+- Remove the self-service return request: button, hook, request, endpoint, mock handler and the
+  RETURN_REQUESTED and RETURNED order statuses, which the backend does not have (AC02)
+- The hotline number and the Zalo link are left for later on the owner's decision
+- Tests: order detail and status badge component tests, orders E2E in both locales
+- Docs: ticket spec, plan and report, glossary, traceability, evidence

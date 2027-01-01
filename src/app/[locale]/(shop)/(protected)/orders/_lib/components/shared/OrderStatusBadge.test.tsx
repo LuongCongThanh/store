@@ -3,6 +3,7 @@ import { NextIntlClientProvider } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 
 import type { StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+import { OrderStatusSchema } from '@/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema';
 import en from '@/lang/en/order.json';
 import vi from '@/lang/vi/order.json';
 import { renderWithProviders } from '@/testing/render';
@@ -16,8 +17,6 @@ const VI_LABELS: Record<StorefrontOrderStatus, string> = {
   SHIPPED: 'Đang giao',
   DELIVERED: 'Đã giao',
   CANCELLED: 'Đã huỷ',
-  RETURN_REQUESTED: 'Yêu cầu trả hàng',
-  RETURNED: 'Đã trả hàng',
 };
 
 const EN_LABELS: Record<StorefrontOrderStatus, string> = {
@@ -27,8 +26,6 @@ const EN_LABELS: Record<StorefrontOrderStatus, string> = {
   SHIPPED: 'Shipped',
   DELIVERED: 'Delivered',
   CANCELLED: 'Cancelled',
-  RETURN_REQUESTED: 'Return requested',
-  RETURNED: 'Returned',
 };
 
 // VI_LABELS là Record<StorefrontOrderStatus, …> nên tập khóa đúng bằng các trạng thái.
@@ -51,7 +48,8 @@ describe('OrderStatusBadge', () => {
     expect(screen.getByText(EN_LABELS[status])).toBeInTheDocument();
   });
 
-  it('has a label for every status in both locales', () => {
+  it('TC-RET-005: has a label for every order status and no other in both locales', () => {
+    expect([...OrderStatusSchema.options].sort()).toEqual([...STATUSES].sort());
     expect(Object.keys(vi.statusLabels).sort()).toEqual([...STATUSES].sort());
     expect(Object.keys(en.statusLabels).sort()).toEqual(Object.keys(vi.statusLabels).sort());
   });

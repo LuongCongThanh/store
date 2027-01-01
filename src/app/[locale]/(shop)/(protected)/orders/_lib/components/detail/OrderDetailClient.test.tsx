@@ -5,7 +5,7 @@ import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
 import { resetMockOrderDbForTesting, setOrderStatusForTesting } from '@/testing/msw/mocks/order-fixtures';
 import { server } from '@/testing/msw/msw-server';
 
-import { renderWithProviders } from '@/testing/render';
+import { renderWithProviders, TestIntlProvider } from '@/testing/render';
 import { OrderDetailClient } from '@/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient';
 
 // Demo account (user id 1), order 1002 is seeded PENDING (order-fixtures.ts).
@@ -34,10 +34,9 @@ beforeEach(() => {
 });
 
 describe('OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)', () => {
-  it('shows "Huỷ đơn hàng" for a PENDING order and hides "Yêu cầu trả hàng"', async () => {
+  it('shows "Huỷ đơn hàng" for a PENDING order', async () => {
     renderOrderDetailClient(ORDER_ID);
     expect(await screen.findByRole('button', { name: 'Huỷ đơn hàng' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Yêu cầu trả hàng' })).not.toBeInTheDocument();
   });
 
   it('actually cancels the order when clicked, then hides the button', async () => {
@@ -47,29 +46,52 @@ describe('OrderDetailClient — customer-visible actions per state (FE-INT, issu
     await waitFor(() => expect(screen.queryByRole('button', { name: 'Huỷ đơn hàng' })).not.toBeInTheDocument());
   });
 
-  it('hides both actions for a PACKED order — cannot cancel, not yet DELIVERED', async () => {
+  it('hides the cancel action for a PACKED order', async () => {
     setOrderStatusForTesting(1002, 'PACKED');
     renderOrderDetailClient(ORDER_ID);
 
     await screen.findByText(/Đơn #DH1002/);
     expect(screen.queryByRole('button', { name: 'Huỷ đơn hàng' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Yêu cầu trả hàng' })).not.toBeInTheDocument();
+  });
+});
+
+describe('SF-RET-01: OrderDetailClient — return guidance', () => {
+  it.each([
+    ['vi', 'Đổi trả', /hotline hoặc Zalo trong vòng 7 ngày kể từ khi giao/],
+    ['en', 'Returns and exchanges', /hotline or Zalo within 7 days of delivery/],
+  ] as const)('TC-RET-001: tells the customer how to return a just DELIVERED order in %s', async (locale, title, policy) => {
+    setOrderStatusForTesting(1002, 'DELIVERED');
+    renderWithProviders(
+      <TestIntlProvider locale={locale}>
+        <OrderDetailClient id={ORDER_ID} />
+      </TestIntlProvider>,
+    );
+
+    expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument();
+    expect(screen.getByText(policy)).toBeInTheDocument();
   });
 
-  it('shows "Yêu cầu trả hàng" for a DELIVERED order within the return window', async () => {
-    setOrderStatusForTesting(1002, 'DELIVERED', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
-    renderOrderDetailClient(ORDER_ID);
+  it('TC-RET-002: shows the same guidance for an order delivered long ago', async () => {
+    // Order 1001 is seeded DELIVERED on 2026-07-25.
+    renderOrderDetailClient('1001');
 
-    expect(await screen.findByRole('button', { name: 'Yêu cầu trả hàng' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Huỷ đơn hàng' })).not.toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Đổi trả' })).toBeInTheDocument();
+    expect(screen.getByText(/hotline hoặc Zalo trong vòng 7 ngày kể từ khi giao/)).toBeInTheDocument();
   });
 
-  it('shows the expired message instead of the button once past the 7-day return window', async () => {
-    setOrderStatusForTesting(1002, 'DELIVERED', new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString());
+  it.each(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'CANCELLED'] as const)('TC-RET-003: shows no guidance for a %s order', async (status) => {
+    setOrderStatusForTesting(1002, status);
     renderOrderDetailClient(ORDER_ID);
 
     await screen.findByText(/Đơn #DH1002/);
-    expect(screen.queryByRole('button', { name: 'Yêu cầu trả hàng' })).not.toBeInTheDocument();
-    expect(screen.getByText('Đã quá hạn 7 ngày để yêu cầu trả hàng cho đơn này.')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Đổi trả' })).not.toBeInTheDocument();
+  });
+
+  it('TC-RET-004: offers no return request button on a DELIVERED order', async () => {
+    setOrderStatusForTesting(1002, 'DELIVERED');
+    renderOrderDetailClient(ORDER_ID);
+
+    await screen.findByText(/Đơn #DH1002/);
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });

@@ -1,0 +1,137 @@
+{
+  "key": "06-order-return-lifecycle",
+  "url": "docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md",
+  "title": "Hướng dẫn đổi trả ở chi tiết đơn",
+  "type": "story",
+  "phase": "publish",
+  "branch": "feature/06-order-return-lifecycle",
+  "mode": "lite",
+  "deliveryTarget": "pr",
+  "pushMode": "one-commit",
+  "gates": {
+    "g1": "2027-01-01",
+    "g2": "2027-01-01"
+  },
+  "bug": null,
+  "slices": [
+    {
+      "id": "S1",
+      "acs": [
+        "AC01",
+        "AC02"
+      ],
+      "dependsOn": [],
+      "status": "done",
+      "handoff": "AC01, AC02 xong; hotline và Zalo để sau"
+    }
+  ],
+  "blocked": [],
+  "sources": {
+    "ticket": {
+      "kind": "markdown",
+      "ref": "docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md",
+      "version": "ac8aadc9291dbf9353c754c6f5f9975994e6d3b6650be431d58a71ad73076cad",
+      "snapshot": ".delivery/06-order-return-lifecycle/sources/ticket.md"
+    }
+  },
+  "next": "PR #293 đã mở: chờ CI và quyết định merge của owner; không tự merge",
+  "notes": {
+    "status": "PR #293 vào dev đã mở, ticket ở review. AC01 và AC02 đạt.",
+    "contract": "openapi-v0.24.0: không có endpoint đổi trả cho khách; chi tiết đơn không có ngày giao.",
+    "decisions": "Owner 2027-01-01: theo mô hình be-demo; 7 ngày chỉ là câu chính sách; số hotline và link Zalo để sau, AC về số và link đã ra khỏi ticket. Không tự đặt giá trị.",
+    "open": "Cần ticket mới khi owner có số hotline và link Zalo. Sau khi PR merge: PR docs đóng ticket theo tracker.",
+    "runtime": "Dùng dt 0.7.0 tại ~/.claude/skills/delivering-tickets/bin/dt với DT_SKILL_ROOT=<repo>/.agents/skills/delivering-tickets; /opt/bin/dt là 0.6.3. Playwright ở cổng 2102x cần wrapper pnpm đổi cổng của `pnpm dev`. Không chạy docs:check song song với build.",
+    "constraints": "Ticket 53 cũng sửa orders/_lib. Không đặt allow-test-changes. Commit và PR không ghi tên công cụ AI. Không merge."
+  },
+  "commits": [
+    {
+      "sha": "2f3a537985b51e6893caff1117fa3789a12e3dd9",
+      "date": "2027-01-01T12:45:10+07:00"
+    },
+    {
+      "sha": "5cefcf3b28813a1caf204ffc0b1dc9b8e81ee6ac",
+      "date": "2027-01-01T12:48:27+07:00"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "01a2cf82-ebb9-72ef-9e0a-a6601fe0c7d3",
+      "agent": "claude",
+      "since": "2027-01-01T04:31:14.105Z"
+    },
+    {
+      "id": "01a2cfbf-2591-75ff-ab69-102afe4f54d3",
+      "agent": "claude",
+      "since": "2027-01-01T05:35:48.565Z"
+    }
+  ],
+  "lastTransition": {
+    "from": "ship",
+    "to": "publish",
+    "at": "2027-01-01T05:46:54.662Z",
+    "reason": "current ticket commit created"
+  },
+  "transitions": [
+    {
+      "from": "spec",
+      "to": "blocked",
+      "at": "2027-01-01T04:31:14.105Z"
+    },
+    {
+      "from": "blocked",
+      "to": "spec",
+      "at": "2027-01-01T05:37:47.727Z"
+    },
+    {
+      "from": "spec",
+      "to": "plan",
+      "at": "2027-01-01T05:37:47.733Z"
+    },
+    {
+      "from": "plan",
+      "to": "g1",
+      "at": "2027-01-01T05:37:47.787Z"
+    },
+    {
+      "from": "g1",
+      "to": "code",
+      "at": "2027-01-01T05:38:15.867Z"
+    },
+    {
+      "from": "code",
+      "to": "verify",
+      "at": "2027-01-01T05:40:27.660Z"
+    },
+    {
+      "from": "verify",
+      "to": "review",
+      "at": "2027-01-01T05:44:30.855Z"
+    },
+    {
+      "from": "review",
+      "to": "g2",
+      "at": "2027-01-01T05:45:00.625Z"
+    },
+    {
+      "from": "g2",
+      "to": "ship",
+      "at": "2027-01-01T05:45:00.716Z"
+    },
+    {
+      "from": "ship",
+      "to": "publish",
+      "at": "2027-01-01T05:46:54.662Z"
+    }
+  ],
+  "currentSlice": "S1",
+  "deliveryMetrics": {
+    "workers": 2,
+    "reviewFindings": 10,
+    "fixRounds": 1
+  },
+  "retroFile": "docs/supporting/delivery/retro/tickets/2027-01-01-06-order-return-lifecycle.md",
+  "shipStart": 0,
+  "shipBase": "7925688c587e609537749eff1cf59a57e97d1d9d",
+  "delta": null,
+  "respecFrom": null
+}

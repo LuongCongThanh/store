@@ -1,0 +1,19 @@
+## e2e/orders.spec.ts
+test(`TC-RET-006: a delivered order tells the customer how to return it, with no self-service action (${locale})`, async ({ page }) => {
+
+## src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx
+it.each(['PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const)('rejects cancelling a %s order', async (status) => {
+
+## src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts
+it.each(['PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const)('refuses cancel from %s', (status) => {
+
+## src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx
+it('shows "Huỷ đơn hàng" for a PENDING order', async () => {
+it('hides the cancel action for a PACKED order', async () => {
+it('TC-RET-004: offers no return request button on a DELIVERED order', async () => {
+describe('OrderDetailClient — return guidance', () => {
+it('TC-RET-002: shows the same guidance for an order delivered long ago, without computing a deadline', async () => {
+it.each(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'CANCELLED'] as const)('TC-RET-003: shows no guidance for a %s order', async (status) => {
+
+## src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx
+it('TC-RET-005: has a label for every order status and no other in both locales', () => {

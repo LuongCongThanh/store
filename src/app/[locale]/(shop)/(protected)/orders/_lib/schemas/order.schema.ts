@@ -4,11 +4,9 @@ import { z } from 'zod';
  * MVP COD-only order state machine (glossary.md — Cart & Order):
  *
  *   PENDING → PROCESSING → PACKED → SHIPPED → DELIVERED
- *                                                 ↓
- *                                       RETURN_REQUESTED → RETURNED
  *   PENDING/PROCESSING → CANCELLED (nhánh riêng, chỉ từ 2 trạng thái này)
  */
-export const OrderStatusSchema = z.enum(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'RETURN_REQUESTED', 'RETURNED']);
+export const OrderStatusSchema = z.enum(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED']);
 
 /** MVP is COD-only, no payment gateway step (historical COD-only mock decision). */
 export const OrderPaymentMethodSchema = z.enum(['cod']);
@@ -43,7 +41,7 @@ export const OrderSchema = z.object({
   note: z.string(),
   created_at: z.string(),
   updated_at: z.string(),
-  /** Set the moment `status` transitions to DELIVERED — anchors the 7-day return window (glossary.md — Return window); `null` before then. */
+  /** Set the moment `status` transitions to DELIVERED; `null` before then. */
   delivered_at: z.string().nullable(),
 });
 

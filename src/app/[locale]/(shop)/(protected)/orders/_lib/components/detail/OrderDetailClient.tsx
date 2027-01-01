@@ -6,11 +6,10 @@ import Link from 'next/link';
 import { ChevronLeft } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 
-import { canCancelOrder, canRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
+import { canCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
 import { OrderStatusBadge } from '@/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge';
 import { useCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useCancelOrder';
 import { useOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useOrder';
-import { useRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn';
 import { formatOrderDate } from '@/app/[locale]/(shop)/(protected)/orders/_lib/utils/formatOrderDate';
 import { ApiError } from '@/shared/api/errors/api-error';
 import { Button } from '@/shared/components/Button';
@@ -28,7 +27,6 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
   const tOrder = useTranslations('order');
   const { data: order, isPending, error, refetch } = useOrder(id);
   const cancelOrder = useCancelOrder(id);
-  const requestReturn = useRequestReturn(id);
 
   const notFound = error instanceof ApiError && error.isNotFound;
 
@@ -97,8 +95,6 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
               ) : null}
             </div>
 
-            {/* Cancel: PENDING/PROCESSING only — from PACKED onward it must go through DELIVERED →
-            RETURN_REQUESTED → RETURNED instead (glossary.md — Cart & Order; issue #17). */}
             {canCancelOrder(order) && (
               <Button
                 variant="destructive"
@@ -115,24 +111,14 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
               {cancelOrder.isPending ? 'Đang huỷ đơn hàng...' : ''}
             </span>
 
-            {/* Return request: DELIVERED only, within the 7-day return window (glossary.md — Return window; issue #17). */}
-            {canRequestReturn(order) && (
-              <Button
-                variant="outline"
-                className="border-secondary-300 text-secondary-700 hover:bg-secondary-50 hover:text-secondary-800 mt-4"
-                onClick={() => {
-                  requestReturn.mutate();
-                }}
-                disabled={requestReturn.isPending}
-              >
-                {requestReturn.isPending ? 'Đang gửi yêu cầu...' : 'Yêu cầu trả hàng'}
-              </Button>
-            )}
-            <span role="status" aria-live="polite" className="sr-only">
-              {requestReturn.isPending ? 'Đang gửi yêu cầu trả hàng...' : ''}
-            </span>
-            {order.status === 'DELIVERED' && !canRequestReturn(order) && (
-              <p className="text-muted-foreground mt-4 text-sm">Đã quá hạn 7 ngày để yêu cầu trả hàng cho đơn này.</p>
+            {/* Returns are not self-service: the store records the request and checks the deadline (GLOSSARY.md — Đổi trả). */}
+            {order.status === 'DELIVERED' && (
+              <section aria-labelledby="return-guidance-title" className="bg-card mt-4 space-y-1 rounded-xl border p-4 text-sm">
+                <h2 id="return-guidance-title" className="font-medium">
+                  {tOrder('returnGuidance.title')}
+                </h2>
+                <p>{tOrder('returnGuidance.policy')}</p>
+              </section>
             )}
           </>
         )}

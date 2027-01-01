@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-RET-005",
+  "title": "TC-RET-005: has a label for every order status and no other in both locales",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2027-01-01T05:42:31.849Z"
+}

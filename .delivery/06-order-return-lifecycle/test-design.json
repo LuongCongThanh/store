@@ -1,0 +1,27 @@
+[
+  {
+    "id": "AC01",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": ["equivalence-partition"],
+    "techniqueChecks": {
+      "equivalence-partition": {
+        "valid": ["DELIVERED", "DELIVERED từ lâu"],
+        "invalid": ["PENDING", "PROCESSING", "PACKED", "SHIPPED", "CANCELLED"]
+      }
+    },
+    "cases": [
+      "Đơn Đã giao hiện hướng dẫn hotline, Zalo và 7 ngày ở vi và en",
+      "Đơn giao đã lâu hiện cùng hướng dẫn, không báo quá hạn",
+      "Đơn ở trạng thái khác không hiện hướng dẫn"
+    ]
+  },
+  {
+    "id": "AC02",
+    "traits": ["ui-change"],
+    "layers": ["component", "mocked-e2e"],
+    "techniques": [],
+    "techniqueChecks": {},
+    "cases": ["Đơn Đã giao không có nút nào", "Tập nhãn trạng thái đúng bằng tập trạng thái, không có hai trạng thái trả hàng"]
+  }
+]
