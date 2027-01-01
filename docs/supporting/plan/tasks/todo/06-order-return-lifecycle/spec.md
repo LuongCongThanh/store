@@ -1,5 +1,5 @@
 ---
-status: todo
+status: in-progress
 blocked-by: []
 pr:
 kind: ui
@@ -10,42 +10,37 @@ retro-turns:
 allow-test-changes:
 ---
 
-# Spec 06: Vòng đời trả hàng toàn đơn
+# Spec 06: Hướng dẫn đổi trả ở chi tiết đơn
 
 Branch: `feature/06-order-return-lifecycle`
 
 ## Problem Statement
 
-Khách cần biết yêu cầu trả hàng đang được xử lý, đã bị từ chối hay đã hoàn tất. Mock hiện đánh dấu đơn `RETURNED` ngay khi duyệt. Khi yêu cầu bị từ chối, đơn trở về `DELIVERED` và chi tiết đơn chưa có dữ liệu để hiển thị kết quả từ chối.
+Chi tiết đơn có nút "Yêu cầu trả hàng" chạy trên MSW và hai trạng thái đơn `RETURN_REQUESTED`, `RETURNED`. Backend không có những thứ này: trong be-demo, đổi trả là đối tượng riêng của module `refunds-returns`, không phải trạng thái đơn. Ở MVP, khách liên hệ qua hotline hoặc Zalo và Quản lý shop ghi nhận yêu cầu (BR-RET-04, BR-RET-01.3). Contract `openapi-v0.24.0` không có endpoint đổi trả cho khách và chi tiết đơn không có thời điểm giao.
 
 ## Solution
 
-Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hàng theo dữ liệu từ backend. Phạm vi đợt đầu là trả toàn bộ đơn. Việc hoàn tiền, nếu có, có tiến độ riêng.
+Bỏ luồng khách tự gửi yêu cầu trên website. Đơn Đã giao hiện hướng dẫn liên hệ cửa hàng để đổi trả, kèm chính sách 7 ngày dưới dạng câu chữ. Cửa hàng kiểm tra thời hạn khi khách liên hệ.
 
 ## Acceptance criteria
 
-- Khách có thể gửi yêu cầu trả cả đơn trong thời hạn 7 ngày tính từ lần giao ban đầu. Mỗi đơn có tối đa một yêu cầu đang xử lý. Gửi lại khi một yêu cầu đang xử lý không tạo yêu cầu thứ hai.
-- Khi backend ghi nhận yêu cầu, đơn hiển thị `RETURN_REQUESTED`. Sau khi cửa hàng duyệt, đơn tiếp tục hiển thị trạng thái này trong khi chờ nhận và kiểm tra hàng.
-- Đơn chỉ hiển thị `RETURNED` khi backend xác nhận đã nhận và kiểm tra đủ hàng. Khoản hoàn tiền đang xử lý không trì hoãn trạng thái này.
-- Khi backend từ chối yêu cầu, đơn trở về `DELIVERED` và chi tiết đơn vẫn hiển thị kết quả từ chối.
-- Sau khi bị từ chối, khách có thể gửi yêu cầu mới nếu vẫn trong thời hạn ban đầu. Yêu cầu mới không gia hạn mốc 7 ngày hoặc ghi đè kết quả từ chối trước đó. Hết hạn thì không thể gửi yêu cầu mới.
-- Các nhãn và thông báo mới hiển thị đúng trên storefront ở cả `vi` và `en`.
+- Chi tiết đơn ở trạng thái Đã giao hiện hướng dẫn liên hệ cửa hàng qua hotline hoặc Zalo để đổi trả trong 7 ngày kể từ khi giao, đúng ngôn ngữ ở `vi` và `en`. Website không tự tính hạn: đơn giao đã lâu vẫn hiện cùng hướng dẫn. Đơn ở trạng thái khác không hiện hướng dẫn này.
+- Storefront không còn nút gửi yêu cầu trả hàng, trạng thái đơn `RETURN_REQUESTED` và `RETURNED`, hay endpoint, MSW handler và nội dung chữ chỉ phục vụ luồng đó.
 
 ## Kiểm thử dự kiến
 
-- Kiểm tra hành vi ở màn hình chi tiết đơn với phản hồi API mô phỏng: ghi nhận, duyệt nhưng chưa nhận hàng, hoàn tất, từ chối và gửi lại.
-- Kiểm tra trường hợp đã có yêu cầu đang xử lý và hai phía của mốc hết hạn. Dùng test vòng đời đơn hàng và test chi tiết đơn hiện có làm điểm bắt đầu.
+- Test component của chi tiết đơn: đơn Đã giao (mới giao và giao đã lâu), từng trạng thái khác, hai ngôn ngữ.
+- Test nhãn trạng thái và test vòng đời đơn hiện có, sau khi bỏ hai trạng thái và luồng trả hàng.
 
 ## Ngoài phạm vi
 
-- Trả một phần đơn hoặc chọn từng dòng hàng.
-- Xây dựng quy trình hoàn tiền hoặc giao diện xử lý phía cửa hàng.
-
-## Điều kiện trước khi giao triển khai
-
-- Đối chiếu hợp đồng API với backend để xác nhận dữ liệu lịch sử yêu cầu, kết quả từ chối và tín hiệu xác nhận đã nhận đủ hàng.
-- Nếu API tương ứng chưa có, thống nhất phạm vi dùng MSW theo [API integration](../../../../../canonical/architecture/api-integration.md) trước khi triển khai. Task này chỉ ghi yêu cầu của storefront.
+- Số hotline và link Zalo bấm được trong hướng dẫn: người dùng để sau, làm khi cửa hàng cung cấp giá trị.
+- Hiển thị tiến độ, kết quả và lịch sử đổi trả: ticket sau, khi be-demo có API cho khách.
+- Chuyển module `orders` sang API thật: [53](../53-order-history-cancel/spec.md).
+- Hoàn tiền và giao diện xử lý phía cửa hàng.
 
 ## Comments
 
 - 2026-12-23: Giữ `todo`. Spec mâu thuẫn với be-demo: Đổi trả là đối tượng riêng của module `refunds-returns`, không phải trạng thái đơn (`RETURN_REQUESTED`/`RETURNED` không có trong vòng đời đơn); MVP nhận yêu cầu qua hotline hoặc Zalo và Quản lý shop ghi nhận (BR-RET-04, BR-RET-01.3); chấp nhận theo từng dòng (BR-RET-08). Contract `openapi-v0.22.2` chưa có endpoint Đổi trả. Người dùng chốt lấy mô hình be-demo làm chuẩn; viết lại spec này và mục Trả hàng của `GLOSSARY.md` bằng `storefront-workflow`.
+- 2027-01-01: Người dùng chốt: làm theo mô hình be-demo, bỏ nút tự gửi và hiện hướng dẫn liên hệ cửa hàng ở đơn Đã giao; ghi 7 ngày như câu chính sách, website không tự tính hạn; tiến độ và kết quả để ticket sau. Người dùng cho phép viết lại spec này và mục Trả hàng của `GLOSSARY.md`, chuyển `ready-for-agent` rồi triển khai. Người dùng sẽ cung cấp số hotline và link Zalo; giá trị chưa có trong câu trả lời.
+- 2027-01-01: Người dùng trả lời để sau số hotline và link Zalo. Bỏ tiêu chí "hiện số hotline và link Zalo" khỏi ticket này; hướng dẫn chỉ nêu kênh liên hệ bằng chữ.

@@ -1,18 +1,18 @@
 /**
  * Mock Order backing store for `src/testing/msw/mocks/handlers.ts` — issue #15 (SF-09, read side),
- * #16 (place order), #17 (cancel + return request state transitions).
+ * #16 (place order), #17 (cancel).
  *
  * Orders are keyed by owning Customer id so "Customer chỉ xem được Order của chính mình" (glossary.md —
  * Customer) holds by construction — there's no cross-user lookup path at all, not a permission check
  * layered on top of one. Persisted via `sessionStorage`, same pattern as `cart-fixtures.ts`.
  *
- * Cancel/return-request only ever touch `status`/`updated_at` — releasing committed stock back to
+ * Cancel only ever touches `status`/`updated_at` — releasing committed stock back to
  * `available` on CANCELLED (glossary.md — Cart & Order) would need OrderItem to retain a skuId, which
  * the customer-facing snapshot deliberately doesn't (glossary.md — OrderItem is a name/price/image
  * snapshot, not a live reference); left as a known gap rather than widening that shape for this issue.
  */
 
-import { canCancelOrder, isWithinReturnWindow } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
+import { canCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
 import type { StorefrontOrder, StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
 
 type MockOrder = StorefrontOrder & { userId: number };
@@ -156,7 +156,6 @@ function updateOrderStatus(userId: number, orderId: number, status: StorefrontOr
   return toStorefrontOrder(updated);
 }
 
-/** CANCELLED is only valid from PENDING/PROCESSING — from PACKED onward it must go DELIVERED → RETURN_REQUESTED → RETURNED instead (glossary.md). */
 export function cancelOrderForCustomer(userId: number, orderId: number): OrderTransitionResult {
   const order = getAccountOrder(userId, orderId);
   if (order === undefined) {
@@ -168,26 +167,11 @@ export function cancelOrderForCustomer(userId: number, orderId: number): OrderTr
   return { ok: true, order: updateOrderStatus(userId, orderId, 'CANCELLED') };
 }
 
-/** RETURN_REQUESTED only from DELIVERED, and only within the 7-day return window (glossary.md — Return window). */
-export function requestReturnForCustomer(userId: number, orderId: number): OrderTransitionResult {
-  const order = getAccountOrder(userId, orderId);
-  if (order === undefined) {
-    return { ok: false, code: 'NOT_FOUND', message: 'Không tìm thấy đơn hàng.' };
-  }
-  if (order.status !== 'DELIVERED' || order.delivered_at === null) {
-    return { ok: false, code: 'INVALID_TRANSITION', message: 'Chỉ có thể yêu cầu trả hàng cho đơn đã giao.' };
-  }
-  if (!isWithinReturnWindow(order.delivered_at)) {
-    return { ok: false, code: 'RETURN_WINDOW_EXPIRED', message: 'Đã quá hạn 7 ngày để yêu cầu trả hàng.' };
-  }
-  return { ok: true, order: updateOrderStatus(userId, orderId, 'RETURN_REQUESTED') };
-}
-
-/** Test-only — forces `orderId` (must already exist) into an arbitrary status/`delivered_at`, to exercise state-transition branches the seed data doesn't cover on its own. */
-export function setOrderStatusForTesting(orderId: number, status: StorefrontOrderStatus, deliveredAt: string | null = null): void {
+/** Test-only — forces `orderId` (must already exist) into an arbitrary status, to exercise state-transition branches the seed data doesn't cover on its own. */
+export function setOrderStatusForTesting(orderId: number, status: StorefrontOrderStatus): void {
   const order = orders.get(orderId);
   if (order === undefined) return;
-  orders.set(orderId, { ...order, status, delivered_at: deliveredAt });
+  orders.set(orderId, { ...order, status, delivered_at: status === 'DELIVERED' ? new Date().toISOString() : null });
 }
 
 /** Test-only — resets the mock "DB" (orders + idempotency keys + id counter) back to its seed state between FE-INT tests. */

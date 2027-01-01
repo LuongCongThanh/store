@@ -26,7 +26,6 @@ import {
   getAccountOrders,
   getOrderByRequestKey,
   recordRequestKey,
-  requestReturnForCustomer,
 } from '@/testing/msw/mocks/order-fixtures';
 import { consumeReservation, createReservation } from '@/testing/msw/mocks/reservation-fixtures';
 import { mergeAccountWishlist, resolveProducts } from '@/testing/msw/mocks/wishlist-fixtures';
@@ -371,21 +370,6 @@ export const handlers = [
     }
 
     const result = cancelOrderForCustomer(user.id, Number(params.id));
-    if (!result.ok) {
-      return errorResponse(result.code === 'NOT_FOUND' ? 404 : 409, result.code, result.message);
-    }
-    return HttpResponse.json(result.order);
-  }),
-
-  // Return request (issue #17) — only from DELIVERED, only within the 7-day return window (glossary.md
-  // — Return window); rejected at validate, same as Cancel above.
-  http.post(`*${ENDPOINTS.orders.returnRequest(':id')}`, ({ request, params }) => {
-    const user = findUserByAccessToken(request.headers.get('authorization'));
-    if (user === undefined) {
-      return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
-    }
-
-    const result = requestReturnForCustomer(user.id, Number(params.id));
     if (!result.ok) {
       return errorResponse(result.code === 'NOT_FOUND' ? 404 : 409, result.code, result.message);
     }

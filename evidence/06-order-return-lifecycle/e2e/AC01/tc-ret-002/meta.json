@@ -1,0 +1,11 @@
+{
+  "ac": "AC01",
+  "test": "TC-RET-002",
+  "title": "TC-RET-002: shows the same guidance for an order delivered long ago",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2027-01-01T05:42:31.849Z"
+}

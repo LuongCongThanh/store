@@ -15,14 +15,14 @@
     "PACKED": "Packed",
     "SHIPPED": "Shipped",
     "DELIVERED": "Delivered",
-    "CANCELLED": "Cancelled",
-    "RETURN_REQUESTED": "Return requested",
-    "RETURNED": "Returned"
+    "CANCELLED": "Cancelled"
+  },
+  "returnGuidance": {
+    "title": "Returns and exchanges",
+    "policy": "To return or exchange items, contact the store by hotline or Zalo within 7 days of delivery."
   },
   "mutations": {
     "cancelled": "Order cancelled",
-    "cancelFailed": "Couldn't cancel the order. Please try again.",
-    "returnRequested": "Return request sent",
-    "returnRequestFailed": "Couldn't send the return request. Please try again."
+    "cancelFailed": "Couldn't cancel the order. Please try again."
   }
 }

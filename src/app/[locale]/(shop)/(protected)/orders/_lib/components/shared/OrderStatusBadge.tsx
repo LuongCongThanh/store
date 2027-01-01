@@ -5,8 +5,7 @@ import type { StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/or
 import { Badge } from '@/shared/components/Badge';
 
 // Mỗi trạng thái trong luồng chính (PENDING→PROCESSING→PACKED→SHIPPED→DELIVERED/CANCELLED) có màu badge
-// riêng để phân biệt được ở cái nhìn đầu tiên. RETURN_REQUESTED/RETURNED chỉ nhánh sau DELIVERED nên
-// dùng lại 'outline'/'secondary' — không bao giờ hiển thị cạnh các trạng thái đang vận chuyển.
+// riêng để phân biệt được ở cái nhìn đầu tiên.
 // Nhãn nằm ở `order.statusLabels.<STATUS>` của từng locale.
 type BadgeVariant = NonNullable<ComponentProps<typeof Badge>['variant']>;
 
@@ -17,8 +16,6 @@ const STATUS_VARIANT: Record<StorefrontOrderStatus, BadgeVariant> = {
   SHIPPED: 'default',
   DELIVERED: 'success',
   CANCELLED: 'destructive',
-  RETURN_REQUESTED: 'outline',
-  RETURNED: 'secondary',
 };
 
 export function OrderStatusBadge({ status }: { readonly status: StorefrontOrderStatus }) {

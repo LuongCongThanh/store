@@ -1,0 +1,11 @@
+{
+  "ac": "AC02",
+  "test": "TC-RET-004",
+  "title": "TC-RET-004: offers no return request button on a DELIVERED order",
+  "kind": "e2e",
+  "result": "PASS",
+  "error": "",
+  "seconds": 0,
+  "files": [],
+  "collectedAt": "2027-01-01T05:42:31.849Z"
+}

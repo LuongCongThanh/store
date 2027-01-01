@@ -107,18 +107,17 @@ _Tránh_: user, member, thành viên
 
 ### Trả hàng
 
-**Đã ghi nhận yêu cầu trả hàng** (`RETURN_REQUESTED`)
+Theo mô hình của be-demo (module `refunds-returns`).
 
-Yêu cầu trả cả đơn của khách đã được ghi nhận. Nếu yêu cầu được duyệt, đơn vẫn ở trạng thái này cho đến khi việc trả hàng hoàn tất.
+**Đổi trả**
 
-**Đã trả hàng** (`RETURNED`)
+Việc khách trả lại hoặc đổi hàng của một đơn đã giao. Là đối tượng riêng, không phải trạng thái của đơn: đơn vẫn là **Đã giao** (`DELIVERED`). Cửa hàng chấp nhận theo từng dòng hàng, không bắt buộc cả đơn.
+_Tránh_: `RETURN_REQUESTED`, `RETURNED` (trạng thái đơn của mock cũ)
 
-Cửa hàng đã nhận và kiểm tra đủ hàng của toàn bộ đơn. Tiến độ hoàn tiền, nếu có, được theo dõi riêng.
+**Yêu cầu đổi trả**
 
-**Yêu cầu trả hàng bị từ chối**
-
-Kết quả xử lý của một yêu cầu trả hàng. Đơn trở về trạng thái **Đã giao** (`DELIVERED`) và kết quả từ chối vẫn xuất hiện trong chi tiết đơn.
+Khách liên hệ cửa hàng qua hotline hoặc Zalo, Quản lý shop ghi nhận. Ở MVP, khách không tự gửi yêu cầu trên Storefront.
 
 **Thời hạn yêu cầu trả hàng**
 
-Bảy ngày tính từ lần giao đơn ban đầu. Trong thời hạn này, khách có thể gửi yêu cầu mới sau khi yêu cầu trước bị từ chối, với tối đa một yêu cầu đang xử lý cho mỗi đơn.
+Bảy ngày kể từ khi giao đơn. Storefront chỉ nêu thời hạn này như chính sách; cửa hàng kiểm tra khi khách liên hệ.

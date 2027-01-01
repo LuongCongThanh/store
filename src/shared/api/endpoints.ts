@@ -49,7 +49,6 @@ export const ENDPOINTS = {
     list: '/api/orders/',
     detail: (id: string) => `/api/orders/${id}/`,
     cancel: (id: string) => `/api/orders/${id}/cancel/`,
-    returnRequest: (id: string) => `/api/orders/${id}/return-request/`,
   },
   wishlist: {
     products: '/api/wishlist/products',

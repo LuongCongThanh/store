@@ -1,0 +1,733 @@
+diff --git a/GLOSSARY.md b/GLOSSARY.md
+index 66f6db5..10c3695 100644
+--- a/GLOSSARY.md
++++ b/GLOSSARY.md
+@@ -109,13 +109,12 @@ _Tránh_: user, member, thành viên
+ 
+-**Đã ghi nhận yêu cầu trả hàng** (`RETURN_REQUESTED`)
++Theo mô hình của be-demo (module `refunds-returns`).
+ 
+-Yêu cầu trả cả đơn của khách đã được ghi nhận. Nếu yêu cầu được duyệt, đơn vẫn ở trạng thái này cho đến khi việc trả hàng hoàn tất.
++**Đổi trả**
+ 
+-**Đã trả hàng** (`RETURNED`)
++Việc khách trả lại hoặc đổi hàng của một đơn đã giao. Là đối tượng riêng, không phải trạng thái của đơn: đơn vẫn là **Đã giao** (`DELIVERED`). Cửa hàng chấp nhận theo từng dòng hàng, không bắt buộc cả đơn.
++_Tránh_: `RETURN_REQUESTED`, `RETURNED` (trạng thái đơn của mock cũ)
+ 
+-Cửa hàng đã nhận và kiểm tra đủ hàng của toàn bộ đơn. Tiến độ hoàn tiền, nếu có, được theo dõi riêng.
++**Yêu cầu đổi trả**
+ 
+-**Yêu cầu trả hàng bị từ chối**
+-
+-Kết quả xử lý của một yêu cầu trả hàng. Đơn trở về trạng thái **Đã giao** (`DELIVERED`) và kết quả từ chối vẫn xuất hiện trong chi tiết đơn.
++Khách liên hệ cửa hàng qua hotline hoặc Zalo, Quản lý shop ghi nhận. Ở MVP, khách không tự gửi yêu cầu trên Storefront.
+ 
+@@ -123,2 +122,2 @@ Kết quả xử lý của một yêu cầu trả hàng. Đơn trở về trạn
+ 
+-Bảy ngày tính từ lần giao đơn ban đầu. Trong thời hạn này, khách có thể gửi yêu cầu mới sau khi yêu cầu trước bị từ chối, với tối đa một yêu cầu đang xử lý cho mỗi đơn.
++Bảy ngày kể từ khi giao đơn. Storefront chỉ nêu thời hạn này như chính sách; cửa hàng kiểm tra khi khách liên hệ.
+diff --git a/docs/canonical/testing/traceability.md b/docs/canonical/testing/traceability.md
+index 0dfe319..3bbb4ea 100644
+--- a/docs/canonical/testing/traceability.md
++++ b/docs/canonical/testing/traceability.md
+@@ -31,2 +31,3 @@ Mức theo nhóm luật của workspace (P0 `ORD`, `VCH`, `PRC`, `PAY`, xác th
+ | SF-ORD-02  | US-403, T7                   | Nút tự huỷ chỉ hiện cho đơn COD ở Chờ xác nhận hoặc Đã xác nhận; từ Đang đóng gói hiện hướng dẫn hotline                                                                              | C       | P0  | Backend task 30 | Not assessed |
++| SF-RET-01  | BR-RET-04                    | Đơn Đã giao hiện hướng dẫn liên hệ cửa hàng để đổi trả (vi, en); không có nút tự gửi yêu cầu và không tự tính hạn 7 ngày                                                              | C       | P2  | —               | PASS         |
+ | SF-AUTH-01 | US-501, US-502               | Đăng ký, đăng nhập email hoặc Google; lỗi Backend vào đúng field; rate limit hiện thông báo                                                                                           | C       | P0  | Nối API thật    | Not assessed |
+diff --git a/docs/supporting/plan/README.md b/docs/supporting/plan/README.md
+index a2139b3..394444d 100644
+--- a/docs/supporting/plan/README.md
++++ b/docs/supporting/plan/README.md
+@@ -25,3 +25,3 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
+ | --- | ------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+-| 06  | [Vòng đời trả hàng toàn đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                          | `todo`            | —                                                                                                                                                                                      |
++| 06  | [Hướng dẫn đổi trả ở chi tiết đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                    | `in-progress`     | —                                                                                                                                                                                      |
+ | 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                                         | `todo`            | [54](tasks/done/54-api-client-foundation/spec.md), [55](tasks/done/55-mock-boundary-real-backend-e2e/spec.md), be-demo task 98, 99, 100, [86](tasks/done/86-api-contract-bump/spec.md) |
+@@ -143,3 +143,3 @@ Cập nhật ngày 2026-12-24 (Phase 0 xong); chỉ liệt kê việc chưa xong
+ 2. **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [81 Đăng ký bằng Link kích hoạt](tasks/todo/81-register-activation-link.md) và [82 Đổi mật khẩu](tasks/todo/82-change-password.md), song song. Cũng sau 50: [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) (chờ thêm endpoint tỉnh/phường của be-demo); [53 Lịch sử và huỷ đơn](tasks/todo/53-order-history-cancel/spec.md) làm song song với 51. Theo ADR 0027 của be-demo, giỏ, đặt đơn và xem đơn chỉ dành cho Khách hàng đã đăng nhập. Mỗi spec ghi Contract Version tối thiểu phải pin trước khi chạy `pnpm gen:api`.
+-3. **Phase 4:** [06 Vòng đời trả hàng](tasks/todo/06-order-return-lifecycle/spec.md); ticket mới viết trước khi Phase bắt đầu.
++3. **Phase 4:** [06 Hướng dẫn đổi trả](tasks/todo/06-order-return-lifecycle/spec.md); ticket mới viết trước khi Phase bắt đầu.
+ 4. **3D atelier:** model vest → [75 Trình thiết kế 3D đợt 1](tasks/todo/75-pdp-3d-designer-fabric/spec.md) và [71 Người mẫu 3D trang chủ](tasks/todo/71-home-3d-model-figure/spec.md); [77 Scene vải đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md) và [78 Ngân sách KTX2](tasks/todo/78-ktx2-size-budget/spec.md) làm độc lập; [70 Form tư vấn may đo](tasks/todo/70-tailoring-consultation-form/spec.md) chờ endpoint be-demo. Chi tiết ở [bản đồ 3D atelier](initiatives/atelier-home-3d/map.md).
+diff --git a/docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md b/docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md
+index 9fbae6c..463021f 100644
+--- a/docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md
++++ b/docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md
+@@ -1,3 +1,3 @@
+ ---
+-status: todo
++status: in-progress
+ blocked-by: []
+@@ -12,3 +12,3 @@ allow-test-changes:
+ 
+-# Spec 06: Vòng đời trả hàng toàn đơn
++# Spec 06: Hướng dẫn đổi trả ở chi tiết đơn
+ 
+@@ -18,3 +18,3 @@ Branch: `feature/06-order-return-lifecycle`
+ 
+-Khách cần biết yêu cầu trả hàng đang được xử lý, đã bị từ chối hay đã hoàn tất. Mock hiện đánh dấu đơn `RETURNED` ngay khi duyệt. Khi yêu cầu bị từ chối, đơn trở về `DELIVERED` và chi tiết đơn chưa có dữ liệu để hiển thị kết quả từ chối.
++Chi tiết đơn có nút "Yêu cầu trả hàng" chạy trên MSW và hai trạng thái đơn `RETURN_REQUESTED`, `RETURNED`. Backend không có những thứ này: trong be-demo, đổi trả là đối tượng riêng của module `refunds-returns`, không phải trạng thái đơn. Ở MVP, khách liên hệ qua hotline hoặc Zalo và Quản lý shop ghi nhận yêu cầu (BR-RET-04, BR-RET-01.3). Contract `openapi-v0.24.0` không có endpoint đổi trả cho khách và chi tiết đơn không có thời điểm giao.
+ 
+@@ -22,3 +22,3 @@ Khách cần biết yêu cầu trả hàng đang được xử lý, đã bị t
+ 
+-Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hàng theo dữ liệu từ backend. Phạm vi đợt đầu là trả toàn bộ đơn. Việc hoàn tiền, nếu có, có tiến độ riêng.
++Bỏ luồng khách tự gửi yêu cầu trên website. Đơn Đã giao hiện hướng dẫn liên hệ cửa hàng để đổi trả, kèm chính sách 7 ngày dưới dạng câu chữ. Cửa hàng kiểm tra thời hạn khi khách liên hệ.
+ 
+@@ -26,8 +26,4 @@ Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hà
+ 
+-- Khách có thể gửi yêu cầu trả cả đơn trong thời hạn 7 ngày tính từ lần giao ban đầu. Mỗi đơn có tối đa một yêu cầu đang xử lý. Gửi lại khi một yêu cầu đang xử lý không tạo yêu cầu thứ hai.
+-- Khi backend ghi nhận yêu cầu, đơn hiển thị `RETURN_REQUESTED`. Sau khi cửa hàng duyệt, đơn tiếp tục hiển thị trạng thái này trong khi chờ nhận và kiểm tra hàng.
+-- Đơn chỉ hiển thị `RETURNED` khi backend xác nhận đã nhận và kiểm tra đủ hàng. Khoản hoàn tiền đang xử lý không trì hoãn trạng thái này.
+-- Khi backend từ chối yêu cầu, đơn trở về `DELIVERED` và chi tiết đơn vẫn hiển thị kết quả từ chối.
+-- Sau khi bị từ chối, khách có thể gửi yêu cầu mới nếu vẫn trong thời hạn ban đầu. Yêu cầu mới không gia hạn mốc 7 ngày hoặc ghi đè kết quả từ chối trước đó. Hết hạn thì không thể gửi yêu cầu mới.
+-- Các nhãn và thông báo mới hiển thị đúng trên storefront ở cả `vi` và `en`.
++- Chi tiết đơn ở trạng thái Đã giao hiện hướng dẫn liên hệ cửa hàng qua hotline hoặc Zalo để đổi trả trong 7 ngày kể từ khi giao, đúng ngôn ngữ ở `vi` và `en`. Website không tự tính hạn: đơn giao đã lâu vẫn hiện cùng hướng dẫn. Đơn ở trạng thái khác không hiện hướng dẫn này.
++- Storefront không còn nút gửi yêu cầu trả hàng, trạng thái đơn `RETURN_REQUESTED` và `RETURNED`, hay endpoint, MSW handler và nội dung chữ chỉ phục vụ luồng đó.
+ 
+@@ -35,4 +31,4 @@ Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hà
+ 
+-- Kiểm tra hành vi ở màn hình chi tiết đơn với phản hồi API mô phỏng: ghi nhận, duyệt nhưng chưa nhận hàng, hoàn tất, từ chối và gửi lại.
+-- Kiểm tra trường hợp đã có yêu cầu đang xử lý và hai phía của mốc hết hạn. Dùng test vòng đời đơn hàng và test chi tiết đơn hiện có làm điểm bắt đầu.
++- Test component của chi tiết đơn: đơn Đã giao (mới giao và giao đã lâu), từng trạng thái khác, hai ngôn ngữ.
++- Test nhãn trạng thái và test vòng đời đơn hiện có, sau khi bỏ hai trạng thái và luồng trả hàng.
+ 
+@@ -40,9 +36,6 @@ Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hà
+ 
+-- Trả một phần đơn hoặc chọn từng dòng hàng.
+-- Xây dựng quy trình hoàn tiền hoặc giao diện xử lý phía cửa hàng.
+-
+-## Điều kiện trước khi giao triển khai
+-
+-- Đối chiếu hợp đồng API với backend để xác nhận dữ liệu lịch sử yêu cầu, kết quả từ chối và tín hiệu xác nhận đã nhận đủ hàng.
+-- Nếu API tương ứng chưa có, thống nhất phạm vi dùng MSW theo [API integration](../../../../../canonical/architecture/api-integration.md) trước khi triển khai. Task này chỉ ghi yêu cầu của storefront.
++- Số hotline và link Zalo bấm được trong hướng dẫn: người dùng để sau, làm khi cửa hàng cung cấp giá trị.
++- Hiển thị tiến độ, kết quả và lịch sử đổi trả: ticket sau, khi be-demo có API cho khách.
++- Chuyển module `orders` sang API thật: [53](../53-order-history-cancel/spec.md).
++- Hoàn tiền và giao diện xử lý phía cửa hàng.
+ 
+@@ -51 +44,3 @@ Storefront hiển thị trạng thái đơn và lịch sử yêu cầu trả hà
+ - 2026-12-23: Giữ `todo`. Spec mâu thuẫn với be-demo: Đổi trả là đối tượng riêng của module `refunds-returns`, không phải trạng thái đơn (`RETURN_REQUESTED`/`RETURNED` không có trong vòng đời đơn); MVP nhận yêu cầu qua hotline hoặc Zalo và Quản lý shop ghi nhận (BR-RET-04, BR-RET-01.3); chấp nhận theo từng dòng (BR-RET-08). Contract `openapi-v0.22.2` chưa có endpoint Đổi trả. Người dùng chốt lấy mô hình be-demo làm chuẩn; viết lại spec này và mục Trả hàng của `GLOSSARY.md` bằng `storefront-workflow`.
++- 2027-01-01: Người dùng chốt: làm theo mô hình be-demo, bỏ nút tự gửi và hiện hướng dẫn liên hệ cửa hàng ở đơn Đã giao; ghi 7 ngày như câu chính sách, website không tự tính hạn; tiến độ và kết quả để ticket sau. Người dùng cho phép viết lại spec này và mục Trả hàng của `GLOSSARY.md`, chuyển `ready-for-agent` rồi triển khai. Người dùng sẽ cung cấp số hotline và link Zalo; giá trị chưa có trong câu trả lời.
++- 2027-01-01: Người dùng trả lời để sau số hotline và link Zalo. Bỏ tiêu chí "hiện số hotline và link Zalo" khỏi ticket này; hướng dẫn chỉ nêu kênh liên hệ bằng chữ.
+diff --git a/e2e/orders.spec.ts b/e2e/orders.spec.ts
+new file mode 100644
+index 0000000..7950ec7
+--- /dev/null
++++ b/e2e/orders.spec.ts
+@@ -0,0 +1,29 @@
++import { expect, test } from '@playwright/test';
++
++import { addMiddlewareLoginHint, DEMO_CUSTOMER, submitLogin } from '@/../e2e/support/session';
++
++// The demo account's order 1001 is seeded DELIVERED on 2026-07-25 (src/testing/msw/mocks/order-fixtures.ts).
++const CASES = [
++  { locale: 'vi', title: 'Đổi trả', policy: /hotline hoặc Zalo trong vòng 7 ngày kể từ khi giao hàng/ },
++  { locale: 'en', title: 'Returns and exchanges', policy: /hotline or Zalo within 7 days of delivery/ },
++] as const;
++
++for (const { locale, title, policy } of CASES) {
++  test(`TC-RET-006: a delivered order tells the customer how to return it, with no self-service action (${locale})`, async ({ page }) => {
++    const orderPath = `/${locale}/orders/1001`;
++    await page.setViewportSize({ width: 390, height: 844 });
++    // The mock session lives in memory, so the login form's own client-side redirect must open the order.
++    await page.goto(`/vi/login?returnUrl=${encodeURIComponent(orderPath)}`);
++    await addMiddlewareLoginHint(page);
++    await submitLogin(page, DEMO_CUSTOMER);
++
++    await expect(page).toHaveURL(new RegExp(`${orderPath}$`));
++    const guidance = page.getByRole('region', { name: title });
++    await expect(guidance).toBeVisible();
++    await expect(guidance).toContainText(policy);
++    await expect(page.getByRole('main').getByRole('button')).toHaveCount(0);
++
++    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
++    expect(overflow).toBe(0);
++  });
++}
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx
+index 92f36e3..9b288c1 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx
+@@ -1,2 +1,2 @@
+-import { cancelOrder, requestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
++import { cancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+ import { ApiError } from '@/shared/api/errors/api-error';
+@@ -8,5 +8,4 @@ import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it } from
+ 
+-// Demo account (user id 1), order 1001 is DELIVERED, order 1002 is PENDING (order-fixtures.ts seed).
++// Demo account (user id 1), order 1002 is PENDING (order-fixtures.ts seed).
+ const ACCOUNT_USER_ID = 1;
+-const DELIVERED_ORDER_ID = '1001';
+ const PENDING_ORDER_ID = '1002';
+@@ -40,9 +39,6 @@ describe('Cancel — valid/invalid transitions from the Customer view (FE-INT, i
+ 
+-  it.each(['PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'RETURN_REQUESTED', 'RETURNED'] as const)(
+-    'rejects cancelling a %s order',
+-    async (status) => {
+-      setOrderStatusForTesting(1002, status);
+-      await expect(cancelOrder(PENDING_ORDER_ID)).rejects.toMatchObject({ status: 409 });
+-    },
+-  );
++  it.each(['PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const)('rejects cancelling a %s order', async (status) => {
++    setOrderStatusForTesting(1002, status);
++    await expect(cancelOrder(PENDING_ORDER_ID)).rejects.toMatchObject({ status: 409 });
++  });
+ 
+@@ -57,41 +53 @@ describe('Cancel — valid/invalid transitions from the Customer view (FE-INT, i
+ });
+-
+-describe('Return request — valid/invalid transitions from the Customer view (FE-INT, issue #17)', () => {
+-  it('requests a return for a DELIVERED order within the 7-day window', async () => {
+-    // The seed's `delivered_at` is a fixed calendar date, not relative to "now" — set a fresh one so
+-    // this test doesn't silently start failing as real time moves past its 7-day window.
+-    setOrderStatusForTesting(1001, 'DELIVERED', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
+-    const order = await requestReturn(DELIVERED_ORDER_ID);
+-    expect(order.status).toBe('RETURN_REQUESTED');
+-  });
+-
+-  it('rejects a return request past the 7-day window', async () => {
+-    const eightDaysAgo = new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString();
+-    setOrderStatusForTesting(1001, 'DELIVERED', eightDaysAgo);
+-    await expect(requestReturn(DELIVERED_ORDER_ID)).rejects.toMatchObject({ status: 409 });
+-  });
+-
+-  it('accepts a return request right at the edge of the window (just under 7 days)', async () => {
+-    const justUnder7Days = new Date(Date.now() - (7 * 24 * 60 * 60 * 1000 - 60_000)).toISOString();
+-    setOrderStatusForTesting(1001, 'DELIVERED', justUnder7Days);
+-    const order = await requestReturn(DELIVERED_ORDER_ID);
+-    expect(order.status).toBe('RETURN_REQUESTED');
+-  });
+-
+-  it.each(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'CANCELLED', 'RETURN_REQUESTED', 'RETURNED'] as const)(
+-    'rejects a return request for a %s order',
+-    async (status) => {
+-      setOrderStatusForTesting(1001, status, status === 'RETURNED' ? new Date().toISOString() : null);
+-      await expect(requestReturn(DELIVERED_ORDER_ID)).rejects.toMatchObject({ status: 409 });
+-    },
+-  );
+-
+-  it('404s requesting a return for an order that does not exist / is not the Customer’s own', async () => {
+-    await expect(requestReturn('999999')).rejects.toMatchObject({ status: 404 });
+-  });
+-
+-  it('rejects for a signed-out request', async () => {
+-    resetAuthRuntime();
+-    await expect(requestReturn(DELIVERED_ORDER_ID)).rejects.toBeInstanceOf(ApiError);
+-  });
+-});
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts
+index fb6c51e..9202555 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts
+@@ -2,8 +2,3 @@ import { describe, expect, it } from 'vitest';
+ 
+-import {
+-  canCancelOrder,
+-  canRequestReturn,
+-  isWithinReturnWindow,
+-  RETURN_WINDOW_MS,
+-} from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
++import { canCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
+ 
+@@ -14,3 +9,3 @@ describe('canCancelOrder', () => {
+ 
+-  it.each(['PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'RETURN_REQUESTED', 'RETURNED'] as const)('refuses cancel from %s', (status) => {
++  it.each(['PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED'] as const)('refuses cancel from %s', (status) => {
+     expect(canCancelOrder({ status })).toBe(false);
+@@ -18,32 +13 @@ describe('canCancelOrder', () => {
+ });
+-
+-describe('canRequestReturn', () => {
+-  it('refuses when the order was never DELIVERED', () => {
+-    expect(canRequestReturn({ status: 'PROCESSING', delivered_at: null })).toBe(false);
+-  });
+-
+-  it('refuses DELIVERED with no delivered_at (shouldn’t happen, but no false-allow either)', () => {
+-    expect(canRequestReturn({ status: 'DELIVERED', delivered_at: null })).toBe(false);
+-  });
+-
+-  it('allows within the 7-day window', () => {
+-    const now = Date.parse('2026-01-08T00:00:00.000Z');
+-    const deliveredAt = '2026-01-01T00:00:00.000Z';
+-    expect(canRequestReturn({ status: 'DELIVERED', delivered_at: deliveredAt }, now)).toBe(true);
+-  });
+-
+-  it('refuses once the 7-day window has passed', () => {
+-    const now = Date.parse('2026-01-09T00:00:00.001Z');
+-    const deliveredAt = '2026-01-01T00:00:00.000Z';
+-    expect(canRequestReturn({ status: 'DELIVERED', delivered_at: deliveredAt }, now)).toBe(false);
+-  });
+-});
+-
+-describe('isWithinReturnWindow — the seam canRequestReturn and the mock server both go through', () => {
+-  it('is exactly RETURN_WINDOW_MS wide', () => {
+-    const deliveredAt = '2026-01-01T00:00:00.000Z';
+-    const edge = Date.parse(deliveredAt) + RETURN_WINDOW_MS;
+-    expect(isWithinReturnWindow(deliveredAt, edge)).toBe(true);
+-    expect(isWithinReturnWindow(deliveredAt, edge + 1)).toBe(false);
+-  });
+-});
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.ts
+index c063bf8..670cea1 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.ts
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.ts
+@@ -4,4 +4,2 @@
+  *   PENDING → PROCESSING → PACKED → SHIPPED → DELIVERED
+- *                                                 ↓
+- *                                       RETURN_REQUESTED → RETURNED
+  *   PENDING/PROCESSING → CANCELLED (nhánh riêng, chỉ từ 2 trạng thái này)
+@@ -15,12 +13,4 @@ import type { StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/or
+ 
+-/** Return window per glossary.md — Return & Refund: 7 days from the moment an Order became DELIVERED. */
+-export const RETURN_WINDOW_MS = 7 * 24 * 60 * 60 * 1000;
+-
+-interface OrderTransitionInput {
+-  status: StorefrontOrderStatus;
+-  delivered_at: string | null;
+-}
+-
+-/** CANCELLED is only valid from PENDING/PROCESSING — from PACKED onward it must go DELIVERED → RETURN_REQUESTED → RETURNED instead. */
+-export function canCancelOrder(order: Pick<OrderTransitionInput, 'status'>): boolean {
++/** CANCELLED is only valid from PENDING/PROCESSING. */
++export function canCancelOrder(order: { readonly status: StorefrontOrderStatus }): boolean {
+   return order.status === 'PENDING' || order.status === 'PROCESSING';
+@@ -28,19 +18,6 @@ export function canCancelOrder(order: Pick<OrderTransitionInput, 'status'>): boo
+ 
+-/** Whether `deliveredAt` is still inside the 7-day return window, as of `now`. */
+-export function isWithinReturnWindow(deliveredAt: string, now: number = Date.now()): boolean {
+-  return now - new Date(deliveredAt).getTime() <= RETURN_WINDOW_MS;
+-}
+-
+-/** RETURN_REQUESTED is only valid from DELIVERED, within the 7-day return window. */
+-export function canRequestReturn(order: OrderTransitionInput, now: number = Date.now()): boolean {
+-  if (order.status !== 'DELIVERED' || order.delivered_at === null) return false;
+-  return isWithinReturnWindow(order.delivered_at, now);
+-}
+-
+ /**
+  * Admin's status-update button (issue #22) — one forward step at a time along the happy path, plus the
+- * CANCELLED branch from PENDING/PROCESSING. RETURN_REQUESTED → RETURNED/DELIVERED is deliberately not
+- * here: that's the separate approve/reject-return action (`order:approve-return`), not a status-update
+- * pick-any-status control. Shared by the mock server and by the Admin UI's button gating, same
+- * single-source-of-truth intent as `canCancelOrder`/`canRequestReturn` above.
++ * CANCELLED branch from PENDING/PROCESSING. Shared by the mock server and by the Admin UI's button
++ * gating, same single-source-of-truth intent as `canCancelOrder` above.
+  */
+@@ -53,4 +30,2 @@ const ADMIN_STATUS_TRANSITIONS: Record<StorefrontOrderStatus, readonly Storefron
+   CANCELLED: [],
+-  RETURN_REQUESTED: [],
+-  RETURNED: [],
+ };
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/orders.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/orders.ts
+index 1a28e5f..51e92f5 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/api/orders.ts
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/api/orders.ts
+@@ -32,7 +32,2 @@ export async function cancelOrder(id: string): Promise<StorefrontOrder> {
+ 
+-/** Return request (issue #17, glossary.md) — only valid from DELIVERED within the 7-day return window; rejected server-side otherwise. */
+-export async function requestReturn(id: string): Promise<StorefrontOrder> {
+-  return apiClient.post<StorefrontOrder>(`${API_BASE_URL}${ENDPOINTS.orders.returnRequest(id)}`, undefined, { schema: OrderSchema });
+-}
+-
+ export async function createOrder(data: CreateOrderPayload): Promise<StorefrontOrder> {
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx
+index 0720d50..8ed9c91 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx
+@@ -7,3 +7,3 @@ import { server } from '@/testing/msw/msw-server';
+ 
+-import { renderWithProviders } from '@/testing/render';
++import { renderWithProviders, TestIntlProvider } from '@/testing/render';
+ import { OrderDetailClient } from '@/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient';
+@@ -36,6 +36,5 @@ beforeEach(() => {
+ describe('OrderDetailClient — customer-visible actions per state (FE-INT, issue #17)', () => {
+-  it('shows "Huỷ đơn hàng" for a PENDING order and hides "Yêu cầu trả hàng"', async () => {
++  it('shows "Huỷ đơn hàng" for a PENDING order', async () => {
+     renderOrderDetailClient(ORDER_ID);
+     expect(await screen.findByRole('button', { name: 'Huỷ đơn hàng' })).toBeInTheDocument();
+-    expect(screen.queryByRole('button', { name: 'Yêu cầu trả hàng' })).not.toBeInTheDocument();
+   });
+@@ -49,3 +48,3 @@ describe('OrderDetailClient — customer-visible actions per state (FE-INT, issu
+ 
+-  it('hides both actions for a PACKED order — cannot cancel, not yet DELIVERED', async () => {
++  it('hides the cancel action for a PACKED order', async () => {
+     setOrderStatusForTesting(1002, 'PACKED');
+@@ -55,15 +54,39 @@ describe('OrderDetailClient — customer-visible actions per state (FE-INT, issu
+     expect(screen.queryByRole('button', { name: 'Huỷ đơn hàng' })).not.toBeInTheDocument();
+-    expect(screen.queryByRole('button', { name: 'Yêu cầu trả hàng' })).not.toBeInTheDocument();
+   });
+ 
+-  it('shows "Yêu cầu trả hàng" for a DELIVERED order within the return window', async () => {
+-    setOrderStatusForTesting(1002, 'DELIVERED', new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString());
++  it('TC-RET-004: offers no return request button on a DELIVERED order', async () => {
++    setOrderStatusForTesting(1002, 'DELIVERED');
+     renderOrderDetailClient(ORDER_ID);
+ 
+-    expect(await screen.findByRole('button', { name: 'Yêu cầu trả hàng' })).toBeInTheDocument();
+-    expect(screen.queryByRole('button', { name: 'Huỷ đơn hàng' })).not.toBeInTheDocument();
++    await screen.findByText(/Đơn #DH1002/);
++    expect(screen.queryByRole('button')).not.toBeInTheDocument();
++  });
++});
++
++describe('OrderDetailClient — return guidance', () => {
++  it.each([
++    ['vi', 'Đổi trả', /hotline hoặc Zalo trong vòng 7 ngày kể từ khi giao/],
++    ['en', 'Returns and exchanges', /hotline or Zalo within 7 days of delivery/],
++  ] as const)('TC-RET-001: tells the customer how to return a DELIVERED order in %s', async (locale, title, policy) => {
++    setOrderStatusForTesting(1002, 'DELIVERED');
++    renderWithProviders(
++      <TestIntlProvider locale={locale}>
++        <OrderDetailClient id={ORDER_ID} />
++      </TestIntlProvider>,
++    );
++
++    expect(await screen.findByRole('heading', { name: title })).toBeInTheDocument();
++    expect(screen.getByText(policy)).toBeInTheDocument();
++  });
++
++  it('TC-RET-002: shows the same guidance for an order delivered long ago, without computing a deadline', async () => {
++    // Order 1001 is seeded DELIVERED on 2026-07-25.
++    renderOrderDetailClient('1001');
++
++    expect(await screen.findByRole('heading', { name: 'Đổi trả' })).toBeInTheDocument();
++    expect(screen.queryByText(/quá hạn/)).not.toBeInTheDocument();
+   });
+ 
+-  it('shows the expired message instead of the button once past the 7-day return window', async () => {
+-    setOrderStatusForTesting(1002, 'DELIVERED', new Date(Date.now() - 8 * 24 * 60 * 60 * 1000).toISOString());
++  it.each(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'CANCELLED'] as const)('TC-RET-003: shows no guidance for a %s order', async (status) => {
++    setOrderStatusForTesting(1002, status);
+     renderOrderDetailClient(ORDER_ID);
+@@ -71,4 +94,3 @@ describe('OrderDetailClient — customer-visible actions per state (FE-INT, issu
+     await screen.findByText(/Đơn #DH1002/);
+-    expect(screen.queryByRole('button', { name: 'Yêu cầu trả hàng' })).not.toBeInTheDocument();
+-    expect(screen.getByText('Đã quá hạn 7 ngày để yêu cầu trả hàng cho đơn này.')).toBeInTheDocument();
++    expect(screen.queryByRole('heading', { name: 'Đổi trả' })).not.toBeInTheDocument();
+   });
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.tsx b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.tsx
+index f8f7841..c06b7cc 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.tsx
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.tsx
+@@ -8,3 +8,3 @@ import { useLocale, useTranslations } from 'next-intl';
+ 
+-import { canCancelOrder, canRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
++import { canCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
+ import { OrderStatusBadge } from '@/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge';
+@@ -12,3 +12,2 @@ import { useCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/qu
+ import { useOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useOrder';
+-import { useRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn';
+ import { formatOrderDate } from '@/app/[locale]/(shop)/(protected)/orders/_lib/utils/formatOrderDate';
+@@ -30,3 +29,2 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
+   const cancelOrder = useCancelOrder(id);
+-  const requestReturn = useRequestReturn(id);
+ 
+@@ -99,4 +97,3 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
+ 
+-            {/* Cancel: PENDING/PROCESSING only — from PACKED onward it must go through DELIVERED →
+-            RETURN_REQUESTED → RETURNED instead (glossary.md — Cart & Order; issue #17). */}
++            {/* Cancel: PENDING/PROCESSING only (issue #17). */}
+             {canCancelOrder(order) && (
+@@ -117,20 +114,10 @@ export function OrderDetailClient({ id }: OrderDetailClientProps): React.JSX.Ele
+ 
+-            {/* Return request: DELIVERED only, within the 7-day return window (glossary.md — Return window; issue #17). */}
+-            {canRequestReturn(order) && (
+-              <Button
+-                variant="outline"
+-                className="border-secondary-300 text-secondary-700 hover:bg-secondary-50 hover:text-secondary-800 mt-4"
+-                onClick={() => {
+-                  requestReturn.mutate();
+-                }}
+-                disabled={requestReturn.isPending}
+-              >
+-                {requestReturn.isPending ? 'Đang gửi yêu cầu...' : 'Yêu cầu trả hàng'}
+-              </Button>
+-            )}
+-            <span role="status" aria-live="polite" className="sr-only">
+-              {requestReturn.isPending ? 'Đang gửi yêu cầu trả hàng...' : ''}
+-            </span>
+-            {order.status === 'DELIVERED' && !canRequestReturn(order) && (
+-              <p className="text-muted-foreground mt-4 text-sm">Đã quá hạn 7 ngày để yêu cầu trả hàng cho đơn này.</p>
++            {/* Returns are not self-service: the store records the request and checks the deadline (GLOSSARY.md — Đổi trả). */}
++            {order.status === 'DELIVERED' && (
++              <section aria-labelledby="return-guidance-title" className="bg-card mt-4 space-y-1 rounded-xl border p-4 text-sm">
++                <h2 id="return-guidance-title" className="font-medium">
++                  {tOrder('returnGuidance.title')}
++                </h2>
++                <p>{tOrder('returnGuidance.policy')}</p>
++              </section>
+             )}
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx
+index d86da5d..78529c7 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx
+@@ -18,4 +18,2 @@ const VI_LABELS: Record<StorefrontOrderStatus, string> = {
+   CANCELLED: 'Đã huỷ',
+-  RETURN_REQUESTED: 'Yêu cầu trả hàng',
+-  RETURNED: 'Đã trả hàng',
+ };
+@@ -29,4 +27,2 @@ const EN_LABELS: Record<StorefrontOrderStatus, string> = {
+   CANCELLED: 'Cancelled',
+-  RETURN_REQUESTED: 'Return requested',
+-  RETURNED: 'Returned',
+ };
+@@ -53,3 +49,3 @@ describe('OrderStatusBadge', () => {
+ 
+-  it('has a label for every status in both locales', () => {
++  it('TC-RET-005: has a label for every order status and no other in both locales', () => {
+     expect(Object.keys(vi.statusLabels).sort()).toEqual([...STATUSES].sort());
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.tsx b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.tsx
+index ba19eab..7aba488 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.tsx
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.tsx
+@@ -7,4 +7,3 @@ import { Badge } from '@/shared/components/Badge';
+ // Mỗi trạng thái trong luồng chính (PENDING→PROCESSING→PACKED→SHIPPED→DELIVERED/CANCELLED) có màu badge
+-// riêng để phân biệt được ở cái nhìn đầu tiên. RETURN_REQUESTED/RETURNED chỉ nhánh sau DELIVERED nên
+-// dùng lại 'outline'/'secondary' — không bao giờ hiển thị cạnh các trạng thái đang vận chuyển.
++// riêng để phân biệt được ở cái nhìn đầu tiên.
+ // Nhãn nằm ở `order.statusLabels.<STATUS>` của từng locale.
+@@ -19,4 +18,2 @@ const STATUS_VARIANT: Record<StorefrontOrderStatus, BadgeVariant> = {
+   CANCELLED: 'destructive',
+-  RETURN_REQUESTED: 'outline',
+-  RETURNED: 'secondary',
+ };
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.test.tsx b/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.test.tsx
+deleted file mode 100644
+index 64f2bb7..0000000
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.test.tsx
++++ /dev/null
+@@ -1,61 +0,0 @@
+-import { act, waitFor } from '@testing-library/react';
+-import { http, HttpResponse } from 'msw';
+-import { afterAll, afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+-
+-import { ENDPOINTS } from '@/shared/api/endpoints';
+-import { registerAuthRuntimeAdapter, resetAuthRuntime } from '@/shared/api/legacy/http';
+-import { notify } from '@/shared/utils/notification';
+-import { encodeAccessToken } from '@/testing/msw/mocks/auth-fixtures';
+-import { resetMockOrderDbForTesting, setOrderStatusForTesting } from '@/testing/msw/mocks/order-fixtures';
+-import { server } from '@/testing/msw/msw-server';
+-import { renderHookWithProviders } from '@/testing/render';
+-
+-import { useRequestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn';
+-
+-const ACCOUNT_USER_ID = 1;
+-const ORDER_ID = 1002; // Seeded order of user 1 in `order-fixtures.ts`.
+-
+-beforeAll(() => server.listen({ onUnhandledRequest: 'error' }));
+-afterEach(() => {
+-  server.resetHandlers();
+-  resetAuthRuntime();
+-  vi.restoreAllMocks();
+-});
+-afterAll(() => server.close());
+-
+-beforeEach(() => {
+-  resetMockOrderDbForTesting();
+-  // Đơn vừa giao: nằm trong cửa sổ trả hàng 7 ngày.
+-  setOrderStatusForTesting(ORDER_ID, 'DELIVERED', new Date().toISOString());
+-  registerAuthRuntimeAdapter({
+-    getAccessToken: () => encodeAccessToken({ sub: ACCOUNT_USER_ID, exp: Date.now() + 60_000 }),
+-    refreshSession: () => Promise.reject(new Error('not used in this test')),
+-  });
+-});
+-
+-describe('useRequestReturn in the en locale', () => {
+-  it('[TC-I18N-016] toasts the English success message after requesting a return', async () => {
+-    const success = vi.spyOn(notify, 'success');
+-    const { result } = renderHookWithProviders(() => useRequestReturn(String(ORDER_ID)), { locale: 'en' });
+-
+-    act(() => {
+-      result.current.mutate();
+-    });
+-
+-    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+-    expect(success).toHaveBeenCalledWith('Return request sent');
+-  });
+-
+-  it('[TC-I18N-017] toasts the English fallback when the response cannot be read', async () => {
+-    const failure = vi.spyOn(notify, 'error');
+-    server.use(http.post(`*${ENDPOINTS.orders.returnRequest(':id')}`, () => HttpResponse.json({})));
+-    const { result } = renderHookWithProviders(() => useRequestReturn(String(ORDER_ID)), { locale: 'en' });
+-
+-    act(() => {
+-      result.current.mutate();
+-    });
+-
+-    await waitFor(() => expect(result.current.isError).toBe(true));
+-    expect(failure).toHaveBeenCalledWith("Couldn't send the return request. Please try again.");
+-  });
+-});
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts
+deleted file mode 100644
+index cce3787..0000000
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts
++++ /dev/null
+@@ -1,22 +0,0 @@
+-'use client';
+-
+-import { useQueryClient } from '@tanstack/react-query';
+-import { useTranslations } from 'next-intl';
+-
+-import { requestReturn } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+-import { orderKeys } from '@/app/[locale]/(shop)/products/_lib/queries/orderKeys';
+-import { useApiMutation } from '@/shared/queries/useApiMutation';
+-
+-export const useRequestReturn = (id: string) => {
+-  const qc = useQueryClient();
+-  const t = useTranslations('order.mutations');
+-  return useApiMutation({
+-    mutationFn: async () => requestReturn(id),
+-    successMessage: t('returnRequested'),
+-    errorFallback: t('returnRequestFailed'),
+-    onSuccess: async () => {
+-      await qc.invalidateQueries({ queryKey: orderKeys.detail(id) });
+-      await qc.invalidateQueries({ queryKey: orderKeys.list() });
+-    },
+-  });
+-};
+diff --git a/src/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema.ts b/src/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema.ts
+index fca028f..680e69e 100644
+--- a/src/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema.ts
++++ b/src/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema.ts
+@@ -6,7 +6,5 @@ import { z } from 'zod';
+  *   PENDING → PROCESSING → PACKED → SHIPPED → DELIVERED
+- *                                                 ↓
+- *                                       RETURN_REQUESTED → RETURNED
+  *   PENDING/PROCESSING → CANCELLED (nhánh riêng, chỉ từ 2 trạng thái này)
+  */
+-export const OrderStatusSchema = z.enum(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED', 'RETURN_REQUESTED', 'RETURNED']);
++export const OrderStatusSchema = z.enum(['PENDING', 'PROCESSING', 'PACKED', 'SHIPPED', 'DELIVERED', 'CANCELLED']);
+ 
+@@ -45,3 +43,3 @@ export const OrderSchema = z.object({
+   updated_at: z.string(),
+-  /** Set the moment `status` transitions to DELIVERED — anchors the 7-day return window (glossary.md — Return window); `null` before then. */
++  /** Set the moment `status` transitions to DELIVERED; `null` before then. */
+   delivered_at: z.string().nullable(),
+diff --git a/src/lang/en/order.json b/src/lang/en/order.json
+index 33b0401..f1fecc4 100644
+--- a/src/lang/en/order.json
++++ b/src/lang/en/order.json
+@@ -17,5 +17,7 @@
+     "DELIVERED": "Delivered",
+-    "CANCELLED": "Cancelled",
+-    "RETURN_REQUESTED": "Return requested",
+-    "RETURNED": "Returned"
++    "CANCELLED": "Cancelled"
++  },
++  "returnGuidance": {
++    "title": "Returns and exchanges",
++    "policy": "To return or exchange items, contact the store by hotline or Zalo within 7 days of delivery."
+   },
+@@ -23,5 +25,3 @@
+     "cancelled": "Order cancelled",
+-    "cancelFailed": "Couldn't cancel the order. Please try again.",
+-    "returnRequested": "Return request sent",
+-    "returnRequestFailed": "Couldn't send the return request. Please try again."
++    "cancelFailed": "Couldn't cancel the order. Please try again."
+   }
+diff --git a/src/lang/vi/order.json b/src/lang/vi/order.json
+index 7a635f4..965a53d 100644
+--- a/src/lang/vi/order.json
++++ b/src/lang/vi/order.json
+@@ -17,5 +17,7 @@
+     "DELIVERED": "Đã giao",
+-    "CANCELLED": "Đã huỷ",
+-    "RETURN_REQUESTED": "Yêu cầu trả hàng",
+-    "RETURNED": "Đã trả hàng"
++    "CANCELLED": "Đã huỷ"
++  },
++  "returnGuidance": {
++    "title": "Đổi trả",
++    "policy": "Để đổi trả, vui lòng liên hệ cửa hàng qua hotline hoặc Zalo trong vòng 7 ngày kể từ khi giao hàng."
+   },
+@@ -23,5 +25,3 @@
+     "cancelled": "Đã huỷ đơn hàng",
+-    "cancelFailed": "Huỷ đơn hàng thất bại. Vui lòng thử lại.",
+-    "returnRequested": "Đã gửi yêu cầu trả hàng",
+-    "returnRequestFailed": "Gửi yêu cầu trả hàng thất bại. Vui lòng thử lại."
++    "cancelFailed": "Huỷ đơn hàng thất bại. Vui lòng thử lại."
+   }
+diff --git a/src/shared/api/endpoints.ts b/src/shared/api/endpoints.ts
+index a447d63..57915dd 100644
+--- a/src/shared/api/endpoints.ts
++++ b/src/shared/api/endpoints.ts
+@@ -51,3 +51,2 @@ export const ENDPOINTS = {
+     cancel: (id: string) => `/api/orders/${id}/cancel/`,
+-    returnRequest: (id: string) => `/api/orders/${id}/return-request/`,
+   },
+diff --git a/src/testing/msw/mocks/handlers.ts b/src/testing/msw/mocks/handlers.ts
+index 78672b7..c34bf7d 100644
+--- a/src/testing/msw/mocks/handlers.ts
++++ b/src/testing/msw/mocks/handlers.ts
+@@ -28,3 +28,2 @@ import {
+   recordRequestKey,
+-  requestReturnForCustomer,
+ } from '@/testing/msw/mocks/order-fixtures';
+@@ -378,17 +377,2 @@ export const handlers = [
+   }),
+-
+-  // Return request (issue #17) — only from DELIVERED, only within the 7-day return window (glossary.md
+-  // — Return window); rejected at validate, same as Cancel above.
+-  http.post(`*${ENDPOINTS.orders.returnRequest(':id')}`, ({ request, params }) => {
+-    const user = findUserByAccessToken(request.headers.get('authorization'));
+-    if (user === undefined) {
+-      return errorResponse(401, 'UNAUTHORIZED', 'Chưa đăng nhập hoặc phiên đã hết hạn.');
+-    }
+-
+-    const result = requestReturnForCustomer(user.id, Number(params.id));
+-    if (!result.ok) {
+-      return errorResponse(result.code === 'NOT_FOUND' ? 404 : 409, result.code, result.message);
+-    }
+-    return HttpResponse.json(result.order);
+-  }),
+ ];
+diff --git a/src/testing/msw/mocks/order-fixtures.ts b/src/testing/msw/mocks/order-fixtures.ts
+index 46560a0..5191749 100644
+--- a/src/testing/msw/mocks/order-fixtures.ts
++++ b/src/testing/msw/mocks/order-fixtures.ts
+@@ -2,3 +2,3 @@
+  * Mock Order backing store for `src/testing/msw/mocks/handlers.ts` — issue #15 (SF-09, read side),
+- * #16 (place order), #17 (cancel + return request state transitions).
++ * #16 (place order), #17 (cancel).
+  *
+@@ -8,3 +8,3 @@
+  *
+- * Cancel/return-request only ever touch `status`/`updated_at` — releasing committed stock back to
++ * Cancel only ever touches `status`/`updated_at` — releasing committed stock back to
+  * `available` on CANCELLED (glossary.md — Cart & Order) would need OrderItem to retain a skuId, which
+@@ -14,3 +14,3 @@
+ 
+-import { canCancelOrder, isWithinReturnWindow } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
++import { canCancelOrder } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions';
+ import type { StorefrontOrder, StorefrontOrderStatus } from '@/app/[locale]/(shop)/(protected)/orders/_lib/api/orders';
+@@ -158,3 +158,3 @@ function updateOrderStatus(userId: number, orderId: number, status: StorefrontOr
+ 
+-/** CANCELLED is only valid from PENDING/PROCESSING — from PACKED onward it must go DELIVERED → RETURN_REQUESTED → RETURNED instead (glossary.md). */
++/** CANCELLED is only valid from PENDING/PROCESSING. */
+ export function cancelOrderForCustomer(userId: number, orderId: number): OrderTransitionResult {
+@@ -170,22 +170,7 @@ export function cancelOrderForCustomer(userId: number, orderId: number): OrderTr
+ 
+-/** RETURN_REQUESTED only from DELIVERED, and only within the 7-day return window (glossary.md — Return window). */
+-export function requestReturnForCustomer(userId: number, orderId: number): OrderTransitionResult {
+-  const order = getAccountOrder(userId, orderId);
+-  if (order === undefined) {
+-    return { ok: false, code: 'NOT_FOUND', message: 'Không tìm thấy đơn hàng.' };
+-  }
+-  if (order.status !== 'DELIVERED' || order.delivered_at === null) {
+-    return { ok: false, code: 'INVALID_TRANSITION', message: 'Chỉ có thể yêu cầu trả hàng cho đơn đã giao.' };
+-  }
+-  if (!isWithinReturnWindow(order.delivered_at)) {
+-    return { ok: false, code: 'RETURN_WINDOW_EXPIRED', message: 'Đã quá hạn 7 ngày để yêu cầu trả hàng.' };
+-  }
+-  return { ok: true, order: updateOrderStatus(userId, orderId, 'RETURN_REQUESTED') };
+-}
+-
+-/** Test-only — forces `orderId` (must already exist) into an arbitrary status/`delivered_at`, to exercise state-transition branches the seed data doesn't cover on its own. */
+-export function setOrderStatusForTesting(orderId: number, status: StorefrontOrderStatus, deliveredAt: string | null = null): void {
++/** Test-only — forces `orderId` (must already exist) into an arbitrary status, to exercise state-transition branches the seed data doesn't cover on its own. */
++export function setOrderStatusForTesting(orderId: number, status: StorefrontOrderStatus): void {
+   const order = orders.get(orderId);
+   if (order === undefined) return;
+-  orders.set(orderId, { ...order, status, delivered_at: deliveredAt });
++  orders.set(orderId, { ...order, status });
+ }
