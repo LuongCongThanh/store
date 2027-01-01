@@ -30,13 +30,13 @@
     "ticket": {
       "kind": "markdown",
       "ref": "docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md",
-      "version": "495f5bb1ccda9c5fcc5fb253196b3d6a89d43f2c48fcaa7c43d9fde6d0e46473",
+      "version": "ac8aadc9291dbf9353c754c6f5f9975994e6d3b6650be431d58a71ad73076cad",
       "snapshot": ".delivery/06-order-return-lifecycle/sources/ticket.md"
     }
   },
-  "next": "push và mở PR",
+  "next": "PR #293 đã mở: chờ CI và quyết định merge của owner; không tự merge",
   "notes": {
-    "status": "Code, test, review xong; AC01 và AC02 đạt.",
+    "status": "PR #293 vào dev đã mở, ticket ở review. AC01 và AC02 đạt.",
     "contract": "openapi-v0.24.0: không có endpoint đổi trả cho khách; chi tiết đơn không có ngày giao.",
     "decisions": "Owner 2027-01-01: theo mô hình be-demo; 7 ngày chỉ là câu chính sách; số hotline và link Zalo để sau, AC về số và link đã ra khỏi ticket. Không tự đặt giá trị.",
     "open": "Cần ticket mới khi owner có số hotline và link Zalo. Sau khi PR merge: PR docs đóng ticket theo tracker.",
@@ -47,6 +47,10 @@
     {
       "sha": "2f3a537985b51e6893caff1117fa3789a12e3dd9",
       "date": "2027-01-01T12:45:10+07:00"
+    },
+    {
+      "sha": "5cefcf3b28813a1caf204ffc0b1dc9b8e81ee6ac",
+      "date": "2027-01-01T12:48:27+07:00"
     }
   ],
   "sessions": [
