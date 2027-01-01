@@ -1,5 +1,5 @@
 ---
-status: review
+status: done
 blocked-by: []
 pr: 293
 kind: ui
@@ -36,7 +36,7 @@ Bỏ luồng khách tự gửi yêu cầu trên website. Đơn Đã giao hiện 
 
 - Số hotline và link Zalo bấm được trong hướng dẫn: người dùng để sau, làm khi cửa hàng cung cấp giá trị.
 - Hiển thị tiến độ, kết quả và lịch sử đổi trả: ticket sau, khi be-demo có API cho khách.
-- Chuyển module `orders` sang API thật: [53](../53-order-history-cancel/spec.md).
+- Chuyển module `orders` sang API thật: [53](../../todo/53-order-history-cancel/spec.md).
 - Hoàn tiền và giao diện xử lý phía cửa hàng.
 
 ## Comments

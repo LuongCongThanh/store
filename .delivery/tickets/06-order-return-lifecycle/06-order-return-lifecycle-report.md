@@ -2,7 +2,7 @@
 
 |         |                                                                                                                                            |
 | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
-| Ticket  | [06-order-return-lifecycle](../../../docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md) — Hướng dẫn đổi trả ở chi tiết đơn |
+| Ticket  | [06-order-return-lifecycle](../../../docs/supporting/plan/tasks/done/06-order-return-lifecycle/spec.md) — Hướng dẫn đổi trả ở chi tiết đơn |
 | Code    | `feature/06-order-return-lifecycle` — commits: `git log --oneline --grep "06-order-return-lifecycle"`                                      |
 | Date    | 2027-01-01                                                                                                                                 |
 | Mode    | lite                                                                                                                                       |

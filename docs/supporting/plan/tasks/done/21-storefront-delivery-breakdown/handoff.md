@@ -33,7 +33,7 @@ Ngày 25/11/2026. Người dùng yêu cầu viết specs từ backlog đã chố
 | [pagination-window](../03-pagination-window/spec.md)                   | Shared/catalog: pagination component và test.                                                  |
 | [order-status-badge-i18n](../04-order-status-badge-i18n/spec.md)       | Orders: status label i18n, không ghi đè task đang ready.                                       |
 | [remove-dead-app-config](../05-remove-dead-app-config/spec.md)         | Shared/cleanup: không di chuyển hoặc tạo lại config đã xóa.                                    |
-| [order-return-lifecycle](../../todo/06-order-return-lifecycle/spec.md) | Orders: migration không triển khai thêm return lifecycle.                                      |
+| [order-return-lifecycle](../06-order-return-lifecycle/spec.md) | Orders: migration không triển khai thêm return lifecycle.                                      |
 | [env-contract](../22-env-contract/spec.md)                             | Nền harness/SDK/SSR: env naming và API origin; dùng source mới nếu task đã hoàn thành.         |
 | [remove-sentry](../23-remove-sentry/spec.md)                           | Shared/home route: nếu monitoring đã gỡ không tạo lại sentry helper.                           |
 | [remove-tailwind-config](../24-remove-tailwind-config/spec.md)         | Shared/config: giữ CSS/build setup thực tế, không phục hồi Tailwind legacy.                    |

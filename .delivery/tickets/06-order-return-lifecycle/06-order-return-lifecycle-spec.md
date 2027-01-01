@@ -2,7 +2,7 @@
 
 |                 |                                                                                                         |
 | --------------- | ------------------------------------------------------------------------------------------------------- |
-| Ticket          | [06-order-return-lifecycle](../../../docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md) |
+| Ticket          | [06-order-return-lifecycle](../../../docs/supporting/plan/tasks/done/06-order-return-lifecycle/spec.md) |
 | Linked docs     | `GLOSSARY.md` mục Trả hàng                                                                              |
 | API contract    | `openapi-v0.24.0`: không có endpoint đổi trả cho khách                                                  |
 | External status | —                                                                                                       |
@@ -42,7 +42,7 @@ New glossary terms: Đổi trả, Yêu cầu đổi trả (sửa mục Trả hà
 
 ## 6. Plan (lite mode only)
 
-Mode: lite. One slice `S1`. Plan repo: `docs/supporting/plan/tasks/todo/06-order-return-lifecycle/plan.md`.
+Mode: lite. One slice `S1`. Plan repo: `docs/supporting/plan/tasks/done/06-order-return-lifecycle/plan.md`.
 
 | AC   | Files (new / changed)   | Change                             | Unit / component tests                                                                                     | E2E                               | Visual | Real API |
 | ---- | ----------------------- | ---------------------------------- | ---------------------------------------------------------------------------------------------------------- | --------------------------------- | ------ | -------- |
@@ -53,7 +53,7 @@ Files:
 
 - AC01: src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.tsx, src/app/[locale]/(shop)/(protected)/orders/_lib/components/detail/OrderDetailClient.test.tsx, src/lang/vi/order.json, src/lang/en/order.json, e2e/orders.spec.ts, GLOSSARY.md, docs/canonical/testing/traceability.md
 - AC02: src/app/[locale]/(shop)/(protected)/orders/_lib/api/orders.ts, src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.ts, src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-transitions.test.ts, src/app/[locale]/(shop)/(protected)/orders/_lib/api/order-lifecycle.test.tsx, src/app/[locale]/(shop)/(protected)/orders/_lib/schemas/order.schema.ts, src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.tsx, src/app/[locale]/(shop)/(protected)/orders/_lib/components/shared/OrderStatusBadge.test.tsx, src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.ts, src/app/[locale]/(shop)/(protected)/orders/_lib/queries/detail/useRequestReturn.test.tsx, src/shared/api/endpoints.ts, src/testing/msw/mocks/handlers.ts, src/testing/msw/mocks/order-fixtures.ts
-- Docs: docs/supporting/plan/README.md, docs/supporting/plan/tasks/todo/06-order-return-lifecycle/spec.md, docs/supporting/plan/tasks/todo/06-order-return-lifecycle/plan.md, docs/supporting/plan/tasks/todo/06-order-return-lifecycle/report.md
+- Docs: docs/supporting/plan/README.md, docs/supporting/plan/tasks/done/06-order-return-lifecycle/spec.md, docs/supporting/plan/tasks/done/06-order-return-lifecycle/plan.md, docs/supporting/plan/tasks/done/06-order-return-lifecycle/report.md
 
 Shared file: `src/shared/api/endpoints.ts` chỉ bỏ `orders.returnRequest`; không còn nơi nào dùng.
 
