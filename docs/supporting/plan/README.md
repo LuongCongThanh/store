@@ -23,7 +23,6 @@ Runner chỉ chọn ticket có `status: ready-for-agent`, không thuộc Wayfind
 
 | #   | Ticket                                                                                                              | Trạng thái        | Phụ thuộc                                                                                                                                                                              |
 | --- | ------------------------------------------------------------------------------------------------------------------- | ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 06  | [Hướng dẫn đổi trả ở chi tiết đơn](tasks/todo/06-order-return-lifecycle/spec.md)                                    | `review`          | —                                                                                                                                                                                      |
 | 50  | [Auth và session qua API thật](tasks/todo/50-auth-session-real-api/spec.md)                                         | `todo`            | [54](tasks/done/54-api-client-foundation/spec.md), [55](tasks/done/55-mock-boundary-real-backend-e2e/spec.md), be-demo task 98, 99, 100, [86](tasks/done/86-api-contract-bump/spec.md) |
 | 51  | [Giỏ hàng server và Add to Cart](tasks/todo/51-server-cart/spec.md)                                                 | `todo`            | [50](tasks/todo/50-auth-session-real-api/spec.md), [86](tasks/done/86-api-contract-bump/spec.md)                                                                                       |
 | 52  | [Tính thử và đặt đơn COD qua API thật](tasks/todo/52-cod-checkout-real-api/spec.md)                                 | `todo`            | [51](tasks/todo/51-server-cart/spec.md), be-demo `GET /provinces` (chưa có ticket)                                                                                                     |
@@ -51,6 +50,7 @@ Với ticket triển khai, `done` nghĩa là PR đã merge. Giữ nguyên artifa
 | 03  | [Phân trang rút gọn có dấu "..." và `aria-current`](tasks/done/03-pagination-window/spec.md)                                  |
 | 04  | [Nhãn trạng thái đơn hàng theo i18n](tasks/done/04-order-status-badge-i18n/spec.md)                                           |
 | 05  | [Xóa hằng số chết trong `app-config.ts`](tasks/done/05-remove-dead-app-config/spec.md)                                        |
+| 06  | [Hướng dẫn đổi trả ở chi tiết đơn](tasks/done/06-order-return-lifecycle/spec.md)                                              |
 | 22  | [Hợp đồng biến môi trường khớp với code và kiểm tra khi khởi động](tasks/done/22-env-contract/spec.md)                        |
 | 23  | [Gỡ Sentry chưa được cấu hình](tasks/done/23-remove-sentry/spec.md)                                                           |
 | 24  | [Xoá `tailwind.config.ts` không được Tailwind v4 đọc](tasks/done/24-remove-tailwind-config/spec.md)                           |
@@ -141,7 +141,7 @@ Cập nhật ngày 2026-12-24 (Phase 0 xong); chỉ liệt kê việc chưa xong
 
 1. **Sau Phase 0:** [84 Nghiệm thu lại catalog SSR](tasks/todo/84-catalog-real-api-reacceptance/spec.md) khi kho ảnh be-demo hoạt động.
 2. **Phase 2 (lần lượt):** [50 Auth và session](tasks/todo/50-auth-session-real-api/spec.md) → [81 Đăng ký bằng Link kích hoạt](tasks/todo/81-register-activation-link.md) và [82 Đổi mật khẩu](tasks/todo/82-change-password.md), song song. Cũng sau 50: [51 Giỏ hàng server](tasks/todo/51-server-cart/spec.md) → [52 Đặt đơn COD](tasks/todo/52-cod-checkout-real-api/spec.md) (chờ thêm endpoint tỉnh/phường của be-demo); [53 Lịch sử và huỷ đơn](tasks/todo/53-order-history-cancel/spec.md) làm song song với 51. Theo ADR 0027 của be-demo, giỏ, đặt đơn và xem đơn chỉ dành cho Khách hàng đã đăng nhập. Mỗi spec ghi Contract Version tối thiểu phải pin trước khi chạy `pnpm gen:api`.
-3. **Phase 4:** [06 Hướng dẫn đổi trả](tasks/todo/06-order-return-lifecycle/spec.md); ticket mới viết trước khi Phase bắt đầu.
+3. **Phase 4:** [06 Hướng dẫn đổi trả](tasks/done/06-order-return-lifecycle/spec.md); ticket mới viết trước khi Phase bắt đầu.
 4. **3D atelier:** model vest → [75 Trình thiết kế 3D đợt 1](tasks/todo/75-pdp-3d-designer-fabric/spec.md) và [71 Người mẫu 3D trang chủ](tasks/todo/71-home-3d-model-figure/spec.md); [77 Scene vải đầu trang danh sách](tasks/todo/77-listing-scroll-scene/spec.md) và [78 Ngân sách KTX2](tasks/todo/78-ktx2-size-budget/spec.md) làm độc lập; [70 Form tư vấn may đo](tasks/todo/70-tailoring-consultation-form/spec.md) chờ endpoint be-demo. Chi tiết ở [bản đồ 3D atelier](initiatives/atelier-home-3d/map.md).
 5. **Không xếp phase:** [57 Nâng dependency major](tasks/done/57-major-dependency-upgrades/spec.md); [85 E2E tìm kiếm khi biên dịch nguội](tasks/done/85-search-e2e-cold-start-flake/spec.md).
 
